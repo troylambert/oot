@@ -4313,8 +4313,9 @@ void Message_Update(PlayState* play) {
                 }
                 break;
             case MSGMODE_TEXT_DISPLAYING:
-                if (msgCtx->textBoxType != TEXTBOX_TYPE_NONE_BOTTOM && YREG(31) == 0 &&
-                    CHECK_BTN_ALL(input->press.button, BTN_B) && !msgCtx->textUnskippable) {
+                // Allow B to instantly reveal the rest of the current textbox, regardless of
+                // the textbox type or whether the message data marks the text as unskippable.
+                if (YREG(31) == 0 && CHECK_BTN_ALL(input->press.button, BTN_B)) {
                     sTextboxSkipped = true;
                     msgCtx->textDrawPos = msgCtx->decodedTextLen;
                 }
@@ -4322,7 +4323,13 @@ void Message_Update(PlayState* play) {
             case MSGMODE_TEXT_AWAIT_INPUT:
                 if (YREG(31) == 0 && Message_ShouldAdvance(play)) {
                     msgCtx->msgMode = MSGMODE_TEXT_DISPLAYING;
-                    msgCtx->textDrawPos++;
+                    // B should also fully reveal the textbox when pressed at an await-input marker.
+                    if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
+                        sTextboxSkipped = true;
+                        msgCtx->textDrawPos = msgCtx->decodedTextLen;
+                    } else {
+                        msgCtx->textDrawPos++;
+                    }
                 }
                 break;
             case MSGMODE_TEXT_DELAYED_BREAK:
