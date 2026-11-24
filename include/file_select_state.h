@@ -89,7 +89,11 @@ typedef struct FileSelectState {
     /* 0x1CAD2 */ s16 kbdY;
     /* 0x1CAD4 */ s16 newFileNameCharCount;
     /* 0x1CAD6 */ s16 unk_1CAD6[5];
-} FileSelectState; // size = 0x1CAE0
+    /* music mode state */
+    /* 0x1CAE0 */ s16 musicSelectedSong;
+    /* 0x1CAE2 */ s16 musicPlayingSong;
+    /* 0x1CAE4 */ s16 musicStartTimer;
+} FileSelectState; // size = 0x1CAE8
 
 void FileSelect_Init(GameState* thisx);
 void FileSelect_Destroy(GameState* thisx);

@@ -1,0 +1,170 @@
+#include "aseq.h"
+#include "Soundfont_9.h"
+
+.startseq Sequence_72
+
+.sequence SEQ_0000
+/* 0x0000 [0xD3 0x20               ] */ mutebhv     0x20
+/* 0x0002 [0xD5 0x32               ] */ mutescale   50
+/* 0x0004 [0xD7 0x00 0x08          ] */ initchan    0b1000
+/* 0x0007 [0x93 0x00 0x1F          ] */ ldchan      3, CHAN_001F
+/* 0x000A [0xDB 0x46               ] */ vol         70
+/* 0x000C [0xDD 0x6E               ] */ tempo       110
+/* 0x000E [0xFD 0x81 0x80          ] */ delay       384
+/* 0x0011 [0xDD 0x77               ] */ tempo       119
+/* 0x0013 [0xFD 0x80 0xC0          ] */ delay       192
+/* 0x0016 [0xDD 0x7D               ] */ tempo       125
+/* 0x0018 [0xFD 0x81 0x20          ] */ delay       288
+/* 0x001B [0xD6 0x00 0x08          ] */ freechan    0b1000
+/* 0x001E [0xFF                    ] */ end
+
+.channel CHAN_001F
+/* 0x001F [0xC4                    ] */ noshort
+/* 0x0020 [0x88 0x00 0xDF          ] */ ldlayer     0, LAYER_00DF
+/* 0x0023 [0x89 0x01 0x09          ] */ ldlayer     1, LAYER_0109
+/* 0x0026 [0xDF 0x7F               ] */ vol         127
+/* 0x0028 [0xE9 0x0A               ] */ notepri     0, 10
+/* 0x002A [0xDD 0x40               ] */ pan         64
+/* 0x002C [0xD4 0x28               ] */ reverb      40
+/* 0x002E [0xC1 0x35               ] */ instr       SF9_INST_6
+/* 0x0030 [0xD8 0x00               ] */ vibdepth    0
+/* 0x0032 [0xFD 0x48               ] */ delay       72
+/* 0x0034 [0xD8 0x01               ] */ vibdepth    1
+/* 0x0036 [0x03                    ] */ cdelay      3
+/* 0x0037 [0xD8 0x02               ] */ vibdepth    2
+/* 0x0039 [0x02                    ] */ cdelay      2
+/* 0x003A [0xD8 0x03               ] */ vibdepth    3
+/* 0x003C [0x03                    ] */ cdelay      3
+/* 0x003D [0xD8 0x04               ] */ vibdepth    4
+/* 0x003F [0x02                    ] */ cdelay      2
+/* 0x0040 [0xD8 0x04               ] */ vibdepth    4
+/* 0x0042 [0x02                    ] */ cdelay      2
+/* 0x0043 [0xD8 0x04               ] */ vibdepth    4
+/* 0x0045 [0xFD 0x3C               ] */ delay       60
+/* 0x0047 [0xD8 0x00               ] */ vibdepth    0
+/* 0x0049 [0xFD 0x78               ] */ delay       120
+/* 0x004B [0xD8 0x01               ] */ vibdepth    1
+/* 0x004D [0x03                    ] */ cdelay      3
+/* 0x004E [0xD8 0x02               ] */ vibdepth    2
+/* 0x0050 [0x02                    ] */ cdelay      2
+/* 0x0051 [0xD8 0x03               ] */ vibdepth    3
+/* 0x0053 [0x03                    ] */ cdelay      3
+/* 0x0054 [0xD8 0x04               ] */ vibdepth    4
+/* 0x0056 [0x02                    ] */ cdelay      2
+/* 0x0057 [0xD8 0x04               ] */ vibdepth    4
+/* 0x0059 [0x02                    ] */ cdelay      2
+/* 0x005A [0xD8 0x04               ] */ vibdepth    4
+/* 0x005C [0xFD 0x3C               ] */ delay       60
+/* 0x005E [0xD8 0x00               ] */ vibdepth    0
+/* 0x0060 [0xFD 0x81 0x80          ] */ delay       384
+/* 0x0063 [0xDF 0x79               ] */ vol         121
+/* 0x0065 [0x06                    ] */ cdelay      6
+/* 0x0066 [0xDF 0x7A               ] */ vol         122
+/* 0x0068 [0x06                    ] */ cdelay      6
+/* 0x0069 [0xDF 0x7B               ] */ vol         123
+/* 0x006B [0x06                    ] */ cdelay      6
+/* 0x006C [0xDF 0x7D               ] */ vol         125
+/* 0x006E [0x09                    ] */ cdelay      9
+/* 0x006F [0xDF 0x7E               ] */ vol         126
+/* 0x0071 [0x03                    ] */ cdelay      3
+/* 0x0072 [0xD8 0x01               ] */ vibdepth    1
+/* 0x0074 [0x03                    ] */ cdelay      3
+/* 0x0075 [0xD8 0x02               ] */ vibdepth    2
+/* 0x0077 [0x02                    ] */ cdelay      2
+/* 0x0078 [0xD8 0x03               ] */ vibdepth    3
+/* 0x007A [0x03                    ] */ cdelay      3
+/* 0x007B [0xD8 0x04               ] */ vibdepth    4
+/* 0x007D [0x02                    ] */ cdelay      2
+/* 0x007E [0xD8 0x04               ] */ vibdepth    4
+/* 0x0080 [0x02                    ] */ cdelay      2
+/* 0x0081 [0xD8 0x04               ] */ vibdepth    4
+/* 0x0083 [0x03                    ] */ cdelay      3
+/* 0x0084 [0xDF 0x7D               ] */ vol         125
+/* 0x0086 [0x03                    ] */ cdelay      3
+/* 0x0087 [0xDF 0x7C               ] */ vol         124
+/* 0x0089 [0x06                    ] */ cdelay      6
+/* 0x008A [0xDF 0x79               ] */ vol         121
+/* 0x008C [0x06                    ] */ cdelay      6
+/* 0x008D [0xDF 0x76               ] */ vol         118
+/* 0x008F [0x06                    ] */ cdelay      6
+/* 0x0090 [0xDF 0x74               ] */ vol         116
+/* 0x0092 [0x03                    ] */ cdelay      3
+/* 0x0093 [0xDF 0x72               ] */ vol         114
+/* 0x0095 [0x03                    ] */ cdelay      3
+/* 0x0096 [0xDF 0x70               ] */ vol         112
+/* 0x0098 [0x03                    ] */ cdelay      3
+/* 0x0099 [0xDF 0x6E               ] */ vol         110
+/* 0x009B [0x03                    ] */ cdelay      3
+/* 0x009C [0xDF 0x6B               ] */ vol         107
+/* 0x009E [0x03                    ] */ cdelay      3
+/* 0x009F [0xDF 0x6A               ] */ vol         106
+/* 0x00A1 [0x03                    ] */ cdelay      3
+/* 0x00A2 [0xDF 0x67               ] */ vol         103
+/* 0x00A4 [0x03                    ] */ cdelay      3
+/* 0x00A5 [0xDF 0x66               ] */ vol         102
+/* 0x00A7 [0x03                    ] */ cdelay      3
+/* 0x00A8 [0xDF 0x63               ] */ vol         99
+/* 0x00AA [0x03                    ] */ cdelay      3
+/* 0x00AB [0xDF 0x62               ] */ vol         98
+/* 0x00AD [0x03                    ] */ cdelay      3
+/* 0x00AE [0xDF 0x5E               ] */ vol         94
+/* 0x00B0 [0x03                    ] */ cdelay      3
+/* 0x00B1 [0xDF 0x5C               ] */ vol         92
+/* 0x00B3 [0x03                    ] */ cdelay      3
+/* 0x00B4 [0xDF 0x58               ] */ vol         88
+/* 0x00B6 [0x03                    ] */ cdelay      3
+/* 0x00B7 [0xDF 0x57               ] */ vol         87
+/* 0x00B9 [0x03                    ] */ cdelay      3
+/* 0x00BA [0xDF 0x53               ] */ vol         83
+/* 0x00BC [0x03                    ] */ cdelay      3
+/* 0x00BD [0xDF 0x52               ] */ vol         82
+/* 0x00BF [0x03                    ] */ cdelay      3
+/* 0x00C0 [0xDF 0x4D               ] */ vol         77
+/* 0x00C2 [0x03                    ] */ cdelay      3
+/* 0x00C3 [0xDF 0x4C               ] */ vol         76
+/* 0x00C5 [0x03                    ] */ cdelay      3
+/* 0x00C6 [0xDF 0x48               ] */ vol         72
+/* 0x00C8 [0x03                    ] */ cdelay      3
+/* 0x00C9 [0xDF 0x45               ] */ vol         69
+/* 0x00CB [0x03                    ] */ cdelay      3
+/* 0x00CC [0xDF 0x41               ] */ vol         65
+/* 0x00CE [0x03                    ] */ cdelay      3
+/* 0x00CF [0xDF 0x40               ] */ vol         64
+/* 0x00D1 [0x03                    ] */ cdelay      3
+/* 0x00D2 [0xDF 0x3A               ] */ vol         58
+/* 0x00D4 [0x03                    ] */ cdelay      3
+/* 0x00D5 [0xDF 0x39               ] */ vol         57
+/* 0x00D7 [0x03                    ] */ cdelay      3
+/* 0x00D8 [0xDF 0x33               ] */ vol         51
+/* 0x00DA [0x03                    ] */ cdelay      3
+/* 0x00DB [0xDF 0x32               ] */ vol         50
+/* 0x00DD [0x03                    ] */ cdelay      3
+/* 0x00DE [0xFF                    ] */ end
+
+.layer LAYER_00DF
+/* 0x00DF [0x70 0x30 0x6E          ] */ notedv      PITCH_A4, 48, 110
+/* 0x00E2 [0x69 0x60 0x7F          ] */ notedv      PITCH_D4, 96, 127
+/* 0x00E5 [0x2C 0x30 0x70 0x40     ] */ notedvg     PITCH_F4, 48, 112, 64
+/* 0x00E9 [0xB0 0x70 0x00          ] */ notevg      PITCH_A4, 112, 0
+/* 0x00EC [0x69 0x60 0x7A          ] */ notedv      PITCH_D4, 96, 122
+/* 0x00EF [0x6C 0x30 0x5F          ] */ notedv      PITCH_F4, 48, 95
+/* 0x00F2 [0x30 0x18 0x75 0x16     ] */ notedvg     PITCH_A4, 24, 117, 22
+/* 0x00F6 [0x33 0x48 0x7F 0x8F     ] */ notedvg     PITCH_C5, 72, 127, 143
+/* 0x00FA [0xAE 0x5B 0x56          ] */ notevg      PITCH_G4, 91, 86
+/* 0x00FD [0xAE 0x77 0x99          ] */ notevg      PITCH_G4, 119, 153
+/* 0x0100 [0xA9 0x6D 0x48          ] */ notevg      PITCH_D4, 109, 72
+/* 0x0103 [0x6B 0x1D 0x6D          ] */ notedv      PITCH_E4, 29, 109
+/* 0x0106 [0xC0 0x01               ] */ ldelay      1
+/* 0x0108 [0xFF                    ] */ end
+
+.layer LAYER_0109
+/* 0x0109 [0xC0 0x81 0xB0          ] */ ldelay      432
+/* 0x010C [0x32 0x60 0x79 0x7B     ] */ notedvg     PITCH_B4, 96, 121, 123
+/* 0x0110 [0x2C 0x30 0x67 0x6B     ] */ notedvg     PITCH_F4, 48, 103, 107
+/* 0x0114 [0x30 0x60 0x71 0x80     ] */ notedvg     PITCH_A4, 96, 113, 128
+/* 0x0118 [0x27 0x30 0x75 0x7B     ] */ notedvg     PITCH_C4, 48, 117, 123
+/* 0x011C [0x69 0x80 0x8E 0x6A     ] */ notedv      PITCH_D4, 142, 106
+/* 0x0120 [0xC0 0x02               ] */ ldelay      2
+/* 0x0122 [0xFF                    ] */ end
+
+.endseq Sequence_72

@@ -576,6 +576,8 @@ void FileSelect_UpdateMainMenu(GameState* thisx) {
                 } else if (this->buttonIndex == FS_BTN_MAIN_ERASE) {
                     this->configMode = CM_SETUP_ERASE_SELECT;
                     this->nextTitleLabel = FS_TITLE_ERASE_FILE;
+                } else if (this->buttonIndex == FS_BTN_MAIN_MUSIC) {
+                    this->configMode = CM_MAIN_TO_MUSIC;
                 } else {
                     this->configMode = CM_MAIN_TO_OPTIONS;
                     this->kbdButton = FS_KBD_BTN_HIRA;
@@ -598,11 +600,11 @@ void FileSelect_UpdateMainMenu(GameState* thisx) {
             if (this->stickAdjY > 30) {
                 this->buttonIndex--;
                 if (this->buttonIndex < FS_BTN_MAIN_FILE_1) {
-                    this->buttonIndex = FS_BTN_MAIN_OPTIONS;
+                    this->buttonIndex = FS_BTN_MAIN_MUSIC;
                 }
             } else {
                 this->buttonIndex++;
-                if (this->buttonIndex > FS_BTN_MAIN_OPTIONS) {
+                if (this->buttonIndex > FS_BTN_MAIN_MUSIC) {
                     this->buttonIndex = FS_BTN_MAIN_FILE_1;
                 }
             }
@@ -688,6 +690,31 @@ void FileSelect_RotateToOptions(GameState* thisx) {
 }
 
 /**
+ * Rotate the window from the main menu to the music menu.
+ * Update function for `CM_MAIN_TO_MUSIC`
+ */
+void FileSelect_RotateToMusic(GameState* thisx) {
+    FileSelectState* this = (FileSelectState*)thisx;
+
+    this->windowRot += VREG(16);
+
+    if (this->windowRot >= 314.0f) {
+        this->windowRot = 314.0f;
+        this->configMode = CM_START_MUSIC;
+    }
+}
+
+/**
+ * Finish the transition into the music menu.
+ * Update function for `CM_START_MUSIC`
+ */
+void FileSelect_StartMusic(GameState* thisx) {
+    FileSelectState* this = (FileSelectState*)thisx;
+
+    this->configMode = CM_MUSIC_MENU;
+}
+
+/**
  * Rotate the window from the options menu to the main menu.
  * Update function for `CM_NAME_ENTRY_TO_MAIN` and `CM_OPTIONS_TO_MAIN`
  */
@@ -722,8 +749,10 @@ static void (*sConfigModeUpdateFuncs[])(GameState*) = {
     FileSelect_RotateToNameEntry,  FileSelect_UpdateKeyboardCursor,
     FileSelect_StartNameEntry,     FileSelect_RotateToMain,
     FileSelect_RotateToOptions,    FileSelect_UpdateOptionsMenu,
-    FileSelect_StartOptions,       FileSelect_RotateToMain,
+    FileSelect_StartOptions,        FileSelect_RotateToMain,
     FileSelect_UnusedCMDelay,
+    FileSelect_RotateToMusic,       FileSelect_StartMusic,
+    FileSelect_UpdateMusicMenu,     FileSelect_RotateToMain,
 };
 
 /**
@@ -854,7 +883,7 @@ void FileSelect_SetWindowVtx(GameState* thisx) {
 static s16 D_80812818[] = { 0x001A, 0x000A, 0x000A, 0x000A };
 static s16 D_80812820[] = { 0x0020, 0x000C, 0x000C, 0x000C };
 static s16 D_80812828[] = { 0x0010, 0x000C, 0x000C, 0x000C };
-static s16 D_80812830[] = { 0x0040, 0x0054, 0x0068, 0x0274, 0x0278, 0x027C };
+static s16 D_80812830[] = { 0x0040, 0x0054, 0x0068, 0x0274, 0x0278, 0x027C, 0x0280 };
 static s16 D_8081283C[] = { 0x0040, 0x0054, 0x0068, 0x0278 };
 static s16 D_80812844[] = { 0x0274, 0x0278 };
 static s16 D_80812848[] = { 0x0274, 0x0278 };
@@ -868,13 +897,14 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
     s16 phi_a1;
     s16 phi_ra;
     s16 temp_t1;
+    s16 phi_t1;
 #if OOT_PAL_N64
     u8 fileNameChar;
 #endif
 
-    this->windowContentVtx = GRAPH_ALLOC(this->state.gfxCtx, 0x288 * sizeof(Vtx));
+    this->windowContentVtx = GRAPH_ALLOC(this->state.gfxCtx, 0x2A0 * sizeof(Vtx));
 
-    for (phi_t2 = 0; phi_t2 < 0x288; phi_t2 += 4) {
+    for (phi_t2 = 0; phi_t2 < 0x2A0; phi_t2 += 4) {
         this->windowContentVtx[phi_t2].v.ob[0] = this->windowContentVtx[phi_t2 + 2].v.ob[0] = 0x12C;
         this->windowContentVtx[phi_t2 + 1].v.ob[0] = this->windowContentVtx[phi_t2 + 3].v.ob[0] =
             this->windowContentVtx[phi_t2].v.ob[0] + 0x10;
@@ -1111,6 +1141,32 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
 
     phi_t2 += 4;
 
+    // draw music button below the options button
+    this->windowContentVtx[phi_t2].v.ob[0] = this->windowContentVtx[phi_t2 + 2].v.ob[0] = phi_t0;
+    this->windowContentVtx[phi_t2 + 1].v.ob[0] = this->windowContentVtx[phi_t2 + 3].v.ob[0] =
+        this->windowContentVtx[phi_t2].v.ob[0] + 0x40;
+    this->windowContentVtx[phi_t2].v.ob[1] = this->windowContentVtx[phi_t2 + 1].v.ob[1] =
+        this->buttonYOffsets[5] - 0x48;
+    this->windowContentVtx[phi_t2 + 2].v.ob[1] = this->windowContentVtx[phi_t2 + 3].v.ob[1] =
+        this->windowContentVtx[phi_t2].v.ob[1] - 0x10;
+    // stretch the whole name box plate texture across the music button
+    this->windowContentVtx[phi_t2 + 1].v.tc[0] = this->windowContentVtx[phi_t2 + 3].v.tc[0] = 0xD80;
+
+    // lay out the glyphs for the "Music" label
+    for (phi_a1 = 0; phi_a1 < 5; phi_a1++) {
+        phi_t1 = 0x28C + (phi_a1 * 4);
+        this->windowContentVtx[phi_t1].v.ob[0] = this->windowContentVtx[phi_t1 + 2].v.ob[0] =
+            phi_t0 + 0x7 + (phi_a1 * 10);
+        this->windowContentVtx[phi_t1 + 1].v.ob[0] = this->windowContentVtx[phi_t1 + 3].v.ob[0] =
+            this->windowContentVtx[phi_t1].v.ob[0] + 8;
+        this->windowContentVtx[phi_t1].v.ob[1] = this->windowContentVtx[phi_t1 + 1].v.ob[1] =
+            this->buttonYOffsets[5] - 0x4B;
+        this->windowContentVtx[phi_t1 + 2].v.ob[1] = this->windowContentVtx[phi_t1 + 3].v.ob[1] =
+            this->windowContentVtx[phi_t1].v.ob[1] - 10;
+    }
+
+    phi_t2 += 4;
+
     if (((this->menuMode == FS_MENU_MODE_CONFIG) && (this->configMode >= CM_MAIN_MENU)) ||
         ((this->menuMode == FS_MENU_MODE_SELECT) && (this->selectMode == SM_CONFIRM_FILE))) {
         if (this->menuMode == FS_MENU_MODE_CONFIG) {
@@ -1126,7 +1182,9 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
             phi_t5 = D_80812848[this->confirmButtonIndex];
         }
 
-        this->windowContentVtx[phi_t2].v.ob[0] = this->windowContentVtx[phi_t2 + 2].v.ob[0] = this->windowPosX - 0xA;
+        temp_t1 = this->windowPosX - 0xA;
+
+        this->windowContentVtx[phi_t2].v.ob[0] = this->windowContentVtx[phi_t2 + 2].v.ob[0] = temp_t1;
         this->windowContentVtx[phi_t2 + 1].v.ob[0] = this->windowContentVtx[phi_t2 + 3].v.ob[0] =
             this->windowContentVtx[phi_t2].v.ob[0] + 0x48;
         this->windowContentVtx[phi_t2].v.ob[1] = this->windowContentVtx[phi_t2 + 1].v.ob[1] =
@@ -1370,6 +1428,11 @@ static void* sActionButtonTextures[][4] = {
 static void* sOptionsButtonTextures[] = LANGUAGE_ARRAY(gFileSelOptionsButtonJPNTex, gFileSelOptionsButtonENGTex,
                                                        gFileSelOptionsButtonGERTex, gFileSelOptionsButtonENGTex);
 
+static u8 sMusicLabelChars[] = {
+    FILENAME_UPPERCASE('M'), FILENAME_LOWERCASE('u'), FILENAME_LOWERCASE('s'),
+    FILENAME_LOWERCASE('i'), FILENAME_LOWERCASE('c'),
+};
+
 /**
  * Draw most window contents including buttons, labels, and icons.
  * Does not include anything from the keyboard and settings windows.
@@ -1478,7 +1541,7 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
     gDPSetCombineLERP(POLY_OPA_DISP++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0, PRIMITIVE,
                       ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0);
     gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 0);
-    gSPVertex(POLY_OPA_DISP++, &this->windowContentVtx[0x274], 20, 0);
+    gSPVertex(POLY_OPA_DISP++, &this->windowContentVtx[0x274], 16, 0);
 
     // draw primary action buttons (copy/erase)
     for (quadVtxIndex = 0, i = 0; i < 2; i++, quadVtxIndex += 4) {
@@ -1514,6 +1577,29 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
                         G_TX_NOLOD, G_TX_NOLOD);
     gSP1Quadrangle(POLY_OPA_DISP++, 8, 10, 11, 9, 0);
 
+    // draw music button plate
+    gDPPipeSync(POLY_OPA_DISP++);
+    gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, this->windowColor[0], this->windowColor[1], this->windowColor[2],
+                    this->optionButtonAlpha);
+    gDPLoadTextureBlock(POLY_OPA_DISP++, gFileSelNameBoxTex, G_IM_FMT_IA, G_IM_SIZ_16b, 108, 16, 0,
+                        G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
+                        G_TX_NOLOD);
+    gSP1Quadrangle(POLY_OPA_DISP++, 12, 14, 15, 13, 0);
+
+    // draw music button label
+    gDPPipeSync(POLY_OPA_DISP++);
+    gDPSetCombineLERP(POLY_OPA_DISP++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0,
+                      PRIMITIVE, 0);
+    gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 255, 255, this->optionButtonAlpha);
+    gSPVertex(POLY_OPA_DISP++, &this->windowContentVtx[0x28C], 20, 0);
+
+    for (i = 0; i < 5; i++) {
+        gDPLoadTextureBlock_4b(POLY_OPA_DISP++, this->font.fontBuf + sMusicLabelChars[i] * FONT_CHAR_TEX_SIZE,
+                               G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
+                               G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gSP1Quadrangle(POLY_OPA_DISP++, i * 4, i * 4 + 2, i * 4 + 3, i * 4 + 1, 0);
+    }
+
     // draw highlight over currently selected button
     if (((this->menuMode == FS_MENU_MODE_CONFIG) &&
          ((this->configMode == CM_MAIN_MENU) || (this->configMode == CM_SELECT_COPY_SOURCE) ||
@@ -1528,7 +1614,8 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
         gDPLoadTextureBlock(POLY_OPA_DISP++, gFileSelBigButtonHighlightTex, G_IM_FMT_I, G_IM_SIZ_8b, 72, 24, 0,
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
                             G_TX_NOLOD);
-        gSP1Quadrangle(POLY_OPA_DISP++, 12, 14, 15, 13, 0);
+        gSPVertex(POLY_OPA_DISP++, &this->windowContentVtx[0x284], 4, 0);
+        gSP1Quadrangle(POLY_OPA_DISP++, 0, 2, 3, 1, 0);
     }
 
     // draw warning labels
@@ -1541,7 +1628,8 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
         gDPLoadTextureBlock(POLY_OPA_DISP++, sWarningLabels[gSaveContext.language][this->warningLabel], G_IM_FMT_IA,
                             G_IM_SIZ_8b, 128, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                             G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-        gSP1Quadrangle(POLY_OPA_DISP++, 16, 18, 19, 17, 0);
+        gSPVertex(POLY_OPA_DISP++, &this->windowContentVtx[0x288], 4, 0);
+        gSP1Quadrangle(POLY_OPA_DISP++, 0, 2, 3, 1, 0);
     }
 
     gDPPipeSync(POLY_OPA_DISP++);
@@ -1657,6 +1745,34 @@ void FileSelect_ConfigModeDraw(GameState* thisx) {
         gDPPipeSync(POLY_OPA_DISP++);
 
         FileSelect_DrawOptions(&this->state);
+    }
+
+    // draw music menu
+    if ((this->configMode >= CM_MAIN_TO_MUSIC) && (this->configMode <= CM_MUSIC_TO_MAIN)) {
+        gDPPipeSync(POLY_OPA_DISP++);
+        gDPSetCombineMode(POLY_OPA_DISP++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+        gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, this->windowColor[0], this->windowColor[1], this->windowColor[2],
+                        this->windowAlpha);
+        gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 0);
+
+        Matrix_Translate(0.0f, 0.0f, -93.6f, MTXMODE_NEW);
+        Matrix_Scale(0.78f, 0.78f, 0.78f, MTXMODE_APPLY);
+        Matrix_RotateX((this->windowRot - 314.0f) / 100.0f, MTXMODE_APPLY);
+
+        MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, this->state.gfxCtx, "../z_file_choose.c", 2350);
+
+        gSPVertex(POLY_OPA_DISP++, &this->windowVtx[0], 32, 0);
+        gSPDisplayList(POLY_OPA_DISP++, gFileSelWindow1DL);
+
+        gSPVertex(POLY_OPA_DISP++, &this->windowVtx[32], 32, 0);
+        gSPDisplayList(POLY_OPA_DISP++, gFileSelWindow2DL);
+
+        gSPVertex(POLY_OPA_DISP++, &this->windowVtx[64], 16, 0);
+        gSPDisplayList(POLY_OPA_DISP++, gFileSelWindow3DL);
+
+        gDPPipeSync(POLY_OPA_DISP++);
+
+        FileSelect_DrawMusicMenu(&this->state);
     }
 
     gDPPipeSync(POLY_OPA_DISP++);
@@ -2130,8 +2246,8 @@ void FileSelect_Main(GameState* thisx) {
     sFileSelectUpdateFuncs[this->menuMode](&this->state);
     sFileSelectDrawFuncs[this->menuMode](&this->state);
 
-    // do not draw controls text in the options menu
-    if ((this->configMode <= CM_NAME_ENTRY_TO_MAIN) || (this->configMode >= CM_UNUSED_DELAY)) {
+    // do not draw controls text in the options or music menu
+    if ((this->configMode <= CM_NAME_ENTRY_TO_MAIN) || (this->configMode == CM_UNUSED_DELAY)) {
         Gfx_SetupDL_39Opa(this->state.gfxCtx);
 
         gDPSetCombineLERP(POLY_OPA_DISP++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0,
@@ -2277,6 +2393,10 @@ void FileSelect_InitContext(GameState* thisx) {
     this->warningButtonIndex = this->buttonYOffsets[0] = this->buttonYOffsets[1] = this->buttonYOffsets[2] =
         this->buttonYOffsets[3] = this->buttonYOffsets[4] = this->buttonYOffsets[5] = this->fileNamesY[0] =
             this->fileNamesY[1] = this->fileNamesY[2] = 0;
+
+    this->musicSelectedSong = 0;
+    this->musicPlayingSong = -1;
+    this->musicStartTimer = 0;
 
     this->unk_1CAD6[0] = 0;
     this->unk_1CAD6[1] = 3;
