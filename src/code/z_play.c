@@ -38,6 +38,7 @@
 #include "object.h"
 #include "one_point_cutscene.h"
 #include "pause.h"
+#include "perf.h"
 #include "play_state.h"
 #include "player.h"
 #include "prerender.h"
@@ -379,7 +380,11 @@ void Play_Init(GameState* thisx) {
     GameOver_Init(this);
     SfxSource_InitAll(this);
     Effect_InitContext(this);
+#if PERF_EFFECT_SS_TABLE_SIZE > 0
+    EffectSs_InitInfo(this, PERF_EFFECT_SS_TABLE_SIZE);
+#else
     EffectSs_InitInfo(this, 0x55);
+#endif
     CollisionCheck_InitContext(this, &this->colChkCtx);
     AnimTaskQueue_Reset(&this->animTaskQueue);
     Cutscene_InitContext(this, &this->csCtx);

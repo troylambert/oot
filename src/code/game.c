@@ -17,6 +17,7 @@
 #include "n64dd.h"
 #endif
 #include "padmgr.h"
+#include "perf.h"
 #include "printf.h"
 #include "regs.h"
 #include "rumble.h"
@@ -245,9 +246,12 @@ void GameState_Draw(GameState* gameState, GraphicsContext* gfxCtx) {
 
     Debug_DrawText(gfxCtx);
 
-    if (R_ENABLE_ARENA_DBG != 0) {
+    if ((R_ENABLE_ARENA_DBG != 0) || PERF_SHOW_SPEED_METER) {
         SpeedMeter_DrawTimeEntries(&D_801664D0, gfxCtx);
-        SpeedMeter_DrawAllocEntries(&D_801664D0, gfxCtx, gameState);
+
+        if (R_ENABLE_ARENA_DBG != 0) {
+            SpeedMeter_DrawAllocEntries(&D_801664D0, gfxCtx, gameState);
+        }
     }
 }
 

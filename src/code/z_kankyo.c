@@ -30,6 +30,7 @@
 #include "cutscene.h"
 #include "frame_advance.h"
 #include "environment.h"
+#include "perf.h"
 #include "play_state.h"
 #include "player.h"
 #include "save.h"
@@ -1746,6 +1747,8 @@ f32 Environment_RandCentered(void) {
 
 void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) {
     s16 i;
+    s16 rainDropCount;
+    s16 rainRingCount;
     STACK_PAD(s32);
     Vec3f vec;
     f32 temp1;
@@ -1795,8 +1798,17 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
             POLY_XLU_DISP = Gfx_SetupDL(POLY_XLU_DISP, SETUPDL_20);
         }
 
+        // Cap the number of particles to keep heavy weather within the frame budget.
+        // This is purely cosmetic: each particle is generated independently.
+        rainDropCount = play->envCtx.precipitation[PRECIP_RAIN_CUR];
+#if PERF_MAX_RAIN_DROPS > 0
+        if (rainDropCount > PERF_MAX_RAIN_DROPS) {
+            rainDropCount = PERF_MAX_RAIN_DROPS;
+        }
+#endif
+
         // draw rain drops
-        for (i = 0; i < play->envCtx.precipitation[PRECIP_RAIN_CUR]; i++) {
+        for (i = 0; i < rainDropCount; i++) {
             temp2 = Rand_ZeroOne();
             temp1 = Rand_ZeroOne();
             temp3 = Rand_ZeroOne();
@@ -1827,7 +1839,14 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
         if (player->actor.world.pos.y < view->eye.y) {
             u8 materialFlag = false;
 
-            for (i = 0; i < play->envCtx.precipitation[PRECIP_RAIN_CUR]; i++) {
+            rainRingCount = play->envCtx.precipitation[PRECIP_RAIN_CUR];
+#if PERF_MAX_RAIN_RINGS > 0
+            if (rainRingCount > PERF_MAX_RAIN_RINGS) {
+                rainRingCount = PERF_MAX_RAIN_RINGS;
+            }
+#endif
+
+            for (i = 0; i < rainRingCount; i++) {
                 if (!materialFlag) {
                     Gfx_SetupDL_25Xlu(gfxCtx);
                     gDPSetEnvColor(POLY_XLU_DISP++, 155, 155, 155, 0);

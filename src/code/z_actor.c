@@ -26,6 +26,7 @@
 #include "effect.h"
 #include "light.h"
 #include "horse.h"
+#include "perf.h"
 #include "play_state.h"
 #include "save.h"
 #include "skin_matrix.h"
@@ -2954,8 +2955,22 @@ void Actor_DrawAll(PlayState* play, ActorContext* actorCtx) {
                     } else {
                         if (!DEBUG_FEATURES || (HREG(64) != 1) || ((HREG(65) != -1) && (HREG(65) != HREG(66))) ||
                             (HREG(72) == 0)) {
-                            Actor_Draw(play, actor);
-                            actor->isDrawn = true;
+#if PERF_CULL_ACTORS_BEHIND_CAMERA
+                            // Small actors that are well behind the camera plane cannot be visible.
+                            // Skip building their display list entirely; the RSP would only clip it
+                            // away. `isDrawn` is still set so actor lifetime/cleanup is unchanged.
+                            if ((actor->projectedW < -PERF_ACTOR_BEHIND_CAMERA_MARGIN) &&
+                                !(actor->flags & ACTOR_FLAG_DRAW_CULLING_DISABLED) &&
+                                ((i == ACTORCAT_SWITCH) || (i == ACTORCAT_EXPLOSIVE) || (i == ACTORCAT_NPC) ||
+                                 (i == ACTORCAT_ENEMY) || (i == ACTORCAT_PROP) || (i == ACTORCAT_ITEMACTION) ||
+                                 (i == ACTORCAT_MISC))) {
+                                actor->isDrawn = true;
+                            } else
+#endif
+                            {
+                                Actor_Draw(play, actor);
+                                actor->isDrawn = true;
+                            }
                         }
                     }
                 }

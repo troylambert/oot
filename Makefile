@@ -44,6 +44,9 @@ VERSION ?= gc-eu-mq-dbg
 N_THREADS ?= $(shell nproc)
 # If DEBUG_OBJECTS is 1, produce additional debugging files such as objdump output or raw binaries for assets
 DEBUG_OBJECTS ?= 0
+# If PROFILING is 1, draw the in-game SpeedMeter frame-time bars (development only).
+# Uses a separate build directory so it does not clobber the normal ROM.
+PROFILING ?= 0
 # Supply a MIPS toolchain prefix to use (e.g. 'mips-linux-gnu-' or 'mips64-elf-')
 # In nearly all cases, leave this blank. The most commonly used prefixes are automatically detected when this is blank.
 MIPS_BINUTILS_PREFIX ?=
@@ -214,7 +217,7 @@ ifeq ($(NON_MATCHING),1)
   COMPARE := 0
 endif
 
-BUILD_DIR := build/$(VERSION)
+BUILD_DIR := build/$(VERSION)$(if $(filter 1,$(PROFILING)),-profiling)
 EXPECTED_DIR := expected/$(BUILD_DIR)
 BASEROM_DIR := baseroms/$(VERSION)
 EXTRACTED_DIR := extracted/$(VERSION)
@@ -256,6 +259,10 @@ else
   OPTFLAGS := -O2 -g3
 endif
 ASOPTFLAGS := -O1
+
+ifeq ($(PROFILING),1)
+  CPP_DEFINES += -D=1
+endif
 
 ifeq ($(OS),Windows_NT)
     DETECTED_OS=windows

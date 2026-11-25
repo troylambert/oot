@@ -19,6 +19,7 @@
 #include "sys_matrix.h"
 #include "z_lib.h"
 #include "audio.h"
+#include "perf.h"
 #include "play_state.h"
 #include "player.h"
 #include "save.h"
@@ -615,6 +616,7 @@ void ObjectKankyo_DrawSnow(Actor* thisx, PlayState* play2) {
     UNUSED Vec3f vec1 = { 0.0f, 0.0f, 0.0f };
     UNUSED Vec3f vec2 = { 0.0f, 0.0f, 0.0f };
     s16 i;
+    s16 snowflakeCount;
     STACK_PADS(s32, 2);
 
     if (!(play->cameraPtrs[CAM_ID_MAIN]->stateFlags & CAM_STATE_CAMERA_IN_WATER)) {
@@ -629,7 +631,16 @@ void ObjectKankyo_DrawSnow(Actor* thisx, PlayState* play2) {
             }
         }
 
-        for (i = 0; i < play->envCtx.precipitation[PRECIP_SNOW_CUR]; i++) {
+        // Cap the number of flakes to keep dense snow within the frame budget. Each flake is
+        // simulated independently, so this only changes how much snow is visible.
+        snowflakeCount = play->envCtx.precipitation[PRECIP_SNOW_CUR];
+#if PERF_MAX_SNOWFLAKES > 0
+        if (snowflakeCount > PERF_MAX_SNOWFLAKES) {
+            snowflakeCount = PERF_MAX_SNOWFLAKES;
+        }
+#endif
+
+        for (i = 0; i < snowflakeCount; i++) {
             switch (this->effects[i].state) {
                 case 0:
                     // spawn in front of the camera

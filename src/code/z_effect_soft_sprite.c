@@ -8,6 +8,7 @@
 #include "zelda_arena.h"
 #include "frame_advance.h"
 #include "effect.h"
+#include "perf.h"
 #include "play_state.h"
 
 EffectSsInfo sEffectSsInfo = { 0 }; // "EffectSS2Info"
@@ -309,8 +310,23 @@ void EffectSs_Draw(PlayState* play, s32 index) {
 
 // original name: "EffectSoftSprite2_disp"
 void EffectSs_DrawAll(PlayState* play) {
-    Lights* lights = LightContext_NewLights(&play->lightCtx, play->state.gfxCtx);
+    Lights* lights;
     s32 i;
+
+#if PERF_SKIP_IDLE_EFFECT_LIGHTS
+    // Nothing to draw: skip allocating a light context and emitting its display list.
+    for (i = 0; i < sEffectSsInfo.tableSize; i++) {
+        if (sEffectSsInfo.table[i].life > -1) {
+            break;
+        }
+    }
+
+    if (i >= sEffectSsInfo.tableSize) {
+        return;
+    }
+#endif
+
+    lights = LightContext_NewLights(&play->lightCtx, play->state.gfxCtx);
 
     Lights_BindAll(lights, play->lightCtx.listHead, NULL);
     Lights_Draw(lights, play->state.gfxCtx);
