@@ -18,9 +18,15 @@
 #include "array_count.h"
 #include "assert.h"
 #include "attributes.h"
+#include "perf.h"
 #include "stack_pad.h"
 #include "ultra64.h"
 #include "audio.h"
+
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfAudioSeqScriptTimeAcc;
+extern volatile OSTime gPerfAudioSeqNotesTimeAcc;
+#endif
 
 static_assert(MML_VERSION == MML_VERSION_OOT, "This file implements the OoT version of the MML");
 
@@ -2151,9 +2157,15 @@ void AudioSeq_SequencePlayerProcessSequence(SequencePlayer* seqPlayer) {
 void AudioSeq_ProcessSequences(s32 arg0) {
     SequencePlayer* seqPlayer;
     u32 i;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart;
+#endif
 
     gAudioCtx.sampleStateOffset = (gAudioCtx.audioBufferParameters.ticksPerUpdate - arg0 - 1) * gAudioCtx.numNotes;
 
+#if PERF_SHOW_SPEED_METER
+    perfTimeStart = osGetTime();
+#endif
     for (i = 0; i < (u32)gAudioCtx.audioBufferParameters.numSequencePlayers; i++) {
         seqPlayer = &gAudioCtx.seqPlayers[i];
         if (seqPlayer->enabled == true) {
@@ -2161,8 +2173,15 @@ void AudioSeq_ProcessSequences(s32 arg0) {
             Audio_SequencePlayerProcessSound(seqPlayer);
         }
     }
+#if PERF_SHOW_SPEED_METER
+    gPerfAudioSeqScriptTimeAcc += osGetTime() - perfTimeStart;
+    perfTimeStart = osGetTime();
+#endif
 
     Audio_ProcessNotes();
+#if PERF_SHOW_SPEED_METER
+    gPerfAudioSeqNotesTimeAcc += osGetTime() - perfTimeStart;
+#endif
 }
 
 /**

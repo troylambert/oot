@@ -4,10 +4,16 @@
 
 #include "array_count.h"
 #include "audiothread_cmd.h"
+#include "perf.h"
 #include "stack_pad.h"
 #include "ultra64.h"
 #include "versions.h"
 #include "audio.h"
+
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfAudioLoadTimeAcc;
+extern volatile OSTime gPerfAudioCmdTimeAcc;
+#endif
 
 #define SAMPLES_TO_OVERPRODUCE 0x10
 #define EXTRA_BUFFERED_AI_SAMPLES_TARGET 0x80
@@ -51,6 +57,9 @@ AudioTask* AudioThread_UpdateImpl(void) {
     u32 sp4C;
     s32 sp48;
     s32 i;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart;
+#endif
 
     gAudioCtx.totalTaskCount++;
     if ((gAudioCtx.totalTaskCount % gAudioCtx.audioBufferParameters.specUnk4) != 0) {
@@ -86,6 +95,9 @@ AudioTask* AudioThread_UpdateImpl(void) {
     }
 
     sp5C = gAudioCtx.curAudioFrameDmaCount;
+#if PERF_SHOW_SPEED_METER
+    perfTimeStart = osGetTime();
+#endif
     for (i = 0; i < gAudioCtx.curAudioFrameDmaCount; i++) {
         if (osRecvMesg(&gAudioCtx.curAudioFrameDmaQueue, NULL, OS_MESG_NOBLOCK) == 0) {
             sp5C--;
@@ -109,6 +121,9 @@ AudioTask* AudioThread_UpdateImpl(void) {
     AudioLoad_DecreaseSampleDmaTtls();
     AudioLoad_ProcessLoads(gAudioCtx.resetStatus);
     AudioLoad_ProcessScriptLoads();
+#if PERF_SHOW_SPEED_METER
+    gPerfAudioLoadTimeAcc += osGetTime() - perfTimeStart;
+#endif
 
     if (gAudioCtx.resetStatus != 0) {
         if (AudioHeap_ResetStep() == 0) {
@@ -150,6 +165,9 @@ AudioTask* AudioThread_UpdateImpl(void) {
     j = 0;
     if (gAudioCtx.resetStatus == 0) {
         // msg = 0000RREE R = read pos, E = End Pos
+#if PERF_SHOW_SPEED_METER
+        perfTimeStart = osGetTime();
+#endif
         while (osRecvMesg(gAudioCtx.threadCmdProcQueueP, (OSMesg*)&sp4C, OS_MESG_NOBLOCK) != -1) {
             if (1) {}
             AudioThread_ProcessCmds(sp4C);
@@ -158,6 +176,9 @@ AudioTask* AudioThread_UpdateImpl(void) {
         if ((j == 0) && (gAudioCtx.threadCmdQueueFinished)) {
             AudioThread_ScheduleProcessCmds();
         }
+#if PERF_SHOW_SPEED_METER
+        gPerfAudioCmdTimeAcc += osGetTime() - perfTimeStart;
+#endif
     }
 
     gAudioCtx.curAbiCmdBuf =

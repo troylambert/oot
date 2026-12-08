@@ -3,6 +3,7 @@
  */
 #include "alignment.h"
 #include "attributes.h"
+#include "perf.h"
 #include "stack_pad.h"
 #include "ultra64.h"
 #include "versions.h"
@@ -988,6 +989,11 @@ void AudioHeap_Init(void) {
     gAudioCtx.sampleDmaBufSize2 = spec->sampleDmaBufSize2;
 
     gAudioCtx.numNotes = spec->numNotes;
+#if PERF_AUDIO_MAX_NOTES > 0 && PERF_AUDIO_MAX_NOTES < 24
+    if (gAudioCtx.numNotes > PERF_AUDIO_MAX_NOTES) {
+        gAudioCtx.numNotes = PERF_AUDIO_MAX_NOTES;
+    }
+#endif
     gAudioCtx.audioBufferParameters.numSequencePlayers = spec->numSequencePlayers;
     if (gAudioCtx.audioBufferParameters.numSequencePlayers > 4) {
         gAudioCtx.audioBufferParameters.numSequencePlayers = 4;
@@ -1077,6 +1083,11 @@ void AudioHeap_Init(void) {
     }
 
     gAudioCtx.numSynthesisReverbs = spec->numReverbs;
+#if PERF_AUDIO_NUM_REVERBS > 0 && PERF_AUDIO_NUM_REVERBS < 2
+    if (gAudioCtx.numSynthesisReverbs > PERF_AUDIO_NUM_REVERBS) {
+        gAudioCtx.numSynthesisReverbs = PERF_AUDIO_NUM_REVERBS;
+    }
+#endif
     for (i = 0; i < gAudioCtx.numSynthesisReverbs; i++) {
         ReverbSettings* settings = &spec->reverbSettings[i];
         SynthesisReverb* reverb = &gAudioCtx.synthesisReverbs[i];

@@ -5,6 +5,7 @@
 #include "libu64/debug.h"
 #include "array_count.h"
 #include "gfx.h"
+#include "perf.h"
 #include "printf.h"
 #include "regs.h"
 #include "speed_meter.h"
@@ -76,15 +77,82 @@ typedef struct SpeedMeterTimeEntry {
     /* 0x06 */ u16 color;
 } SpeedMeterTimeEntry; // size = 0x08
 
+#if PERF_SHOW_SPEED_METER
+// Fine-grained breakdown of the main thread, filled in by Play_Main and its callees.
+volatile OSTime gPerfPlayUpdateTime;
+volatile OSTime gPerfPlayDrawTime;
+volatile OSTime gPerfActorUpdateTime;
+volatile OSTime gPerfActorDrawTime;
+volatile OSTime gPerfEnvUpdateTime;
+// Sub-breakdown of gPerfActorDrawTime.
+volatile OSTime gPerfActorLoopDrawTime;
+volatile OSTime gPerfEffectDrawTime;
+volatile OSTime gPerfEffectSsDrawTime;
+volatile OSTime gPerfEnvRainDrawTime;
+// Sub-breakdown of the audio thread update (red bar).
+volatile OSTime gPerfAudioSeqTime;
+volatile OSTime gPerfAudioSynthTime;
+volatile OSTime gPerfAudioLoadTime;
+volatile OSTime gPerfAudioCmdTime;
+volatile OSTime gPerfAudioNoteTime;
+volatile OSTime gPerfAudioSeqScriptTime;
+volatile OSTime gPerfAudioSeqNotesTime;
+volatile OSTime gPerfAudioSeqTimeAcc;
+volatile OSTime gPerfAudioSynthTimeAcc;
+volatile OSTime gPerfAudioLoadTimeAcc;
+volatile OSTime gPerfAudioCmdTimeAcc;
+volatile OSTime gPerfAudioNoteTimeAcc;
+volatile OSTime gPerfAudioSeqScriptTimeAcc;
+volatile OSTime gPerfAudioSeqNotesTimeAcc;
+#endif
+
 SpeedMeterTimeEntry* sSpeedMeterTimeEntryPtr;
 
 SpeedMeterTimeEntry sSpeedMeterTimeEntryArray[] = {
+#if !PERF_SHOW_SPEED_METER
+    // Vanilla SpeedMeter bars, kept for non-profiling builds.
     { &gAudioThreadUpdateTimeTotalPerGfxTask, 0, 0, GPACK_RGBA5551(255, 0, 0, 1) },
     { &gGfxTaskSentToNextReadyMinusAudioThreadUpdateTime, 0, 2, GPACK_RGBA5551(255, 255, 0, 1) },
     { &gRSPAudioTimeTotal, 0, 4, GPACK_RGBA5551(0, 0, 255, 1) },
     { &gRSPGfxTimeTotal, 0, 6, GPACK_RGBA5551(255, 128, 128, 1) },
     { &gRDPTimeTotal, 0, 8, GPACK_RGBA5551(0, 255, 0, 1) },
     { &gGraphUpdatePeriod, 0, 10, GPACK_RGBA5551(255, 0, 255, 1) },
+#else
+    // Profiling bars. The y spacing is 6 px (rather than the vanilla 2 px) so
+    // that the 3x5 index number drawn to the left of each bar does not overlap
+    // its neighbours. The index (array position) is drawn next to the bar, so
+    // the bars can be told apart even when their colours are hard to
+    // distinguish. See include/perf.h for the full index -> colour map.
+    { &gAudioThreadUpdateTimeTotalPerGfxTask, 0, 0, GPACK_RGBA5551(255, 0, 0, 1) },
+    { &gGfxTaskSentToNextReadyMinusAudioThreadUpdateTime, 0, 6, GPACK_RGBA5551(255, 255, 0, 1) },
+    // RSP audio, RSP graphics and RDP timings are still measured (see
+    // gRSPAudioTimeTotal, gRSPGfxTimeTotal and gRDPTimeTotal) but are not drawn,
+    // so magenta takes the array index that blue used to have.
+    { &gGraphUpdatePeriod, 0, 12, GPACK_RGBA5551(255, 0, 255, 1) },
+    // Main-thread breakdown (cyan = Play_Update, orange = Play_Draw,
+    // white = Actor_UpdateAll, purple = Actor_DrawAll, teal = Environment_Update)
+    { &gPerfPlayUpdateTime, 0, 18, GPACK_RGBA5551(0, 255, 255, 1) },
+    { &gPerfPlayDrawTime, 0, 24, GPACK_RGBA5551(255, 160, 0, 1) },
+    { &gPerfActorUpdateTime, 0, 30, GPACK_RGBA5551(255, 255, 255, 1) },
+    { &gPerfActorDrawTime, 0, 36, GPACK_RGBA5551(160, 0, 255, 1) },
+    { &gPerfEnvUpdateTime, 0, 42, GPACK_RGBA5551(0, 255, 128, 1) },
+    // Sub-breakdown of purple (Actor_DrawAll)
+    { &gPerfActorLoopDrawTime, 0, 48, GPACK_RGBA5551(200, 100, 255, 1) },
+    { &gPerfEffectDrawTime, 0, 54, GPACK_RGBA5551(0, 150, 255, 1) },
+    { &gPerfEffectSsDrawTime, 0, 60, GPACK_RGBA5551(255, 210, 120, 1) },
+    // Environment rain draw
+    { &gPerfEnvRainDrawTime, 0, 66, GPACK_RGBA5551(128, 128, 255, 1) },
+    // Sub-breakdown of the audio thread update (red)
+    { &gPerfAudioSeqTime, 0, 72, GPACK_RGBA5551(255, 80, 80, 1) },
+    { &gPerfAudioSynthTime, 0, 78, GPACK_RGBA5551(80, 255, 80, 1) },
+    { &gPerfAudioLoadTime, 0, 84, GPACK_RGBA5551(80, 160, 255, 1) },
+    { &gPerfAudioCmdTime, 0, 90, GPACK_RGBA5551(255, 255, 120, 1) },
+    // Note synthesis within mint
+    { &gPerfAudioNoteTime, 0, 96, GPACK_RGBA5551(255, 140, 200, 1) },
+    // Breakdown of salmon (sequence processing)
+    { &gPerfAudioSeqScriptTime, 0, 102, GPACK_RGBA5551(255, 120, 0, 1) },
+    { &gPerfAudioSeqNotesTime, 0, 108, GPACK_RGBA5551(180, 255, 0, 1) },
+#endif
 };
 
 typedef struct SpeedMeterAllocEntry {
@@ -103,6 +171,71 @@ typedef struct SpeedMeterAllocEntry {
     gDPSetFillColor(gfx, ((color) << 16) | (color));   \
     gDPFillRectangle(gfx, (ulx), (uly), (lrx), (lry)); \
     gDPPipeSync(gfx)
+
+#if PERF_SHOW_SPEED_METER
+/**
+ * 3x5 digit glyphs used for the profiling bar index labels. Each row is a
+ * bitfield of the three columns, with bit 2 = leftmost column.
+ */
+static const u8 sSpeedMeterDigitRows[10][5] = {
+    { 7, 5, 5, 5, 7 }, // 0
+    { 2, 2, 2, 2, 2 }, // 1
+    { 7, 1, 7, 4, 7 }, // 2
+    { 7, 1, 7, 1, 7 }, // 3
+    { 5, 5, 7, 1, 1 }, // 4
+    { 7, 4, 7, 1, 7 }, // 5
+    { 7, 4, 7, 5, 7 }, // 6
+    { 7, 1, 1, 1, 1 }, // 7
+    { 7, 5, 7, 5, 7 }, // 8
+    { 7, 5, 7, 1, 7 }, // 9
+};
+
+/**
+ * Draw `value` (0..99) at (`x`, `y`) using the 3x5 glyphs above. The fill
+ * colour must already be set. Contiguous lit pixels in a row are emitted as a
+ * single fill rectangle to keep the display list small.
+ */
+static void SpeedMeter_DrawIndexDigits(Gfx** gfxP, s32 x, s32 y, s32 value) {
+    Gfx* gfx = *gfxP;
+    s32 digits[2];
+    s32 numDigits;
+    s32 d;
+
+    if (value >= 10) {
+        digits[0] = value / 10;
+        digits[1] = value % 10;
+        numDigits = 2;
+    } else {
+        digits[0] = value;
+        numDigits = 1;
+    }
+
+    for (d = 0; d < numDigits; d++) {
+        s32 digitX = x + d * 4;
+        s32 row;
+
+        for (row = 0; row < 5; row++) {
+            u8 bits = sSpeedMeterDigitRows[digits[d]][row];
+            s32 col = 0;
+
+            while (col < 3) {
+                if (bits & (4 >> col)) {
+                    s32 start = col;
+
+                    while (col < 3 && (bits & (4 >> col))) {
+                        col++;
+                    }
+                    gDPFillRectangle(gfx++, digitX + start, y + row, digitX + col - 1, y + row);
+                } else {
+                    col++;
+                }
+            }
+        }
+    }
+
+    *gfxP = gfx;
+}
+#endif
 
 void SpeedMeter_InitImpl(SpeedMeter* this, u32 x, u32 y) {
     LOG_UTILS_CHECK_NULL_POINTER("this", this, "../speed_meter.c", 181);
@@ -170,6 +303,30 @@ void SpeedMeter_DrawTimeEntries(SpeedMeter* this, GraphicsContext* gfxCtx) {
                   sSpeedMeterTimeEntryPtr->x, lry + sSpeedMeterTimeEntryPtr->y + 1);
         sSpeedMeterTimeEntryPtr++;
     }
+
+#if PERF_SHOW_SPEED_METER
+    // Draw the array index of every bar to its left, so bars stay identifiable
+    // even when their colours are hard to tell apart. Black backing rectangles
+    // are emitted in one batch, then all the white digits, to keep the number
+    // of fill-colour changes (and thus display list commands) small.
+    gDPPipeSync(gfx++);
+    gDPSetFillColor(gfx++, (GPACK_RGBA5551(0, 0, 0, 1) << 16) | GPACK_RGBA5551(0, 0, 0, 1));
+    for (i = 0; i < ARRAY_COUNT(sSpeedMeterTimeEntryArray); i++) {
+        s32 labelY = lry + sSpeedMeterTimeEntryArray[i].y;
+
+        gDPFillRectangle(gfx++, baseX - 14, labelY, baseX - 4, labelY + 4);
+    }
+
+    gDPPipeSync(gfx++);
+    gDPSetFillColor(gfx++, (GPACK_RGBA5551(255, 255, 255, 1) << 16) | GPACK_RGBA5551(255, 255, 255, 1));
+    for (i = 0; i < ARRAY_COUNT(sSpeedMeterTimeEntryArray); i++) {
+        s32 labelY = lry + sSpeedMeterTimeEntryArray[i].y;
+        s32 labelX = (i >= 10) ? baseX - 14 : baseX - 10;
+
+        SpeedMeter_DrawIndexDigits(&gfx, labelX, labelY, i);
+    }
+#endif
+
     gDPPipeSync(gfx++);
 
     OVERLAY_DISP = gfx;

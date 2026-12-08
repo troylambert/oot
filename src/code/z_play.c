@@ -90,6 +90,15 @@ s32 gTransitionTileState;
 VisMono sPlayVisMono;
 Color_RGBA8_u32 gVisMonoColor;
 
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfPlayUpdateTime;
+extern volatile OSTime gPerfPlayDrawTime;
+extern volatile OSTime gPerfActorUpdateTime;
+extern volatile OSTime gPerfActorDrawTime;
+extern volatile OSTime gPerfEnvUpdateTime;
+extern volatile OSTime gPerfEnvRainDrawTime;
+#endif
+
 #if DEBUG_FEATURES
 FaultClient D_801614B8;
 #endif
@@ -1040,7 +1049,16 @@ void Play_Update(PlayState* this) {
                     PLAY_LOG(3637);
 
                     if (!this->haltAllActors) {
+#if PERF_SHOW_SPEED_METER
+                        {
+                            OSTime perfTimeStart = osGetTime();
+
+                            Actor_UpdateAll(this, &this->actorCtx);
+                            gPerfActorUpdateTime = osGetTime() - perfTimeStart;
+                        }
+#else
                         Actor_UpdateAll(this, &this->actorCtx);
+#endif
                     }
 
                     PLAY_LOG(3643);
@@ -1152,8 +1170,18 @@ skip:
     }
 
     PLAY_LOG(3816);
+#if PERF_SHOW_SPEED_METER
+    {
+        OSTime perfTimeStart = osGetTime();
+
+        Environment_Update(this, &this->envCtx, &this->lightCtx, &this->pauseCtx, &this->msgCtx, &this->gameOverCtx,
+                           this->state.gfxCtx);
+        gPerfEnvUpdateTime = osGetTime() - perfTimeStart;
+    }
+#else
     Environment_Update(this, &this->envCtx, &this->lightCtx, &this->pauseCtx, &this->msgCtx, &this->gameOverCtx,
                        this->state.gfxCtx);
+#endif
 }
 
 void Play_DrawOverlayElements(PlayState* this) {
@@ -1360,7 +1388,16 @@ void Play_Draw(PlayState* this) {
         }
 
         if (this->envCtx.precipitation[PRECIP_RAIN_CUR] != 0) {
+#if PERF_SHOW_SPEED_METER
+            {
+                OSTime perfTimeStart = osGetTime();
+
+                Environment_DrawRain(this, &this->view, gfxCtx);
+                gPerfEnvRainDrawTime = osGetTime() - perfTimeStart;
+            }
+#else
             Environment_DrawRain(this, &this->view, gfxCtx);
+#endif
         }
 
         if (!DEBUG_FEATURES || (R_HREG_MODE != HREG_MODE_PLAY) || (R_PLAY_DRAW_ROOM_FLAGS != 0)) {
@@ -1368,7 +1405,16 @@ void Play_Draw(PlayState* this) {
         }
 
         if (!DEBUG_FEATURES || (R_HREG_MODE != HREG_MODE_PLAY) || R_PLAY_DRAW_ACTORS) {
+#if PERF_SHOW_SPEED_METER
+            {
+                OSTime perfTimeStart = osGetTime();
+
+                Actor_DrawAll(this, &this->actorCtx);
+                gPerfActorDrawTime = osGetTime() - perfTimeStart;
+            }
+#else
             Actor_DrawAll(this, &this->actorCtx);
+#endif
         }
 
         if (!DEBUG_FEATURES || (R_HREG_MODE != HREG_MODE_PLAY) || R_PLAY_DRAW_LENS_FLARES) {
@@ -1480,12 +1526,30 @@ void Play_Main(GameState* thisx) {
     }
 
     if (!DEBUG_FEATURES || (R_HREG_MODE != HREG_MODE_PLAY) || R_PLAY_RUN_UPDATE) {
+#if PERF_SHOW_SPEED_METER
+        {
+            OSTime perfTimeStart = osGetTime();
+
+            Play_Update(this);
+            gPerfPlayUpdateTime = osGetTime() - perfTimeStart;
+        }
+#else
         Play_Update(this);
+#endif
     }
 
     PLAY_LOG(4583);
 
+#if PERF_SHOW_SPEED_METER
+    {
+        OSTime perfTimeStart = osGetTime();
+
+        Play_Draw(this);
+        gPerfPlayDrawTime = osGetTime() - perfTimeStart;
+    }
+#else
     Play_Draw(this);
+#endif
 
     PLAY_LOG(4587);
 }

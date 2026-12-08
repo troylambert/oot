@@ -3,9 +3,16 @@
  */
 #include "alignment.h"
 #include "attributes.h"
+#include "perf.h"
 #include "stack_pad.h"
 #include "ultra64.h"
 #include "audio.h"
+
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfAudioSeqTimeAcc;
+extern volatile OSTime gPerfAudioSynthTimeAcc;
+extern volatile OSTime gPerfAudioNoteTimeAcc;
+#endif
 
 // DMEM Addresses for the RSP
 #define DMEM_TEMP 0x3C0
@@ -170,12 +177,22 @@ Acmd* AudioSynth_Update(Acmd* cmdStart, s32* cmdCnt, s16* aiStart, s32 aiBufLen)
     Acmd* cmdP;
     s32 i;
     s32 j;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart;
+#endif
 
     cmdP = cmdStart;
+#if PERF_SHOW_SPEED_METER
+    perfTimeStart = osGetTime();
+#endif
     for (i = gAudioCtx.audioBufferParameters.ticksPerUpdate; i > 0; i--) {
         AudioSeq_ProcessSequences(i - 1);
         func_800DB03C(gAudioCtx.audioBufferParameters.ticksPerUpdate - i);
     }
+#if PERF_SHOW_SPEED_METER
+    gPerfAudioSeqTimeAcc += osGetTime() - perfTimeStart;
+    perfTimeStart = osGetTime();
+#endif
 
     aiBufP = aiStart;
     gAudioCtx.curLoadedBook = NULL;
@@ -201,6 +218,9 @@ Acmd* AudioSynth_Update(Acmd* cmdStart, s32* cmdCnt, s16* aiStart, s32 aiBufLen)
         aiBufLen -= chunkLen;
         aiBufP += 2 * chunkLen;
     }
+#if PERF_SHOW_SPEED_METER
+    gPerfAudioSynthTimeAcc += osGetTime() - perfTimeStart;
+#endif
 
     for (j = 0; j < gAudioCtx.numSynthesisReverbs; j++) {
         if (gAudioCtx.synthesisReverbs[j].framesToIgnore != 0) {
@@ -660,6 +680,9 @@ Acmd* AudioSynth_DoOneAudioUpdate(s16* aiBuf, s32 aiBufLen, Acmd* cmd, s32 updat
     NoteSampleState* sampleState;
     NoteSampleState* sampleState2;
     s32 unk14;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfNoteStart;
+#endif
 
     t = gAudioCtx.numNotes * updateIndex;
     count = 0;
@@ -736,9 +759,15 @@ Acmd* AudioSynth_DoOneAudioUpdate(s16* aiBuf, s32 aiBufLen, Acmd* cmd, s32 updat
         while (i < count) {
             sampleState2 = &gAudioCtx.sampleStates[noteIndices[i] + t];
             if (sampleState2->bitField1.reverbIndex == reverbIndex) {
+#if PERF_SHOW_SPEED_METER
+                perfNoteStart = osGetTime();
+#endif
                 cmd = AudioSynth_ProcessNote(noteIndices[i], sampleState2,
                                              &gAudioCtx.notes[noteIndices[i]].synthesisState, aiBuf, aiBufLen, cmd,
                                              updateIndex);
+#if PERF_SHOW_SPEED_METER
+                gPerfAudioNoteTimeAcc += osGetTime() - perfNoteStart;
+#endif
             } else {
                 break;
             }

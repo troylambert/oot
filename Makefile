@@ -261,7 +261,7 @@ endif
 ASOPTFLAGS := -O1
 
 ifeq ($(PROFILING),1)
-  CPP_DEFINES += -D=1
+  CPP_DEFINES += -DPERF_SHOW_SPEED_METER=1
 endif
 
 ifeq ($(OS),Windows_NT)

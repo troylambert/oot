@@ -11,6 +11,7 @@
 #include "file_select_state.h"
 #include "line_numbers.h"
 #include "map_select_state.h"
+#include "perf.h"
 #include "prenmi_buff.h"
 #include "prenmi_state.h"
 #include "printf.h"
@@ -47,6 +48,23 @@ OSTime sGraphPrevUpdateEndTime;
  * The time at which the previous graphics task was scheduled to run.
  */
 OSTime sGraphPrevTaskTimeStart;
+
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfAudioSeqTime;
+extern volatile OSTime gPerfAudioSynthTime;
+extern volatile OSTime gPerfAudioLoadTime;
+extern volatile OSTime gPerfAudioCmdTime;
+extern volatile OSTime gPerfAudioNoteTime;
+extern volatile OSTime gPerfAudioSeqScriptTime;
+extern volatile OSTime gPerfAudioSeqNotesTime;
+extern volatile OSTime gPerfAudioSeqTimeAcc;
+extern volatile OSTime gPerfAudioSynthTimeAcc;
+extern volatile OSTime gPerfAudioLoadTimeAcc;
+extern volatile OSTime gPerfAudioCmdTimeAcc;
+extern volatile OSTime gPerfAudioNoteTimeAcc;
+extern volatile OSTime gPerfAudioSeqScriptTimeAcc;
+extern volatile OSTime gPerfAudioSeqNotesTimeAcc;
+#endif
 
 #if DEBUG_FEATURES
 FaultClient sGraphFaultClient;
@@ -281,6 +299,23 @@ void Graph_TaskSet00(GraphicsContext* gfxCtx) {
         }
         gAudioThreadUpdateTimeTotalPerGfxTask = gAudioThreadUpdateTimeAcc;
         gAudioThreadUpdateTimeAcc = 0;
+
+#if PERF_SHOW_SPEED_METER
+        gPerfAudioSeqTime = gPerfAudioSeqTimeAcc;
+        gPerfAudioSeqTimeAcc = 0;
+        gPerfAudioSynthTime = gPerfAudioSynthTimeAcc;
+        gPerfAudioSynthTimeAcc = 0;
+        gPerfAudioLoadTime = gPerfAudioLoadTimeAcc;
+        gPerfAudioLoadTimeAcc = 0;
+        gPerfAudioCmdTime = gPerfAudioCmdTimeAcc;
+        gPerfAudioCmdTimeAcc = 0;
+        gPerfAudioNoteTime = gPerfAudioNoteTimeAcc;
+        gPerfAudioNoteTimeAcc = 0;
+        gPerfAudioSeqScriptTime = gPerfAudioSeqScriptTimeAcc;
+        gPerfAudioSeqScriptTimeAcc = 0;
+        gPerfAudioSeqNotesTime = gPerfAudioSeqNotesTimeAcc;
+        gPerfAudioSeqNotesTimeAcc = 0;
+#endif
 
         sGraphPrevTaskTimeStart = osGetTime();
     }

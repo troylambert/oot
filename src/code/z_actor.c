@@ -2570,6 +2570,12 @@ void Actor_FaultPrint(Actor* actor, char* command) {
     Fault_Printf("ACTOR NAME %08x:%s", actor, name);
 }
 
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfActorLoopDrawTime;
+extern volatile OSTime gPerfEffectDrawTime;
+extern volatile OSTime gPerfEffectSsDrawTime;
+#endif
+
 void Actor_Draw(PlayState* play, Actor* actor) {
     FaultClient faultClient;
     Lights* lights;
@@ -2894,12 +2900,18 @@ void Actor_DrawAll(PlayState* play, ActorContext* actorCtx) {
     ActorListEntry* actorListEntry;
     Actor* actor;
     s32 i;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart;
+#endif
 
     invisibleActorCounter = 0;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_actor.c", 6336);
 
     actorListEntry = &actorCtx->actorLists[0];
+#if PERF_SHOW_SPEED_METER
+    perfTimeStart = osGetTime();
+#endif
 
     for (i = 0; i < ARRAY_COUNT(actorCtx->actorLists); i++, actorListEntry++) {
         actor = actorListEntry->head;
@@ -2979,13 +2991,34 @@ void Actor_DrawAll(PlayState* play, ActorContext* actorCtx) {
             actor = actor->next;
         }
     }
+#if PERF_SHOW_SPEED_METER
+    gPerfActorLoopDrawTime = osGetTime() - perfTimeStart;
+#endif
 
     if (!DEBUG_FEATURES || (HREG(64) != 1) || (HREG(73) != 0)) {
+#if PERF_SHOW_SPEED_METER
+        {
+            OSTime effectTimeStart = osGetTime();
+
+            Effect_DrawAll(play->state.gfxCtx);
+            gPerfEffectDrawTime = osGetTime() - effectTimeStart;
+        }
+#else
         Effect_DrawAll(play->state.gfxCtx);
+#endif
     }
 
     if (!DEBUG_FEATURES || (HREG(64) != 1) || (HREG(74) != 0)) {
+#if PERF_SHOW_SPEED_METER
+        {
+            OSTime effectSsTimeStart = osGetTime();
+
+            EffectSs_DrawAll(play);
+            gPerfEffectSsDrawTime = osGetTime() - effectSsTimeStart;
+        }
+#else
         EffectSs_DrawAll(play);
+#endif
     }
 
     if (!DEBUG_FEATURES || (HREG(64) != 1) || (HREG(72) != 0)) {

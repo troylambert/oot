@@ -90,15 +90,76 @@
  * one 60 Hz VI field, so the game's 20 FPS frame budget (`R_UPDATE_RATE` = 3)
  * is 192 px. A frame that pushes a bar past that has missed the 20 FPS target.
  *
- *   red     = audio update on the main thread
+ *   red     = audio update (audio thread)
  *   yellow  = gfx task sent -> next task ready (minus audio update)
- *   blue    = RSP audio time
- *   pink    = RSP graphics time
- *   green   = RDP time
  *   magenta = total graph update period
+ *
+ * The RSP audio, RSP graphics and RDP timings are still measured
+ * (`gRSPAudioTimeTotal`, `gRSPGfxTimeTotal`, `gRDPTimeTotal`) but are no
+ * longer drawn.
+ *
+ * Every bar also has its array index drawn to its left (white digits on a black
+ * backing), so the bars can be told apart even when their colours look similar.
+ * The indices are:
+ *
+ *   0  red          audio update (audio thread)
+ *   1  yellow       gfx task sent -> next task ready (minus audio update)
+ *   2  magenta      total graph update period
+ *   3  cyan         Play_Update
+ *   4  orange       Play_Draw
+ *   5  white        Actor_UpdateAll (inside cyan)
+ *   6  purple       Actor_DrawAll (inside orange)
+ *   7  teal         Environment_Update (inside cyan)
+ *   8  lilac        actor draw loop (inside purple)
+ *   9  azure        Effect_DrawAll (inside purple)
+ *  10  peach        EffectSs_DrawAll (inside purple)
+ *  11  periwinkle   Environment_DrawRain (inside orange)
+ *  12  salmon       AudioSeq_ProcessSequences (inside red)
+ *  13  mint         AudioSynth_* note synthesis / Acmd building (inside red)
+ *  14  sky          audio sample/script loading + DMA waits (inside red)
+ *  15  lemon        audio command processing (inside red)
+ *  16  blush        note synthesis (subset of mint)
+ *  17  ember        sequence script/channel processing (subset of salmon)
+ *  18  lime         Audio_ProcessNotes note lifetime (subset of salmon)
  */
 #ifndef PERF_SHOW_SPEED_METER
 #define PERF_SHOW_SPEED_METER 0
 #endif
+
+/**
+ * Maximum number of simultaneous audio "notes" (voices), from the vanilla 24.
+ *
+ * The audio thread processes the note pool every update, and each active note
+ * costs a batch of RSP commands to build. Lowering this caps polyphony; music
+ * that requests more notes than this will have the lowest-priority voices
+ * stolen (and therefore drop out). 24 = vanilla.
+ */
+#define PERF_AUDIO_MAX_NOTES 16
+
+/**
+ * Number of reverb buses, from the per-scene vanilla value (usually 2).
+ *
+ * Each reverb bus adds a fixed batch of RSP commands (ring-buffer load/mix/
+ * save and filtering) to every audio update. 0 = vanilla, 1 = single bus,
+ * 2 = vanilla two buses. Dropping to 1 makes sounds assigned to the second bus
+ * play dry.
+ */
+#define PERF_AUDIO_NUM_REVERBS 2
+
+/**
+ * Development/test harness: let a handcrafted save choose its spawn entrance.
+ *
+ * `Sram_OpenSave` normally ignores `save.entranceIndex` and rewrites it from
+ * `playerData.savedSceneId`, so a save can only start at a dungeon entrance or
+ * at Link's House / the Temple of Time. With this enabled, a save whose
+ * `playerData.unk_58` starts with "OOTW" keeps the `entranceIndex` it was
+ * created with instead.
+ *
+ * This exists so the saves produced by `tools/perf_saves` can start a test run
+ * directly in Hyrule Field, the Market, a weather scene or a boss arena. Normal
+ * saves never contain the marker, and the check runs once per file load, so it
+ * has no effect on gameplay or on measured frame times. 0 = vanilla behavior.
+ */
+#define PERF_DEV_SAVE_WARP 1
 
 #endif
