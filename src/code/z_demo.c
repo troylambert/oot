@@ -87,6 +87,8 @@ void CutsceneHandler_StartScript(PlayState* play, CutsceneContext* csCtx);
 void CutsceneHandler_RunScript(PlayState* play, CutsceneContext* csCtx);
 void CutsceneHandler_StopManual(PlayState* play, CutsceneContext* csCtx);
 void CutsceneHandler_StopScript(PlayState* play, CutsceneContext* csCtx);
+static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx);
+static void Cutscene_RestoreSkipOverlay(PlayState* play);
 
 CutsceneHandler sManualCutsceneHandlers[] = {
     CutsceneHandler_DoNothing,   // CS_STATE_IDLE
@@ -103,6 +105,18 @@ CutsceneHandler sScriptedCutsceneHandlers[] = {
     CutsceneHandler_StopScript,  // CS_STATE_STOP
     CutsceneHandler_RunScript,   // CS_STATE_RUN_UNSTOPPABLE
 };
+
+typedef enum CutsceneSkipState {
+    /* 0 */ CUTSCENE_SKIP_INACTIVE,
+    /* 1 */ CUTSCENE_SKIP_FADE_OUT,
+    /* 2 */ CUTSCENE_SKIP_STOP,
+    /* 3 */ CUTSCENE_SKIP_FADE_IN
+} CutsceneSkipState;
+
+static CutsceneSkipState sCutsceneSkipState;
+static void* sCutsceneSkipOriginalScript;
+static u8 sCutsceneSkipOriginalFillScreen;
+static u8 sCutsceneSkipOriginalScreenFillColor[4];
 
 typedef enum TitleDemoDestination {
     /* 0 */ TITLE_DEMO_SPIRIT_TEMPLE,
@@ -244,6 +258,10 @@ void Cutscene_UpdateScripted(PlayState* play, CutsceneContext* csCtx) {
     }
 #endif
 
+    if (Cutscene_UpdateSkip(play, csCtx)) {
+        return;
+    }
+
     if ((gSaveContext.cutsceneTrigger != 0) && (play->transitionTrigger == TRANS_TRIGGER_START)) {
         gSaveContext.cutsceneTrigger = 0;
     }
@@ -261,6 +279,96 @@ void Cutscene_UpdateScripted(PlayState* play, CutsceneContext* csCtx) {
 }
 
 void CutsceneHandler_DoNothing(UNUSED PlayState* play, UNUSED CutsceneContext* csCtx) {
+}
+
+static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx) {
+    s16 alpha;
+    s32 i;
+
+    if ((sCutsceneSkipState != CUTSCENE_SKIP_INACTIVE) &&
+        ((play->transitionTrigger != TRANS_TRIGGER_OFF) || (play->transitionMode != TRANS_MODE_OFF))) {
+        Cutscene_RestoreSkipOverlay(play);
+        return false;
+    }
+
+    if (sCutsceneSkipState == CUTSCENE_SKIP_INACTIVE) {
+        if ((csCtx->state == CS_STATE_IDLE) || (csCtx->state == CS_STATE_STOP) ||
+            (play->transitionTrigger != TRANS_TRIGGER_OFF) || (play->transitionMode != TRANS_MODE_OFF) ||
+            !CHECK_BTN_ALL(play->state.input[0].press.button, BTN_START)) {
+            return false;
+        }
+
+        csCtx->playerCue = NULL;
+        sCutsceneSkipOriginalScript = csCtx->script;
+        sCurTextId = 0;
+        sCurOcarinaAction = 0;
+        Message_CloseTextbox(play);
+
+        sCutsceneSkipOriginalFillScreen = play->envCtx.fillScreen;
+        for (i = 0; i < ARRAY_COUNT(sCutsceneSkipOriginalScreenFillColor); i++) {
+            sCutsceneSkipOriginalScreenFillColor[i] = play->envCtx.screenFillColor[i];
+        }
+
+        sCutsceneSkipState = CUTSCENE_SKIP_FADE_OUT;
+        play->envCtx.fillScreen = true;
+        play->envCtx.screenFillColor[0] = 0;
+        play->envCtx.screenFillColor[1] = 0;
+        play->envCtx.screenFillColor[2] = 0;
+        play->envCtx.screenFillColor[3] = 0;
+    }
+
+    switch (sCutsceneSkipState) {
+        case CUTSCENE_SKIP_FADE_OUT:
+            alpha = play->envCtx.screenFillColor[3];
+            Math_StepToS(&alpha, 255, 32);
+            play->envCtx.screenFillColor[3] = alpha;
+
+            if (alpha == 255) {
+                csCtx->state = CS_STATE_STOP;
+                sCutsceneSkipState = CUTSCENE_SKIP_STOP;
+            }
+            break;
+
+        case CUTSCENE_SKIP_STOP:
+            if (((csCtx->state == CS_STATE_RUN) || (csCtx->state == CS_STATE_RUN_UNSTOPPABLE)) &&
+                (csCtx->script == sCutsceneSkipOriginalScript)) {
+                csCtx->state = CS_STATE_STOP;
+            }
+            sScriptedCutsceneHandlers[csCtx->state](play, csCtx);
+            if ((play->transitionTrigger != TRANS_TRIGGER_OFF) || (play->transitionMode != TRANS_MODE_OFF)) {
+                Cutscene_RestoreSkipOverlay(play);
+                return true;
+            }
+            if (csCtx->state == CS_STATE_IDLE) {
+                sCutsceneSkipState = CUTSCENE_SKIP_FADE_IN;
+            }
+            break;
+
+        case CUTSCENE_SKIP_FADE_IN:
+            alpha = play->envCtx.screenFillColor[3];
+            Math_StepToS(&alpha, 0, 32);
+            play->envCtx.screenFillColor[3] = alpha;
+
+            if (alpha == 0) {
+                Cutscene_RestoreSkipOverlay(play);
+            }
+            break;
+
+        default:
+            break;
+    }
+
+    return true;
+}
+
+static void Cutscene_RestoreSkipOverlay(PlayState* play) {
+    s32 i;
+
+    play->envCtx.fillScreen = sCutsceneSkipOriginalFillScreen;
+    for (i = 0; i < ARRAY_COUNT(sCutsceneSkipOriginalScreenFillColor); i++) {
+        play->envCtx.screenFillColor[i] = sCutsceneSkipOriginalScreenFillColor[i];
+    }
+    sCutsceneSkipState = CUTSCENE_SKIP_INACTIVE;
 }
 
 u32 Cutscene_StepTimer(UNUSED PlayState* play, CutsceneContext* csCtx, f32 target) {
@@ -1757,6 +1865,10 @@ void CutsceneCmd_Text(PlayState* play, CutsceneContext* csCtx, CsCmdText* cmd) {
     STACK_PAD(s32);
 #endif
     s16 endFrame;
+
+    if (sCutsceneSkipState != CUTSCENE_SKIP_INACTIVE) {
+        return;
+    }
 
     if ((csCtx->curFrame > cmd->startFrame) && (csCtx->curFrame <= cmd->endFrame)) {
         if (cmd->type != CS_TEXT_OCARINA_ACTION) {
