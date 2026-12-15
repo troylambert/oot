@@ -1,6 +1,7 @@
 #ifndef SPEEDMETER_H
 #define SPEEDMETER_H
 
+#include "perf.h"
 #include "ultra64.h"
 
 struct GraphicsContext;
@@ -25,6 +26,14 @@ extern volatile OSTime gRSPGfxTimeAcc;
 extern volatile OSTime gRSPOtherTimeAcc;
 extern volatile OSTime D_8016A578;
 extern volatile OSTime gRDPTimeAcc;
+
+#if PERF_SHOW_SPEED_METER
+extern volatile OSTime gPerfFileSelectUpdateTime;
+extern volatile OSTime gPerfFileSelectDrawTime;
+extern volatile OSTime gPerfFileSelectWindowVtxTime;
+extern volatile OSTime gPerfFileSelectWindowContentVtxTime;
+extern volatile OSTime gPerfFileSelectWindowContentsTime;
+#endif
 
 void SpeedMeter_Init(SpeedMeter* this);
 void SpeedMeter_Destroy(SpeedMeter* this);

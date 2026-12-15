@@ -14,6 +14,7 @@
 #include "message.h"
 #include "ocarina.h"
 #include "perf.h"
+#include "player.h"
 #include "printf.h"
 #include "save.h"
 #include "scene.h"
@@ -455,6 +456,7 @@ void Sram_OpenSave(SramContext* sramCtx) {
     PRINTF(T("ぽいんと＝%x(%d)\n", "Point=%x(%d)\n"), i, gSaveContext.fileNum);
 
     MemCopy(&gSaveContext, sramCtx->readBuff + i, sizeof(Save));
+    gSaveContext.wornMask = PLAYER_MASK_NONE;
 
     PRINTF_COLOR_YELLOW();
     PRINTF("SCENE_DATA_ID = %d   SceneNo = %d\n", gSaveContext.save.info.playerData.savedSceneId,
@@ -879,6 +881,7 @@ void Sram_InitSave(FileSelectState* fileSelect, SramContext* sramCtx) {
     Sram_InitNewSave();
 #endif
 
+    gSaveContext.wornMask = PLAYER_MASK_NONE;
     gSaveContext.save.entranceIndex = ENTR_LINKS_HOUSE_0;
     gSaveContext.save.linkAge = LINK_AGE_CHILD;
     gSaveContext.save.dayTime = CLOCK_TIME(10, 0);

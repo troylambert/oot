@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OoT Room Actor Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <span>Room Actor Editor</span>
+        <span class="ver">OoT · ntsc-1.0 · US</span>
+      </div>
+      <div class="status-pills" id="statusPills"></div>
+      <div class="actions">
+        <button id="btnApply" title="Reapply the saved JSON edits to the extracted C files">
+          Apply edits
+        </button>
+        <label class="check" title="Run `make clean` before building (full rebuild)">
+          <input type="checkbox" id="cleanBuild" /> clean build
+        </label>
+        <button id="btnBuild" class="primary">Build ROM</button>
+        <button id="btnLog" class="ghost" title="Show/hide build log">Log</button>
+      </div>
+    </header>
+
+    <div class="banner hidden" id="banner">
+      <span id="bannerText"></span>
+      <span class="spacer"></span>
+      <button id="btnSetup">Run make setup</button>
+    </div>
+
+    <main>
+      <aside id="sidebar">
+        <div class="sidebar-search">
+          <input id="sceneSearch" type="search" placeholder="Filter scenes (optional)…" autocomplete="off" />
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </aside>
+
+      <section id="viewport">
+        <div class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+
+          <div class="canvas-toolbar">
+            <button id="btnFit" title="Fit all actors in view (F)">Fit</button>
+            <button id="btnCenter" title="Center on the selected actor">Center</button>
+            <label class="check"><input type="checkbox" id="snapToggle" checked /> snap 10</label>
+            <label class="check"><input type="checkbox" id="labelToggle" checked /> labels</label>
+          </div>
+
+          <div class="canvas-empty" id="canvasEmpty">
+            <strong>Pick a scene, then a room</strong>
+            <span>Actors are drawn top-down on the room's X/Z plane.</span>
+            <span>Drag an actor to move it · double-click empty space to add one.</span>
+          </div>
+
+          <div class="canvas-info" id="canvasInfo"></div>
+        </div>
+      </section>
+
+      <aside id="inspector">
+        <div class="panel-head">
+          <div class="titles">
+            <div class="room-title" id="roomTitle">No room selected</div>
+            <div class="room-sub" id="roomSub">—</div>
+          </div>
+          <span class="badge hidden" id="dirtyBadge">unsaved</span>
+        </div>
+
+        <div class="inspector-body">
+          <div class="section">
+            <div class="field">
+              <label for="listSelect">Actor list</label>
+              <select id="listSelect" disabled></select>
+            </div>
+            <div class="btn-row">
+              <button id="btnSave" class="primary" disabled>Save</button>
+              <button id="btnRevert" disabled>Revert</button>
+            </div>
+            <div class="hint" id="listHint"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              Actors <span class="muted" id="entryCount"></span>
+            </div>
+            <div class="entry-list" id="entryList"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Selected actor</div>
+            <div class="detail empty" id="detail">Select an actor to edit it.</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Add actor</div>
+            <div class="actor-picker">
+              <input id="addSearch" class="picker-search" type="search" placeholder="Search actors…" autocomplete="off" />
+              <select id="addSelect" size="5"></select>
+              <button id="btnAdd" class="primary" disabled>Add at view center</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="log-panel collapsed" id="logPanel">
+      <div class="log-head">
+        <span class="log-title">Build log</span>
+        <span class="log-state" id="logState">idle</span>
+        <span class="spacer"></span>
+        <button id="btnCancel" class="danger" disabled>Cancel</button>
+        <button id="btnCloseLog" class="ghost">Close</button>
+      </div>
+      <pre id="buildLog"></pre>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

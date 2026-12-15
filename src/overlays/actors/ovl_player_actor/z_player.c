@@ -10726,6 +10726,11 @@ void Player_Init(Actor* thisx, PlayState* play2) {
     this->prevBoots = this->currentBoots;
 
     Player_InitCommon(this, play, gPlayerSkelHeaders[((void)0, gSaveContext.save.linkAge)]);
+    this->currentMask = gSaveContext.wornMask;
+    if (!LINK_IS_CHILD || (this->currentMask >= PLAYER_MASK_MAX)) {
+        this->currentMask = PLAYER_MASK_NONE;
+        gSaveContext.wornMask = PLAYER_MASK_NONE;
+    }
 
     // `giObjectSegment` is used for both "get item" objects and title cards. The maximum size for
     // get item objects is 0x2000 (see the assert in func_8083AE40), and the maximum size for
@@ -12349,6 +12354,8 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
 
 void Player_Destroy(Actor* thisx, PlayState* play) {
     Player* this = (Player*)thisx;
+
+    gSaveContext.wornMask = this->currentMask;
 
     Effect_Delete(play, this->meleeWeaponEffectIndex);
 

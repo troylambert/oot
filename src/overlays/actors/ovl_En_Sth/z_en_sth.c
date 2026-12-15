@@ -368,11 +368,11 @@ s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
 }
 
 void EnSth_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
-    static Vec3f D_80B0B49C = { 700.0f, 400.0f, 0.0f };
+    static Vec3f sHeadFocusOffset = { 700.0f, 400.0f, 0.0f };
     EnSth* this = (EnSth*)thisx;
 
     if (limbIndex == 15) {
-        Matrix_MultVec3f(&D_80B0B49C, &this->actor.focus.pos);
+        Matrix_MultVec3f(&sHeadFocusOffset, &this->actor.focus.pos);
         if (this->actor.params != 0) { // Children
             OPEN_DISPS(play->state.gfxCtx, "../z_en_sth.c", 2079);
 

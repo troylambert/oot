@@ -192,7 +192,7 @@ void BgSpot06Objects_Init(Actor* thisx, PlayState* play) {
             this->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, thisx, colHeader);
             this->actionFunc = BgSpot06Objects_DoNothing;
 
-            if (!LINK_IS_ADULT) {
+            if (!LINK_IS_ADULT || CHECK_QUEST_ITEM(QUEST_MEDALLION_WATER)) {
                 Actor_Kill(thisx);
             }
             break;

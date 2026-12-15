@@ -11,6 +11,7 @@
 #include "main.h"
 #include "map_select_state.h"
 #include "memory_utils.h"
+#include "perf.h"
 #if PLATFORM_N64
 #include "n64dd.h"
 #endif
@@ -32,6 +33,7 @@
 #include "play_state.h"
 #include "save.h"
 #include "skybox.h"
+#include "speed_meter.h"
 #include "sram.h"
 #include "ss_sram.h"
 #include "view.h"
@@ -606,14 +608,32 @@ void FileSelect_UpdateMainMenu(GameState* thisx) {
             }
         }
     } else {
-        if (ABS(this->stickAdjY) > 30) {
+        if ((ABS(this->stickAdjX) > 30) && (ABS(this->stickAdjX) >= ABS(this->stickAdjY)) &&
+            ((this->buttonIndex == FS_BTN_MAIN_MUSIC) || (this->buttonIndex == FS_BTN_MAIN_CUTSCENES))) {
+            // Music and Scenes are side by side, so move between them horizontally.
+            if (this->stickAdjX > 30) {
+                if (this->buttonIndex == FS_BTN_MAIN_MUSIC) {
+                    SFX_PLAY_CENTERED(NA_SE_SY_FSEL_CURSOR);
+                    this->buttonIndex = FS_BTN_MAIN_CUTSCENES;
+                }
+            } else if (this->buttonIndex == FS_BTN_MAIN_CUTSCENES) {
+                SFX_PLAY_CENTERED(NA_SE_SY_FSEL_CURSOR);
+                this->buttonIndex = FS_BTN_MAIN_MUSIC;
+            }
+        } else if (ABS(this->stickAdjY) > 30) {
             SFX_PLAY_CENTERED(NA_SE_SY_FSEL_CURSOR);
 
             if (this->stickAdjY > 30) {
-                this->buttonIndex--;
-                if (this->buttonIndex < FS_BTN_MAIN_FILE_1) {
-                    this->buttonIndex = FS_BTN_MAIN_CUTSCENES;
+                if (this->buttonIndex == FS_BTN_MAIN_CUTSCENES) {
+                    this->buttonIndex = FS_BTN_MAIN_OPTIONS;
+                } else if (this->buttonIndex == FS_BTN_MAIN_FILE_1) {
+                    this->buttonIndex = FS_BTN_MAIN_MUSIC;
+                } else {
+                    this->buttonIndex--;
                 }
+            } else if ((this->buttonIndex == FS_BTN_MAIN_MUSIC) ||
+                       (this->buttonIndex == FS_BTN_MAIN_CUTSCENES)) {
+                this->buttonIndex = FS_BTN_MAIN_FILE_1;
             } else {
                 this->buttonIndex++;
                 if (this->buttonIndex > FS_BTN_MAIN_CUTSCENES) {
@@ -878,6 +898,9 @@ void FileSelect_SetWindowVtx(GameState* thisx) {
     s16 tmp;
     s16 tmp2;
     s16 tmp3;
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart = osGetTime();
+#endif
 
     this->windowVtx = GRAPH_ALLOC(this->state.gfxCtx, sizeof(Vtx) * 80);
     tmp = this->windowPosX - 90;
@@ -917,15 +940,19 @@ void FileSelect_SetWindowVtx(GameState* thisx) {
                                     this->windowVtx[x + 3].v.cn[3] = 255;
         }
     }
+
+#if PERF_SHOW_SPEED_METER
+    gPerfFileSelectWindowVtxTime = osGetTime() - perfTimeStart;
+#endif
 }
 
-static s16 D_80812818[] = { 0x001A, 0x000A, 0x000A, 0x000A };
-static s16 D_80812820[] = { 0x0020, 0x000C, 0x000C, 0x000C };
-static s16 D_80812828[] = { 0x0010, 0x000C, 0x000C, 0x000C };
-static s16 D_80812830[] = { 0x0040, 0x0054, 0x0068, 0x0274, 0x0278, 0x027C, 0x0280, 0x0284 };
-static s16 D_8081283C[] = { 0x0040, 0x0054, 0x0068, 0x0278 };
-static s16 D_80812844[] = { 0x0274, 0x0278 };
-static s16 D_80812848[] = { 0x0274, 0x0278 };
+static s16 sQuestItemIconXAdvances[] = { 0x001A, 0x000A, 0x000A, 0x000A };
+static s16 sQuestItemIconWidths[] = { 0x0020, 0x000C, 0x000C, 0x000C };
+static s16 sQuestItemIconHeights[] = { 0x0010, 0x000C, 0x000C, 0x000C };
+static s16 sMainMenuButtonVertexIndices[] = { 0x0040, 0x0054, 0x0068, 0x0274, 0x0278, 0x027C, 0x0280, 0x0284 };
+static s16 sFileOperationButtonVertexIndices[] = { 0x0040, 0x0054, 0x0068, 0x0278 };
+static s16 sFileOperationConfirmButtonVertexIndices[] = { 0x0274, 0x0278 };
+static s16 sFileSelectConfirmButtonVertexIndices[] = { 0x0274, 0x0278 };
 
 void FileSelect_SetWindowContentVtx(GameState* thisx) {
     FileSelectState* this = (FileSelectState*)thisx;
@@ -939,6 +966,9 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
     s16 phi_t1;
 #if OOT_PAL_N64
     u8 fileNameChar;
+#endif
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart = osGetTime();
 #endif
 
     this->windowContentVtx = GRAPH_ALLOC(this->state.gfxCtx, 0x2C0 * sizeof(Vtx));
@@ -1113,11 +1143,11 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
             for (phi_a1 = 0; phi_a1 < 4; phi_a1++, phi_t2 += 4) {
                 this->windowContentVtx[phi_t2].v.ob[0] = this->windowContentVtx[phi_t2 + 2].v.ob[0] = phi_t0;
                 this->windowContentVtx[phi_t2 + 1].v.ob[0] = this->windowContentVtx[phi_t2 + 3].v.ob[0] =
-                    this->windowContentVtx[phi_t2].v.ob[0] + D_80812820[phi_a1];
+                    this->windowContentVtx[phi_t2].v.ob[0] + sQuestItemIconWidths[phi_a1];
                 this->windowContentVtx[phi_t2].v.ob[1] = this->windowContentVtx[phi_t2 + 1].v.ob[1] = temp_t1;
                 this->windowContentVtx[phi_t2 + 2].v.ob[1] = this->windowContentVtx[phi_t2 + 3].v.ob[1] =
-                    this->windowContentVtx[phi_t2].v.ob[1] - D_80812828[phi_a1];
-                phi_t0 += D_80812818[phi_a1];
+                    this->windowContentVtx[phi_t2].v.ob[1] - sQuestItemIconHeights[phi_a1];
+                phi_t0 += sQuestItemIconXAdvances[phi_a1];
             }
 
             this->windowContentVtx[phi_t2 - 15].v.tc[0] = this->windowContentVtx[phi_t2 - 13].v.tc[0] = 0x400;
@@ -1236,14 +1266,14 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
         if (this->menuMode == FS_MENU_MODE_CONFIG) {
             if ((this->configMode == CM_SELECT_COPY_SOURCE) || (this->configMode == CM_SELECT_COPY_DEST) ||
                 (this->configMode == CM_ERASE_SELECT)) {
-                phi_t5 = D_8081283C[this->buttonIndex];
+                phi_t5 = sFileOperationButtonVertexIndices[this->buttonIndex];
             } else if ((this->configMode == CM_ERASE_CONFIRM) || (this->configMode == CM_COPY_CONFIRM)) {
-                phi_t5 = D_80812844[this->buttonIndex];
+                phi_t5 = sFileOperationConfirmButtonVertexIndices[this->buttonIndex];
             } else {
-                phi_t5 = D_80812830[this->buttonIndex];
+                phi_t5 = sMainMenuButtonVertexIndices[this->buttonIndex];
             }
         } else {
-            phi_t5 = D_80812848[this->confirmButtonIndex];
+            phi_t5 = sFileSelectConfirmButtonVertexIndices[this->confirmButtonIndex];
         }
 
         if ((this->configMode == CM_MAIN_MENU) && (this->buttonIndex == FS_BTN_MAIN_CUTSCENES)) {
@@ -1267,10 +1297,14 @@ void FileSelect_SetWindowContentVtx(GameState* thisx) {
     this->windowContentVtx[phi_t2 + 5].v.ob[0] = this->windowContentVtx[phi_t2 + 7].v.ob[0] =
         this->windowContentVtx[phi_t2 + 4].v.ob[0] + 0x80;
     this->windowContentVtx[phi_t2 + 4].v.ob[1] = this->windowContentVtx[phi_t2 + 5].v.ob[1] =
-        this->windowContentVtx[D_80812830[this->warningButtonIndex]].v.ob[1];
+        this->windowContentVtx[sMainMenuButtonVertexIndices[this->warningButtonIndex]].v.ob[1];
     this->windowContentVtx[phi_t2 + 6].v.ob[1] = this->windowContentVtx[phi_t2 + 7].v.ob[1] =
         this->windowContentVtx[phi_t2 + 4].v.ob[1] - 0x10;
     this->windowContentVtx[phi_t2 + 5].v.tc[0] = this->windowContentVtx[phi_t2 + 7].v.tc[0] = 0x1000;
+
+#if PERF_SHOW_SPEED_METER
+    gPerfFileSelectWindowContentVtxTime = osGetTime() - perfTimeStart;
+#endif
 }
 
 static u16 D_8081284C[] = { 0x007C, 0x0124, 0x01CC };
@@ -1518,6 +1552,9 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
     s16 temp;
     s16 isActive;
     STACK_PAD(s16);
+#if PERF_SHOW_SPEED_METER
+    OSTime perfTimeStart = osGetTime();
+#endif
 
     OPEN_DISPS(this->state.gfxCtx, "../z_file_choose.c", 1940);
 
@@ -1730,6 +1767,10 @@ void FileSelect_DrawWindowContents(GameState* thisx) {
 
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetCombineMode(POLY_OPA_DISP++, G_CC_MODULATEIDECALA, G_CC_MODULATEIDECALA);
+
+#if PERF_SHOW_SPEED_METER
+    gPerfFileSelectWindowContentsTime = osGetTime() - perfTimeStart;
+#endif
 
     CLOSE_DISPS(this->state.gfxCtx, "../z_file_choose.c", 2198);
 }
@@ -2367,8 +2408,24 @@ void FileSelect_Main(GameState* thisx) {
     this->emptyFileTextAlpha = 0;
 
     FileSelect_PulsateCursor(&this->state);
+#if PERF_SHOW_SPEED_METER
+    {
+        OSTime perfTimeStart = osGetTime();
+
+        sFileSelectUpdateFuncs[this->menuMode](&this->state);
+        gPerfFileSelectUpdateTime = osGetTime() - perfTimeStart;
+    }
+
+    {
+        OSTime perfTimeStart = osGetTime();
+
+        sFileSelectDrawFuncs[this->menuMode](&this->state);
+        gPerfFileSelectDrawTime = osGetTime() - perfTimeStart;
+    }
+#else
     sFileSelectUpdateFuncs[this->menuMode](&this->state);
     sFileSelectDrawFuncs[this->menuMode](&this->state);
+#endif
 
     // do not draw controls text in the options or music menu
     if ((this->configMode <= CM_NAME_ENTRY_TO_MAIN) || (this->configMode == CM_UNUSED_DELAY)) {

@@ -74,13 +74,13 @@ static ColliderCylinderInit sCylinderInit = {
     { 20, 46, 0, { 0, 0, 0 } },
 };
 
-static void* D_80B4E61C[] = {
+static void* sChildZeldaEyeTextures[] = {
     gChildZelda1EyeOpenLookingUpRightTex,
     gChildZelda1EyeHalf2Tex,
     gChildZelda1EyeClosedTex,
     gChildZelda1EyeHalf2Tex,
 };
-static void* D_80B4E62C[] = { gChildZelda1MouthNeutralTex };
+static void* sChildZeldaMouthTextures[] = { gChildZelda1MouthNeutralTex };
 
 void func_80B4AB40(void) {
 }
@@ -145,9 +145,9 @@ void func_80B4AE18(EnZl1* this) {
         }
         this->unk_1FE = (this->unk_1FC < 4) ? this->unk_1FC : 0;
 
-        this->unk_1F4 = D_80B4E61C[this->unk_1FE];
-        this->unk_1F8 = D_80B4E61C[this->unk_1FE];
-        this->unk_1EC = D_80B4E62C[this->unk_1F2];
+        this->unk_1F4 = sChildZeldaEyeTextures[this->unk_1FE];
+        this->unk_1F8 = sChildZeldaEyeTextures[this->unk_1FE];
+        this->unk_1EC = sChildZeldaMouthTextures[this->unk_1F2];
     }
 }
 

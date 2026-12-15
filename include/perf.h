@@ -94,9 +94,8 @@
  *   yellow  = gfx task sent -> next task ready (minus audio update)
  *   magenta = total graph update period
  *
- * The RSP audio, RSP graphics and RDP timings are still measured
- * (`gRSPAudioTimeTotal`, `gRSPGfxTimeTotal`, `gRDPTimeTotal`) but are no
- * longer drawn.
+ * The RSP audio timing is still measured (`gRSPAudioTimeTotal`) but is not
+ * drawn. RSP graphics and RDP timings are shown as bars 19 and 20.
  *
  * Every bar also has its array index drawn to its left (white digits on a black
  * backing), so the bars can be told apart even when their colours look similar.
@@ -121,6 +120,13 @@
  *  16  blush        note synthesis (subset of mint)
  *  17  ember        sequence script/channel processing (subset of salmon)
  *  18  lime         Audio_ProcessNotes note lifetime (subset of salmon)
+ *  19 pale red     RSP graphics task
+ *  20 green        RDP task
+ *  21 blue         file-select update dispatch
+ *  22 orange       file-select draw dispatch
+ *  23 lavender     file-select window vertex generation (subset of 22)
+ *  24 pink         file-select window-content vertex generation (subset of 22)
+ *  25 gold         file-select window-content drawing (subset of 22)
  */
 #ifndef PERF_SHOW_SPEED_METER
 #define PERF_SHOW_SPEED_METER 0

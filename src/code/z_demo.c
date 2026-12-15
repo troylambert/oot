@@ -295,8 +295,11 @@ static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx) {
     }
 
     if (sCutsceneSkipState == CUTSCENE_SKIP_INACTIVE) {
-        if ((csCtx->state == CS_STATE_IDLE) || (csCtx->state == CS_STATE_STOP) ||
-            (play->transitionTrigger != TRANS_TRIGGER_OFF) || (play->transitionMode != TRANS_MODE_OFF) ||
+        // Start advances the title screen and its demos, so it must not be
+        // treated as a cutscene skip there.
+        if ((gSaveContext.gameMode == GAMEMODE_TITLE_SCREEN) || (csCtx->state == CS_STATE_IDLE) ||
+            (csCtx->state == CS_STATE_STOP) || (play->transitionTrigger != TRANS_TRIGGER_OFF) ||
+            (play->transitionMode != TRANS_MODE_OFF) ||
             !CHECK_BTN_ALL(play->state.input[0].press.button, BTN_START)) {
             return false;
         }

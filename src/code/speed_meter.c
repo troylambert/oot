@@ -104,6 +104,11 @@ volatile OSTime gPerfAudioCmdTimeAcc;
 volatile OSTime gPerfAudioNoteTimeAcc;
 volatile OSTime gPerfAudioSeqScriptTimeAcc;
 volatile OSTime gPerfAudioSeqNotesTimeAcc;
+volatile OSTime gPerfFileSelectUpdateTime;
+volatile OSTime gPerfFileSelectDrawTime;
+volatile OSTime gPerfFileSelectWindowVtxTime;
+volatile OSTime gPerfFileSelectWindowContentVtxTime;
+volatile OSTime gPerfFileSelectWindowContentsTime;
 #endif
 
 SpeedMeterTimeEntry* sSpeedMeterTimeEntryPtr;
@@ -125,9 +130,8 @@ SpeedMeterTimeEntry sSpeedMeterTimeEntryArray[] = {
     // distinguish. See include/perf.h for the full index -> colour map.
     { &gAudioThreadUpdateTimeTotalPerGfxTask, 0, 0, GPACK_RGBA5551(255, 0, 0, 1) },
     { &gGfxTaskSentToNextReadyMinusAudioThreadUpdateTime, 0, 6, GPACK_RGBA5551(255, 255, 0, 1) },
-    // RSP audio, RSP graphics and RDP timings are still measured (see
-    // gRSPAudioTimeTotal, gRSPGfxTimeTotal and gRDPTimeTotal) but are not drawn,
-    // so magenta takes the array index that blue used to have.
+    // RSP audio remains measured but hidden; RSP graphics and RDP are shown
+    // near the end of the bar list to keep these existing indices stable.
     { &gGraphUpdatePeriod, 0, 12, GPACK_RGBA5551(255, 0, 255, 1) },
     // Main-thread breakdown (cyan = Play_Update, orange = Play_Draw,
     // white = Actor_UpdateAll, purple = Actor_DrawAll, teal = Environment_Update)
@@ -152,6 +156,14 @@ SpeedMeterTimeEntry sSpeedMeterTimeEntryArray[] = {
     // Breakdown of salmon (sequence processing)
     { &gPerfAudioSeqScriptTime, 0, 102, GPACK_RGBA5551(255, 120, 0, 1) },
     { &gPerfAudioSeqNotesTime, 0, 108, GPACK_RGBA5551(180, 255, 0, 1) },
+    // Graphics task timings and file-select main-thread breakdown.
+    { &gRSPGfxTimeTotal, 0, 114, GPACK_RGBA5551(255, 128, 128, 1) },
+    { &gRDPTimeTotal, 0, 120, GPACK_RGBA5551(0, 255, 0, 1) },
+    { &gPerfFileSelectUpdateTime, 0, 126, GPACK_RGBA5551(80, 160, 255, 1) },
+    { &gPerfFileSelectDrawTime, 0, 132, GPACK_RGBA5551(255, 160, 0, 1) },
+    { &gPerfFileSelectWindowVtxTime, 0, 138, GPACK_RGBA5551(180, 140, 255, 1) },
+    { &gPerfFileSelectWindowContentVtxTime, 0, 144, GPACK_RGBA5551(255, 120, 200, 1) },
+    { &gPerfFileSelectWindowContentsTime, 0, 150, GPACK_RGBA5551(255, 220, 80, 1) },
 #endif
 };
 
