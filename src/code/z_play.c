@@ -14,6 +14,7 @@
 #include "controller.h"
 #include "cutscene.h"
 #include "cutscene_flags.h"
+#include "cutscene_viewer.h"
 #include "debug_display.h"
 #include "dma.h"
 #include "effect.h"
@@ -111,6 +112,15 @@ s32 D_8012D1F4 = 0; // unused
 #endif
 
 Input* D_8012D1F8 = NULL;
+
+// State for the file select cutscene viewer.
+void* gCutsceneViewerScript = NULL;
+u8 gCutsceneViewerActive = false;
+u8 gCutsceneViewerStarted = false;
+s16 gCutsceneViewerTimer = 0;
+s16 gCutsceneViewerLastSelected = 0;
+s16 gCutsceneViewerSceneLayer = -1;
+u8 gCutsceneViewerReturnToMenu = false;
 
 void Play_SpawnScene(PlayState* this, s32 sceneId, s32 spawn);
 
@@ -450,6 +460,11 @@ void Play_Init(GameState* thisx) {
         gSaveContext.sceneLayer = GET_EVENTCHKINF(EVENTCHKINF_48) ? 3 : 2;
     }
 
+    if (gCutsceneViewerSceneLayer >= 0) {
+        gSaveContext.sceneLayer = gCutsceneViewerSceneLayer;
+        gCutsceneViewerSceneLayer = -1;
+    }
+
     Play_SpawnScene(
         this, gEntranceTable[((void)0, gSaveContext.save.entranceIndex) + ((void)0, gSaveContext.sceneLayer)].sceneId,
         gEntranceTable[((void)0, gSaveContext.save.entranceIndex) + ((void)0, gSaveContext.sceneLayer)].spawn);
@@ -475,6 +490,16 @@ void Play_Init(GameState* thisx) {
 #else
     Cutscene_HandleEntranceTriggers(this);
 #endif
+
+    if (gCutsceneViewerScript != NULL) {
+        Cutscene_SetScript(this, gCutsceneViewerScript);
+        gCutsceneViewerScript = NULL;
+        gSaveContext.cutsceneTrigger = 1;
+        gSaveContext.showTitleCard = false;
+        gCutsceneViewerActive = true;
+        gCutsceneViewerStarted = false;
+        gCutsceneViewerTimer = 0;
+    }
 
     KaleidoScopeCall_Init(this);
     Interface_Init(this);
@@ -1066,6 +1091,30 @@ void Play_Update(PlayState* this) {
 
                     PLAY_LOG(3648);
                     Cutscene_UpdateScripted(this, &this->csCtx);
+
+                    if (gCutsceneViewerActive) {
+                        if (this->csCtx.state != CS_STATE_IDLE) {
+                            gCutsceneViewerStarted = true;
+                        } else if (gCutsceneViewerStarted &&
+                                   (this->transitionMode == TRANS_MODE_OFF) &&
+                                   (this->transitionTrigger == TRANS_TRIGGER_OFF)) {
+                            // The viewed cutscene has finished. Fade back to the file select screen.
+                            gCutsceneViewerActive = false;
+                            gCutsceneViewerStarted = false;
+                            gSaveContext.gameMode = GAMEMODE_FILE_SELECT;
+                            this->transitionType = TRANS_TYPE_FADE_BLACK;
+                            this->transitionTrigger = TRANS_TRIGGER_START;
+                        } else if (!gCutsceneViewerStarted && (++gCutsceneViewerTimer > 120)) {
+                            // The cutscene failed to start. Do not leave the player stranded in the scene.
+                            gCutsceneViewerActive = false;
+                            gCutsceneViewerTimer = 0;
+                            gSaveContext.cutsceneTrigger = 0;
+                            gSaveContext.save.cutsceneIndex = CS_INDEX_NONE;
+                            gSaveContext.gameMode = GAMEMODE_FILE_SELECT;
+                            this->transitionType = TRANS_TYPE_FADE_BLACK;
+                            this->transitionTrigger = TRANS_TRIGGER_START;
+                        }
+                    }
 
                     PLAY_LOG(3651);
                     Effect_UpdateAll(this);

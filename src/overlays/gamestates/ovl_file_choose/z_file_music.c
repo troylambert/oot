@@ -130,7 +130,7 @@ static const FileSelectMusicEntry sMusicEntries[] = {
 #define MUSIC_VISIBLE_ROWS 12
 
 // Converts an ASCII character into an index into the file-select font buffer.
-static u8 FileSelect_MusicCharIndex(char c) {
+u8 FileSelect_MenuCharIndex(char c) {
     if ((c >= 'A') && (c <= 'Z')) {
         return FILENAME_UPPERCASE(c);
     }
@@ -143,7 +143,7 @@ static u8 FileSelect_MusicCharIndex(char c) {
     return FILENAME_SPACE;
 }
 
-static void FileSelect_DrawMusicString(FileSelectState* this, const char* text, s16 x, s16 y, s16 glyphWidth,
+void FileSelect_DrawMenuString(FileSelectState* this, const char* text, s16 x, s16 y, s16 glyphWidth,
                                        s16 glyphHeight, s16 advance, u8 red, u8 green, u8 blue, u8 alpha) {
     s16 length = 0;
     s16 i;
@@ -205,7 +205,7 @@ static void FileSelect_DrawMusicString(FileSelectState* this, const char* text, 
         for (j = 0; j < count; j++) {
             gDPLoadTextureBlock_4b(POLY_OPA_DISP++,
                                    this->font.fontBuf +
-                                       FileSelect_MusicCharIndex(text[i + j]) * FONT_CHAR_TEX_SIZE,
+                                       FileSelect_MenuCharIndex(text[i + j]) * FONT_CHAR_TEX_SIZE,
                                    G_IM_FMT_I, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
                                    G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
             gSP1Quadrangle(POLY_OPA_DISP++, j * 4, j * 4 + 2, j * 4 + 3, j * 4 + 1, 0);
@@ -215,7 +215,7 @@ static void FileSelect_DrawMusicString(FileSelectState* this, const char* text, 
     CLOSE_DISPS(this->state.gfxCtx, "../z_file_music.c", __LINE__);
 }
 
-static void FileSelect_DrawMusicRowHighlight(FileSelectState* this, s16 y, u8 alpha) {
+void FileSelect_DrawMenuRowHighlight(FileSelectState* this, s16 y, u8 alpha) {
     Vtx* vtx = GRAPH_ALLOC(this->state.gfxCtx, 4 * sizeof(Vtx));
 
     OPEN_DISPS(this->state.gfxCtx, "../z_file_music.c", __LINE__);
@@ -243,7 +243,7 @@ static void FileSelect_DrawMusicRowHighlight(FileSelectState* this, s16 y, u8 al
     CLOSE_DISPS(this->state.gfxCtx, "../z_file_music.c", __LINE__);
 }
 
-static void FileSelect_DrawMusicScrollArrow(FileSelectState* this, s16 x, s16 y, s16 direction, u8 alpha) {
+void FileSelect_DrawMenuScrollArrow(FileSelectState* this, s16 x, s16 y, s16 direction, u8 alpha) {
     Vtx* vtx = GRAPH_ALLOC(this->state.gfxCtx, 3 * sizeof(Vtx));
     s16 i;
 
@@ -293,16 +293,16 @@ void FileSelect_DrawMusicMenu(GameState* thisx) {
     }
 
     y = MUSIC_FIRST_ROW_Y - ((this->musicSelectedSong - firstVisible) * MUSIC_ROW_PITCH);
-    FileSelect_DrawMusicRowHighlight(this, y, this->windowAlpha);
+    FileSelect_DrawMenuRowHighlight(this, y, this->windowAlpha);
 
-    FileSelect_DrawMusicString(this, "Music", MUSIC_TITLE_X, MUSIC_TITLE_Y, 12, 12, 13, 255, 255, 255, 255);
-    FileSelect_DrawMusicString(this, "A Play  B Back", MUSIC_HINT_X, MUSIC_TITLE_Y, 7, 8, 8, 160, 255, 255, 255);
+    FileSelect_DrawMenuString(this, "Music", MUSIC_TITLE_X, MUSIC_TITLE_Y, 12, 12, 13, 255, 255, 255, 255);
+    FileSelect_DrawMenuString(this, "A Play  B Back", MUSIC_HINT_X, MUSIC_TITLE_Y, 7, 8, 8, 160, 255, 255, 255);
 
     if (firstVisible > 0) {
-        FileSelect_DrawMusicScrollArrow(this, 96, MUSIC_FIRST_ROW_Y + 8, 1, this->windowAlpha);
+        FileSelect_DrawMenuScrollArrow(this, 96, MUSIC_FIRST_ROW_Y + 8, 1, this->windowAlpha);
     }
     if (lastVisible < MUSIC_SONG_COUNT) {
-        FileSelect_DrawMusicScrollArrow(this, 96, MUSIC_FIRST_ROW_Y - ((MUSIC_VISIBLE_ROWS - 1) * MUSIC_ROW_PITCH) - 6,
+        FileSelect_DrawMenuScrollArrow(this, 96, MUSIC_FIRST_ROW_Y - ((MUSIC_VISIBLE_ROWS - 1) * MUSIC_ROW_PITCH) - 6,
                                        -1, this->windowAlpha);
     }
 
@@ -321,7 +321,7 @@ void FileSelect_DrawMusicMenu(GameState* thisx) {
             red = green = blue = 255;
         }
 
-        FileSelect_DrawMusicString(this, sMusicEntries[i].name, MUSIC_LEFT_X, y, 8, 8, 9, red, green, blue, 255);
+        FileSelect_DrawMenuString(this, sMusicEntries[i].name, MUSIC_LEFT_X, y, 8, 8, 9, red, green, blue, 255);
     }
 
     CLOSE_DISPS(this->state.gfxCtx, "../z_file_music.c", __LINE__);

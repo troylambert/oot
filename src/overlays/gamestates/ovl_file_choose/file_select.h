@@ -73,7 +73,11 @@ typedef enum ConfigMode {
     /* 41 */ CM_MAIN_TO_MUSIC,
     /* 42 */ CM_START_MUSIC,
     /* 43 */ CM_MUSIC_MENU,
-    /* 44 */ CM_MUSIC_TO_MAIN
+    /* 44 */ CM_MUSIC_TO_MAIN,
+    /* 45 */ CM_MAIN_TO_CUTSCENE,
+    /* 46 */ CM_START_CUTSCENE,
+    /* 47 */ CM_CUTSCENE_MENU,
+    /* 48 */ CM_CUTSCENE_TO_MAIN
 } ConfigMode;
 
 typedef enum SelectMode {
@@ -115,7 +119,8 @@ typedef enum MainMenuButtonIndex {
     /* 3 */ FS_BTN_MAIN_COPY,
     /* 4 */ FS_BTN_MAIN_ERASE,
     /* 5 */ FS_BTN_MAIN_OPTIONS,
-    /* 6 */ FS_BTN_MAIN_MUSIC
+    /* 6 */ FS_BTN_MAIN_MUSIC,
+    /* 7 */ FS_BTN_MAIN_CUTSCENES
 } MainMenuButtonIndex;
 
 typedef enum CopyMenuButtonIndex {
@@ -217,6 +222,9 @@ void FileSelect_StartNameEntry(GameState* thisx);
 void FileSelect_UpdateOptionsMenu(GameState* thisx);
 void FileSelect_StartOptions(GameState* thisx);
 void FileSelect_UpdateMusicMenu(GameState* thisx);
+void FileSelect_UpdateCutsceneMenu(GameState* thisx);
+void FileSelect_RotateToCutscene(GameState* thisx);
+void FileSelect_StartCutscene(GameState* thisx);
 
 void FileSelect_InitModeDraw(GameState* thisx);
 void FileSelect_ConfigModeDraw(GameState* thisx);
@@ -225,6 +233,7 @@ void FileSelect_SelectModeDraw(GameState* thisx);
 void FileSelect_PulsateCursor(GameState* thisx);
 void FileSelect_DrawOptions(GameState* thisx);
 void FileSelect_DrawMusicMenu(GameState* thisx);
+void FileSelect_DrawCutsceneMenu(GameState* thisx);
 
 void FileSelect_DrawNameEntry(GameState* thisx);
 void FileSelect_DrawCharacter(GraphicsContext* gfxCtx, void* texture, s16 vtx);

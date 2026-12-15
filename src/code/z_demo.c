@@ -114,7 +114,8 @@ typedef enum CutsceneSkipState {
 } CutsceneSkipState;
 
 static CutsceneSkipState sCutsceneSkipState;
-static void* sCutsceneSkipOriginalScript;
+static void* sCutsceneSkipInitialScript;
+static void* sCutsceneSkipLastScript;
 static u8 sCutsceneSkipOriginalFillScreen;
 static u8 sCutsceneSkipOriginalScreenFillColor[4];
 
@@ -258,8 +259,10 @@ void Cutscene_UpdateScripted(PlayState* play, CutsceneContext* csCtx) {
     }
 #endif
 
-    if (Cutscene_UpdateSkip(play, csCtx)) {
-        return;
+    if ((sCutsceneSkipState != CUTSCENE_SKIP_INACTIVE) || (gSaveContext.save.cutsceneIndex >= CS_INDEX_0)) {
+        if (Cutscene_UpdateSkip(play, csCtx)) {
+            return;
+        }
     }
 
     if ((gSaveContext.cutsceneTrigger != 0) && (play->transitionTrigger == TRANS_TRIGGER_START)) {
@@ -299,7 +302,7 @@ static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx) {
         }
 
         csCtx->playerCue = NULL;
-        sCutsceneSkipOriginalScript = csCtx->script;
+        sCutsceneSkipInitialScript = sCutsceneSkipLastScript = csCtx->script;
         sCurTextId = 0;
         sCurOcarinaAction = 0;
         Message_CloseTextbox(play);
@@ -330,8 +333,23 @@ static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx) {
             break;
 
         case CUTSCENE_SKIP_STOP:
+            if (csCtx->state == CS_STATE_IDLE) {
+                if ((gSaveContext.cutsceneTrigger == 0) &&
+                    (gSaveContext.save.cutsceneIndex < CS_INDEX_0)) {
+                    sCutsceneSkipState = CUTSCENE_SKIP_FADE_IN;
+                    break;
+                }
+
+                Cutscene_SetupScripted(play, csCtx);
+            }
+
             if (((csCtx->state == CS_STATE_RUN) || (csCtx->state == CS_STATE_RUN_UNSTOPPABLE)) &&
-                (csCtx->script == sCutsceneSkipOriginalScript)) {
+                (csCtx->script != sCutsceneSkipLastScript)) {
+                sCutsceneSkipLastScript = csCtx->script;
+                csCtx->playerCue = NULL;
+            }
+            if (((csCtx->state == CS_STATE_RUN) || (csCtx->state == CS_STATE_RUN_UNSTOPPABLE)) &&
+                (csCtx->script == sCutsceneSkipInitialScript)) {
                 csCtx->state = CS_STATE_STOP;
             }
             sScriptedCutsceneHandlers[csCtx->state](play, csCtx);
@@ -339,12 +357,20 @@ static s32 Cutscene_UpdateSkip(PlayState* play, CutsceneContext* csCtx) {
                 Cutscene_RestoreSkipOverlay(play);
                 return true;
             }
-            if (csCtx->state == CS_STATE_IDLE) {
+            if ((csCtx->state == CS_STATE_IDLE) && (gSaveContext.cutsceneTrigger == 0) &&
+                (gSaveContext.save.cutsceneIndex < CS_INDEX_0)) {
                 sCutsceneSkipState = CUTSCENE_SKIP_FADE_IN;
             }
             break;
 
         case CUTSCENE_SKIP_FADE_IN:
+            if ((csCtx->state != CS_STATE_IDLE) || (gSaveContext.cutsceneTrigger != 0) ||
+                (gSaveContext.save.cutsceneIndex >= CS_INDEX_0)) {
+                play->envCtx.screenFillColor[3] = 255;
+                sCutsceneSkipState = CUTSCENE_SKIP_STOP;
+                break;
+            }
+
             alpha = play->envCtx.screenFillColor[3];
             Math_StepToS(&alpha, 0, 32);
             play->envCtx.screenFillColor[3] = alpha;

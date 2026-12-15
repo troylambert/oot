@@ -93,7 +93,18 @@ typedef struct FileSelectState {
     /* 0x1CAE0 */ s16 musicSelectedSong;
     /* 0x1CAE2 */ s16 musicPlayingSong;
     /* 0x1CAE4 */ s16 musicStartTimer;
-} FileSelectState; // size = 0x1CAE8
+
+    /* cutscene mode state */
+    /* 0x1CAE6 */ s16 cutsceneSelected;
+    /* 0x1CAE8 */ s16 cutsceneAge;
+    /* 0x1CAEA */ s16 cutsceneTime;
+} FileSelectState; // size = 0x1CAF0
+
+u8 FileSelect_MenuCharIndex(char c);
+void FileSelect_DrawMenuString(FileSelectState* this, const char* text, s16 x, s16 y, s16 glyphWidth, s16 glyphHeight,
+                               s16 advance, u8 red, u8 green, u8 blue, u8 alpha);
+void FileSelect_DrawMenuRowHighlight(FileSelectState* this, s16 y, u8 alpha);
+void FileSelect_DrawMenuScrollArrow(FileSelectState* this, s16 x, s16 y, s16 direction, u8 alpha);
 
 void FileSelect_Init(GameState* thisx);
 void FileSelect_Destroy(GameState* thisx);

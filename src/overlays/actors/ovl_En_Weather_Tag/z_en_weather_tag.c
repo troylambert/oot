@@ -58,6 +58,12 @@ void EnWeatherTag_SetupAction(EnWeatherTag* this, EnWeatherTagActionFunc actionF
     this->actionFunc = actionFunc;
 }
 
+u8 WeatherTag_IsLakeHyliaRainActive(EnWeatherTag* this, PlayState* play) {
+    return PARAMS_GET_U(this->actor.params, 0, 4) == EN_WEATHER_TAG_TYPE_RAIN_LAKE_HYLIA &&
+           play->sceneId == SCENE_LAKE_HYLIA && !IS_CUTSCENE_LAYER && LINK_IS_ADULT &&
+           !CHECK_QUEST_ITEM(QUEST_MEDALLION_WATER);
+}
+
 void EnWeatherTag_Destroy(Actor* thisx, PlayState* play) {
 }
 
@@ -144,7 +150,8 @@ u8 WeatherTag_CheckEnableWeatherEffect(EnWeatherTag* this, PlayState* play, u8 s
     u8 ret = false;
     Player* player = GET_PLAYER(play);
 
-    if (Actor_WorldDistXZToActor(&player->actor, &this->actor) < WEATHER_TAG_RANGE100(this->actor.params)) {
+    if (WeatherTag_IsLakeHyliaRainActive(this, play) ||
+        Actor_WorldDistXZToActor(&player->actor, &this->actor) < WEATHER_TAG_RANGE100(this->actor.params)) {
         if ((play->envCtx.lightMode != LIGHT_MODE_TIME) || !gSkyboxIsChanging ||
             (play->skyboxId != SKYBOX_NORMAL_SKY && play->envCtx.lightConfig == play->envCtx.changeLightNextConfig)) {
             gInterruptSongOfStorms = true;
@@ -190,7 +197,9 @@ u8 WeatherTag_CheckRestoreWeather(EnWeatherTag* this, PlayState* play, u8 skybox
     u8 ret = false;
     Player* player = GET_PLAYER(play);
 
-    if ((WEATHER_TAG_RANGE100(this->actor.params) + 100.0f) < Actor_WorldDistXZToActor(&player->actor, &this->actor)) {
+    if (!WeatherTag_IsLakeHyliaRainActive(this, play) &&
+        (WEATHER_TAG_RANGE100(this->actor.params) + 100.0f) <
+            Actor_WorldDistXZToActor(&player->actor, &this->actor)) {
         if ((play->envCtx.lightMode != LIGHT_MODE_TIME) || !gSkyboxIsChanging ||
             (play->skyboxId != SKYBOX_NORMAL_SKY && play->envCtx.lightConfig == play->envCtx.changeLightNextConfig)) {
             gInterruptSongOfStorms = true;
