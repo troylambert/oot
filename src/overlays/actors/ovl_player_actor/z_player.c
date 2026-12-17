@@ -2644,6 +2644,7 @@ s32 Player_GetItemOnButton(PlayState* play, s32 index) {
  * Tasks include:
  *    - Put away a mask if it is not present on any C button
  *    - Put away an item if it is not present on the B button or any C button
+ *    - Toggle the owned child mask with D-pad up
  *    - Use an item on the B button or any C button if the corresponding button is pressed
  *    - Keep track of the current item button being held down
  */
@@ -2663,6 +2664,14 @@ void Player_ProcessItemButtons(Player* this, PlayState* play) {
     }
 
     if (!(this->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_29)) && !func_8008F128(this)) {
+        if (LINK_IS_CHILD && CHECK_BTN_ALL(sControlInput->press.button, BTN_DUP)) {
+            item = gSaveContext.save.info.inventory.items[SLOT_TRADE_CHILD];
+            if ((item >= ITEM_MASK_KEATON) && (item <= ITEM_MASK_TRUTH)) {
+                Player_UseItem(play, this, item);
+                return;
+            }
+        }
+
         if (this->itemAction >= PLAYER_IA_FISHING_POLE) {
             if (!Player_ItemIsInUse(this, B_BTN_ITEM) && !Player_ItemIsInUse(this, C_BTN_ITEM(0)) &&
                 !Player_ItemIsInUse(this, C_BTN_ITEM(1)) && !Player_ItemIsInUse(this, C_BTN_ITEM(2))) {
