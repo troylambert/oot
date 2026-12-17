@@ -1,10 +1,10 @@
 /*
- * File: z_bg_spot01_idohashira.c
+ * File: z_bg_kakariko_well_beam.c
  * Overlay: Bg_Spot01_Idohashira
  * Description: Wooden beam above well in Kakariko Village
  */
 
-#include "z_bg_spot01_idohashira.h"
+#include "z_bg_kakariko_well_beam.h"
 
 #include "gfx.h"
 #include "gfx_setupdl.h"
@@ -73,7 +73,7 @@ void BgSpot01Idohashira_PlayBreakSfx2(BgSpot01Idohashira* this, PlayState* play)
 
 void func_808AAD3C(PlayState* play, Vec3f* vec, u32 arg2) {
     EffectSparkInit effect;
-    s32 sp24;
+    s32 effectIndex;
 
     effect.position.x = vec->x;
     effect.position.y = vec->y;
@@ -117,7 +117,7 @@ void func_808AAD3C(PlayState* play, Vec3f* vec, u32 arg2) {
     effect.timer = 0;
     effect.duration = 32;
 
-    Effect_Add(play, &sp24, EFFECT_SPARK, 0, 1, &effect);
+    Effect_Add(play, &effectIndex, EFFECT_SPARK, 0, 1, &effect);
 }
 
 void func_808AAE6C(BgSpot01Idohashira* this, PlayState* play) {
@@ -338,15 +338,15 @@ void BgSpot01Idohashira_Init(Actor* thisx, PlayState* play) {
 void func_808AB700(BgSpot01Idohashira* this, PlayState* play) {
     GraphicsContext* localGfxCtx = play->state.gfxCtx;
 
-    OPEN_DISPS(localGfxCtx, "../z_bg_spot01_idohashira.c", 689);
+    OPEN_DISPS(localGfxCtx, "../z_bg_kakariko_well_beam.c", 689);
 
     Gfx_SetupDL_25Opa(localGfxCtx);
 
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, localGfxCtx, "../z_bg_spot01_idohashira.c", 699);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, localGfxCtx, "../z_bg_kakariko_well_beam.c", 699);
     func_808AAF34(this, play);
     gSPDisplayList(POLY_OPA_DISP++, gKakarikoWellArchDL);
 
-    CLOSE_DISPS(localGfxCtx, "../z_bg_spot01_idohashira.c", 708);
+    CLOSE_DISPS(localGfxCtx, "../z_bg_kakariko_well_beam.c", 708);
 }
 
 void BgSpot01Idohashira_Draw(Actor* thisx, PlayState* play) {

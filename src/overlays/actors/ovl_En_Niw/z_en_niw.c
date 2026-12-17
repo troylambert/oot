@@ -501,7 +501,7 @@ void func_80AB6570(EnNiw* this, PlayState* play) {
     STACK_PADS(s32, 2);
     f32 posY = Rand_CenteredFloat(100.0f);
     f32 posZ = Rand_CenteredFloat(100.0f);
-    s16 tmp;
+    s16 shouldFlapWings;
 
     if (this->actor.params != 0xA) {
         if (Actor_HasParent(&this->actor, play)) {
@@ -531,7 +531,7 @@ void func_80AB6570(EnNiw* this, PlayState* play) {
         }
     }
 
-    tmp = 0;
+    shouldFlapWings = 0;
 
     if (this->timer5 != 0) {
         if (Rand_ZeroFloat(3.99f) < 1.0f) {
@@ -589,7 +589,7 @@ void func_80AB6570(EnNiw* this, PlayState* play) {
 
     if (this->timer4 != 0) {
         Math_ApproachZeroF(&this->unk_26C[9], 0.5f, 4000.0f);
-        tmp = 1;
+        shouldFlapWings = 1;
         Math_ApproachF(&this->actor.world.pos.x, this->unk_2B8.x, 1.0f, this->unk_2FC);
         Math_ApproachF(&this->actor.world.pos.z, this->unk_2B8.z, 1.0f, this->unk_2FC);
         Math_ApproachF(&this->unk_2FC, 3.0f, 1.0f, 0.3f);
@@ -611,7 +611,7 @@ void func_80AB6570(EnNiw* this, PlayState* play) {
         Math_ApproachF(&this->unk_300, 10000.0f, 1.0f, 1000.0f);
     }
 
-    func_80AB5BF8(this, play, tmp);
+    func_80AB5BF8(this, play, shouldFlapWings);
 }
 
 void func_80AB6A38(EnNiw* this, PlayState* play) {

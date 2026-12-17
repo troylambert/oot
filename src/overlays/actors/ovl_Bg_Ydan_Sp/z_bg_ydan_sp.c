@@ -289,7 +289,7 @@ void BgYdanSp_FloorWebIdle(BgYdanSp* this, PlayState* play) {
     Player* player;
     Vec3f webPos;
     f32 sqrtFallDistance;
-    f32 unk;
+    f32 fallImpactStrength;
 
     player = GET_PLAYER(play);
     webPos.x = this->dyna.actor.world.pos.x;
@@ -318,10 +318,10 @@ void BgYdanSp_FloorWebIdle(BgYdanSp* this, PlayState* play) {
                 return;
             }
         }
-        unk = sqrtFallDistance + sqrtFallDistance;
-        if (this->unk_16C < unk) {
-            if (unk > 2.0f) {
-                this->unk_16C = unk;
+        fallImpactStrength = sqrtFallDistance + sqrtFallDistance;
+        if (this->unk_16C < fallImpactStrength) {
+            if (fallImpactStrength > 2.0f) {
+                this->unk_16C = fallImpactStrength;
                 this->timer = 14;
             }
         }

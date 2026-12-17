@@ -86,12 +86,12 @@ s32 DemoGo_GetCueChannel(DemoGo* this) {
 
 void func_8097C8A8(DemoGo* this, PlayState* play) {
     Actor* thisx = &this->actor;
-    Vec3f sp20;
-    f32 sp1C;
+    Vec3f projectedPosition;
+    f32 projectedW;
 
     if ((thisx->params == 0) || (thisx->params == 1)) {
-        SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &thisx->world.pos, &sp20, &sp1C);
-        SfxSource_PlaySfxAtFixedWorldPos(play, &sp20, 20, NA_SE_EV_OBJECT_FALL);
+        SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &thisx->world.pos, &projectedPosition, &projectedW);
+        SfxSource_PlaySfxAtFixedWorldPos(play, &projectedPosition, 20, NA_SE_EV_OBJECT_FALL);
     }
 }
 

@@ -520,7 +520,7 @@ beginseg
     name "ovl_Bg_Mizu_Water"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Mizu_Water/z_bg_mizu_water.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Mizu_Water/z_bg_water_temple_water_level.o"
 endseg
 
 beginseg
@@ -590,7 +590,7 @@ beginseg
     name "ovl_Bg_Po_Event"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Po_Event/z_bg_po_event.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Po_Event/z_bg_poe_sisters_puzzle.o"
 endseg
 
 beginseg
@@ -639,7 +639,7 @@ beginseg
     name "ovl_Bg_Spot01_Idohashira"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Spot01_Idohashira/z_bg_spot01_idohashira.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Spot01_Idohashira/z_bg_kakariko_well_beam.o"
 endseg
 
 beginseg

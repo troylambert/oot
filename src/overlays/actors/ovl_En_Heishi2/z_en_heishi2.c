@@ -363,10 +363,10 @@ void func_80A53908(EnHeishi2* this, PlayState* play) {
 }
 
 void func_80A5399C(EnHeishi2* this, PlayState* play) {
-    s16 var;
+    s16 hasSpecificDialogue;
 
     this->unk_30B = 0;
-    var = 0;
+    hasSpecificDialogue = 0;
     if (GET_INFTABLE(INFTABLE_76)) {
         if (!GET_INFTABLE(INFTABLE_77)) {
             if (Player_GetMask(play) == PLAYER_MASK_KEATON) {
@@ -377,11 +377,11 @@ void func_80A5399C(EnHeishi2* this, PlayState* play) {
                 }
                 this->unk_300 = TEXT_STATE_CHOICE;
                 this->unk_30B = 1;
-                var = 1;
+                hasSpecificDialogue = 1;
             } else {
                 this->actor.textId = 0x2016;
                 this->unk_300 = TEXT_STATE_DONE;
-                var = 1;
+                hasSpecificDialogue = 1;
             }
         } else {
             this->actor.textId = 0x2020;
@@ -389,7 +389,7 @@ void func_80A5399C(EnHeishi2* this, PlayState* play) {
             this->unk_30E = 0;
         }
         if (MaskReaction_GetTextId(play, MASK_REACTION_SET_HYRULIAN_GUARD) != 0) {
-            if (var == 0) {
+            if (hasSpecificDialogue == 0) {
                 this->actor.textId = MaskReaction_GetTextId(play, MASK_REACTION_SET_HYRULIAN_GUARD);
                 this->unk_30B = 1;
                 this->unk_300 = TEXT_STATE_DONE;

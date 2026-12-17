@@ -1,5 +1,5 @@
-#ifndef Z_BG_MIZU_WATER_H
-#define Z_BG_MIZU_WATER_H
+#ifndef Z_BG_WATER_TEMPLE_WATER_LEVEL_H
+#define Z_BG_WATER_TEMPLE_WATER_LEVEL_H
 
 #include "ultra64.h"
 #include "actor.h"

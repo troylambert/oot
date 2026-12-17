@@ -1,10 +1,10 @@
 /*
- * File: z_bg_po_event.c
+ * File: z_bg_poe_sisters_puzzle.c
  * Overlay: ovl_Bg_Po_Event
  * Description: Poe sisters' paintings and puzzle blocks
  */
 
-#include "z_bg_po_event.h"
+#include "z_bg_poe_sisters_puzzle.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -572,18 +572,19 @@ void BgPoEvent_PaintingPresent(BgPoEvent* this, PlayState* play) {
 }
 
 void BgPoEvent_PaintingBurn(BgPoEvent* this, PlayState* play) {
-    Vec3f sp54;
+    Vec3f particlePosition;
 
     this->timer--;
-    sp54.x = (Math_SinS(this->dyna.actor.shape.rot.y) * 5.0f) + this->dyna.actor.world.pos.x;
-    sp54.y = Rand_CenteredFloat(66.0f) + this->dyna.actor.world.pos.y;
-    sp54.z = Rand_CenteredFloat(50.0f) + this->dyna.actor.world.pos.z;
+    particlePosition.x = (Math_SinS(this->dyna.actor.shape.rot.y) * 5.0f) + this->dyna.actor.world.pos.x;
+    particlePosition.y = Rand_CenteredFloat(66.0f) + this->dyna.actor.world.pos.y;
+    particlePosition.z = Rand_CenteredFloat(50.0f) + this->dyna.actor.world.pos.z;
     if (this->timer >= 0) {
         if (this->type == 2) {
-            EffectSsDeadDb_Spawn(play, &sp54, &sZeroVec, &sZeroVec, 100, 0, 255, 255, 150, 170, 255, 0, 0, 1, 9, true);
+            EffectSsDeadDb_Spawn(play, &particlePosition, &sZeroVec, &sZeroVec, 100, 0, 255, 255, 150, 170, 255, 0, 0,
+                                 1, 9, true);
         } else {
-            EffectSsDeadDb_Spawn(play, &sp54, &sZeroVec, &sZeroVec, 100, 0, 200, 255, 255, 170, 50, 100, 255, 1, 9,
-                                 true);
+            EffectSsDeadDb_Spawn(play, &particlePosition, &sZeroVec, &sZeroVec, 100, 0, 200, 255, 255, 170, 50, 100,
+                                 255, 1, 9, true);
         }
     }
     if (this->timer == 0) {
@@ -617,7 +618,7 @@ void BgPoEvent_Draw(Actor* thisx, PlayState* play) {
     f32 sp48;
     STACK_PAD(s32);
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_bg_po_event.c", 1481);
+    OPEN_DISPS(play->state.gfxCtx, "../z_bg_poe_sisters_puzzle.c", 1481);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     if ((this->type == 3) || (this->type == 2)) {
         if (this->actionFunc == BgPoEvent_PaintingEmpty) {
@@ -629,9 +630,9 @@ void BgPoEvent_Draw(Actor* thisx, PlayState* play) {
         }
         gDPSetEnvColor(POLY_OPA_DISP++, 255, 255, 255, alpha);
     }
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_po_event.c", 1501);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_poe_sisters_puzzle.c", 1501);
     gSPDisplayList(POLY_OPA_DISP++, displayLists[this->type]);
-    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_po_event.c", 1508);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_poe_sisters_puzzle.c", 1508);
 
     if ((this->type == 0) || (this->type == 1)) {
         sp48 = (833.0f - this->dyna.actor.world.pos.y) * 0.0025f;

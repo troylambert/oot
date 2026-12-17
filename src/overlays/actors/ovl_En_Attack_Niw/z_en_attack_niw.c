@@ -179,13 +179,13 @@ void func_809B5268(EnAttackNiw* this, PlayState* play, s16 arg2) {
 }
 
 s32 func_809B55EC(EnAttackNiw* this, PlayState* play) {
-    s16 sp1E;
-    s16 sp1C;
+    s16 screenX;
+    s16 screenY;
 
     Actor_SetFocus(&this->actor, this->unk_2E4);
-    Actor_GetScreenPos(play, &this->actor, &sp1E, &sp1C);
-    if ((this->actor.projectedPos.z < -20.0f) || (sp1E < 0) || (sp1E > SCREEN_WIDTH) || (sp1C < 0) ||
-        (sp1C > SCREEN_HEIGHT)) {
+    Actor_GetScreenPos(play, &this->actor, &screenX, &screenY);
+    if ((this->actor.projectedPos.z < -20.0f) || (screenX < 0) || (screenX > SCREEN_WIDTH) || (screenY < 0) ||
+        (screenY > SCREEN_HEIGHT)) {
         return 0;
     } else {
         return 1;
@@ -193,8 +193,8 @@ s32 func_809B55EC(EnAttackNiw* this, PlayState* play) {
 }
 
 void func_809B5670(EnAttackNiw* this, PlayState* play) {
-    s16 sp4E;
-    s16 sp4C;
+    s16 screenX;
+    s16 screenY;
     f32 tmpf1;
     f32 tmpf2;
     f32 tmpf3;
@@ -218,7 +218,7 @@ void func_809B5670(EnAttackNiw* this, PlayState* play) {
     Math_ApproachF(&this->unk_2DC, 5000.0f, 1.0f, 100.0f);
 
     Actor_SetFocus(&this->actor, this->unk_2E4);
-    Actor_GetScreenPos(play, &this->actor, &sp4E, &sp4C);
+    Actor_GetScreenPos(play, &this->actor, &screenX, &screenY);
 
     if (this->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
         this->unk_2D4 = this->actor.yawTowardsPlayer;

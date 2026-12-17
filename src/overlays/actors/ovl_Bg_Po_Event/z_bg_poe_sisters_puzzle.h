@@ -1,5 +1,5 @@
-#ifndef Z_BG_PO_EVENT_H
-#define Z_BG_PO_EVENT_H
+#ifndef Z_BG_POE_SISTERS_PUZZLE_H
+#define Z_BG_POE_SISTERS_PUZZLE_H
 
 #include "ultra64.h"
 #include "actor.h"

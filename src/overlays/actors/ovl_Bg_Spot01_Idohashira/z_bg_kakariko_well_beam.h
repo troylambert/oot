@@ -1,5 +1,5 @@
-#ifndef Z_BG_SPOT01_IDOHASHIRA_H
-#define Z_BG_SPOT01_IDOHASHIRA_H
+#ifndef Z_BG_KAKARIKO_WELL_BEAM_H
+#define Z_BG_KAKARIKO_WELL_BEAM_H
 
 #include "ultra64.h"
 #include "actor.h"

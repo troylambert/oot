@@ -13,6 +13,7 @@
 #include "versions.h"
 #include "audio.h"
 #include "ocarina.h"
+#include "save.h"
 
 #define ABS_ALT(x) ((x) < 0 ? -(x) : (x))
 
@@ -3596,6 +3597,12 @@ void Audio_SetSequenceMode(u8 seqMode) {
 
             if (seqMode == SEQ_MODE_STILL && sNumFramesStill < 30 && sNumFramesMoving > 20) {
                 seqMode = SEQ_MODE_DEFAULT;
+            }
+
+            if ((seqId == NA_BGM_FIELD_LOGIC) && (seqMode != SEQ_MODE_ENEMY) && (seqMode != SEQ_MODE_IGNORE) &&
+                (gSaveContext.save.dayTime >= CLOCK_TIME(16, 30)) &&
+                (gSaveContext.save.dayTime <= CLOCK_TIME(17, 10))) {
+                seqMode = SEQ_MODE_STILL;
             }
 
             sPrevSeqMode = seqMode;

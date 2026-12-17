@@ -400,7 +400,7 @@ void EnBa_RecoilFromDamage(EnBa* this, PlayState* play) {
 }
 
 void func_809B75A0(EnBa* this, PlayState* play2) {
-    s16 unk_temp;
+    s16 headPitch;
     s32 i;
     Vec3f sp74 = { 0.0f, 0.0f, 0.0f };
     PlayState* play = play2;
@@ -413,9 +413,9 @@ void func_809B75A0(EnBa* this, PlayState* play2) {
         Actor_Spawn(&play->actorCtx, play, ACTOR_EN_BA, this->unk_158[i].x, this->unk_158[i].y, this->unk_158[i].z, 0,
                     0, 0, EN_BA_DEAD_BLOB);
     }
-    unk_temp = Math_Vec3f_Pitch(&this->actor.world.pos, &this->unk_158[0]) + 0x8000;
+    headPitch = Math_Vec3f_Pitch(&this->actor.world.pos, &this->unk_158[0]) + 0x8000;
     Math_SmoothStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 1, this->unk_31C, 0);
-    Math_SmoothStepToS(&this->actor.shape.rot.x, unk_temp, 1, this->unk_31C, 0);
+    Math_SmoothStepToS(&this->actor.shape.rot.x, headPitch, 1, this->unk_31C, 0);
     Matrix_Translate(this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, MTXMODE_NEW);
     Matrix_RotateZYX(this->actor.shape.rot.x - 0x8000, this->actor.shape.rot.y, 0, MTXMODE_APPLY);
     Matrix_MultVec3f(&D_809B8080, &this->unk_158[0]);

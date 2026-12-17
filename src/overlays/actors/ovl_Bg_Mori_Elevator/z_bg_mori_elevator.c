@@ -53,39 +53,39 @@ static InitChainEntry sInitChain[] = {
 };
 
 f32 func_808A1800(f32* pValue, f32 target, f32 scale, f32 maxStep, f32 minStep) {
-    f32 var = (target - *pValue) * scale;
+    f32 scaledDifference = (target - *pValue) * scale;
 
     if (*pValue < target) {
-        if (maxStep < var) {
-            var = maxStep;
+        if (maxStep < scaledDifference) {
+            scaledDifference = maxStep;
         } else {
-            if (var < minStep) {
-                var = minStep;
+            if (scaledDifference < minStep) {
+                scaledDifference = minStep;
             }
         }
-        *pValue = (*pValue + var);
+        *pValue = (*pValue + scaledDifference);
 
         if (target < *pValue) {
             *pValue = target;
         }
     } else {
         if (target < *pValue) {
-            if (var < (-maxStep)) {
-                var = (-maxStep);
+            if (scaledDifference < (-maxStep)) {
+                scaledDifference = (-maxStep);
             } else {
-                if ((-minStep) < var) {
-                    var = (-minStep);
+                if ((-minStep) < scaledDifference) {
+                    scaledDifference = (-minStep);
                 }
             }
-            *pValue = (*pValue + var);
+            *pValue = (*pValue + scaledDifference);
             if (*pValue < target) {
                 *pValue = target;
             }
         } else {
-            var = 0.0f;
+            scaledDifference = 0.0f;
         }
     }
-    return var;
+    return scaledDifference;
 }
 
 void func_808A18FC(BgMoriElevator* this, f32 distTo) {

@@ -212,8 +212,8 @@ void EnTp_SetupBodyElem(EnTp* this) {
 }
 
 void EnTp_BodyElem(EnTp* this, PlayState* play) {
-    s16 sp36;
-    s16 temp_a0_sp34;
+    s16 bodyElemYaw;
+    s16 wobbleAngle;
 
     if (this->actor.params == ENTP_TYPE_BODYELEM_DYING) {
         this->action = ENTP_ACTION_DYING;
@@ -232,12 +232,12 @@ void EnTp_BodyElem(EnTp* this, PlayState* play) {
             this->actor.world.pos = this->actor.parent->prevPos;
         } else {
             Math_SmoothStepToF(&this->actor.world.pos.y, this->actor.parent->world.pos.y - 4.0f, 1.0f, 1.0f, 0.0f);
-            sp36 = this->headInstance->actor.shape.rot.y + 0x4000;
-            temp_a0_sp34 = (this->headInstance->timer2 + this->timer) * 0x7D0;
+            bodyElemYaw = this->headInstance->actor.shape.rot.y + 0x4000;
+            wobbleAngle = (this->headInstance->timer2 + this->timer) * 0x7D0;
             this->actor.world.pos.x =
-                (Math_SinS(temp_a0_sp34) * (Math_SinS(sp36) * this->bodyElemDist)) + this->actor.home.pos.x;
+                (Math_SinS(wobbleAngle) * (Math_SinS(bodyElemYaw) * this->bodyElemDist)) + this->actor.home.pos.x;
             this->actor.world.pos.z =
-                (Math_SinS(temp_a0_sp34) * (Math_CosS(sp36) * this->bodyElemDist)) + this->actor.home.pos.z;
+                (Math_SinS(wobbleAngle) * (Math_CosS(bodyElemYaw) * this->bodyElemDist)) + this->actor.home.pos.z;
         }
     }
 }

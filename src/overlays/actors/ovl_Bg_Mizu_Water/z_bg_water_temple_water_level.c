@@ -1,10 +1,10 @@
 /*
- * File: z_bg_mizu_water.c
+ * File: z_bg_water_temple_water_level.c
  * Overlay: ovl_Bg_Mizu_Water
  * Description: Water plane in Water Temple. Changes height based on switches 0x1C, 0x1D, 0x1E.
  */
 
-#include "z_bg_mizu_water.h"
+#include "z_bg_water_temple_water_level.h"
 
 #include "attributes.h"
 #include "gfx.h"
@@ -313,8 +313,8 @@ void BgMizuWater_ChangeWaterLevel(BgMizuWater* this, PlayState* play) {
 void BgMizuWater_Update(Actor* thisx, PlayState* play) {
     BgMizuWater* this = (BgMizuWater*)thisx;
     s32 posY;
-    s32 unk0;
-    s32 unk1;
+    s32 waterLevelBand;
+    s32 waterSurfaceAlpha;
     STACK_PAD(s32);
 
 #if DEBUG_FEATURES
@@ -326,21 +326,24 @@ void BgMizuWater_Update(Actor* thisx, PlayState* play) {
 
     if (this->type == 0) {
         posY = this->actor.world.pos.y;
-        unk0 = 0;
-        unk1 = 0;
+        waterLevelBand = 0;
+        waterSurfaceAlpha = 0;
         if (posY < WATER_TEMPLE_WATER_F1_Y) {
-            unk0 = 0;
-            unk1 = (posY - WATER_TEMPLE_WATER_B1_Y) / (WATER_TEMPLE_WATER_F1_Y - WATER_TEMPLE_WATER_B1_Y) * 200;
+            waterLevelBand = 0;
+            waterSurfaceAlpha =
+                (posY - WATER_TEMPLE_WATER_B1_Y) / (WATER_TEMPLE_WATER_F1_Y - WATER_TEMPLE_WATER_B1_Y) * 200;
         } else if (posY < WATER_TEMPLE_WATER_F2_Y) {
-            unk0 = 1;
-            unk1 = 255 - (s32)((posY - WATER_TEMPLE_WATER_F1_Y) / (WATER_TEMPLE_WATER_F2_Y - WATER_TEMPLE_WATER_F1_Y) *
-                               (255 - 160));
+            waterLevelBand = 1;
+            waterSurfaceAlpha =
+                255 - (s32)((posY - WATER_TEMPLE_WATER_F1_Y) / (WATER_TEMPLE_WATER_F2_Y - WATER_TEMPLE_WATER_F1_Y) *
+                            (255 - 160));
         } else if (posY <= WATER_TEMPLE_WATER_F3_Y) {
-            unk0 = 2;
-            unk1 = 255 - (s32)((posY - WATER_TEMPLE_WATER_F2_Y) / (WATER_TEMPLE_WATER_F3_Y - WATER_TEMPLE_WATER_F2_Y) *
-                               (255 - 160));
+            waterLevelBand = 2;
+            waterSurfaceAlpha =
+                255 - (s32)((posY - WATER_TEMPLE_WATER_F2_Y) / (WATER_TEMPLE_WATER_F3_Y - WATER_TEMPLE_WATER_F2_Y) *
+                            (255 - 160));
         }
-        play->roomCtx.drawParams[1] = ((u8)unk0 << 8) | (unk1 & 0xFF);
+        play->roomCtx.drawParams[1] = ((u8)waterLevelBand << 8) | (waterSurfaceAlpha & 0xFF);
     }
 
     this->actionFunc(this, play);
@@ -350,7 +353,7 @@ void BgMizuWater_Draw(Actor* thisx, PlayState* play) {
     UNUSED BgMizuWater* this = (BgMizuWater*)thisx;
     s32 gameplayFrames;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_bg_mizu_water.c", 738);
+    OPEN_DISPS(play->state.gfxCtx, "../z_bg_water_temple_water_level.c", 738);
     gameplayFrames = play->gameplayFrames;
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
@@ -358,7 +361,7 @@ void BgMizuWater_Draw(Actor* thisx, PlayState* play) {
                Gfx_TwoTexScroll(play->state.gfxCtx, G_TX_RENDERTILE, -gameplayFrames * 1, gameplayFrames * 1, 32, 32, 1,
                                 0, -gameplayFrames * 1, 32, 32));
 
-    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_bg_mizu_water.c", 749);
+    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_bg_water_temple_water_level.c", 749);
 
     gDPSetEnvColor(POLY_XLU_DISP++, 255, 255, 255, 128);
 
@@ -366,5 +369,5 @@ void BgMizuWater_Draw(Actor* thisx, PlayState* play) {
 
     gSPDisplayList(POLY_XLU_DISP++, gObjectMizuObjectsWaterDL_004B20);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_mizu_water.c", 756);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_water_temple_water_level.c", 756);
 }

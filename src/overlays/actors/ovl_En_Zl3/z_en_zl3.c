@@ -772,20 +772,20 @@ void func_80B54DE0(EnZl3* this, PlayState* play) {
 void func_80B54E14(EnZl3* this, AnimationHeader* animation, u8 arg2, f32 morphFrames, s32 arg4) {
     f32 frameCount = Animation_GetLastFrame(animation);
     f32 playbackSpeed;
-    f32 unk0;
+    f32 startFrame;
     f32 fc;
 
     if (arg4 == 0) {
-        unk0 = 0.0f;
+        startFrame = 0.0f;
         fc = frameCount;
         playbackSpeed = 1.0f;
     } else {
-        unk0 = frameCount;
+        startFrame = frameCount;
         fc = 0.0f;
         playbackSpeed = -1.0f;
     }
 
-    Animation_Change(&this->skelAnime, animation, playbackSpeed, unk0, fc, arg2, morphFrames);
+    Animation_Change(&this->skelAnime, animation, playbackSpeed, startFrame, fc, arg2, morphFrames);
 }
 
 void func_80B54EA4(EnZl3* this, PlayState* play) {

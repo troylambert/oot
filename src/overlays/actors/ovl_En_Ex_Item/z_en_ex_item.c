@@ -287,7 +287,7 @@ void EnExItem_BowlPrize(EnExItem* this, PlayState* play) {
     f32 tmpf5;
     f32 tmpf6;
     f32 tmpf7;
-    f32 sp3C;
+    f32 cameraTargetZOffset;
 
     if (!this->stopRotate) {
         this->actor.shape.rot.y += 0x1000;
@@ -299,13 +299,13 @@ void EnExItem_BowlPrize(EnExItem* this, PlayState* play) {
     }
     if (this->timer != 0) {
         if (this->prizeRotateTimer != 0) {
-            sp3C = 250.0f;
+            cameraTargetZOffset = 250.0f;
             if (this->type == EXITEM_BOMBCHUS_BOWLING) {
-                sp3C = 220.0f;
+                cameraTargetZOffset = 220.0f;
             }
             tmpf1 = play->view.at.x - play->view.eye.x;
             tmpf2 = play->view.at.y - play->view.eye.y;
-            tmpf3 = play->view.at.z + sp3C - play->view.eye.z;
+            tmpf3 = play->view.at.z + cameraTargetZOffset - play->view.eye.z;
             tmpf4 = sqrtf(SQ(tmpf1) + SQ(tmpf2) + SQ(tmpf3));
 
             tmpf5 = (tmpf1 / tmpf4) * 5.0f;

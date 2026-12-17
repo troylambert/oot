@@ -321,20 +321,20 @@ void EnNb_SetStartPosRotFromCue2(EnNb* this, PlayState* play, s32 cueChannel) {
 void EnNb_SetCurrentAnim(EnNb* this, AnimationHeader* animation, u8 mode, f32 morphFrames, s32 arg4) {
     f32 frameCount = Animation_GetLastFrame(animation);
     f32 playbackSpeed;
-    f32 unk0;
+    f32 startFrame;
     f32 fc;
 
     if (!arg4) {
-        unk0 = 0.0f;
+        startFrame = 0.0f;
         fc = frameCount;
         playbackSpeed = 1.0f;
     } else {
-        unk0 = frameCount;
+        startFrame = frameCount;
         fc = 0.0f;
         playbackSpeed = -1.0f;
     }
 
-    Animation_Change(&this->skelAnime, animation, playbackSpeed, unk0, fc, mode, morphFrames);
+    Animation_Change(&this->skelAnime, animation, playbackSpeed, startFrame, fc, mode, morphFrames);
 }
 
 void EnNb_SetChamberAnim(EnNb* this, PlayState* play) {

@@ -444,6 +444,9 @@ BAD_RETURN(s32) Scene_CommandTimeSettings(PlayState* play, SceneCmd* cmd) {
 
     if (gSaveContext.sunsSongState == SUNSSONG_INACTIVE) {
         gTimeSpeed = play->envCtx.sceneTimeSpeed;
+        if ((gSaveContext.gameMode != GAMEMODE_TITLE_SCREEN) && (play->envCtx.sceneTimeSpeed != 0)) {
+            gTimeSpeed = 1;
+        }
     }
 
     play->envCtx.sunPos.x = -(Math_SinS(((void)0, gSaveContext.save.dayTime) - CLOCK_TIME(12, 0)) * 120.0f) * 25.0f;

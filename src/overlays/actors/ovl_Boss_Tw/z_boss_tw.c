@@ -4837,11 +4837,11 @@ void BossTw_UpdateEffects(PlayState* play) {
                             spC0.z = player->bodyPartsPos[spA6].z + Rand_CenteredFloat(5.0f);
                             phi_f22 = 10.0f;
                         } else {
-                            Actor* unk44 = eff->target;
+                            Actor* targetActor = eff->target;
 
-                            spC0.x = unk44->world.pos.x + Rand_CenteredFloat(40.0f);
-                            spC0.y = unk44->world.pos.y + Rand_CenteredFloat(40.0f);
-                            spC0.z = unk44->world.pos.z + Rand_CenteredFloat(40.0f);
+                            spC0.x = targetActor->world.pos.x + Rand_CenteredFloat(40.0f);
+                            spC0.y = targetActor->world.pos.y + Rand_CenteredFloat(40.0f);
+                            spC0.z = targetActor->world.pos.z + Rand_CenteredFloat(40.0f);
                             phi_f22 = 20.0f;
                         }
 
