@@ -1,10 +1,10 @@
 /*
- * File: z_bg_ice_turara.c
+ * File: z_bg_ice_spikes.c
  * Overlay: ovl_Bg_Ice_Turara
  * Description: Icicles
  */
 
-#include "z_bg_ice_turara.h"
+#include "z_bg_ice_spikes.h"
 
 #include "libc64/qrand.h"
 #include "ichain.h"

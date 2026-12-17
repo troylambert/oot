@@ -1,5 +1,5 @@
-#ifndef Z_BG_YDAN_SP_H
-#define Z_BG_YDAN_SP_H
+#ifndef Z_BG_DEKU_TREE_WEBS_H
+#define Z_BG_DEKU_TREE_WEBS_H
 
 #include "ultra64.h"
 #include "actor.h"

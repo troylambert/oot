@@ -33,6 +33,7 @@ void Interface_Init(PlayState* play) {
     interfaceCtx->unk_1EC = interfaceCtx->unk_1EE = interfaceCtx->unk_1F0 = 0;
     interfaceCtx->unk_1F4 = 0.0f;
     interfaceCtx->unk_1FA = interfaceCtx->unk_261 = interfaceCtx->unk_1FC = 0;
+    interfaceCtx->stoneOfAgonySignalTimer = 0;
 
     interfaceCtx->unk_22E = 0;
     interfaceCtx->lensMagicConsumptionTimer = 16;

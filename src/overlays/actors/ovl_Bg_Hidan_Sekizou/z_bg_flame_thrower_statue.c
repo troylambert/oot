@@ -1,10 +1,10 @@
 /*
- * File: z_bg_hidan_sekizou.c
+ * File: z_bg_flame_thrower_statue.c
  * Overlay: ovl_Bg_Hidan_Sekizou
  * Description: Stationary flame thrower statue
  */
 
-#include "z_bg_hidan_sekizou.h"
+#include "z_bg_flame_thrower_statue.h"
 
 #include "array_count.h"
 #include "gfx.h"
@@ -333,7 +333,7 @@ Gfx* func_8088D9F4(PlayState* play, BgHidanSekizou* this, s16 arg2, MtxF* mtx, f
     mtx2->yw = this->dyna.actor.world.pos.y + 30.0f + (.7f * phi_f12);
     mtx2->zw = (temp_f2 * arg5) + this->dyna.actor.world.pos.z;
     gSPMatrix(arg7++,
-              Matrix_MtxFToMtx(MATRIX_CHECK_FLOATS(mtx2, "../z_bg_hidan_sekizou.c", 711),
+              Matrix_MtxFToMtx(MATRIX_CHECK_FLOATS(mtx2, "../z_bg_flame_thrower_statue.c", 711),
                                GRAPH_ALLOC(play->state.gfxCtx, sizeof(Mtx))),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
@@ -409,9 +409,9 @@ void BgHidanSekizou_Draw(Actor* thisx, PlayState* play2) {
     s32 i;
     s32 sp6C[4];
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_bg_hidan_sekizou.c", 827);
+    OPEN_DISPS(play->state.gfxCtx, "../z_bg_flame_thrower_statue.c", 827);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_hidan_sekizou.c", 831);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_flame_thrower_statue.c", 831);
     if (this->dyna.actor.params == 0) {
         gSPDisplayList(POLY_OPA_DISP++, gFireTempleStationaryFlamethrowerShortDL);
     } else {
@@ -443,5 +443,5 @@ void BgHidanSekizou_Draw(Actor* thisx, PlayState* play2) {
             }
         }
     }
-    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_hidan_sekizou.c", 899);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_flame_thrower_statue.c", 899);
 }

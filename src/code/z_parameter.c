@@ -29,6 +29,7 @@
 #include "assets/textures/parameter_static/parameter_static.h"
 #include "assets/textures/do_action_static/do_action_static.h"
 #include "assets/textures/icon_item_static/icon_item_static.h"
+#include "assets/textures/icon_item_24_static/icon_item_24_static.h"
 
 #pragma increment_block_number "gc-jp:128 gc-jp-ce:128 gc-jp-mq:128 gc-us:128 gc-us-mq:128 ntsc-1.0:128 ntsc-1.1:128" \
                                "ntsc-1.2:128"
@@ -2998,6 +2999,28 @@ void Interface_DrawItemIconTexture(PlayState* play, void* texture, s16 button) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_parameter.c", 3094);
 }
 
+static void Interface_DrawStoneOfAgonySignal(PlayState* play) {
+    InterfaceContext* interfaceCtx = &play->interfaceCtx;
+
+    if ((interfaceCtx->stoneOfAgonySignalTimer == 0) || IS_PAUSED(&play->pauseCtx) ||
+        (interfaceCtx->healthAlpha == 0)) {
+        return;
+    }
+
+    OPEN_DISPS(play->state.gfxCtx, "../z_parameter.c", 3097);
+
+    gDPPipeSync(OVERLAY_DISP++);
+    gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 255, 255, 255, interfaceCtx->healthAlpha);
+    gDPSetCombineMode(OVERLAY_DISP++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
+    gDPLoadTextureBlock(OVERLAY_DISP++, gQuestIconStoneOfAgonyTex, G_IM_FMT_RGBA, G_IM_SIZ_32b, QUEST_ICON_WIDTH,
+                        QUEST_ICON_HEIGHT, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
+                        G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+    gSPTextureRectangle(OVERLAY_DISP++, 12 << 2, 112 << 2, (12 + QUEST_ICON_WIDTH) << 2,
+                        (112 + QUEST_ICON_HEIGHT) << 2, G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
+
+    CLOSE_DISPS(play->state.gfxCtx, "../z_parameter.c", 3112);
+}
+
 void Interface_DrawAmmoCount(PlayState* play, s16 button, s16 alpha) {
     s16 i;
     s16 ammo;
@@ -3339,6 +3362,7 @@ void Interface_Draw(PlayState* play) {
 
         Gfx_SetupDL_39Overlay(play->state.gfxCtx);
 
+        Interface_DrawStoneOfAgonySignal(play);
         Interface_DrawItemButtons(play);
 
         gDPPipeSync(OVERLAY_DISP++);
@@ -4034,6 +4058,10 @@ void Interface_Update(PlayState* play) {
     s16 dimmingAlpha;
     s16 risingAlpha;
     u16 action;
+
+    if (!IS_PAUSED(&play->pauseCtx) && (interfaceCtx->stoneOfAgonySignalTimer > 0)) {
+        interfaceCtx->stoneOfAgonySignalTimer--;
+    }
 
 #if OOT_PAL && DEBUG_FEATURES
     {

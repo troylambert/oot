@@ -1,5 +1,5 @@
-#ifndef Z_BG_MIZU_BWALL_H
-#define Z_BG_MIZU_BWALL_H
+#ifndef Z_BG_WATER_TEMPLE_BOMBABLE_WALL_H
+#define Z_BG_WATER_TEMPLE_BOMBABLE_WALL_H
 
 #include "ultra64.h"
 #include "actor.h"

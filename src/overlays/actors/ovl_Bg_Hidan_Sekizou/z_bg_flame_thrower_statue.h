@@ -1,5 +1,5 @@
-#ifndef Z_BG_HIDAN_SEKIZOU_H
-#define Z_BG_HIDAN_SEKIZOU_H
+#ifndef Z_BG_FLAME_THROWER_STATUE_H
+#define Z_BG_FLAME_THROWER_STATUE_H
 
 #include "ultra64.h"
 #include "actor.h"

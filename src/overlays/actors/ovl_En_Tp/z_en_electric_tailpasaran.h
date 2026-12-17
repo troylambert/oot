@@ -1,5 +1,5 @@
-#ifndef Z_EN_TP_H
-#define Z_EN_TP_H
+#ifndef Z_EN_ELECTRIC_TAILPASARAN_H
+#define Z_EN_ELECTRIC_TAILPASARAN_H
 
 #include "ultra64.h"
 #include "actor.h"

@@ -1,5 +1,5 @@
-#ifndef Z_BG_ICE_TURARA_H
-#define Z_BG_ICE_TURARA_H
+#ifndef Z_BG_ICE_SPIKES_H
+#define Z_BG_ICE_SPIKES_H
 
 #include "ultra64.h"
 #include "actor.h"

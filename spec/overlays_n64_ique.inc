@@ -248,7 +248,7 @@ beginseg
     name "ovl_En_Tp"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Tp/z_en_tp.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Tp/z_en_electric_tailpasaran.o"
 endseg
 
 beginseg
@@ -347,7 +347,7 @@ beginseg
     name "ovl_Bg_Hidan_Sekizou"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Hidan_Sekizou/z_bg_hidan_sekizou.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Hidan_Sekizou/z_bg_flame_thrower_statue.o"
 endseg
 
 beginseg
@@ -1990,7 +1990,7 @@ beginseg
     name "ovl_En_Attack_Niw"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Attack_Niw/z_en_attack_niw.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Attack_Niw/z_en_attacking_cucco.o"
 endseg
 
 beginseg
@@ -3012,7 +3012,7 @@ beginseg
     name "ovl_Bg_Ydan_Sp"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Ydan_Sp/z_bg_ydan_sp.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Ydan_Sp/z_bg_deku_tree_webs.o"
 endseg
 
 beginseg
@@ -3033,7 +3033,7 @@ beginseg
     name "ovl_Bg_Mizu_Bwall"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Mizu_Bwall/z_bg_mizu_bwall.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Mizu_Bwall/z_bg_water_temple_bombable_wall.o"
 endseg
 
 beginseg
@@ -3124,7 +3124,7 @@ beginseg
     name "ovl_Bg_Ice_Turara"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Ice_Turara/z_bg_ice_turara.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Ice_Turara/z_bg_ice_spikes.o"
 endseg
 
 beginseg

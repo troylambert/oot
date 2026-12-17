@@ -1,10 +1,10 @@
 /*
- * File: z_bg_mizu_bwall.c
+ * File: z_bg_water_temple_bombable_wall.c
  * Overlay: ovl_Bg_Mizu_Bwall
  * Description: Water Temple bombable walls
  */
 
-#include "z_bg_mizu_bwall.h"
+#include "z_bg_water_temple_bombable_wall.h"
 #include "src/overlays/actors/ovl_Bg_Mizu_Water/z_bg_water_temple_water_level.h"
 
 #include "attributes.h"
@@ -215,7 +215,7 @@ void BgMizuBwall_Init(Actor* thisx, PlayState* play) {
                                       this->colliderElements)) {
                     PRINTF(T("Error : コリジョンデータセット失敗(%s %d)(arg_data 0x%04x)\n",
                              "Error : Collision data set failure (%s %d)(arg_data 0x%04x)\n"),
-                           "../z_bg_mizu_bwall.c", 484, this->dyna.actor.params);
+                           "../z_bg_water_temple_bombable_wall.c", 484, this->dyna.actor.params);
                     Actor_Kill(&this->dyna.actor);
                 } else {
                     sin = Math_SinS(this->dyna.actor.shape.rot.y);
@@ -256,7 +256,7 @@ void BgMizuBwall_Init(Actor* thisx, PlayState* play) {
                                       this->colliderElements)) {
                     PRINTF(T("Error : コリジョンデータセット失敗(%s %d)(arg_data 0x%04x)\n",
                              "Error : Collision data set failure (%s %d)(arg_data 0x%04x)\n"),
-                           "../z_bg_mizu_bwall.c", 558, this->dyna.actor.params);
+                           "../z_bg_water_temple_bombable_wall.c", 558, this->dyna.actor.params);
                     Actor_Kill(&this->dyna.actor);
                 } else {
                     sin = Math_SinS(this->dyna.actor.shape.rot.y);
@@ -297,7 +297,7 @@ void BgMizuBwall_Init(Actor* thisx, PlayState* play) {
                                       this->colliderElements)) {
                     PRINTF(T("Error : コリジョンデータセット失敗(%s %d)(arg_data 0x%04x)\n",
                              "Error : Collision data set failure (%s %d)(arg_data 0x%04x)\n"),
-                           "../z_bg_mizu_bwall.c", 638, this->dyna.actor.params);
+                           "../z_bg_water_temple_bombable_wall.c", 638, this->dyna.actor.params);
                     Actor_Kill(&this->dyna.actor);
                 } else {
                     sin = Math_SinS(this->dyna.actor.shape.rot.y);
@@ -340,7 +340,7 @@ void BgMizuBwall_Init(Actor* thisx, PlayState* play) {
                                       this->colliderElements)) {
                     PRINTF(T("Error : コリジョンデータセット失敗(%s %d)(arg_data 0x%04x)\n",
                              "Error : Collision data set failure (%s %d)(arg_data 0x%04x)\n"),
-                           "../z_bg_mizu_bwall.c", 724, this->dyna.actor.params);
+                           "../z_bg_water_temple_bombable_wall.c", 724, this->dyna.actor.params);
                     Actor_Kill(&this->dyna.actor);
                 } else {
                     sin = Math_SinS(this->dyna.actor.shape.rot.y);
@@ -383,7 +383,7 @@ void BgMizuBwall_Init(Actor* thisx, PlayState* play) {
                                       this->colliderElements)) {
                     PRINTF(T("Error : コリジョンデータセット失敗(%s %d)(arg_data 0x%04x)\n",
                              "Error : Collision data set failure (%s %d)(arg_data 0x%04x)\n"),
-                           "../z_bg_mizu_bwall.c", 798, this->dyna.actor.params);
+                           "../z_bg_water_temple_bombable_wall.c", 798, this->dyna.actor.params);
                     Actor_Kill(&this->dyna.actor);
                 } else {
                     sin = Math_SinS(this->dyna.actor.shape.rot.y);
@@ -543,7 +543,7 @@ void BgMizuBwall_Draw(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     u32 frames;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_bg_mizu_bwall.c", 1095);
+    OPEN_DISPS(play->state.gfxCtx, "../z_bg_water_temple_bombable_wall.c", 1095);
     frames = play->gameplayFrames;
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
@@ -559,10 +559,10 @@ void BgMizuBwall_Draw(Actor* thisx, PlayState* play2) {
     gSPSegment(POLY_OPA_DISP++, 0x0B,
                Gfx_TwoTexScrollEnvColor(play->state.gfxCtx, G_TX_RENDERTILE, 3 * frames, 0, 0x20, 0x20, 1, 0, 0, 0x20,
                                         0x20, 0, 0, 0, this->scrollAlpha4));
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_mizu_bwall.c", 1129);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_bg_water_temple_bombable_wall.c", 1129);
 
     if (this->dList != NULL) {
         gSPDisplayList(POLY_OPA_DISP++, this->dList);
     }
-    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_mizu_bwall.c", 1136);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_water_temple_bombable_wall.c", 1136);
 }

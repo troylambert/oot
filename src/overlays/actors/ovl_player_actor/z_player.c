@@ -11574,7 +11574,7 @@ void Player_UpdateBodyBurn(PlayState* play, Player* this) {
     }
 }
 
-void Player_DetectRumbleSecrets(Player* this) {
+void Player_DetectRumbleSecrets(Player* this, PlayState* play) {
     if (CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY)) {
         f32 temp = 200000.0f - (this->closestSecretDistSq * 5.0f);
 
@@ -11585,6 +11585,9 @@ void Player_DetectRumbleSecrets(Player* this) {
         this->unk_6A0 += temp;
         if (this->unk_6A0 > 4000000.0f) {
             this->unk_6A0 = 0.0f;
+            if (!Rumble_Controller1HasRumblePak()) {
+                play->interfaceCtx.stoneOfAgonySignalTimer = 60;
+            }
             Player_RequestRumble(this, 120, 20, 10, 0);
         }
     }
@@ -11932,7 +11935,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
                     this->fallStartHeight = this->actor.world.pos.y;
                 }
 
-                Player_DetectRumbleSecrets(this);
+                Player_DetectRumbleSecrets(this, play);
             }
         }
 

@@ -1,10 +1,10 @@
 /*
- * File: z_en_attack_niw.c
+ * File: z_en_attacking_cucco.c
  * Overlay: ovl_En_Attack_Niw
  * Description: Attacking Cucco, not solid
  */
 
-#include "z_en_attack_niw.h"
+#include "z_en_attacking_cucco.h"
 #include "src/overlays/actors/ovl_En_Niw/z_en_niw.h"
 
 #include "attributes.h"

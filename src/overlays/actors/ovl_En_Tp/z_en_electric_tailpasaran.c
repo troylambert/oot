@@ -1,10 +1,10 @@
 /*
- * File: z_en_tp.c
+ * File: z_en_electric_tailpasaran.c
  * Overlay: ovl_En_Tp
  * Description: Electric Tailpasaran
  */
 
-#include "z_en_tp.h"
+#include "z_en_electric_tailpasaran.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -697,12 +697,12 @@ void EnTp_Draw(Actor* thisx, PlayState* play) {
     s16 type;
     EnTp* this = (EnTp*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_tp.c", 1451);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_electric_tailpasaran.c", 1451);
     if (this->modeVar != 2) {
         type = this->actor.params;
         if ((type < 0) /* ENTP_TYPE_HEAD */ || (type == ENTP_TYPE_HEAD_DYING)) {
             Gfx_SetupDL_25Opa(play->state.gfxCtx);
-            MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_tp.c", 1459);
+            MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_electric_tailpasaran.c", 1459);
             gSPDisplayList(POLY_OPA_DISP++, gTailpasaranHeadDL);
             Matrix_Translate(0.0f, 0.0f, 8.0f, MTXMODE_APPLY);
         } else { // ENTP_TYPE_BODYELEM, ENTP_TYPE_BODYELEMREMNANT, ENTP_TYPE_BODYELEM_DYING
@@ -717,11 +717,11 @@ void EnTp_Draw(Actor* thisx, PlayState* play) {
             gDPPipeSync(POLY_XLU_DISP++);
             gSPSegment(POLY_XLU_DISP++, 8, SEGMENTED_TO_VIRTUAL(gTailpasaranBodyElemTex));
             gDPPipeSync(POLY_XLU_DISP++);
-            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_tp.c", 1480);
+            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_electric_tailpasaran.c", 1480);
             gSPDisplayList(POLY_XLU_DISP++, gTailpasaranBodyElemDL);
         }
     }
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_tp.c", 1495);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_electric_tailpasaran.c", 1495);
     if ((this->actor.params <= 0) /* ENTP_TYPE_HEAD, ENTP_TYPE_BODYELEM */ ||
         (this->actor.params == ENTP_TYPE_BODYELEM_DYING)) {
         Collider_UpdateSpheres(0, &this->collider);
