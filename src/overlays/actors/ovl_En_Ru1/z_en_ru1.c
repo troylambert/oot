@@ -34,63 +34,63 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_CAN_PRESS_SWITCHES)
 
-void EnRu1_Init(Actor* thisx, PlayState* play);
-void EnRu1_Destroy(Actor* thisx, PlayState* play);
-void EnRu1_Update(Actor* thisx, PlayState* play);
-void EnRu1_Draw(Actor* thisx, PlayState* play);
+void ChildRuto_Init(Actor* thisx, PlayState* play);
+void ChildRuto_Destroy(Actor* thisx, PlayState* play);
+void ChildRuto_Update(Actor* thisx, PlayState* play);
+void ChildRuto_Draw(Actor* thisx, PlayState* play);
 
-void EnRu1_Fountain_GazingAtLink(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_Diving(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_Resurfacing(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_TreadingWater(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_StartingSwimBack(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_SwimmingBack(EnRu1* this, PlayState* play);
-void EnRu1_Fountain_FinishingSwimBack(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_RangeCheck(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_InitPosition(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_FacingLink(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_TurningAround(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_WalkingAwayAccel(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_WalkingAwayConstant(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_FallingDownHole(EnRu1* this, PlayState* play);
-void EnRu1_Meeting_End(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_PreSpawn(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_Spawn(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_RiseThroughBlueWarp(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_WaitInsideBlueWarp(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_LinkWalksToPointInBlueWarp(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_WhatTookYouSoLong(EnRu1* this, PlayState* play);
-void EnRu1_BossRoom_WarpingOut(EnRu1* this, PlayState* play);
-void EnRu1_SpeakableJabu_PreSpawn(EnRu1* this, PlayState* play);
-void EnRu1_SpeakableJabu_Spawn(EnRu1* this, PlayState* play);
-void EnRu1_SpeakableJabu_Idle(EnRu1* this, PlayState* play);
-void EnRu1_SpeakableJabu_Talking(EnRu1* this, PlayState* play);
-void EnRu1_SpeakableJabu_TakingSeat(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_Idle(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_Released(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_EnteringWater(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_SinkingInWater(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_Carried(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_LosingBalance(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_DisappearingInWater(EnRu1* this, PlayState* play);
-void EnRu1_Sitting_SeesSapphire(EnRu1* this, PlayState* play);
-void EnRu1_Action_Unused(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_ThrownOntoPlatform(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_Retrieving(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_Holding(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_DoneHolding(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_MissionAccomplished(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_Waiting(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_ReadyToGoHome(EnRu1* this, PlayState* play);
-void EnRu1_SapphireRoom_BeingAbducted(EnRu1* this, PlayState* play);
-void EnRu1_ThroneRoom_Idle(EnRu1* this, PlayState* play);
-void EnRu1_ThroneRoom_Talk(EnRu1* this, PlayState* play);
+void ChildRuto_Fountain_GazingAtLink(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_Diving(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_Resurfacing(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_TreadingWater(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_StartingSwimBack(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_SwimmingBack(ChildRuto* this, PlayState* play);
+void ChildRuto_Fountain_FinishingSwimBack(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_RangeCheck(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_InitPosition(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_FacingLink(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_TurningAround(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_WalkingAwayAccel(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_WalkingAwayConstant(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_FallingDownHole(ChildRuto* this, PlayState* play);
+void ChildRuto_Meeting_End(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_PreSpawn(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_Spawn(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_RiseThroughBlueWarp(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_WaitInsideBlueWarp(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_LinkWalksToPointInBlueWarp(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_WhatTookYouSoLong(ChildRuto* this, PlayState* play);
+void ChildRuto_BossRoom_WarpingOut(ChildRuto* this, PlayState* play);
+void ChildRuto_SpeakableJabu_PreSpawn(ChildRuto* this, PlayState* play);
+void ChildRuto_SpeakableJabu_Spawn(ChildRuto* this, PlayState* play);
+void ChildRuto_SpeakableJabu_Idle(ChildRuto* this, PlayState* play);
+void ChildRuto_SpeakableJabu_Talking(ChildRuto* this, PlayState* play);
+void ChildRuto_SpeakableJabu_TakingSeat(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_Idle(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_Released(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_EnteringWater(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_SinkingInWater(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_Carried(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_LosingBalance(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_DisappearingInWater(ChildRuto* this, PlayState* play);
+void ChildRuto_Sitting_SeesSapphire(ChildRuto* this, PlayState* play);
+void ChildRuto_Action_Unused(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_ThrownOntoPlatform(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_Retrieving(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_Holding(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_DoneHolding(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_MissionAccomplished(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_Waiting(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_ReadyToGoHome(ChildRuto* this, PlayState* play);
+void ChildRuto_SapphireRoom_BeingAbducted(ChildRuto* this, PlayState* play);
+void ChildRuto_ThroneRoom_Idle(ChildRuto* this, PlayState* play);
+void ChildRuto_ThroneRoom_Talk(ChildRuto* this, PlayState* play);
 
-void EnRu1_PreLimbDraw(EnRu1* this, PlayState* play, s32 limbIndex, Vec3s* rot);
+void ChildRuto_PreLimbDraw(ChildRuto* this, PlayState* play, s32 limbIndex, Vec3s* rot);
 
-void EnRu1_DrawNothing(EnRu1* this, PlayState* play);
-void EnRu1_DrawOpa(EnRu1* this, PlayState* play);
-void EnRu1_DrawXlu(EnRu1* this, PlayState* play);
+void ChildRuto_DrawNothing(ChildRuto* this, PlayState* play);
+void ChildRuto_DrawOpa(ChildRuto* this, PlayState* play);
+void ChildRuto_DrawXlu(ChildRuto* this, PlayState* play);
 
 static ColliderCylinderInitType1 sStandingCylinderInit = {
     {
@@ -147,87 +147,87 @@ UNUSED static s32 sUnused = 0;
 
 static u32 sReachedForSapphire = 0;
 
-static EnRu1ActionFunc sActionFuncs[] = {
-    EnRu1_Fountain_GazingAtLink,               // ENRU1_ACTION_FOUNTAIN_GAZING_AT_LINK
-    EnRu1_Fountain_Diving,                     // ENRU1_ACTION_FOUNTAIN_DIVING
-    EnRu1_Fountain_Resurfacing,                // ENRU1_ACTION_FOUNTAIN_RESURFACING
-    EnRu1_Fountain_TreadingWater,              // ENRU1_ACTION_FOUNTAIN_TREADING_WATER
-    EnRu1_Fountain_StartingSwimBack,           // ENRU1_ACTION_FOUNTAIN_STARTING_SWIM_BACK
-    EnRu1_Fountain_SwimmingBack,               // ENRU1_ACTION_FOUNTAIN_SWIMMING_BACK
-    EnRu1_Fountain_FinishingSwimBack,          // ENRU1_ACTION_FOUNTAIN_FINISHING_SWIM_BACK
-    EnRu1_Meeting_RangeCheck,                  // ENRU1_ACTION_MEETING_RANGE_CHECK
-    EnRu1_Meeting_InitPosition,                // ENRU1_ACTION_MEETING_INIT_POSITION
-    EnRu1_Meeting_FacingLink,                  // ENRU1_ACTION_MEETING_FACING_LINK
-    EnRu1_Meeting_TurningAround,               // ENRU1_ACTION_MEETING_TURNING_AROUND
-    EnRu1_Meeting_WalkingAwayAccel,            // ENRU1_ACTION_MEETING_WALKING_AWAY_ACCEL
-    EnRu1_Meeting_WalkingAwayConstant,         // ENRU1_ACTION_MEETING_WALKING_AWAY_CONSTANT
-    EnRu1_Meeting_FallingDownHole,             // ENRU1_ACTION_MEETING_FALLING_DOWN_HOLE
-    EnRu1_Meeting_End,                         // ENRU1_ACTION_MEETING_END
-    EnRu1_BossRoom_PreSpawn,                   // ENRU1_ACTION_PRE_SPAWN_BOSS_ROOM
-    EnRu1_BossRoom_Spawn,                      // ENRU1_ACTION_SPAWN_BOSS_ROOM
-    EnRu1_BossRoom_RiseThroughBlueWarp,        // ENRU1_ACTION_RISE_THROUGH_BLUE_WARP
-    EnRu1_BossRoom_WaitInsideBlueWarp,         // ENRU1_ACTION_WAIT_INSIDE_BLUE_WARP
-    EnRu1_BossRoom_LinkWalksToPointInBlueWarp, // ENRU1_ACTION_LINK_WALKS_TO_POINT_IN_BLUE_WARP
-    EnRu1_BossRoom_WhatTookYouSoLong,          // ENRU1_ACTION_WHAT_TOOK_YOU_SO_LONG
-    EnRu1_BossRoom_WarpingOut,                 // ENRU1_ACTION_WARPING_OUT
-    EnRu1_SpeakableJabu_PreSpawn,              // ENRU1_ACTION_SPEAK_JABU_PRE_SPAWN
-    EnRu1_SpeakableJabu_Spawn,                 // ENRU1_ACTION_SPEAK_JABU_SPAWN
-    EnRu1_SpeakableJabu_Idle,                  // ENRU1_ACTION_SPEAK_JABU_IDLE
-    EnRu1_SpeakableJabu_Talking,               // ENRU1_ACTION_SPEAK_JABU_TALKING
-    EnRu1_SpeakableJabu_TakingSeat,            // ENRU1_ACTION_SPEAK_JABU_SIT_DOWN
-    EnRu1_Sitting_Idle,                        // ENRU1_ACTION_SITTING_IDLE
-    EnRu1_Sitting_Released,                    // ENRU1_ACTION_SITTING_RELEASED
-    EnRu1_Sitting_EnteringWater,               // ENRU1_ACTION_SITTING_ENTERING_WATER
-    EnRu1_Sitting_SinkingInWater,              // ENRU1_ACTION_SITTING_SINKING
-    EnRu1_Sitting_Carried,                     // ENRU1_ACTION_SITTING_CARRIED
-    EnRu1_Sitting_LosingBalance,               // ENRU1_ACTION_SITTING_LOSING_BALANCE
-    EnRu1_Sitting_DisappearingInWater,         // ENRU1_ACTION_SITTING_DISAPPEARING
-    EnRu1_Sitting_SeesSapphire,                // ENRU1_ACTION_SITTING_SEES_SAPPHIRE
-    EnRu1_Action_Unused,                       // ENRU1_ACTION_UNUSED
-    EnRu1_SapphireRoom_ThrownOntoPlatform,     // ENRU1_ACTION_THROWN_ONTO_SAPPHIRE_PLATFORM
-    EnRu1_SapphireRoom_Retrieving,             // ENRU1_ACTION_RETRIEVING_SAPPHIRE
-    EnRu1_SapphireRoom_Holding,                // ENRU1_ACTION_HOLDING_SAPPHIRE
-    EnRu1_SapphireRoom_DoneHolding,            // ENRU1_ACTION_DONE_HOLDING_SAPPHIRE
-    EnRu1_SapphireRoom_MissionAccomplished,    // ENRU1_ACTION_MISSION_ACCOMPLISHED
-    EnRu1_SapphireRoom_Waiting,                // ENRU1_ACTION_WAITING_IN_SAPPHIRE_ROOM
-    EnRu1_SapphireRoom_ReadyToGoHome,          // ENRU1_ACTION_READY_TO_GO_HOME
-    EnRu1_SapphireRoom_BeingAbducted,          // ENRU1_ACTION_BEING_ABDUCTED
-    EnRu1_ThroneRoom_Idle,                     // ENRU1_ACTION_THRONE_IDLE
-    EnRu1_ThroneRoom_Talk,                     // ENRU1_ACTION_THRONE_TALK
+static ChildRutoActionFunc sActionFuncs[] = {
+    ChildRuto_Fountain_GazingAtLink,               // ENRU1_ACTION_FOUNTAIN_GAZING_AT_LINK
+    ChildRuto_Fountain_Diving,                     // ENRU1_ACTION_FOUNTAIN_DIVING
+    ChildRuto_Fountain_Resurfacing,                // ENRU1_ACTION_FOUNTAIN_RESURFACING
+    ChildRuto_Fountain_TreadingWater,              // ENRU1_ACTION_FOUNTAIN_TREADING_WATER
+    ChildRuto_Fountain_StartingSwimBack,           // ENRU1_ACTION_FOUNTAIN_STARTING_SWIM_BACK
+    ChildRuto_Fountain_SwimmingBack,               // ENRU1_ACTION_FOUNTAIN_SWIMMING_BACK
+    ChildRuto_Fountain_FinishingSwimBack,          // ENRU1_ACTION_FOUNTAIN_FINISHING_SWIM_BACK
+    ChildRuto_Meeting_RangeCheck,                  // ENRU1_ACTION_MEETING_RANGE_CHECK
+    ChildRuto_Meeting_InitPosition,                // ENRU1_ACTION_MEETING_INIT_POSITION
+    ChildRuto_Meeting_FacingLink,                  // ENRU1_ACTION_MEETING_FACING_LINK
+    ChildRuto_Meeting_TurningAround,               // ENRU1_ACTION_MEETING_TURNING_AROUND
+    ChildRuto_Meeting_WalkingAwayAccel,            // ENRU1_ACTION_MEETING_WALKING_AWAY_ACCEL
+    ChildRuto_Meeting_WalkingAwayConstant,         // ENRU1_ACTION_MEETING_WALKING_AWAY_CONSTANT
+    ChildRuto_Meeting_FallingDownHole,             // ENRU1_ACTION_MEETING_FALLING_DOWN_HOLE
+    ChildRuto_Meeting_End,                         // ENRU1_ACTION_MEETING_END
+    ChildRuto_BossRoom_PreSpawn,                   // ENRU1_ACTION_PRE_SPAWN_BOSS_ROOM
+    ChildRuto_BossRoom_Spawn,                      // ENRU1_ACTION_SPAWN_BOSS_ROOM
+    ChildRuto_BossRoom_RiseThroughBlueWarp,        // ENRU1_ACTION_RISE_THROUGH_BLUE_WARP
+    ChildRuto_BossRoom_WaitInsideBlueWarp,         // ENRU1_ACTION_WAIT_INSIDE_BLUE_WARP
+    ChildRuto_BossRoom_LinkWalksToPointInBlueWarp, // ENRU1_ACTION_LINK_WALKS_TO_POINT_IN_BLUE_WARP
+    ChildRuto_BossRoom_WhatTookYouSoLong,          // ENRU1_ACTION_WHAT_TOOK_YOU_SO_LONG
+    ChildRuto_BossRoom_WarpingOut,                 // ENRU1_ACTION_WARPING_OUT
+    ChildRuto_SpeakableJabu_PreSpawn,              // ENRU1_ACTION_SPEAK_JABU_PRE_SPAWN
+    ChildRuto_SpeakableJabu_Spawn,                 // ENRU1_ACTION_SPEAK_JABU_SPAWN
+    ChildRuto_SpeakableJabu_Idle,                  // ENRU1_ACTION_SPEAK_JABU_IDLE
+    ChildRuto_SpeakableJabu_Talking,               // ENRU1_ACTION_SPEAK_JABU_TALKING
+    ChildRuto_SpeakableJabu_TakingSeat,            // ENRU1_ACTION_SPEAK_JABU_SIT_DOWN
+    ChildRuto_Sitting_Idle,                        // ENRU1_ACTION_SITTING_IDLE
+    ChildRuto_Sitting_Released,                    // ENRU1_ACTION_SITTING_RELEASED
+    ChildRuto_Sitting_EnteringWater,               // ENRU1_ACTION_SITTING_ENTERING_WATER
+    ChildRuto_Sitting_SinkingInWater,              // ENRU1_ACTION_SITTING_SINKING
+    ChildRuto_Sitting_Carried,                     // ENRU1_ACTION_SITTING_CARRIED
+    ChildRuto_Sitting_LosingBalance,               // ENRU1_ACTION_SITTING_LOSING_BALANCE
+    ChildRuto_Sitting_DisappearingInWater,         // ENRU1_ACTION_SITTING_DISAPPEARING
+    ChildRuto_Sitting_SeesSapphire,                // ENRU1_ACTION_SITTING_SEES_SAPPHIRE
+    ChildRuto_Action_Unused,                       // ENRU1_ACTION_UNUSED
+    ChildRuto_SapphireRoom_ThrownOntoPlatform,     // ENRU1_ACTION_THROWN_ONTO_SAPPHIRE_PLATFORM
+    ChildRuto_SapphireRoom_Retrieving,             // ENRU1_ACTION_RETRIEVING_SAPPHIRE
+    ChildRuto_SapphireRoom_Holding,                // ENRU1_ACTION_HOLDING_SAPPHIRE
+    ChildRuto_SapphireRoom_DoneHolding,            // ENRU1_ACTION_DONE_HOLDING_SAPPHIRE
+    ChildRuto_SapphireRoom_MissionAccomplished,    // ENRU1_ACTION_MISSION_ACCOMPLISHED
+    ChildRuto_SapphireRoom_Waiting,                // ENRU1_ACTION_WAITING_IN_SAPPHIRE_ROOM
+    ChildRuto_SapphireRoom_ReadyToGoHome,          // ENRU1_ACTION_READY_TO_GO_HOME
+    ChildRuto_SapphireRoom_BeingAbducted,          // ENRU1_ACTION_BEING_ABDUCTED
+    ChildRuto_ThroneRoom_Idle,                     // ENRU1_ACTION_THRONE_IDLE
+    ChildRuto_ThroneRoom_Talk,                     // ENRU1_ACTION_THRONE_TALK
 };
 
-static EnRu1PreLimbDrawFunc sPreLimbDrawFuncs[] = {
-    EnRu1_PreLimbDraw,
+static ChildRutoPreLimbDrawFunc sPreLimbDrawFuncs[] = {
+    ChildRuto_PreLimbDraw,
 };
 
 static Vec3f sMultVec = { 0.0f, 10.0f, 0.0f };
 
-static EnRu1DrawFunc sDrawFuncs[] = {
-    EnRu1_DrawNothing,
-    EnRu1_DrawOpa,
-    EnRu1_DrawXlu,
+static ChildRutoDrawFunc sDrawFuncs[] = {
+    ChildRuto_DrawNothing,
+    ChildRuto_DrawOpa,
+    ChildRuto_DrawXlu,
 };
 
 ActorProfile En_Ru1_Profile = {
-    /**/ ACTOR_EN_RU1,
+    /**/ ACTOR_CHILD_RUTO,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_RU1,
-    /**/ sizeof(EnRu1),
-    /**/ EnRu1_Init,
-    /**/ EnRu1_Destroy,
-    /**/ EnRu1_Update,
-    /**/ EnRu1_Draw,
+    /**/ sizeof(ChildRuto),
+    /**/ ChildRuto_Init,
+    /**/ ChildRuto_Destroy,
+    /**/ ChildRuto_Update,
+    /**/ ChildRuto_Draw,
 };
 
-void EnRu1_UpdateStandingOC(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateStandingOC(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 5);
 
     Collider_UpdateCylinder(&this->actor, &this->standingCollider);
     CollisionCheck_SetOC(play, &play->colChkCtx, &this->standingCollider.base);
 }
 
-void EnRu1_UpdateSittingOC(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateSittingOC(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 5);
 
     Collider_UpdateCylinder(&this->actor, &this->sittingCollider);
@@ -238,15 +238,15 @@ void EnRu1_UpdateSittingOC(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_UpdateSittingAT(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateSittingAT(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 5);
 
     Collider_UpdateCylinder(&this->actor, &this->sittingCollider);
     CollisionCheck_SetAT(play, &play->colChkCtx, &this->sittingCollider.base);
 }
 
-void EnRu1_InitColliders(Actor* thisx, PlayState* play) {
-    EnRu1* this = (EnRu1*)thisx;
+void ChildRuto_InitColliders(Actor* thisx, PlayState* play) {
+    ChildRuto* this = (ChildRuto*)thisx;
 
     Collider_InitCylinder(play, &this->standingCollider);
     Collider_SetCylinderType1(play, &this->standingCollider, &this->actor, &sStandingCylinderInit);
@@ -255,34 +255,34 @@ void EnRu1_InitColliders(Actor* thisx, PlayState* play) {
     Collider_SetCylinderType1(play, &this->sittingCollider, &this->actor, &sSittingCylinderInit);
 }
 
-void EnRu1_DestroyColliders(EnRu1* this, PlayState* play) {
+void ChildRuto_DestroyColliders(ChildRuto* this, PlayState* play) {
     Collider_DestroyCylinder(play, &this->standingCollider);
     Collider_DestroyCylinder(play, &this->sittingCollider);
 }
 
-void EnRu1_DisableSittingOC(EnRu1* this) {
+void ChildRuto_DisableSittingOC(ChildRuto* this) {
     this->isSittingOCActive = false;
 }
 
-u8 EnRu1_GetSwitchFlag(EnRu1* this) {
+u8 ChildRuto_GetSwitchFlag(ChildRuto* this) {
     u8 switchFlag = ENRU1_SWITCH_FLAG(&this->actor);
 
     return switchFlag;
 }
 
-u8 EnRu1_GetType(EnRu1* this) {
+u8 ChildRuto_GetType(ChildRuto* this) {
     u8 type = ENRU1_TYPE(&this->actor);
 
     return type;
 }
 
-void EnRu1_Destroy(Actor* thisx, PlayState* play) {
-    EnRu1* this = (EnRu1*)thisx;
+void ChildRuto_Destroy(Actor* thisx, PlayState* play) {
+    ChildRuto* this = (ChildRuto*)thisx;
 
-    EnRu1_DestroyColliders(this, play);
+    ChildRuto_DestroyColliders(this, play);
 }
 
-void EnRu1_UpdateEyes(EnRu1* this) {
+void ChildRuto_UpdateEyes(ChildRuto* this) {
     STACK_PADS(s32, 3);
     s16* blinkTimer = &this->blinkTimer;
     s16* eyes = &this->eyes;
@@ -297,15 +297,15 @@ void EnRu1_UpdateEyes(EnRu1* this) {
     }
 }
 
-void EnRu1_SetEyes(EnRu1* this, s16 eyes) {
+void ChildRuto_SetEyes(ChildRuto* this, s16 eyes) {
     this->eyes = eyes;
 }
 
-void EnRu1_SetMouth(EnRu1* this, s16 mouth) {
+void ChildRuto_SetMouth(ChildRuto* this, s16 mouth) {
     this->mouth = mouth;
 }
 
-void EnRu1_UpdateBgCheckInfo(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateBgCheckInfo(ChildRuto* this, PlayState* play) {
     f32* velocityY = &this->actor.velocity.y;
     f32 velocityYHeld = *velocityY;
 
@@ -315,25 +315,25 @@ void EnRu1_UpdateBgCheckInfo(EnRu1* this, PlayState* play) {
     *velocityY = velocityYHeld;
 }
 
-s32 EnRu1_IsCsStateIdle(PlayState* play) {
+s32 ChildRuto_IsCsStateIdle(PlayState* play) {
     if (play->csCtx.state == CS_STATE_IDLE) {
         return true;
     }
     return false;
 }
 
-CsCmdActorCue* EnRu1_GetCue(PlayState* play, s32 cueChannel) {
+CsCmdActorCue* ChildRuto_GetCue(PlayState* play, s32 cueChannel) {
     STACK_PADS(s32, 2);
     CsCmdActorCue* cue = NULL;
 
-    if (!EnRu1_IsCsStateIdle(play)) {
+    if (!ChildRuto_IsCsStateIdle(play)) {
         cue = play->csCtx.actorCues[cueChannel];
     }
     return cue;
 }
 
-s32 EnRu1_CheckCueMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
-    CsCmdActorCue* cue = EnRu1_GetCue(play, cueChannel);
+s32 ChildRuto_CheckCueMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
+    CsCmdActorCue* cue = ChildRuto_GetCue(play, cueChannel);
 
     if ((cue != NULL) && (cue->id == cueId)) {
         return true;
@@ -341,8 +341,8 @@ s32 EnRu1_CheckCueMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
     return false;
 }
 
-s32 EnRu1_CheckCueNotMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
-    CsCmdActorCue* cue = EnRu1_GetCue(play, cueChannel);
+s32 ChildRuto_CheckCueNotMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
+    CsCmdActorCue* cue = ChildRuto_GetCue(play, cueChannel);
 
     if ((cue != NULL) && (cue->id != cueId)) {
         return true;
@@ -354,17 +354,17 @@ s32 EnRu1_CheckCueNotMatchingId(PlayState* play, u16 cueId, s32 cueChannel) {
  * Checks if Ruto is assisting Link, i.e. being carried or waiting to be carried. Used to check whether Ruto should not
  * be spawned waiting in places where she normally would be, such as in the holes room.
  */
-s32 EnRu1_IsAssistingLink(EnRu1* this, PlayState* play) {
+s32 ChildRuto_IsAssistingLink(ChildRuto* this, PlayState* play) {
     Actor* actorIter = play->actorCtx.actorLists[ACTORCAT_NPC].head;
-    EnRu1* someEnRu1;
+    ChildRuto* otherRuto;
 
     while (actorIter != NULL) {
-        if (actorIter->id == ACTOR_EN_RU1) {
-            someEnRu1 = (EnRu1*)actorIter;
-            if (someEnRu1 != this) {
-                if ((someEnRu1->action == ENRU1_ACTION_SITTING_CARRIED) ||
-                    (someEnRu1->action == ENRU1_ACTION_SITTING_LOSING_BALANCE) ||
-                    (someEnRu1->action == ENRU1_ACTION_SPEAK_JABU_IDLE)) {
+        if (actorIter->id == ACTOR_CHILD_RUTO) {
+            otherRuto = (ChildRuto*)actorIter;
+            if (otherRuto != this) {
+                if ((otherRuto->action == ENRU1_ACTION_SITTING_CARRIED) ||
+                    (otherRuto->action == ENRU1_ACTION_SITTING_LOSING_BALANCE) ||
+                    (otherRuto->action == ENRU1_ACTION_SPEAK_JABU_IDLE)) {
                     return true;
                 }
             }
@@ -374,7 +374,7 @@ s32 EnRu1_IsAssistingLink(EnRu1* this, PlayState* play) {
     return false;
 }
 
-BgBdanObjects* EnRu1_FindBigOctoPlatform(PlayState* play) {
+BgBdanObjects* ChildRuto_FindBigOctoPlatform(PlayState* play) {
     Actor* actorIter = play->actorCtx.actorLists[ACTORCAT_BG].head;
 
     while (actorIter != NULL) {
@@ -388,13 +388,13 @@ BgBdanObjects* EnRu1_FindBigOctoPlatform(PlayState* play) {
     return NULL;
 }
 
-void EnRu1_SetPlatformCamSetting(EnRu1* this, s32 cameraSetting) {
+void ChildRuto_SetPlatformCamSetting(ChildRuto* this, s32 cameraSetting) {
     if (this->bigOctoPlatform != NULL) {
         this->bigOctoPlatform->cameraSetting = cameraSetting;
     }
 }
 
-s32 EnRu1_GetPlatformCamSetting(EnRu1* this) {
+s32 ChildRuto_GetPlatformCamSetting(ChildRuto* this) {
     if (this->bigOctoPlatform != NULL) {
         return this->bigOctoPlatform->cameraSetting;
     } else {
@@ -414,16 +414,16 @@ Actor* func_80AEB124(PlayState* play) {
     return NULL;
 }
 
-int EnRu1_MessageShouldAdvance(PlayState* play) {
+int ChildRuto_MessageShouldAdvance(PlayState* play) {
     return (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play);
 }
 
-s32 EnRu1_IsTextboxClosing(PlayState* play) {
+s32 ChildRuto_IsTextboxClosing(PlayState* play) {
     return Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING;
 }
 
 #if DEBUG_FEATURES
-void func_80AEB1D8(EnRu1* this) {
+void func_80AEB1D8(ChildRuto* this) {
     this->action = ENRU1_ACTION_THROWN_ONTO_SAPPHIRE_PLATFORM;
     this->drawConfig = ENRU1_DRAW_NOTHING;
     this->actor.velocity.x = 0.0f;
@@ -432,17 +432,17 @@ void func_80AEB1D8(EnRu1* this) {
     this->actor.speed = 0.0f;
     this->actor.gravity = 0.0f;
     this->actor.minVelocityY = 0.0f;
-    EnRu1_SetPlatformCamSetting(this, CAM_SET_NONE);
+    ChildRuto_SetPlatformCamSetting(this, CAM_SET_NONE);
 }
 
-void func_80AEB220(EnRu1* this, PlayState* play) {
-    if ((EnRu1_IsCsStateIdle(play)) && (this->actor.params == 0xA)) {
+void func_80AEB220(ChildRuto* this, PlayState* play) {
+    if ((ChildRuto_IsCsStateIdle(play)) && (this->actor.params == 0xA)) {
         func_80AEB1D8(this);
     }
 }
 #endif
 
-void EnRu1_AnimationChange(EnRu1* this, AnimationHeader* animation, u8 mode, f32 morphFrames, s32 playReversed) {
+void ChildRuto_AnimationChange(ChildRuto* this, AnimationHeader* animation, u8 mode, f32 morphFrames, s32 playReversed) {
     STACK_PADS(s32, 2);
     AnimationHeader* animHeader = SEGMENTED_TO_VIRTUAL(animation);
     f32 frameCount = Animation_GetLastFrame(animHeader);
@@ -463,7 +463,7 @@ void EnRu1_AnimationChange(EnRu1* this, AnimationHeader* animation, u8 mode, f32
     Animation_Change(&this->skelAnime, animHeader, playbackSpeed, startFrame, endFrame, mode, morphFrames);
 }
 
-s32 EnRu1_UpdateSkelAnime(EnRu1* this) {
+s32 ChildRuto_UpdateSkelAnime(ChildRuto* this) {
     // why?
     if (this->action != ENRU1_ACTION_SITTING_LOSING_BALANCE) {
         return SkelAnime_Update(&this->skelAnime);
@@ -472,41 +472,41 @@ s32 EnRu1_UpdateSkelAnime(EnRu1* this) {
     }
 }
 
-void EnRu1_WalkTowardSapphire(EnRu1* this, PlayState* play) {
+void ChildRuto_WalkTowardSapphire(ChildRuto* this, PlayState* play) {
     this->skelAnime.movementFlags |= ANIM_FLAG_UPDATE_XZ;
     AnimTaskQueue_AddActorMovement(play, &this->actor, &this->skelAnime, 1.0f);
 }
 
-void EnRu1_StartWalkingTowardSapphire(EnRu1* this, PlayState* play) {
+void ChildRuto_StartWalkingTowardSapphire(ChildRuto* this, PlayState* play) {
     this->skelAnime.movementFlags |= ANIM_FLAG_UPDATE_XZ;
-    EnRu1_WalkTowardSapphire(this, play);
+    ChildRuto_WalkTowardSapphire(this, play);
 }
 
-void EnRu1_StopWalkingTowardSapphire(EnRu1* this) {
+void ChildRuto_StopWalkingTowardSapphire(ChildRuto* this) {
     this->skelAnime.movementFlags &= ~ANIM_FLAG_UPDATE_XZ;
 }
 
-void EnRu1_InitOutsideJabuJabu(EnRu1* this, PlayState* play) {
-    EnRu1_AnimationChange(this, &gRutoChildWaitHandsBehindBackAnim, ANIMMODE_LOOP, 0, false);
+void ChildRuto_InitOutsideJabuJabu(ChildRuto* this, PlayState* play) {
+    ChildRuto_AnimationChange(this, &gRutoChildWaitHandsBehindBackAnim, ANIMMODE_LOOP, 0, false);
     this->action = ENRU1_ACTION_FOUNTAIN_GAZING_AT_LINK;
     this->drawConfig = ENRU1_DRAW_OPA;
-    EnRu1_SetEyes(this, ENRU1_EYES_GAZING);
-    EnRu1_SetMouth(this, ENRU1_MOUTH_SMILING);
+    ChildRuto_SetEyes(this, ENRU1_EYES_GAZING);
+    ChildRuto_SetMouth(this, ENRU1_MOUTH_SMILING);
 }
 
-CsCmdActorCue* EnRu1_GetFountainCue(PlayState* play) {
-    return EnRu1_GetCue(play, 3);
+CsCmdActorCue* ChildRuto_GetFountainCue(PlayState* play) {
+    return ChildRuto_GetCue(play, 3);
 }
 
-s32 EnRu1_CheckFountainCueMatchingId(PlayState* play, u16 cueId) {
-    return EnRu1_CheckCueMatchingId(play, cueId, 3);
+s32 ChildRuto_CheckFountainCueMatchingId(PlayState* play, u16 cueId) {
+    return ChildRuto_CheckCueMatchingId(play, cueId, 3);
 }
 
-s32 EnRu1_CheckFountainCueNotMatchingId(PlayState* play, u16 cueId) {
-    return EnRu1_CheckCueNotMatchingId(play, cueId, 3);
+s32 ChildRuto_CheckFountainCueNotMatchingId(PlayState* play, u16 cueId) {
+    return ChildRuto_CheckCueNotMatchingId(play, cueId, 3);
 }
 
-void EnRu1_SpawnRipple(EnRu1* this, PlayState* play, s16 radiusMax, s16 life) {
+void ChildRuto_SpawnRipple(ChildRuto* this, PlayState* play, s16 radiusMax, s16 life) {
     Vec3f pos;
 
     pos.x = this->actor.world.pos.x;
@@ -515,21 +515,21 @@ void EnRu1_SpawnRipple(EnRu1* this, PlayState* play, s16 radiusMax, s16 life) {
     EffectSsGRipple_Spawn(play, &pos, 100, radiusMax, life);
 }
 
-void EnRu1_SpawnRippleTreading(EnRu1* this, PlayState* play) {
+void ChildRuto_SpawnRippleTreading(ChildRuto* this, PlayState* play) {
     this->treadTimer += 1.0f;
     if (this->treadTimer >= kREG(3) + 10.0f) {
-        EnRu1_SpawnRipple(this, play, kREG(1) + 500, 0);
+        ChildRuto_SpawnRipple(this, play, kREG(1) + 500, 0);
         this->treadTimer = 0.0f;
     }
 }
 
-void EnRu1_SpawnThreeRipples(EnRu1* this, PlayState* play) {
-    EnRu1_SpawnRipple(this, play, kREG(2) + 500, 0);
-    EnRu1_SpawnRipple(this, play, kREG(2) + 500, kREG(3) + 10.0f);
-    EnRu1_SpawnRipple(this, play, kREG(2) + 500, (kREG(3) + 10.0f) * 2.0f);
+void ChildRuto_SpawnThreeRipples(ChildRuto* this, PlayState* play) {
+    ChildRuto_SpawnRipple(this, play, kREG(2) + 500, 0);
+    ChildRuto_SpawnRipple(this, play, kREG(2) + 500, kREG(3) + 10.0f);
+    ChildRuto_SpawnRipple(this, play, kREG(2) + 500, (kREG(3) + 10.0f) * 2.0f);
 }
 
-void EnRu1_SpawnSplash(EnRu1* this, PlayState* play) {
+void ChildRuto_SpawnSplash(ChildRuto* this, PlayState* play) {
     Vec3f pos;
 
     pos.x = this->actor.world.pos.x;
@@ -542,7 +542,7 @@ void EnRu1_SpawnSplash(EnRu1* this, PlayState* play) {
 /**
  * Used twice: once to start resurfacing, and once to start swimming toward Link.
  */
-void EnRu1_StartMovingInWater(EnRu1* this, PlayState* play) {
+void ChildRuto_StartMovingInWater(ChildRuto* this, PlayState* play) {
     SkelAnime* skelAnime = &this->skelAnime;
 
     if (skelAnime->baseTransl.y < skelAnime->jointTable[0].y) {
@@ -551,7 +551,7 @@ void EnRu1_StartMovingInWater(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_MoveInWater(EnRu1* this, PlayState* play) {
+void ChildRuto_MoveInWater(ChildRuto* this, PlayState* play) {
     SkelAnime* skelAnime = &this->skelAnime;
 
     skelAnime->baseTransl = skelAnime->jointTable[0];
@@ -562,11 +562,11 @@ void EnRu1_MoveInWater(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_StopMovingInWater(EnRu1* this) {
+void ChildRuto_StopMovingInWater(ChildRuto* this) {
     this->skelAnime.movementFlags &= ~(ANIM_FLAG_UPDATE_XZ | ANIM_FLAG_UPDATE_Y);
 }
 
-f32 EnRu1_GetSwimLerpFactor(CsCmdActorCue* cue, PlayState* play) {
+f32 ChildRuto_GetSwimLerpFactor(CsCmdActorCue* cue, PlayState* play) {
     s32 csCurFrame = play->csCtx.curFrame;
 
     if ((csCurFrame < cue->endFrame) && (cue->endFrame - cue->startFrame > 0)) {
@@ -577,12 +577,12 @@ f32 EnRu1_GetSwimLerpFactor(CsCmdActorCue* cue, PlayState* play) {
     return 1.0f;
 }
 
-f32 EnRu1_Lerp(f32 scale, s32 startPos, s32 endPos) {
+f32 ChildRuto_Lerp(f32 scale, s32 startPos, s32 endPos) {
     return (((f32)endPos - startPos) * scale) + startPos;
 }
 
-void EnRu1_InitPositionFromFountainCue(EnRu1* this, PlayState* play) {
-    CsCmdActorCue* cue = EnRu1_GetFountainCue(play);
+void ChildRuto_InitPositionFromFountainCue(ChildRuto* this, PlayState* play) {
+    CsCmdActorCue* cue = ChildRuto_GetFountainCue(play);
 
     if (cue != NULL) {
         this->actor.world.rot.y = this->actor.shape.rot.y = cue->rot.y;
@@ -593,68 +593,68 @@ void EnRu1_InitPositionFromFountainCue(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_InitPositionDivingIntoFountain(EnRu1* this, PlayState* play) {
-    EnRu1_InitPositionFromFountainCue(this, play);
+void ChildRuto_InitPositionDivingIntoFountain(ChildRuto* this, PlayState* play) {
+    ChildRuto_InitPositionFromFountainCue(this, play);
 }
 
-void EnRu1_InitPositionResurfacing(EnRu1* this, PlayState* play) {
-    EnRu1_InitPositionFromFountainCue(this, play);
+void ChildRuto_InitPositionResurfacing(ChildRuto* this, PlayState* play) {
+    ChildRuto_InitPositionFromFountainCue(this, play);
 }
 
-void EnRu1_StartSwimmingTowardLink(EnRu1* this, PlayState* play) {
-    EnRu1_StartMovingInWater(this, play);
+void ChildRuto_StartSwimmingTowardLink(ChildRuto* this, PlayState* play) {
+    ChildRuto_StartMovingInWater(this, play);
 }
 
-void EnRu1_SwimTowardLink(EnRu1* this, PlayState* play) {
+void ChildRuto_SwimTowardLink(ChildRuto* this, PlayState* play) {
     Vec3f* thisPos;
     f32 swimProximity;
-    CsCmdActorCue* cue = EnRu1_GetFountainCue(play);
+    CsCmdActorCue* cue = ChildRuto_GetFountainCue(play);
     STACK_PAD(s32);
 
     if (cue != NULL) {
-        swimProximity = EnRu1_GetSwimLerpFactor(cue, play);
+        swimProximity = ChildRuto_GetSwimLerpFactor(cue, play);
         thisPos = &this->actor.world.pos;
-        thisPos->x = EnRu1_Lerp(swimProximity, cue->startPos.x, cue->endPos.x);
-        thisPos->y = EnRu1_Lerp(swimProximity, cue->startPos.y, cue->endPos.y);
-        thisPos->z = EnRu1_Lerp(swimProximity, cue->startPos.z, cue->endPos.z);
+        thisPos->x = ChildRuto_Lerp(swimProximity, cue->startPos.x, cue->endPos.x);
+        thisPos->y = ChildRuto_Lerp(swimProximity, cue->startPos.y, cue->endPos.y);
+        thisPos->z = ChildRuto_Lerp(swimProximity, cue->startPos.z, cue->endPos.z);
     }
 }
 
-void EnRu1_StartSwimmingAwayFromLink(EnRu1* this, PlayState* play) {
-    EnRu1_StartMovingInWater(this, play);
+void ChildRuto_StartSwimmingAwayFromLink(ChildRuto* this, PlayState* play) {
+    ChildRuto_StartMovingInWater(this, play);
 }
 
-void EnRu1_SwimAwayFromLink(EnRu1* this, PlayState* play) {
+void ChildRuto_SwimAwayFromLink(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Vec3f* treadStartPos = &this->treadStartPos;
     Vec3f* thisPos;
     f32 proximity;
-    CsCmdActorCue* cue = EnRu1_GetFountainCue(play);
+    CsCmdActorCue* cue = ChildRuto_GetFountainCue(play);
     STACK_PAD(s32);
 
     if (cue != NULL) {
-        proximity = EnRu1_GetSwimLerpFactor(cue, play);
+        proximity = ChildRuto_GetSwimLerpFactor(cue, play);
         thisPos = &this->actor.world.pos;
-        thisPos->x = EnRu1_Lerp(proximity, treadStartPos->x, cue->endPos.x);
-        thisPos->y = EnRu1_Lerp(proximity, treadStartPos->y, cue->endPos.y);
-        thisPos->z = EnRu1_Lerp(proximity, treadStartPos->z, cue->endPos.z);
+        thisPos->x = ChildRuto_Lerp(proximity, treadStartPos->x, cue->endPos.x);
+        thisPos->y = ChildRuto_Lerp(proximity, treadStartPos->y, cue->endPos.y);
+        thisPos->z = ChildRuto_Lerp(proximity, treadStartPos->z, cue->endPos.z);
     }
 }
 
-void EnRu1_PlayDivingEntrySfx(EnRu1* this) {
+void ChildRuto_PlayDivingEntrySfx(ChildRuto* this) {
     if (this->unk_298 == 0) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_EV_DIVE_INTO_WATER);
         this->unk_298 = 1;
     }
 }
 
-void EnRu1_PlayResurfacingSfx(EnRu1* this) {
+void ChildRuto_PlayResurfacingSfx(ChildRuto* this) {
     if (Animation_OnFrame(&this->skelAnime, 5.0f)) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_PL_FACE_UP);
     }
 }
 
-void EnRu1_PlaySwimStrokeSfx(EnRu1* this) {
+void ChildRuto_PlaySwimStrokeSfx(ChildRuto* this) {
     SkelAnime* skelAnime = &this->skelAnime;
 
     if (Animation_OnFrame(skelAnime, 4.0f) || Animation_OnFrame(skelAnime, 13.0f) ||
@@ -663,7 +663,7 @@ void EnRu1_PlaySwimStrokeSfx(EnRu1* this) {
     }
 }
 
-void EnRu1_PlaySubmergeSfx(EnRu1* this) {
+void ChildRuto_PlaySubmergeSfx(ChildRuto* this) {
     if (Animation_OnFrame(&this->skelAnime, 8.0f)) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_PL_SUBMERGE);
     }
@@ -672,7 +672,7 @@ void EnRu1_PlaySubmergeSfx(EnRu1* this) {
 /**
  * Plays the splashing sound effect when Link falls backwards into the Zora's Fountain waters.
  */
-void EnRu1_PlayLinkFallingSfx(PlayState* play) {
+void ChildRuto_PlayLinkFallingSfx(PlayState* play) {
     Player* player;
 
     if (play->csCtx.curFrame == 205) {
@@ -684,85 +684,85 @@ void EnRu1_PlayLinkFallingSfx(PlayState* play) {
 /**
  * Ruto giggles at Link outside of Jabu-Jabu.
  */
-void EnRu1_PlayGiggleSfx(EnRu1* this, PlayState* play) {
+void ChildRuto_PlayGiggleSfx(ChildRuto* this, PlayState* play) {
     if (play->csCtx.curFrame == 130) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_LAUGH_0);
     }
 }
 
-void EnRu1_StartBackSwimming(EnRu1* this, s32 isSwimming) {
+void ChildRuto_StartBackSwimming(ChildRuto* this, s32 isSwimming) {
     if (isSwimming != 0) {
         Animation_Change(&this->skelAnime, &gRutoChildSwimOnBackAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildSwimOnBackAnim), ANIMMODE_LOOP, -8.0f);
     }
 }
 
-void EnRu1_EnterFountainWater(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckFountainCueNotMatchingId(play, 2)) {
+void ChildRuto_EnterFountainWater(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckFountainCueNotMatchingId(play, 2)) {
         this->action = ENRU1_ACTION_FOUNTAIN_DIVING;
         this->drawConfig = ENRU1_DRAW_NOTHING;
-        EnRu1_InitPositionDivingIntoFountain(this, play);
-        EnRu1_UpdateBgCheckInfo(this, play);
-        EnRu1_SpawnSplash(this, play);
-        EnRu1_SpawnThreeRipples(this, play);
+        ChildRuto_InitPositionDivingIntoFountain(this, play);
+        ChildRuto_UpdateBgCheckInfo(this, play);
+        ChildRuto_SpawnSplash(this, play);
+        ChildRuto_SpawnThreeRipples(this, play);
     }
 }
 
-void EnRu1_Resurface(EnRu1* this, PlayState* play) {
+void ChildRuto_Resurface(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     f32 frameCount;
 
-    if (EnRu1_CheckFountainCueNotMatchingId(play, 3)) {
+    if (ChildRuto_CheckFountainCueNotMatchingId(play, 3)) {
         frameCount = Animation_GetLastFrame(&gRutoChildResurfaceAnim);
-        EnRu1_InitPositionResurfacing(this, play);
-        EnRu1_MoveInWater(this, play);
+        ChildRuto_InitPositionResurfacing(this, play);
+        ChildRuto_MoveInWater(this, play);
         Animation_Change(&this->skelAnime, &gRutoChildResurfaceAnim, 1.0f, 0.0f, frameCount, ANIMMODE_ONCE, 0.0f);
         this->action = ENRU1_ACTION_FOUNTAIN_RESURFACING;
         this->drawConfig = ENRU1_DRAW_OPA;
     }
 }
 
-void EnRu1_ResurfaceProgress(EnRu1* this, PlayState* play, s32 isResurfaced) {
+void ChildRuto_ResurfaceProgress(ChildRuto* this, PlayState* play, s32 isResurfaced) {
     STACK_PADS(s32, 2);
 
     if (isResurfaced != 0) {
         f32 frameCount = Animation_GetLastFrame(&gRutoChildTreadWaterAnim);
 
-        EnRu1_StopMovingInWater(this);
+        ChildRuto_StopMovingInWater(this);
         Animation_Change(&this->skelAnime, &gRutoChildTreadWaterAnim, 1.0f, 0, frameCount, ANIMMODE_LOOP, -8.0f);
         this->action = ENRU1_ACTION_FOUNTAIN_TREADING_WATER;
     } else {
-        EnRu1_StartSwimmingTowardLink(this, play);
+        ChildRuto_StartSwimmingTowardLink(this, play);
     }
 }
 
-void EnRu1_StopTreading(EnRu1* this, PlayState* play) {
+void ChildRuto_StopTreading(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     f32 frameCount;
 
-    if (EnRu1_CheckFountainCueMatchingId(play, 6)) {
+    if (ChildRuto_CheckFountainCueMatchingId(play, 6)) {
         frameCount = Animation_GetLastFrame(&gRutoChildTransitionToSwimOnBackAnim);
-        EnRu1_MoveInWater(this, play);
+        ChildRuto_MoveInWater(this, play);
         Animation_Change(&this->skelAnime, &gRutoChildTransitionToSwimOnBackAnim, 1.0f, 0, frameCount, ANIMMODE_ONCE,
                          -8.0f);
         this->action = ENRU1_ACTION_FOUNTAIN_STARTING_SWIM_BACK;
     }
 }
 
-void EnRu1_TransitionToBackSwimming(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckFountainCueNotMatchingId(play, 6)) {
+void ChildRuto_TransitionToBackSwimming(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckFountainCueNotMatchingId(play, 6)) {
         STACK_PAD(s32);
 
-        EnRu1_StopMovingInWater(this);
+        ChildRuto_StopMovingInWater(this);
         this->action = ENRU1_ACTION_FOUNTAIN_SWIMMING_BACK;
         this->treadStartPos = this->actor.world.pos;
     } else {
-        EnRu1_StartSwimmingAwayFromLink(this, play);
+        ChildRuto_StartSwimmingAwayFromLink(this, play);
     }
 }
 
-void EnRu1_EndSwimBack(EnRu1* this, PlayState* play) {
-    CsCmdActorCue* cue = EnRu1_GetFountainCue(play);
+void ChildRuto_EndSwimBack(ChildRuto* this, PlayState* play) {
+    CsCmdActorCue* cue = ChildRuto_GetFountainCue(play);
     f32 frameCount;
     u16 csCurFrame;
     u16 endFrame;
@@ -780,84 +780,84 @@ void EnRu1_EndSwimBack(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_EndGivingSapphire(EnRu1* this, PlayState* play, s32 arg2) {
-    if ((EnRu1_CheckFountainCueMatchingId(play, 8)) && (arg2 != 0)) {
+void ChildRuto_EndGivingSapphire(ChildRuto* this, PlayState* play, s32 arg2) {
+    if ((ChildRuto_CheckFountainCueMatchingId(play, 8)) && (arg2 != 0)) {
         Actor_Kill(&this->actor);
     }
 }
 
-void EnRu1_Fountain_GazingAtLink(EnRu1* this, PlayState* play) {
-    EnRu1_InitPositionFromFountainCue(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_PlayGiggleSfx(this, play);
-    EnRu1_PlayLinkFallingSfx(play);
-    EnRu1_EnterFountainWater(this, play);
+void ChildRuto_Fountain_GazingAtLink(ChildRuto* this, PlayState* play) {
+    ChildRuto_InitPositionFromFountainCue(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_PlayGiggleSfx(this, play);
+    ChildRuto_PlayLinkFallingSfx(play);
+    ChildRuto_EnterFountainWater(this, play);
 }
 
-void EnRu1_Fountain_Diving(EnRu1* this, PlayState* play) {
-    EnRu1_PlayDivingEntrySfx(this);
-    EnRu1_Resurface(this, play);
+void ChildRuto_Fountain_Diving(ChildRuto* this, PlayState* play) {
+    ChildRuto_PlayDivingEntrySfx(this);
+    ChildRuto_Resurface(this, play);
 }
 
-void EnRu1_Fountain_Resurfacing(EnRu1* this, PlayState* play) {
-    s32 animFinished = EnRu1_UpdateSkelAnime(this);
+void ChildRuto_Fountain_Resurfacing(ChildRuto* this, PlayState* play) {
+    s32 animFinished = ChildRuto_UpdateSkelAnime(this);
 
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_PlayResurfacingSfx(this);
-    EnRu1_ResurfaceProgress(this, play, animFinished);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_PlayResurfacingSfx(this);
+    ChildRuto_ResurfaceProgress(this, play, animFinished);
 }
 
-void EnRu1_Fountain_TreadingWater(EnRu1* this, PlayState* play) {
-    EnRu1_SwimTowardLink(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_SpawnRippleTreading(this, play);
-    EnRu1_StopTreading(this, play);
+void ChildRuto_Fountain_TreadingWater(ChildRuto* this, PlayState* play) {
+    ChildRuto_SwimTowardLink(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_SpawnRippleTreading(this, play);
+    ChildRuto_StopTreading(this, play);
 }
 
-void EnRu1_Fountain_StartingSwimBack(EnRu1* this, PlayState* play) {
-    s32 animFinished = EnRu1_UpdateSkelAnime(this);
+void ChildRuto_Fountain_StartingSwimBack(ChildRuto* this, PlayState* play) {
+    s32 animFinished = ChildRuto_UpdateSkelAnime(this);
 
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_SpawnRippleTreading(this, play);
-    EnRu1_StartBackSwimming(this, animFinished);
-    EnRu1_PlaySubmergeSfx(this);
-    EnRu1_TransitionToBackSwimming(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_SpawnRippleTreading(this, play);
+    ChildRuto_StartBackSwimming(this, animFinished);
+    ChildRuto_PlaySubmergeSfx(this);
+    ChildRuto_TransitionToBackSwimming(this, play);
 }
 
-void EnRu1_Fountain_SwimmingBack(EnRu1* this, PlayState* play) {
-    s32 animFinished = EnRu1_UpdateSkelAnime(this);
+void ChildRuto_Fountain_SwimmingBack(ChildRuto* this, PlayState* play) {
+    s32 animFinished = ChildRuto_UpdateSkelAnime(this);
 
-    EnRu1_SwimAwayFromLink(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_SpawnRippleTreading(this, play);
-    EnRu1_StartBackSwimming(this, animFinished);
-    EnRu1_PlaySwimStrokeSfx(this);
-    EnRu1_EndSwimBack(this, play);
+    ChildRuto_SwimAwayFromLink(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_SpawnRippleTreading(this, play);
+    ChildRuto_StartBackSwimming(this, animFinished);
+    ChildRuto_PlaySwimStrokeSfx(this);
+    ChildRuto_EndSwimBack(this, play);
 }
 
-void EnRu1_Fountain_FinishingSwimBack(EnRu1* this, PlayState* play) {
-    s32 animFinished = EnRu1_UpdateSkelAnime(this);
+void ChildRuto_Fountain_FinishingSwimBack(ChildRuto* this, PlayState* play) {
+    s32 animFinished = ChildRuto_UpdateSkelAnime(this);
 
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_SpawnRippleTreading(this, play);
-    EnRu1_EndGivingSapphire(this, play, animFinished);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_SpawnRippleTreading(this, play);
+    ChildRuto_EndGivingSapphire(this, play, animFinished);
 }
 
-void EnRu1_InitInJabuJabuHolesRoom(EnRu1* this, PlayState* play) {
+void ChildRuto_InitInJabuJabuHolesRoom(ChildRuto* this, PlayState* play) {
     if (!GET_INFTABLE(INFTABLE_RUTO_MET_FIRST_TIME)) {
-        EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+        ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
         this->action = ENRU1_ACTION_MEETING_RANGE_CHECK;
-        EnRu1_SetMouth(this, ENRU1_MOUTH_FROWNING);
+        ChildRuto_SetMouth(this, ENRU1_MOUTH_FROWNING);
     } else if (GET_INFTABLE(INFTABLE_RUTO_BROUGHT_BACK_TO_HOLES_ROOM) &&
                !GET_INFTABLE(INFTABLE_RUTO_PLACED_ON_SWITCH) && !GET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE)) {
-        if (!EnRu1_IsAssistingLink(this, play)) {
+        if (!ChildRuto_IsAssistingLink(this, play)) {
             s8 actorRoom;
 
-            EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+            ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
             actorRoom = this->actor.room;
             this->action = ENRU1_ACTION_SPEAK_JABU_PRE_SPAWN;
             this->actor.room = -1;
@@ -876,7 +876,7 @@ void EnRu1_InitInJabuJabuHolesRoom(EnRu1* this, PlayState* play) {
 /**
  * Accelerates Ruto forward as she starts to walk away. This lasts for eight frames.
  */
-void EnRu1_AccelerateAway(EnRu1* this) {
+void ChildRuto_AccelerateAway(ChildRuto* this) {
     f32 walkingFrame = this->walkingFrame;
 
     if (walkingFrame < 8.0f) {
@@ -891,7 +891,7 @@ void EnRu1_AccelerateAway(EnRu1* this) {
 /**
  * Moves Ruto forward at a constant speed walking away from Link.
  */
-void EnRu1_MoveForwardConstant(EnRu1* this) {
+void ChildRuto_MoveForwardConstant(ChildRuto* this) {
     this->actor.velocity.y = -1.0f;
     Actor_MoveXZGravity(&this->actor);
 }
@@ -899,7 +899,7 @@ void EnRu1_MoveForwardConstant(EnRu1* this) {
 /**
  * Accelerate's Ruto's actor downward as she falls down the hole.
  */
-void EnRu1_AccelerateDownHole(EnRu1* this) {
+void ChildRuto_AccelerateDownHole(ChildRuto* this) {
     f32* speedXZ = &this->actor.speed;
     f32* walkingFrame = &this->walkingFrame;
 
@@ -914,7 +914,7 @@ void EnRu1_AccelerateDownHole(EnRu1* this) {
     Actor_MoveXZGravity(&this->actor);
 }
 
-s32 EnRu1_IsPlayerInRangeForFirstEncounter(EnRu1* this, PlayState* play) {
+s32 ChildRuto_IsPlayerInRangeForFirstEncounter(ChildRuto* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 thisPosZ = this->actor.world.pos.z;
     f32 playerPosZ = player->actor.world.pos.z;
@@ -925,7 +925,7 @@ s32 EnRu1_IsPlayerInRangeForFirstEncounter(EnRu1* this, PlayState* play) {
     return false;
 }
 
-void EnRu1_PlayStepSfx(EnRu1* this) {
+void ChildRuto_PlayStepSfx(ChildRuto* this) {
     STACK_PADS(s32, 2);
 
     if (this->isFalling == 0) {
@@ -935,7 +935,7 @@ void EnRu1_PlayStepSfx(EnRu1* this) {
     }
 }
 
-void EnRu1_PlayFallingSfx(EnRu1* this) {
+void ChildRuto_PlayFallingSfx(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_EV_FALL_DOWN_DIRT);
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_FALL);
 }
@@ -943,20 +943,20 @@ void EnRu1_PlayFallingSfx(EnRu1* this) {
 /**
  * Checks if Ruto is standing over the Jabu Jabu hole and initiates her reaction to falling.
  */
-void EnRu1_RespondToFalling(EnRu1* this, PlayState* play) {
-    if ((EnRu1_CheckCueMatchingId(play, 4, 3)) && (this->isFalling == 0)) {
+void ChildRuto_RespondToFalling(ChildRuto* this, PlayState* play) {
+    if ((ChildRuto_CheckCueMatchingId(play, 4, 3)) && (this->isFalling == 0)) {
         Animation_Change(&this->skelAnime, &gRutoChildBringArmsUpAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildBringArmsUpAnim), ANIMMODE_ONCE, -8.0f);
         this->isFalling = 1;
-        EnRu1_PlayFallingSfx(this);
+        ChildRuto_PlayFallingSfx(this);
     }
 }
 
-void EnRu1_CheckStartFirstEncounter(EnRu1* this, PlayState* play) {
+void ChildRuto_CheckStartFirstEncounter(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
 
-    if ((EnRu1_IsPlayerInRangeForFirstEncounter(this, play)) && !Play_InCsMode(play) &&
+    if ((ChildRuto_IsPlayerInRangeForFirstEncounter(this, play)) && !Play_InCsMode(play) &&
         (!(player->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21))) &&
         (player->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
 
@@ -967,11 +967,11 @@ void EnRu1_CheckStartFirstEncounter(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_SetupPositionForFirstEncounter(EnRu1* this, PlayState* play) {
+void ChildRuto_SetupPositionForFirstEncounter(ChildRuto* this, PlayState* play) {
     CsCmdActorCue* cue;
     s16 newRotY;
 
-    if (EnRu1_CheckCueNotMatchingId(play, 1, 3)) {
+    if (ChildRuto_CheckCueNotMatchingId(play, 1, 3)) {
         cue = play->csCtx.actorCues[3];
         this->actor.world.pos.x = cue->startPos.x;
         this->actor.world.pos.y = cue->startPos.y;
@@ -984,15 +984,15 @@ void EnRu1_SetupPositionForFirstEncounter(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_CheckTurnAround(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckCueMatchingId(play, 3, 3)) {
+void ChildRuto_CheckTurnAround(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckCueMatchingId(play, 3, 3)) {
         Animation_Change(&this->skelAnime, &gRutoChildTurnAroundAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildTurnAroundAnim), ANIMMODE_ONCE, -8.0f);
         this->action = ENRU1_ACTION_MEETING_TURNING_AROUND;
     }
 }
 
-void EnRu1_StartWalkingAway(EnRu1* this, s32 doneTurning) {
+void ChildRuto_StartWalkingAway(ChildRuto* this, s32 doneTurning) {
     if (doneTurning) {
         Animation_Change(&this->skelAnime, &gRutoChildWalkAnim, 1.0f, 0, Animation_GetLastFrame(&gRutoChildWalkAnim),
                          ANIMMODE_LOOP, -8.0f);
@@ -1002,7 +1002,7 @@ void EnRu1_StartWalkingAway(EnRu1* this, s32 doneTurning) {
     }
 }
 
-void EnRu1_AdvanceWalkingAway(EnRu1* this) {
+void ChildRuto_AdvanceWalkingAway(ChildRuto* this) {
     this->walkingFrame += 1.0f;
     if (this->walkingFrame >= 8.0f) {
         this->action = ENRU1_ACTION_MEETING_WALKING_AWAY_CONSTANT;
@@ -1011,7 +1011,7 @@ void EnRu1_AdvanceWalkingAway(EnRu1* this) {
     }
 }
 
-void EnRu1_CheckStartFalling(EnRu1* this) {
+void ChildRuto_CheckStartFalling(ChildRuto* this) {
     if (!(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         STACK_PAD(s32);
 
@@ -1021,72 +1021,72 @@ void EnRu1_CheckStartFalling(EnRu1* this) {
     }
 }
 
-void EnRu1_FinishFirstEncounter(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckCueMatchingId(play, 5, 3)) {
+void ChildRuto_FinishFirstEncounter(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckCueMatchingId(play, 5, 3)) {
         SET_INFTABLE(INFTABLE_RUTO_MET_FIRST_TIME);
         this->action = ENRU1_ACTION_MEETING_END;
     }
 }
 
-void EnRu1_Meeting_RangeCheck(EnRu1* this, PlayState* play) {
-    EnRu1_CheckStartFirstEncounter(this, play);
+void ChildRuto_Meeting_RangeCheck(ChildRuto* this, PlayState* play) {
+    ChildRuto_CheckStartFirstEncounter(this, play);
 }
 
-void EnRu1_Meeting_InitPosition(EnRu1* this, PlayState* play) {
-    EnRu1_SetupPositionForFirstEncounter(this, play);
+void ChildRuto_Meeting_InitPosition(ChildRuto* this, PlayState* play) {
+    ChildRuto_SetupPositionForFirstEncounter(this, play);
 }
 
-void EnRu1_Meeting_FacingLink(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_CheckTurnAround(this, play);
+void ChildRuto_Meeting_FacingLink(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_CheckTurnAround(this, play);
 }
 
-void EnRu1_Meeting_TurningAround(EnRu1* this, PlayState* play) {
-    s32 animFinished = EnRu1_UpdateSkelAnime(this);
+void ChildRuto_Meeting_TurningAround(ChildRuto* this, PlayState* play) {
+    s32 animFinished = ChildRuto_UpdateSkelAnime(this);
 
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_StartWalkingAway(this, animFinished);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_StartWalkingAway(this, animFinished);
 }
 
-void EnRu1_Meeting_WalkingAwayAccel(EnRu1* this, PlayState* play) {
-    EnRu1_AccelerateAway(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_PlayStepSfx(this);
-    EnRu1_AdvanceWalkingAway(this);
+void ChildRuto_Meeting_WalkingAwayAccel(ChildRuto* this, PlayState* play) {
+    ChildRuto_AccelerateAway(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_PlayStepSfx(this);
+    ChildRuto_AdvanceWalkingAway(this);
 }
 
-void EnRu1_Meeting_WalkingAwayConstant(EnRu1* this, PlayState* play) {
-    EnRu1_MoveForwardConstant(this);
-    EnRu1_RespondToFalling(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_PlayStepSfx(this);
-    EnRu1_CheckStartFalling(this);
+void ChildRuto_Meeting_WalkingAwayConstant(ChildRuto* this, PlayState* play) {
+    ChildRuto_MoveForwardConstant(this);
+    ChildRuto_RespondToFalling(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_PlayStepSfx(this);
+    ChildRuto_CheckStartFalling(this);
 }
 
-void EnRu1_Meeting_FallingDownHole(EnRu1* this, PlayState* play) {
-    EnRu1_AccelerateDownHole(this);
-    EnRu1_RespondToFalling(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_PlayStepSfx(this);
-    EnRu1_FinishFirstEncounter(this, play);
+void ChildRuto_Meeting_FallingDownHole(ChildRuto* this, PlayState* play) {
+    ChildRuto_AccelerateDownHole(this);
+    ChildRuto_RespondToFalling(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_PlayStepSfx(this);
+    ChildRuto_FinishFirstEncounter(this, play);
 }
 
-void EnRu1_Meeting_End(EnRu1* this, PlayState* play) {
+void ChildRuto_Meeting_End(ChildRuto* this, PlayState* play) {
     if (play->csCtx.state == CS_STATE_IDLE) {
         Actor_Kill(&this->actor);
     }
 }
 
-void EnRu1_SpawnBlueWarp(EnRu1* this, PlayState* play) {
+void ChildRuto_SpawnBlueWarp(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Vec3f* pos;
     s16 yawTowardsPlayer;
@@ -1104,25 +1104,25 @@ void EnRu1_SpawnBlueWarp(EnRu1* this, PlayState* play) {
                                                     spawnY, spawnZ, 0, yawTowardsPlayer, 0, WARP_BLUE_RUTO);
 }
 
-void EnRu1_InitInBossRoom(EnRu1* this, PlayState* play) {
-    EnRu1_AnimationChange(this, &gRutoChildWaitHandsOnHipsAnim, ANIMMODE_LOOP, 0, false);
+void ChildRuto_InitInBossRoom(ChildRuto* this, PlayState* play) {
+    ChildRuto_AnimationChange(this, &gRutoChildWaitHandsOnHipsAnim, ANIMMODE_LOOP, 0, false);
     this->action = ENRU1_ACTION_PRE_SPAWN_BOSS_ROOM;
     this->actor.shape.yOffset = -10000.0f;
-    EnRu1_SetEyes(this, ENRU1_EYES_BLUSH);
-    EnRu1_SetMouth(this, ENRU1_MOUTH_OPEN);
+    ChildRuto_SetEyes(this, ENRU1_EYES_BLUSH);
+    ChildRuto_SetMouth(this, ENRU1_MOUTH_OPEN);
 }
 
 /**
  * Ruto rises up through the floor within the field of the blue warp.
  */
-void EnRu1_Rise(EnRu1* this, PlayState* play) {
+void ChildRuto_Rise(ChildRuto* this, PlayState* play) {
     this->actor.shape.yOffset += (250.0f / 3.0f);
 }
 
 /**
  * Ruto rises up in sync with Link as they warp out together.
  */
-void EnRu1_RiseWithLink(EnRu1* this, PlayState* play) {
+void ChildRuto_RiseWithLink(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
     Vec3f* playerPos = &player->actor.world.pos;
@@ -1136,7 +1136,7 @@ void EnRu1_RiseWithLink(EnRu1* this, PlayState* play) {
     pos->z = (Math_CosS(shapeRotY) * xzDistToPlayer) + playerPos->z;
 }
 
-void EnRu1_SetPlayerMarkInBlueWarp(EnRu1* this, PlayState* play) {
+void ChildRuto_SetPlayerMarkInBlueWarp(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
     Vec3f* player_unk_450 = &player->unk_450;
@@ -1151,7 +1151,7 @@ void EnRu1_SetPlayerMarkInBlueWarp(EnRu1* this, PlayState* play) {
  * Checks if Link is in position inside the blue warp, facing Ruto.
  * This is the condition for when Ruto starts chiding him.
  */
-s32 EnRu1_IsLinkInBlueWarp(EnRu1* this, PlayState* play) {
+s32 ChildRuto_IsLinkInBlueWarp(ChildRuto* this, PlayState* play) {
     s16* shapeRotY;
     Player* player = GET_PLAYER(play);
     Player* otherPlayer;
@@ -1180,64 +1180,64 @@ s32 EnRu1_IsLinkInBlueWarp(EnRu1* this, PlayState* play) {
     return false;
 }
 
-s32 EnRu1_CheckBlueWarpState(EnRu1* this, s32 state) {
+s32 ChildRuto_CheckBlueWarpState(ChildRuto* this, s32 state) {
     if (this->blueWarp != NULL && this->blueWarp->rutoWarpState == state) {
         return true;
     }
     return false;
 }
 
-void EnRu1_SetBlueWarpState(EnRu1* this, s32 state) {
+void ChildRuto_SetBlueWarpState(ChildRuto* this, s32 state) {
     if (this->blueWarp != NULL) {
         this->blueWarp->rutoWarpState = state;
     }
 }
 
-void EnRu1_TriggerSpawnInBossRoom(EnRu1* this, PlayState* play) {
+void ChildRuto_TriggerSpawnInBossRoom(ChildRuto* this, PlayState* play) {
     this->action = ENRU1_ACTION_SPAWN_BOSS_ROOM;
 }
 
-void EnRu1_SetupRiseThroughBlueWarp(EnRu1* this, PlayState* play) {
+void ChildRuto_SetupRiseThroughBlueWarp(ChildRuto* this, PlayState* play) {
     this->action = ENRU1_ACTION_RISE_THROUGH_BLUE_WARP;
     this->drawConfig = ENRU1_DRAW_OPA;
     this->actor.world.rot.y = this->actor.yawTowardsPlayer;
     this->actor.shape.rot.y = this->actor.yawTowardsPlayer;
-    EnRu1_SpawnBlueWarp(this, play);
+    ChildRuto_SpawnBlueWarp(this, play);
 }
 
-void EnRu1_EndRise(EnRu1* this) {
+void ChildRuto_EndRise(ChildRuto* this) {
     if (this->actor.shape.yOffset >= 0.0f) {
         this->action = ENRU1_ACTION_WAIT_INSIDE_BLUE_WARP;
         this->actor.shape.yOffset = 0.0f;
-        EnRu1_SetBlueWarpState(this, WARP_BLUE_RUTO_STATE_READY);
+        ChildRuto_SetBlueWarpState(this, WARP_BLUE_RUTO_STATE_READY);
     }
 }
 
-void EnRu1_CheckLinkEnteredBlueWarp(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_ENTERED)) {
+void ChildRuto_CheckLinkEnteredBlueWarp(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_ENTERED)) {
         this->action = ENRU1_ACTION_LINK_WALKS_TO_POINT_IN_BLUE_WARP;
         this->walkingFrame = 0.0f;
-        EnRu1_SetPlayerMarkInBlueWarp(this, play);
+        ChildRuto_SetPlayerMarkInBlueWarp(this, play);
     }
 }
 
-void EnRu1_StartCrossingArmsAndLegs(EnRu1* this, s32 shouldStart) {
+void ChildRuto_StartCrossingArmsAndLegs(ChildRuto* this, s32 shouldStart) {
     if (shouldStart) {
         Animation_Change(&this->skelAnime, &gRutoChildTransitionHandsOnHipToCrossArmsAndLegsAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildTransitionHandsOnHipToCrossArmsAndLegsAnim), ANIMMODE_ONCE,
                          -8.0f);
         this->action = ENRU1_ACTION_WHAT_TOOK_YOU_SO_LONG;
-        EnRu1_SetBlueWarpState(this, WARP_BLUE_RUTO_STATE_3);
+        ChildRuto_SetBlueWarpState(this, WARP_BLUE_RUTO_STATE_3);
     }
 }
 
-void EnRu1_AdvanceAngryAnimation(EnRu1* this, s32 isTalking) {
-    if (EnRu1_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_TALKING)) {
+void ChildRuto_AdvanceAngryAnimation(ChildRuto* this, s32 isTalking) {
+    if (ChildRuto_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_TALKING)) {
         if (isTalking) {
             Animation_Change(&this->skelAnime, &gRutoChildWaitSittingAnim, 1.0f, 0,
                              Animation_GetLastFrame(&gRutoChildWaitSittingAnim), ANIMMODE_LOOP, -8.0f);
         }
-    } else if (EnRu1_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_WARPING)) {
+    } else if (ChildRuto_CheckBlueWarpState(this, WARP_BLUE_RUTO_STATE_WARPING)) {
         Animation_Change(&this->skelAnime, &gRutoChildWaitInBlueWarpAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildWaitInBlueWarpAnim), ANIMMODE_ONCE, -8.0f);
         this->action = ENRU1_ACTION_WARPING_OUT;
@@ -1245,48 +1245,48 @@ void EnRu1_AdvanceAngryAnimation(EnRu1* this, s32 isTalking) {
     }
 }
 
-void EnRu1_BossRoom_PreSpawn(EnRu1* this, PlayState* play) {
-    EnRu1_TriggerSpawnInBossRoom(this, play);
+void ChildRuto_BossRoom_PreSpawn(ChildRuto* this, PlayState* play) {
+    ChildRuto_TriggerSpawnInBossRoom(this, play);
 }
 
-void EnRu1_BossRoom_Spawn(EnRu1* this, PlayState* play) {
-    EnRu1_SetupRiseThroughBlueWarp(this, play);
+void ChildRuto_BossRoom_Spawn(ChildRuto* this, PlayState* play) {
+    ChildRuto_SetupRiseThroughBlueWarp(this, play);
 }
 
-void EnRu1_BossRoom_RiseThroughBlueWarp(EnRu1* this, PlayState* play) {
-    EnRu1_Rise(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_EndRise(this);
+void ChildRuto_BossRoom_RiseThroughBlueWarp(ChildRuto* this, PlayState* play) {
+    ChildRuto_Rise(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_EndRise(this);
 }
 
-void EnRu1_BossRoom_WaitInsideBlueWarp(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_CheckLinkEnteredBlueWarp(this, play);
+void ChildRuto_BossRoom_WaitInsideBlueWarp(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_CheckLinkEnteredBlueWarp(this, play);
 }
 
-void EnRu1_BossRoom_LinkWalksToPointInBlueWarp(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_StartCrossingArmsAndLegs(this, EnRu1_IsLinkInBlueWarp(this, play));
+void ChildRuto_BossRoom_LinkWalksToPointInBlueWarp(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_StartCrossingArmsAndLegs(this, ChildRuto_IsLinkInBlueWarp(this, play));
 }
 
-void EnRu1_BossRoom_WhatTookYouSoLong(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_AdvanceAngryAnimation(this, EnRu1_UpdateSkelAnime(this));
+void ChildRuto_BossRoom_WhatTookYouSoLong(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_AdvanceAngryAnimation(this, ChildRuto_UpdateSkelAnime(this));
 }
 
-void EnRu1_BossRoom_WarpingOut(EnRu1* this, PlayState* play) {
-    EnRu1_RiseWithLink(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
+void ChildRuto_BossRoom_WarpingOut(ChildRuto* this, PlayState* play) {
+    ChildRuto_RiseWithLink(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
 }
 
-void EnRu1_InitInJabuJabuBasement(EnRu1* this, PlayState* play) {
+void ChildRuto_InitInJabuJabuBasement(ChildRuto* this, PlayState* play) {
     if (GET_INFTABLE(INFTABLE_RUTO_MET_FIRST_TIME) && !GET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE) &&
         !GET_INFTABLE(INFTABLE_RUTO_PLACED_ON_SWITCH) && !GET_INFTABLE(INFTABLE_RUTO_BROUGHT_BACK_TO_HOLES_ROOM)) {
-        if (!EnRu1_IsAssistingLink(this, play)) {
+        if (!ChildRuto_IsAssistingLink(this, play)) {
             s8 actorRoom;
 
-            EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+            ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
             actorRoom = this->actor.room;
             this->action = ENRU1_ACTION_SPEAK_JABU_PRE_SPAWN;
             this->actor.room = -1;
@@ -1301,36 +1301,36 @@ void EnRu1_InitInJabuJabuBasement(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_PlayHittingSurfaceSfx(EnRu1* this) {
+void ChildRuto_PlayHittingSurfaceSfx(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_EV_LAND_DIRT);
 }
 
-void EnRu1_PlayLiftingSfx(EnRu1* this, PlayState* play) {
+void ChildRuto_PlayLiftingSfx(ChildRuto* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     SFX_PLAY_AT_POS(&player->actor.projectedPos, NA_SE_PL_PULL_UP_RUTO);
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_LIFT);
 }
 
-void func_80AED57C(EnRu1* this) {
+void func_80AED57C(ChildRuto* this) {
     if (this->actor.speed != 0.0f) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_THROW);
     }
 }
 
-void EnRu1_PlayBouncingOffWallSfx(EnRu1* this) {
+void ChildRuto_PlayBouncingOffWallSfx(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_CRASH);
 }
 
-void func_80AED5DC(EnRu1* this) {
+void func_80AED5DC(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_UNBALLANCE);
 }
 
-void func_80AED600(EnRu1* this) {
+void func_80AED600(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_DISCOVER);
 }
 
-s32 func_80AED624(EnRu1* this, PlayState* play) {
+s32 func_80AED624(ChildRuto* this, PlayState* play) {
     s8 curRoomNum = play->roomCtx.curRoom.num;
 
     if (this->roomNum2 != curRoomNum) {
@@ -1347,14 +1347,14 @@ s32 func_80AED624(EnRu1* this, PlayState* play) {
     return true;
 }
 
-void func_80AED6DC(EnRu1* this, PlayState* play) {
+void func_80AED6DC(ChildRuto* this, PlayState* play) {
     s8 curRoomNum = play->roomCtx.curRoom.num;
 
     this->roomNum2 = curRoomNum;
     this->unk_288 = 0.0f;
 }
 
-void EnRu1_CheckIfBackInHolesRoom(PlayState* play) {
+void ChildRuto_CheckIfBackInHolesRoom(PlayState* play) {
     s8 curRoomNum;
 
     if (!GET_INFTABLE(INFTABLE_RUTO_BROUGHT_BACK_TO_HOLES_ROOM)) {
@@ -1365,7 +1365,7 @@ void EnRu1_CheckIfBackInHolesRoom(PlayState* play) {
     }
 }
 
-void EnRu1_FadeWhileSinking(EnRu1* this, PlayState* play) {
+void ChildRuto_FadeWhileSinking(ChildRuto* this, PlayState* play) {
     if (func_80AED624(this, play)) {
         STACK_PAD(s32);
 
@@ -1381,7 +1381,7 @@ void EnRu1_FadeWhileSinking(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_TurnUpperBodyForward(EnRu1* this) {
+void ChildRuto_TurnUpperBodyForward(ChildRuto* this) {
     STACK_PADS(s32, 2);
     Vec3s* headRot;
     Vec3s* torsoRot;
@@ -1394,7 +1394,7 @@ void EnRu1_TurnUpperBodyForward(EnRu1* this) {
     Math_SmoothStepToS(&torsoRot->y, 0, 0x14, 0x1838, 0x64);
 }
 
-void EnRu1_UpdateHeadRotation(EnRu1* this) {
+void ChildRuto_UpdateHeadRotation(ChildRuto* this) {
     s32 headRotOffset;
     s16* headRotTimer = &this->headRotTimer;
     s16* headRotY = &this->interactInfo.headRot.y;
@@ -1426,7 +1426,7 @@ void EnRu1_UpdateHeadRotation(EnRu1* this) {
     }
 }
 
-void EnRu1_ResetBgCheckFlags(EnRu1* this, PlayState* play) {
+void ChildRuto_ResetBgCheckFlags(ChildRuto* this, PlayState* play) {
     DynaPolyActor* dynaPolyActor = DynaPoly_GetActor(&play->colCtx, this->actor.floorBgId);
 
     if (dynaPolyActor == NULL || dynaPolyActor->actor.id == ACTOR_EN_BOX) {
@@ -1434,7 +1434,7 @@ void EnRu1_ResetBgCheckFlags(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_UpdateBouncing(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateBouncing(ChildRuto* this, PlayState* play) {
     f32* velocityY;
     f32* speedXZ;
     f32* gravity;
@@ -1474,7 +1474,7 @@ void EnRu1_UpdateBouncing(EnRu1* this, PlayState* play) {
                     *gravity = 0.0f;
                 }
             }
-            EnRu1_PlayHittingSurfaceSfx(this);
+            ChildRuto_PlayHittingSurfaceSfx(this);
         }
     }
     if (this->actor.bgCheckFlags & BGCHECKFLAG_CEILING) {
@@ -1489,7 +1489,7 @@ void EnRu1_UpdateBouncing(EnRu1* this, PlayState* play) {
         }
         if (*velocityY >= 0.0f) {
             *velocityY *= -((kREG(20) * 0.01f) + 0.6f);
-            EnRu1_PlayHittingSurfaceSfx(this);
+            ChildRuto_PlayHittingSurfaceSfx(this);
         }
     }
     if (this->actor.bgCheckFlags & BGCHECKFLAG_WALL) {
@@ -1517,14 +1517,14 @@ void EnRu1_UpdateBouncing(EnRu1* this, PlayState* play) {
                     *speedXZ = 0.0f;
                 }
                 this->actor.world.rot.y = exitY;
-                EnRu1_PlayHittingSurfaceSfx(this);
-                EnRu1_PlayBouncingOffWallSfx(this);
+                ChildRuto_PlayHittingSurfaceSfx(this);
+                ChildRuto_PlayBouncingOffWallSfx(this);
             }
         }
     }
 }
 
-void EnRu1_UpdateSpeedXZ(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateSpeedXZ(ChildRuto* this, PlayState* play) {
     f32* speedXZ = &this->actor.speed;
     DynaPolyActor* dynaPolyActor = DynaPoly_GetActor(&play->colCtx, this->actor.floorBgId);
 
@@ -1542,13 +1542,13 @@ void EnRu1_UpdateSpeedXZ(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_UpdatePosition(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateBouncing(this, play);
-    EnRu1_UpdateSpeedXZ(this, play);
+void ChildRuto_UpdatePosition(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateBouncing(this, play);
+    ChildRuto_UpdateSpeedXZ(this, play);
     Actor_MoveXZGravity(&this->actor);
 }
 
-void EnRu1_StopMoving(EnRu1* this) {
+void ChildRuto_StopMoving(ChildRuto* this) {
     this->actor.velocity.x = 0.0f;
     this->actor.velocity.y = 0.0f;
     this->actor.velocity.z = 0.0f;
@@ -1557,17 +1557,17 @@ void EnRu1_StopMoving(EnRu1* this) {
     this->actor.minVelocityY = 0.0f;
 }
 
-void EnRu1_UpdateWaterState(EnRu1* this) {
+void ChildRuto_UpdateWaterState(ChildRuto* this) {
     STACK_PAD(s32);
     f32 bobMagnitude;
     f32 startY;
-    EnRu1* thisx = this; // necessary to match
+    ChildRuto* thisx = this; // necessary to match
 
     if (this->waterState == ENRU1_WATER_OUTSIDE) {
         if ((this->actor.minVelocityY == 0.0f) && (this->actor.speed == 0.0f)) {
             // When Ruto's velocity has been slowed enough by the water, stop her motion
             this->waterState = ENRU1_WATER_IMMERSED;
-            EnRu1_StopMoving(this);
+            ChildRuto_StopMoving(this);
             this->bobPhase = 0;
             this->bobDepth = (this->actor.depthInWater - 10.0f) * 0.5f;
             this->sinkingStartPosY = this->actor.world.pos.y + thisx->bobDepth;
@@ -1591,7 +1591,7 @@ void EnRu1_UpdateWaterState(EnRu1* this) {
     } else {
         if (this->waterState == ENRU1_WATER_IMMERSED) {
             if (this->bobDepth <= 1.0f) {
-                EnRu1_StopMoving(this);
+                ChildRuto_StopMoving(this);
                 this->waterState = ENRU1_WATER_BOBBING;
                 this->isSinking = 0.0f;
             } else {
@@ -1613,7 +1613,7 @@ void EnRu1_UpdateWaterState(EnRu1* this) {
     }
 }
 
-s32 EnRu1_TalkOfferAccepted(EnRu1* this, PlayState* play) {
+s32 ChildRuto_TalkOfferAccepted(ChildRuto* this, PlayState* play) {
     if (!Actor_TalkOfferAccepted(&this->actor, play)) {
         this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY;
         if (GET_INFTABLE(INFTABLE_RUTO_LET_LINK_CARRY)) {
@@ -1631,7 +1631,7 @@ s32 EnRu1_TalkOfferAccepted(EnRu1* this, PlayState* play) {
     return true;
 }
 
-void EnRu1_CheckForDoorSwitch(EnRu1* this, PlayState* play) {
+void ChildRuto_CheckForDoorSwitch(ChildRuto* this, PlayState* play) {
     DynaPolyActor* dynaPolyActor;
     s32 floorBgId;
 
@@ -1648,7 +1648,7 @@ void EnRu1_CheckForDoorSwitch(EnRu1* this, PlayState* play) {
     CLEAR_INFTABLE(INFTABLE_RUTO_PLACED_ON_SWITCH);
 }
 
-s32 EnRu1_IsOnSapphirePlatform(EnRu1* this, PlayState* play) {
+s32 ChildRuto_IsOnSapphirePlatform(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     CollisionContext* colCtx;
     DynaPolyActor* dynaPolyActor;
@@ -1660,7 +1660,7 @@ s32 EnRu1_IsOnSapphirePlatform(EnRu1* this, PlayState* play) {
         dynaPolyActor = DynaPoly_GetActor(colCtx, floorBgId);
         if (dynaPolyActor != NULL && dynaPolyActor->actor.id == ACTOR_BG_BDAN_OBJECTS &&
             dynaPolyActor->actor.params == 0 && !Player_InCsMode(play) && play->msgCtx.msgLength == 0) {
-            EnRu1_StopMoving(this);
+            ChildRuto_StopMoving(this);
             play->csCtx.script = gRutoObtainingSapphireCs;
             gSaveContext.cutsceneTrigger = 1;
             this->action = ENRU1_ACTION_THROWN_ONTO_SAPPHIRE_PLATFORM;
@@ -1673,7 +1673,7 @@ s32 EnRu1_IsOnSapphirePlatform(EnRu1* this, PlayState* play) {
     return false;
 }
 
-void EnRu1_UpdateSittingAction(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateSittingAction(ChildRuto* this, PlayState* play) {
     s8 curRoomNum;
 
     // Test if Link is picking Ruto up
@@ -1682,8 +1682,8 @@ void EnRu1_UpdateSittingAction(EnRu1* this, PlayState* play) {
         curRoomNum = play->roomCtx.curRoom.num;
         this->roomNum3 = curRoomNum;
         this->action = ENRU1_ACTION_SITTING_CARRIED;
-        EnRu1_PlayLiftingSfx(this, play);
-    } else if (!EnRu1_IsOnSapphirePlatform(this, play) && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+        ChildRuto_PlayLiftingSfx(this, play);
+    } else if (!ChildRuto_IsOnSapphirePlatform(this, play) && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         STACK_PAD(s32);
 
         this->actor.minVelocityY = -((kREG(24) * 0.01f) + 6.8f);
@@ -1692,16 +1692,16 @@ void EnRu1_UpdateSittingAction(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_CheckLanding(EnRu1* this, PlayState* play) {
-    if (!EnRu1_IsOnSapphirePlatform(this, play)) {
+void ChildRuto_CheckLanding(ChildRuto* this, PlayState* play) {
+    if (!ChildRuto_IsOnSapphirePlatform(this, play)) {
         if ((this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (this->actor.speed == 0.0f) &&
             (this->actor.minVelocityY == 0.0f)) {
             STACK_PAD(s32);
 
-            EnRu1_StopMoving(this);
+            ChildRuto_StopMoving(this);
             Actor_OfferCarry(&this->actor, play);
             this->action = ENRU1_ACTION_SITTING_IDLE;
-            EnRu1_DisableSittingOC(this);
+            ChildRuto_DisableSittingOC(this);
             return;
         }
 
@@ -1712,11 +1712,11 @@ void EnRu1_CheckLanding(EnRu1* this, PlayState* play) {
     }
 }
 
-void EnRu1_EndSeeingSapphireAnimation(EnRu1* this, PlayState* play) {
+void ChildRuto_EndSeeingSapphireAnimation(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s8 curRoomNum = play->roomCtx.curRoom.num;
 
-    if (EnRu1_IsCsStateIdle(play)) {
+    if (ChildRuto_IsCsStateIdle(play)) {
         Animation_Change(&this->skelAnime, &gRutoChildSittingAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildSittingAnim), ANIMMODE_LOOP, -8.0f);
         SET_INFTABLE(INFTABLE_RUTO_BROUGHT_TO_SAPPHIRE_ROOM);
@@ -1725,7 +1725,7 @@ void EnRu1_EndSeeingSapphireAnimation(EnRu1* this, PlayState* play) {
     this->roomNum3 = curRoomNum;
 }
 
-s32 func_80AEE6D0(EnRu1* this, PlayState* play) {
+s32 func_80AEE6D0(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     s8 curRoomNum = play->roomCtx.curRoom.num;
 
@@ -1746,7 +1746,7 @@ s32 func_80AEE6D0(EnRu1* this, PlayState* play) {
     return false;
 }
 
-void EnRu1_UpdateCarriedBehavior(EnRu1* this, PlayState* play) {
+void ChildRuto_UpdateCarriedBehavior(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 9);
     Player* player;
     f32* carryIdleTimer = &this->carryIdleTimer;
@@ -1802,120 +1802,120 @@ void EnRu1_UpdateCarriedBehavior(EnRu1* this, PlayState* play) {
     }
 }
 
-s32 EnRu1_CheckHitBottomUnderwater(EnRu1* this, PlayState* play) {
+s32 ChildRuto_CheckHitBottomUnderwater(ChildRuto* this, PlayState* play) {
     if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
         STACK_PAD(s32);
 
-        EnRu1_StopMoving(this);
+        ChildRuto_StopMoving(this);
         Actor_OfferCarry(&this->actor, play);
         this->action = ENRU1_ACTION_SITTING_IDLE;
-        EnRu1_DisableSittingOC(this);
+        ChildRuto_DisableSittingOC(this);
         return true;
     }
     return false;
 }
 
-void EnRu1_CheckSinkingState(EnRu1* this, PlayState* play) {
-    if ((!EnRu1_CheckHitBottomUnderwater(this, play)) && (this->waterState == ENRU1_WATER_SINKING)) {
+void ChildRuto_CheckSinkingState(ChildRuto* this, PlayState* play) {
+    if ((!ChildRuto_CheckHitBottomUnderwater(this, play)) && (this->waterState == ENRU1_WATER_SINKING)) {
         this->action = ENRU1_ACTION_SITTING_SINKING;
-        EnRu1_StopMoving(this);
+        ChildRuto_StopMoving(this);
         this->actor.gravity = -0.1f;
         this->actor.minVelocityY = -((kREG(18) * 0.1f) + 0.7f);
     }
 }
 
-void EnRu1_OfferCarry(EnRu1* this, PlayState* play) {
+void ChildRuto_OfferCarry(ChildRuto* this, PlayState* play) {
     Actor_OfferCarry(&this->actor, play);
 }
 
-void EnRu1_Sitting_Idle(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateSittingOC(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_OfferCarry(this, play);
-    EnRu1_UpdateSittingAction(this, play);
+void ChildRuto_Sitting_Idle(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateSittingOC(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_OfferCarry(this, play);
+    ChildRuto_UpdateSittingAction(this, play);
     func_80AED624(this, play);
-    EnRu1_ResetBgCheckFlags(this, play);
+    ChildRuto_ResetBgCheckFlags(this, play);
 }
 
-void EnRu1_Sitting_Released(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateSittingAT(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_CheckForDoorSwitch(this, play);
-    EnRu1_UpdatePosition(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_CheckLanding(this, play);
+void ChildRuto_Sitting_Released(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateSittingAT(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_CheckForDoorSwitch(this, play);
+    ChildRuto_UpdatePosition(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_CheckLanding(this, play);
     func_80AED624(this, play);
-    EnRu1_ResetBgCheckFlags(this, play);
+    ChildRuto_ResetBgCheckFlags(this, play);
 }
 
-void EnRu1_Sitting_EnteringWater(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateWaterState(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_CheckSinkingState(this, play);
+void ChildRuto_Sitting_EnteringWater(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateWaterState(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_CheckSinkingState(this, play);
     func_80AED624(this, play);
 }
 
-void EnRu1_Sitting_SinkingInWater(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
+void ChildRuto_Sitting_SinkingInWater(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
     Actor_MoveXZGravity(&this->actor);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_CheckHitBottomUnderwater(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_CheckHitBottomUnderwater(this, play);
     func_80AED624(this, play);
-    EnRu1_ResetBgCheckFlags(this, play);
+    ChildRuto_ResetBgCheckFlags(this, play);
 }
 
-void EnRu1_Sitting_Carried(EnRu1* this, PlayState* play) {
-    EnRu1_UpdateHeadRotation(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_CheckForDoorSwitch(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_CheckIfBackInHolesRoom(play);
-    EnRu1_UpdateCarriedBehavior(this, play);
+void ChildRuto_Sitting_Carried(ChildRuto* this, PlayState* play) {
+    ChildRuto_UpdateHeadRotation(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_CheckForDoorSwitch(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_CheckIfBackInHolesRoom(play);
+    ChildRuto_UpdateCarriedBehavior(this, play);
 }
 
-void EnRu1_Sitting_LosingBalance(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_CheckForDoorSwitch(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_CheckIfBackInHolesRoom(play);
-    EnRu1_UpdateCarriedBehavior(this, play);
+void ChildRuto_Sitting_LosingBalance(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_CheckForDoorSwitch(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_CheckIfBackInHolesRoom(play);
+    ChildRuto_UpdateCarriedBehavior(this, play);
 }
 
-void EnRu1_Sitting_DisappearingInWater(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdatePosition(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_FadeWhileSinking(this, play);
+void ChildRuto_Sitting_DisappearingInWater(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdatePosition(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_FadeWhileSinking(this, play);
     func_80AED624(this, play);
 }
 
-void EnRu1_Sitting_SeesSapphire(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateEyes(this);
-    EnRu1_EndSeeingSapphireAnimation(this, play);
+void ChildRuto_Sitting_SeesSapphire(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_EndSeeingSapphireAnimation(this, play);
 }
 
-void EnRu1_Action_Unused(EnRu1* this, PlayState* play) {
+void ChildRuto_Action_Unused(ChildRuto* this, PlayState* play) {
 }
 
-void EnRu1_TurnUpperBodyTowardPlayer(EnRu1* this, PlayState* play) {
+void ChildRuto_TurnUpperBodyTowardPlayer(ChildRuto* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s16 trackingPreset;
 
@@ -1925,7 +1925,7 @@ void EnRu1_TurnUpperBodyTowardPlayer(EnRu1* this, PlayState* play) {
     Npc_TrackPoint(&this->actor, &this->interactInfo, trackingPreset, NPC_TRACKING_HEAD_AND_TORSO);
 }
 
-void EnRu1_TurnFullBodyTowardPlayer(EnRu1* this, PlayState* play) {
+void ChildRuto_TurnFullBodyTowardPlayer(ChildRuto* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s16 trackingPreset;
 
@@ -1936,13 +1936,13 @@ void EnRu1_TurnFullBodyTowardPlayer(EnRu1* this, PlayState* play) {
     this->actor.world.rot.y = this->actor.shape.rot.y;
 }
 
-void EnRu1_PlaySittingSfx(EnRu1* this) {
+void ChildRuto_PlaySittingSfx(ChildRuto* this) {
     if (Animation_OnFrame(&this->skelAnime, 11.0f)) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_EV_LAND_DIRT);
     }
 }
 
-s32 EnRu1_BecomingCarrier(EnRu1* this, PlayState* play) {
+s32 ChildRuto_BecomingCarrier(ChildRuto* this, PlayState* play) {
     if (GET_INFTABLE(INFTABLE_RUTO_EXPLAINED_WHY_IN_JABU)) {
         f32 frameCount = Animation_GetLastFrame(&gRutoChildSitAnim);
 
@@ -1955,21 +1955,21 @@ s32 EnRu1_BecomingCarrier(EnRu1* this, PlayState* play) {
     return false;
 }
 
-void EnRu1_CheckJabuTalk(EnRu1* this, PlayState* play, s32 isTalking) {
+void ChildRuto_CheckJabuTalk(ChildRuto* this, PlayState* play, s32 isTalking) {
     if (isTalking) {
         this->action = ENRU1_ACTION_SPEAK_JABU_TALKING;
     }
 }
 
-void EnRu1_EndJabuTalk(EnRu1* this, PlayState* play) {
-    if (EnRu1_MessageShouldAdvance(play) && !EnRu1_BecomingCarrier(this, play)) {
+void ChildRuto_EndJabuTalk(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_MessageShouldAdvance(play) && !ChildRuto_BecomingCarrier(this, play)) {
         Message_CloseTextbox(play);
         SET_INFTABLE(INFTABLE_RUTO_EXPLAINED_WHY_IN_JABU);
         this->action = ENRU1_ACTION_SPEAK_JABU_IDLE;
     }
 }
 
-void EnRu1_HoldSittingPose(EnRu1* this, PlayState* play, s32 isFullySeated) {
+void ChildRuto_HoldSittingPose(ChildRuto* this, PlayState* play, s32 isFullySeated) {
     if (isFullySeated) {
         Animation_Change(&this->skelAnime, &gRutoChildSittingAnim, 1.0f, 0.0f,
                          Animation_GetLastFrame(&gRutoChildSittingAnim), ANIMMODE_LOOP, 0.0f);
@@ -1978,53 +1978,53 @@ void EnRu1_HoldSittingPose(EnRu1* this, PlayState* play, s32 isFullySeated) {
         func_80AED6DC(this, play);
         Actor_OfferCarry(&this->actor, play);
         this->action = ENRU1_ACTION_SITTING_IDLE;
-        EnRu1_DisableSittingOC(this);
+        ChildRuto_DisableSittingOC(this);
     }
 }
 
-void EnRu1_SpeakableJabu_PreSpawn(EnRu1* this, PlayState* play) {
+void ChildRuto_SpeakableJabu_PreSpawn(ChildRuto* this, PlayState* play) {
     this->action = ENRU1_ACTION_SPEAK_JABU_SPAWN;
 }
 
-void EnRu1_SpeakableJabu_Spawn(EnRu1* this, PlayState* play) {
+void ChildRuto_SpeakableJabu_Spawn(ChildRuto* this, PlayState* play) {
     this->action = ENRU1_ACTION_SPEAK_JABU_IDLE;
     this->drawConfig = ENRU1_DRAW_OPA;
     this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY;
 }
 
-void EnRu1_SpeakableJabu_Idle(EnRu1* this, PlayState* play) {
+void ChildRuto_SpeakableJabu_Idle(ChildRuto* this, PlayState* play) {
     s32 isTalking;
 
-    EnRu1_TurnUpperBodyTowardPlayer(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateStandingOC(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    isTalking = EnRu1_TalkOfferAccepted(this, play);
+    ChildRuto_TurnUpperBodyTowardPlayer(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateStandingOC(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    isTalking = ChildRuto_TalkOfferAccepted(this, play);
     func_80AED624(this, play);
-    EnRu1_CheckJabuTalk(this, play, isTalking);
+    ChildRuto_CheckJabuTalk(this, play, isTalking);
 }
 
-void EnRu1_SpeakableJabu_Talking(EnRu1* this, PlayState* play) {
-    EnRu1_TurnFullBodyTowardPlayer(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_EndJabuTalk(this, play);
+void ChildRuto_SpeakableJabu_Talking(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnFullBodyTowardPlayer(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_EndJabuTalk(this, play);
 }
 
-void EnRu1_SpeakableJabu_TakingSeat(EnRu1* this, PlayState* play) {
+void ChildRuto_SpeakableJabu_TakingSeat(ChildRuto* this, PlayState* play) {
     s32 animFinished;
 
-    EnRu1_TurnUpperBodyForward(this);
-    animFinished = EnRu1_UpdateSkelAnime(this);
-    EnRu1_PlaySittingSfx(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_HoldSittingPose(this, play, animFinished);
+    ChildRuto_TurnUpperBodyForward(this);
+    animFinished = ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_PlaySittingSfx(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_HoldSittingPose(this, play, animFinished);
 }
 
-void EnRu1_PlayStepSoundNearSapphire(EnRu1* this) {
+void ChildRuto_PlayStepSoundNearSapphire(ChildRuto* this) {
     SkelAnime* skelAnime = &this->skelAnime;
 
     if (Animation_OnFrame(skelAnime, 2.0f) || Animation_OnFrame(skelAnime, 7.0f) ||
@@ -2034,55 +2034,55 @@ void EnRu1_PlayStepSoundNearSapphire(EnRu1* this) {
     }
 }
 
-void EnRu1_PlayAbductedSfx(EnRu1* this, PlayState* play) {
+void ChildRuto_PlayAbductedSfx(ChildRuto* this, PlayState* play) {
     SfxSource_PlaySfxAtFixedWorldPos(play, &this->actor.projectedPos, 20, NA_SE_VO_RT_FALL);
 }
 
 /**
  * Ruto laughs while picking up the Spiritual Stone.
  */
-void EnRu1_PlayLaughingSfx(EnRu1* this) {
+void ChildRuto_PlayLaughingSfx(ChildRuto* this) {
     if (Animation_OnFrame(&this->skelAnime, 5.0f)) {
         Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_LAUGH_0);
     }
 }
 
-void EnRu1_PlayStartledSfx(EnRu1* this) {
+void ChildRuto_PlayStartledSfx(ChildRuto* this) {
     Sfx_PlaySfxAtPos(&this->actor.projectedPos, NA_SE_VO_RT_THROW);
 }
 
-void EnRu1_RespondToSapphirePlatformMoving(EnRu1* this) {
-    if (EnRu1_GetPlatformCamSetting(this) == CAM_SET_NORMAL1) {
-        EnRu1_SetEyes(this, ENRU1_EYES_UP);
-        EnRu1_SetMouth(this, ENRU1_MOUTH_OPEN);
+void ChildRuto_RespondToSapphirePlatformMoving(ChildRuto* this) {
+    if (ChildRuto_GetPlatformCamSetting(this) == CAM_SET_NORMAL1) {
+        ChildRuto_SetEyes(this, ENRU1_EYES_UP);
+        ChildRuto_SetMouth(this, ENRU1_MOUTH_OPEN);
         if (this->skelAnime.mode != ANIMMODE_ONCE) {
-            EnRu1_AnimationChange(this, &gRutoChildShutterAnim, ANIMMODE_ONCE, -8.0f, false);
-            EnRu1_PlayStartledSfx(this);
+            ChildRuto_AnimationChange(this, &gRutoChildShutterAnim, ANIMMODE_ONCE, -8.0f, false);
+            ChildRuto_PlayStartledSfx(this);
         }
     }
 }
 
-void EnRu1_LookUpAtSapphire(EnRu1* this) {
+void ChildRuto_LookUpAtSapphire(ChildRuto* this) {
     f32 curFrame;
 
     if (sReachedForSapphire == 0) {
         curFrame = this->skelAnime.curFrame;
         if (curFrame >= 60.0f) {
-            EnRu1_SetEyes(this, ENRU1_EYES_UP);
-            EnRu1_SetMouth(this, ENRU1_MOUTH_SMILING);
+            ChildRuto_SetEyes(this, ENRU1_EYES_UP);
+            ChildRuto_SetMouth(this, ENRU1_MOUTH_SMILING);
             func_80AED57C(this);
             sReachedForSapphire = 1;
         }
     }
 }
 
-void EnRu1_SetupRetrievingSapphireAnimation(EnRu1* this, PlayState* play) {
+void ChildRuto_SetupRetrievingSapphireAnimation(ChildRuto* this, PlayState* play) {
     f32 frameCount;
     CsCmdActorCue* cue;
     CsCmdActorCue* cue2;
     s16 newRotTmp;
 
-    if (EnRu1_CheckCueNotMatchingId(play, 1, 3)) {
+    if (ChildRuto_CheckCueNotMatchingId(play, 1, 3)) {
         frameCount = Animation_GetLastFrame(&gRutoChildWalkToAndHoldUpSapphireAnim);
         // this weird part with the redundant variable is necessary to match for some reason
         cue2 = play->csCtx.actorCues[3];
@@ -2101,31 +2101,31 @@ void EnRu1_SetupRetrievingSapphireAnimation(EnRu1* this, PlayState* play) {
         this->actor.world.rot.z = newRotTmp;
         Animation_Change(&this->skelAnime, &gRutoChildWalkToAndHoldUpSapphireAnim, 1.0f, 0.0f, frameCount,
                          ANIMMODE_ONCE, 0.0f);
-        EnRu1_StartWalkingTowardSapphire(this, play);
+        ChildRuto_StartWalkingTowardSapphire(this, play);
         this->action = ENRU1_ACTION_RETRIEVING_SAPPHIRE;
         this->drawConfig = ENRU1_DRAW_OPA;
         this->actor.shape.shadowAlpha = 255;
     }
 }
 
-void EnRu1_HoldUpSapphire(EnRu1* this, s32 doneWalking) {
+void ChildRuto_HoldUpSapphire(ChildRuto* this, s32 doneWalking) {
     if (doneWalking) {
         Animation_Change(&this->skelAnime, &gRutoChildHoldArmsUpAnim, 1.0f, 0.0f,
                          Animation_GetLastFrame(&gRutoChildHoldArmsUpAnim), ANIMMODE_LOOP, 0.0f);
-        EnRu1_StopWalkingTowardSapphire(this);
+        ChildRuto_StopWalkingTowardSapphire(this);
         this->action = ENRU1_ACTION_HOLDING_SAPPHIRE;
     }
 }
 
-void EnRu1_BringHandsDown(EnRu1* this, PlayState* play) {
-    if (EnRu1_CheckCueNotMatchingId(play, 2, 3)) {
+void ChildRuto_BringHandsDown(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_CheckCueNotMatchingId(play, 2, 3)) {
         Animation_Change(&this->skelAnime, &gRutoChildBringHandsDownAnim, 1.0f, 0,
                          Animation_GetLastFrame(&gRutoChildBringHandsDownAnim), ANIMMODE_ONCE, -8.0f);
         this->action = ENRU1_ACTION_DONE_HOLDING_SAPPHIRE;
     }
 }
 
-void EnRu1_KeepArmsDown(EnRu1* this, s32 armsAreDown) {
+void ChildRuto_KeepArmsDown(ChildRuto* this, s32 armsAreDown) {
     if (armsAreDown) {
         Animation_Change(&this->skelAnime, &gRutoChildWait2Anim, 1.0f, 0, Animation_GetLastFrame(&gRutoChildWait2Anim),
                          ANIMMODE_LOOP, -8.0f);
@@ -2133,22 +2133,22 @@ void EnRu1_KeepArmsDown(EnRu1* this, s32 armsAreDown) {
     }
 }
 
-void EnRu1_EndRetrievalCutscene(EnRu1* this, PlayState* play) {
+void ChildRuto_EndRetrievalCutscene(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s8 curRoomNum;
 
-    if (!(DEBUG_FEATURES && IS_CUTSCENE_LAYER) && EnRu1_IsCsStateIdle(play)) {
+    if (!(DEBUG_FEATURES && IS_CUTSCENE_LAYER) && ChildRuto_IsCsStateIdle(play)) {
         curRoomNum = play->roomCtx.curRoom.num;
         SET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE);
-        Flags_SetSwitch(play, EnRu1_GetSwitchFlag(this));
-        EnRu1_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
+        Flags_SetSwitch(play, ChildRuto_GetSwitchFlag(this));
+        ChildRuto_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
         this->action = ENRU1_ACTION_READY_TO_GO_HOME;
         this->actor.room = curRoomNum;
     }
 }
 
-void EnRu1_RespondToAbduction(EnRu1* this, PlayState* play) {
-    if (EnRu1_GetPlatformCamSetting(this) == CAM_SET_DUNGEON0) {
+void ChildRuto_RespondToAbduction(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_GetPlatformCamSetting(this) == CAM_SET_DUNGEON0) {
         this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY;
         this->actor.textId = 0x4048;
 #if !OOT_PAL_N64
@@ -2156,119 +2156,119 @@ void EnRu1_RespondToAbduction(EnRu1* this, PlayState* play) {
 #else
         Message_StartTextbox(play, this->actor.textId, NULL);
 #endif
-        EnRu1_PlayAbductedSfx(this, play);
+        ChildRuto_PlayAbductedSfx(this, play);
         this->action = ENRU1_ACTION_BEING_ABDUCTED;
         this->drawConfig = ENRU1_DRAW_NOTHING;
     }
 }
 
-void EnRu1_RemoveInAbduction(EnRu1* this, PlayState* play) {
-    if (EnRu1_IsTextboxClosing(play)) {
-        EnRu1_SetPlatformCamSetting(this, CAM_SET_DUNGEON1);
+void ChildRuto_RemoveInAbduction(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_IsTextboxClosing(play)) {
+        ChildRuto_SetPlatformCamSetting(this, CAM_SET_DUNGEON1);
         Actor_Kill(&this->actor);
     }
 }
 
-void EnRu1_SapphireRoom_ThrownOntoPlatform(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_SetupRetrievingSapphireAnimation(this, play);
+void ChildRuto_SapphireRoom_ThrownOntoPlatform(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_SetupRetrievingSapphireAnimation(this, play);
 #if DEBUG_FEATURES
     func_80AEB220(this, play);
 #endif
 }
 
-void EnRu1_SapphireRoom_Retrieving(EnRu1* this, PlayState* play) {
+void ChildRuto_SapphireRoom_Retrieving(ChildRuto* this, PlayState* play) {
     s32 animFinished;
 
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_WalkTowardSapphire(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    animFinished = EnRu1_UpdateSkelAnime(this);
-    EnRu1_PlayLaughingSfx(this);
-    EnRu1_LookUpAtSapphire(this);
-    EnRu1_PlayStepSoundNearSapphire(this);
-    EnRu1_HoldUpSapphire(this, animFinished);
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_WalkTowardSapphire(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    animFinished = ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_PlayLaughingSfx(this);
+    ChildRuto_LookUpAtSapphire(this);
+    ChildRuto_PlayStepSoundNearSapphire(this);
+    ChildRuto_HoldUpSapphire(this, animFinished);
 #if DEBUG_FEATURES
     func_80AEB220(this, play);
 #endif
 }
 
-void EnRu1_SapphireRoom_Holding(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_BringHandsDown(this, play);
+void ChildRuto_SapphireRoom_Holding(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_BringHandsDown(this, play);
 #if DEBUG_FEATURES
     func_80AEB220(this, play);
 #endif
 }
 
-void EnRu1_SapphireRoom_DoneHolding(EnRu1* this, PlayState* play) {
+void ChildRuto_SapphireRoom_DoneHolding(ChildRuto* this, PlayState* play) {
     s32 animFinished;
 
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    animFinished = EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_KeepArmsDown(this, animFinished);
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    animFinished = ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_KeepArmsDown(this, animFinished);
 #if DEBUG_FEATURES
     func_80AEB220(this, play);
 #endif
 }
 
-void EnRu1_SapphireRoom_MissionAccomplished(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_EndRetrievalCutscene(this, play);
+void ChildRuto_SapphireRoom_MissionAccomplished(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_EndRetrievalCutscene(this, play);
 #if DEBUG_FEATURES
     func_80AEB220(this, play);
 #endif
 }
 
-void EnRu1_SapphireRoom_ReadyToGoHome(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_RespondToSapphirePlatformMoving(this);
-    EnRu1_RespondToAbduction(this, play);
+void ChildRuto_SapphireRoom_ReadyToGoHome(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_RespondToSapphirePlatformMoving(this);
+    ChildRuto_RespondToAbduction(this, play);
 }
 
-void EnRu1_SapphireRoom_BeingAbducted(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyForward(this);
-    EnRu1_RemoveInAbduction(this, play);
+void ChildRuto_SapphireRoom_BeingAbducted(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyForward(this);
+    ChildRuto_RemoveInAbduction(this, play);
 }
 
-void EnRu1_InitInSapphireRoom(EnRu1* this, PlayState* play) {
+void ChildRuto_InitInSapphireRoom(ChildRuto* this, PlayState* play) {
     if (GET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE) && !GET_INFTABLE(INFTABLE_RUTO_ABDUCTED)) {
         STACK_PAD(s32);
 
-        EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+        ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
         this->action = ENRU1_ACTION_WAITING_IN_SAPPHIRE_ROOM;
-        this->bigOctoPlatform = EnRu1_FindBigOctoPlatform(play);
-        EnRu1_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
+        this->bigOctoPlatform = ChildRuto_FindBigOctoPlatform(play);
+        ChildRuto_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
         this->actor.flags &= ~(ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
     } else {
         Actor_Kill(&this->actor);
     }
 }
 
-void EnRu1_SapphireRoom_Waiting(EnRu1* this, PlayState* play) {
-    this->bigOctoPlatform = EnRu1_FindBigOctoPlatform(play);
+void ChildRuto_SapphireRoom_Waiting(ChildRuto* this, PlayState* play) {
+    this->bigOctoPlatform = ChildRuto_FindBigOctoPlatform(play);
     if (this->bigOctoPlatform != NULL) {
         this->action = ENRU1_ACTION_READY_TO_GO_HOME;
         this->drawConfig = ENRU1_DRAW_OPA;
-        EnRu1_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
+        ChildRuto_SetPlatformCamSetting(this, CAM_SET_NORMAL0);
     }
 }
 
-void EnRu1_InitBesideKingZora(EnRu1* this, PlayState* play) {
+void ChildRuto_InitBesideKingZora(ChildRuto* this, PlayState* play) {
     if (GET_EVENTCHKINF(EVENTCHKINF_37) && LINK_IS_CHILD) {
-        EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+        ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
         this->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         this->action = ENRU1_ACTION_THRONE_IDLE;
         this->drawConfig = ENRU1_DRAW_OPA;
@@ -2277,7 +2277,7 @@ void EnRu1_InitBesideKingZora(EnRu1* this, PlayState* play) {
     }
 }
 
-s32 EnRu1_ThroneRoomTalkOfferAccepted(EnRu1* this, PlayState* play) {
+s32 ChildRuto_ThroneRoomTalkOfferAccepted(ChildRuto* this, PlayState* play) {
     if (!Actor_TalkOfferAccepted(&this->actor, play)) {
         this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY;
         this->actor.textId = MaskReaction_GetTextId(play, MASK_REACTION_SET_RUTO);
@@ -2290,7 +2290,7 @@ s32 EnRu1_ThroneRoomTalkOfferAccepted(EnRu1* this, PlayState* play) {
     return true;
 }
 
-s32 EnRu1_IsThroneRoomTextClosing(EnRu1* this, PlayState* play) {
+s32 ChildRuto_IsThroneRoomTextClosing(ChildRuto* this, PlayState* play) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING) {
         this->actor.flags &= ~(ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY);
         return true;
@@ -2298,44 +2298,44 @@ s32 EnRu1_IsThroneRoomTextClosing(EnRu1* this, PlayState* play) {
     return false;
 }
 
-void EnRu1_StartThroneRoomTalk(EnRu1* this, PlayState* play, s32 isTalking) {
+void ChildRuto_StartThroneRoomTalk(ChildRuto* this, PlayState* play, s32 isTalking) {
     if (isTalking) {
         this->action = ENRU1_ACTION_THRONE_TALK;
     }
 }
 
-void EnRu1_EndThroneRoomTalk(EnRu1* this, PlayState* play) {
-    if (EnRu1_IsThroneRoomTextClosing(this, play)) {
+void ChildRuto_EndThroneRoomTalk(ChildRuto* this, PlayState* play) {
+    if (ChildRuto_IsThroneRoomTextClosing(this, play)) {
         this->action = ENRU1_ACTION_THRONE_IDLE;
     }
 }
 
-void EnRu1_ThroneRoom_Idle(EnRu1* this, PlayState* play) {
-    EnRu1_TurnUpperBodyTowardPlayer(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateStandingOC(this, play);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_StartThroneRoomTalk(this, play, EnRu1_ThroneRoomTalkOfferAccepted(this, play));
+void ChildRuto_ThroneRoom_Idle(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnUpperBodyTowardPlayer(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateStandingOC(this, play);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_StartThroneRoomTalk(this, play, ChildRuto_ThroneRoomTalkOfferAccepted(this, play));
 }
 
-void EnRu1_ThroneRoom_Talk(EnRu1* this, PlayState* play) {
-    EnRu1_TurnFullBodyTowardPlayer(this, play);
-    EnRu1_UpdateSkelAnime(this);
-    EnRu1_UpdateEyes(this);
-    EnRu1_UpdateBgCheckInfo(this, play);
-    EnRu1_EndThroneRoomTalk(this, play);
+void ChildRuto_ThroneRoom_Talk(ChildRuto* this, PlayState* play) {
+    ChildRuto_TurnFullBodyTowardPlayer(this, play);
+    ChildRuto_UpdateSkelAnime(this);
+    ChildRuto_UpdateEyes(this);
+    ChildRuto_UpdateBgCheckInfo(this, play);
+    ChildRuto_EndThroneRoomTalk(this, play);
 }
 
 /**
  * Places Ruto beside the door switch outside the room with the map.
  */
-void EnRu1_InitBesideDoorSwitch(EnRu1* this, PlayState* play) {
+void ChildRuto_InitBesideDoorSwitch(ChildRuto* this, PlayState* play) {
     s8 actorRoom;
 
     if (GET_INFTABLE(INFTABLE_RUTO_MET_FIRST_TIME) && GET_INFTABLE(INFTABLE_RUTO_PLACED_ON_SWITCH) &&
-        !GET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE) && !EnRu1_IsAssistingLink(this, play)) {
-        EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+        !GET_INFTABLE(INFTABLE_RUTO_HAS_SAPPHIRE) && !ChildRuto_IsAssistingLink(this, play)) {
+        ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
         actorRoom = this->actor.room;
         this->action = ENRU1_ACTION_SPEAK_JABU_PRE_SPAWN;
         this->actor.room = -1;
@@ -2351,17 +2351,17 @@ void EnRu1_InitBesideDoorSwitch(EnRu1* this, PlayState* play) {
 }
 
 #if DEBUG_FEATURES
-void func_80AF0050(EnRu1* this, PlayState* play) {
-    EnRu1_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
+void func_80AF0050(ChildRuto* this, PlayState* play) {
+    ChildRuto_AnimationChange(this, &gRutoChildWait2Anim, ANIMMODE_LOOP, 0, false);
     this->action = ENRU1_ACTION_THROWN_ONTO_SAPPHIRE_PLATFORM;
     this->roomNum1 = this->actor.room;
-    this->bigOctoPlatform = EnRu1_FindBigOctoPlatform(play);
+    this->bigOctoPlatform = ChildRuto_FindBigOctoPlatform(play);
     this->actor.room = -1;
 }
 #endif
 
-void EnRu1_Update(Actor* thisx, PlayState* play) {
-    EnRu1* this = (EnRu1*)thisx;
+void ChildRuto_Update(Actor* thisx, PlayState* play) {
+    ChildRuto* this = (ChildRuto*)thisx;
 
     if (this->action < 0 || this->action >= ARRAY_COUNT(sActionFuncs) || sActionFuncs[this->action] == NULL) {
         PRINTF(VT_FGCOL(RED) T("メインモードがおかしい!!!!!!!!!!!!!!!!!!!!!!!!!\n",
@@ -2372,34 +2372,34 @@ void EnRu1_Update(Actor* thisx, PlayState* play) {
     sActionFuncs[this->action](this, play);
 }
 
-void EnRu1_Init(Actor* thisx, PlayState* play) {
+void ChildRuto_Init(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
-    EnRu1* this = (EnRu1*)thisx;
+    ChildRuto* this = (ChildRuto*)thisx;
 
     ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawCircle, 30.0f);
     SkelAnime_InitFlex(play, &this->skelAnime, &gRutoChildSkel, NULL, this->jointTable, this->morphTable, 17);
-    EnRu1_InitColliders(&this->actor, play);
-    switch (EnRu1_GetType(this)) {
+    ChildRuto_InitColliders(&this->actor, play);
+    switch (ChildRuto_GetType(this)) {
         case ENRU1_TYPE_BOSS_ROOM:
-            EnRu1_InitInBossRoom(this, play);
+            ChildRuto_InitInBossRoom(this, play);
             break;
         case ENRU1_TYPE_FOUNTAIN:
-            EnRu1_InitOutsideJabuJabu(this, play);
+            ChildRuto_InitOutsideJabuJabu(this, play);
             break;
         case ENRU1_TYPE_HOLES_ROOM:
-            EnRu1_InitInJabuJabuHolesRoom(this, play);
+            ChildRuto_InitInJabuJabuHolesRoom(this, play);
             break;
         case ENRU1_TYPE_BASEMENT:
-            EnRu1_InitInJabuJabuBasement(this, play);
+            ChildRuto_InitInJabuJabuBasement(this, play);
             break;
         case ENRU1_TYPE_SAPPHIRE_ROOM:
-            EnRu1_InitInSapphireRoom(this, play);
+            ChildRuto_InitInSapphireRoom(this, play);
             break;
         case ENRU1_TYPE_BESIDE_KZ:
-            EnRu1_InitBesideKingZora(this, play);
+            ChildRuto_InitBesideKingZora(this, play);
             break;
         case ENRU1_TYPE_BESIDE_DOOR_SWITCH:
-            EnRu1_InitBesideDoorSwitch(this, play);
+            ChildRuto_InitBesideDoorSwitch(this, play);
             break;
 #if DEBUG_FEATURES
         case ENRU1_TYPE_DEBUG:
@@ -2408,12 +2408,12 @@ void EnRu1_Init(Actor* thisx, PlayState* play) {
 #endif
         default:
             Actor_Kill(&this->actor);
-            PRINTF(T("該当 arge_data = %d 無し\n", "Relevant arge_data = %d unacceptable\n"), EnRu1_GetType(this));
+            PRINTF(T("該当 arge_data = %d 無し\n", "Relevant arge_data = %d unacceptable\n"), ChildRuto_GetType(this));
             break;
     }
 }
 
-void EnRu1_PreLimbDraw(EnRu1* this, PlayState* play, s32 limbIndex, Vec3s* rot) {
+void ChildRuto_PreLimbDraw(ChildRuto* this, PlayState* play, s32 limbIndex, Vec3s* rot) {
     Vec3s* torsoRot = &this->interactInfo.torsoRot;
     Vec3s* headRot = &this->interactInfo.headRot;
 
@@ -2429,9 +2429,9 @@ void EnRu1_PreLimbDraw(EnRu1* this, PlayState* play, s32 limbIndex, Vec3s* rot) 
     }
 }
 
-s32 EnRu1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx,
+s32 ChildRuto_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx,
                            Gfx** gfx) {
-    EnRu1* this = (EnRu1*)thisx;
+    ChildRuto* this = (ChildRuto*)thisx;
 
     if ((this->preLimbDrawIndex < 0) || (this->preLimbDrawIndex > 0) ||
         (*sPreLimbDrawFuncs[this->preLimbDrawIndex] == NULL)) {
@@ -2443,8 +2443,8 @@ s32 EnRu1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
     return false;
 }
 
-void EnRu1_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx, Gfx** gfx) {
-    EnRu1* this = (EnRu1*)thisx;
+void ChildRuto_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx, Gfx** gfx) {
+    ChildRuto* this = (ChildRuto*)thisx;
 
     if (limbIndex == RUTO_CHILD_HEAD) {
         Vec3f multVec;
@@ -2461,10 +2461,10 @@ void EnRu1_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
     }
 }
 
-void EnRu1_DrawNothing(EnRu1* this, PlayState* play) {
+void ChildRuto_DrawNothing(ChildRuto* this, PlayState* play) {
 }
 
-void EnRu1_DrawOpa(EnRu1* this, PlayState* play) {
+void ChildRuto_DrawOpa(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s16 eyes = this->eyes;
     void* eyeTex = sEyeTextures[eyes];
@@ -2484,12 +2484,12 @@ void EnRu1_DrawOpa(EnRu1* this, PlayState* play) {
     gSPSegment(POLY_OPA_DISP++, 0x0C, ACTOR_SETUP_OPA_DL);
 
     POLY_OPA_DISP = SkelAnime_DrawFlex(play, skelAnime->skeleton, skelAnime->jointTable, skelAnime->dListCount,
-                                       EnRu1_OverrideLimbDraw, EnRu1_PostLimbDraw, this, POLY_OPA_DISP);
+                                       ChildRuto_OverrideLimbDraw, ChildRuto_PostLimbDraw, this, POLY_OPA_DISP);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_ru1.c", 1309);
 }
 
-void EnRu1_DrawXlu(EnRu1* this, PlayState* play) {
+void ChildRuto_DrawXlu(ChildRuto* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s16 eyes = this->eyes;
     void* eyeTex = sEyeTextures[eyes];
@@ -2509,13 +2509,13 @@ void EnRu1_DrawXlu(EnRu1* this, PlayState* play) {
     gSPSegment(POLY_XLU_DISP++, 0x0C, gActorSetupXluDL);
 
     POLY_XLU_DISP = SkelAnime_DrawFlex(play, skelAnime->skeleton, skelAnime->jointTable, skelAnime->dListCount,
-                                       EnRu1_OverrideLimbDraw, NULL, this, POLY_XLU_DISP);
+                                       ChildRuto_OverrideLimbDraw, NULL, this, POLY_XLU_DISP);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_ru1.c", 1353);
 }
 
-void EnRu1_Draw(Actor* thisx, PlayState* play) {
-    EnRu1* this = (EnRu1*)thisx;
+void ChildRuto_Draw(Actor* thisx, PlayState* play) {
+    ChildRuto* this = (ChildRuto*)thisx;
 
     if (this->drawConfig < 0 || this->drawConfig >= ARRAY_COUNT(sDrawFuncs) || sDrawFuncs[this->drawConfig] == NULL) {
         PRINTF(VT_FGCOL(RED) T("描画モードがおかしい!!!!!!!!!!!!!!!!!!!!!!!!!\n",

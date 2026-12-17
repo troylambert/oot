@@ -23,26 +23,26 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
-void EnSth_Init(Actor* thisx, PlayState* play);
-void EnSth_Destroy(Actor* thisx, PlayState* play);
-void EnSth_Update(Actor* thisx, PlayState* play);
-void EnSth_Update2(Actor* thisx, PlayState* play);
-void EnSth_Draw(Actor* thisx, PlayState* play);
+void SkulltulaFamily_Init(Actor* thisx, PlayState* play);
+void SkulltulaFamily_Destroy(Actor* thisx, PlayState* play);
+void SkulltulaFamily_Update(Actor* thisx, PlayState* play);
+void SkulltulaFamily_Update2(Actor* thisx, PlayState* play);
+void SkulltulaFamily_Draw(Actor* thisx, PlayState* play);
 
-void EnSth_WaitForObject(EnSth* this, PlayState* play);
-void EnSth_ParentRewardObtainedWait(EnSth* this, PlayState* play);
-void EnSth_RewardUnobtainedWait(EnSth* this, PlayState* play);
-void EnSth_ChildRewardObtainedWait(EnSth* this, PlayState* play);
+void SkulltulaFamily_WaitForObject(SkulltulaFamily* this, PlayState* play);
+void SkulltulaFamily_ParentRewardObtainedWait(SkulltulaFamily* this, PlayState* play);
+void SkulltulaFamily_RewardUnobtainedWait(SkulltulaFamily* this, PlayState* play);
+void SkulltulaFamily_ChildRewardObtainedWait(SkulltulaFamily* this, PlayState* play);
 
 ActorProfile En_Sth_Profile = {
-    /**/ ACTOR_EN_STH,
+    /**/ ACTOR_SKULLTULA_FAMILY,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,
-    /**/ sizeof(EnSth),
-    /**/ EnSth_Init,
-    /**/ EnSth_Destroy,
-    /**/ EnSth_Update,
+    /**/ sizeof(SkulltulaFamily),
+    /**/ SkulltulaFamily_Init,
+    /**/ SkulltulaFamily_Destroy,
+    /**/ SkulltulaFamily_Update,
     /**/ NULL,
 };
 
@@ -80,9 +80,9 @@ static AnimationHeader* sAnimations[6] = {
     &sParentDanceAnim, &sChildDanceAnim, &sChildDanceAnim, &sChildDanceAnim, &sChildDanceAnim, &sChildDanceAnim,
 };
 
-static EnSthActionFunc sRewardObtainedWaitActions[6] = {
-    EnSth_ParentRewardObtainedWait, EnSth_ChildRewardObtainedWait, EnSth_ChildRewardObtainedWait,
-    EnSth_ChildRewardObtainedWait,  EnSth_ChildRewardObtainedWait, EnSth_ChildRewardObtainedWait,
+static SkulltulaFamilyActionFunc sRewardObtainedWaitActions[6] = {
+    SkulltulaFamily_ParentRewardObtainedWait, SkulltulaFamily_ChildRewardObtainedWait, SkulltulaFamily_ChildRewardObtainedWait,
+    SkulltulaFamily_ChildRewardObtainedWait,  SkulltulaFamily_ChildRewardObtainedWait, SkulltulaFamily_ChildRewardObtainedWait,
 };
 
 static u16 sEventFlags[6] = {
@@ -98,12 +98,12 @@ static s16 sGetItemIds[6] = {
     GI_RUPEE_GOLD, GI_WALLET_ADULT, GI_STONE_OF_AGONY, GI_WALLET_GIANT, GI_BOMBCHUS_10, GI_HEART_PIECE,
 };
 
-void EnSth_SetupAction(EnSth* this, EnSthActionFunc actionFunc) {
+void SkulltulaFamily_SetupAction(SkulltulaFamily* this, SkulltulaFamilyActionFunc actionFunc) {
     this->actionFunc = actionFunc;
 }
 
-void EnSth_Init(Actor* thisx, PlayState* play) {
-    EnSth* this = (EnSth*)thisx;
+void SkulltulaFamily_Init(Actor* thisx, PlayState* play) {
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
 
     s16 objectId;
     s32 params = this->actor.params;
@@ -135,30 +135,30 @@ void EnSth_Init(Actor* thisx, PlayState* play) {
         ASSERT(0, "0", "../z_en_sth.c", 1564);
     }
     this->requiredObjectSlot = objectSlot;
-    this->drawFunc = EnSth_Draw;
+    this->drawFunc = SkulltulaFamily_Draw;
     Actor_SetScale(&this->actor, 0.01f);
-    EnSth_SetupAction(this, EnSth_WaitForObject);
+    SkulltulaFamily_SetupAction(this, SkulltulaFamily_WaitForObject);
     this->actor.draw = NULL;
     this->unk_2B2 = 0;
     this->actor.attentionRangeType = ATTENTION_RANGE_6;
 }
 
-void EnSth_SetupShapeColliderUpdate2AndDraw(EnSth* this, PlayState* play) {
+void SkulltulaFamily_SetupShapeColliderUpdate2AndDraw(SkulltulaFamily* this, PlayState* play) {
     STACK_PAD(s32);
 
     ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
     Collider_InitCylinder(play, &this->collider);
     Collider_SetCylinder(play, &this->collider, &this->actor, &sCylinderInit);
     this->actor.colChkInfo.mass = MASS_IMMOVABLE;
-    this->actor.update = EnSth_Update2;
+    this->actor.update = SkulltulaFamily_Update2;
     this->actor.draw = this->drawFunc;
 }
 
-void EnSth_SetupAfterObjectLoaded(EnSth* this, PlayState* play) {
+void SkulltulaFamily_SetupAfterObjectLoaded(SkulltulaFamily* this, PlayState* play) {
     STACK_PAD(s32);
     s16* params;
 
-    EnSth_SetupShapeColliderUpdate2AndDraw(this, play);
+    SkulltulaFamily_SetupShapeColliderUpdate2AndDraw(this, play);
     gSegments[6] = OS_K0_TO_PHYSICAL(play->objectCtx.slots[this->requiredObjectSlot].segment);
     SkelAnime_InitFlex(play, &this->skelAnime, sSkeletons[this->actor.params], NULL, this->jointTable, this->morphTable,
                        16);
@@ -167,26 +167,26 @@ void EnSth_SetupAfterObjectLoaded(EnSth* this, PlayState* play) {
     params = &this->actor.params;
     this->eventFlag = sEventFlags[*params];
     if (gSaveContext.save.info.eventChkInf[EVENTCHKINF_INDEX_SKULLTULA_REWARD] & this->eventFlag) {
-        EnSth_SetupAction(this, sRewardObtainedWaitActions[*params]);
+        SkulltulaFamily_SetupAction(this, sRewardObtainedWaitActions[*params]);
     } else {
-        EnSth_SetupAction(this, EnSth_RewardUnobtainedWait);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_RewardUnobtainedWait);
     }
 }
 
-void EnSth_Destroy(Actor* thisx, PlayState* play) {
-    EnSth* this = (EnSth*)thisx;
+void SkulltulaFamily_Destroy(Actor* thisx, PlayState* play) {
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
 
     Collider_DestroyCylinder(play, &this->collider);
 }
 
-void EnSth_WaitForObject(EnSth* this, PlayState* play) {
+void SkulltulaFamily_WaitForObject(SkulltulaFamily* this, PlayState* play) {
     if (Object_IsLoaded(&play->objectCtx, this->requiredObjectSlot)) {
         this->actor.objectSlot = this->requiredObjectSlot;
-        this->actionFunc = EnSth_SetupAfterObjectLoaded;
+        this->actionFunc = SkulltulaFamily_SetupAfterObjectLoaded;
     }
 }
 
-void EnSth_FacePlayer(EnSth* this, PlayState* play) {
+void SkulltulaFamily_FacePlayer(SkulltulaFamily* this, PlayState* play) {
     STACK_PAD(s32);
     s16 diffRot = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
@@ -205,7 +205,7 @@ void EnSth_FacePlayer(EnSth* this, PlayState* play) {
     }
 }
 
-void EnSth_LookAtPlayer(EnSth* this, PlayState* play) {
+void SkulltulaFamily_LookAtPlayer(SkulltulaFamily* this, PlayState* play) {
     s16 diffRot = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
     if ((ABS(diffRot) <= 0x4300) && (this->actor.xzDistToPlayer < 100.0f)) {
@@ -218,30 +218,30 @@ void EnSth_LookAtPlayer(EnSth* this, PlayState* play) {
     }
 }
 
-void EnSth_RewardObtainedTalk(EnSth* this, PlayState* play) {
+void SkulltulaFamily_RewardObtainedTalk(SkulltulaFamily* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
         if (this->actor.params == 0) {
-            EnSth_SetupAction(this, EnSth_ParentRewardObtainedWait);
+            SkulltulaFamily_SetupAction(this, SkulltulaFamily_ParentRewardObtainedWait);
         } else {
-            EnSth_SetupAction(this, EnSth_ChildRewardObtainedWait);
+            SkulltulaFamily_SetupAction(this, SkulltulaFamily_ChildRewardObtainedWait);
         }
     }
-    EnSth_FacePlayer(this, play);
+    SkulltulaFamily_FacePlayer(this, play);
 }
 
-void EnSth_ParentRewardObtainedWait(EnSth* this, PlayState* play) {
+void SkulltulaFamily_ParentRewardObtainedWait(SkulltulaFamily* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
-        EnSth_SetupAction(this, EnSth_RewardObtainedTalk);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_RewardObtainedTalk);
     } else {
         this->actor.textId = 0x23;
         if (this->actor.xzDistToPlayer < 100.0f) {
             Actor_OfferTalk(&this->actor, play, 100.0f);
         }
     }
-    EnSth_LookAtPlayer(this, play);
+    SkulltulaFamily_LookAtPlayer(this, play);
 }
 
-void EnSth_GivePlayerItem(EnSth* this, PlayState* play) {
+void SkulltulaFamily_GivePlayerItem(SkulltulaFamily* this, PlayState* play) {
     u16 getItemId = sGetItemIds[this->actor.params];
 
     switch (this->actor.params) {
@@ -262,29 +262,29 @@ void EnSth_GivePlayerItem(EnSth* this, PlayState* play) {
     Actor_OfferGetItem(&this->actor, play, getItemId, 10000.0f, 50.0f);
 }
 
-void EnSth_GiveReward(EnSth* this, PlayState* play) {
+void SkulltulaFamily_GiveReward(SkulltulaFamily* this, PlayState* play) {
     if (Actor_HasParent(&this->actor, play)) {
         this->actor.parent = NULL;
-        EnSth_SetupAction(this, EnSth_RewardObtainedTalk);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_RewardObtainedTalk);
         gSaveContext.save.info.eventChkInf[EVENTCHKINF_INDEX_SKULLTULA_REWARD] |= this->eventFlag;
     } else {
-        EnSth_GivePlayerItem(this, play);
+        SkulltulaFamily_GivePlayerItem(this, play);
     }
-    EnSth_FacePlayer(this, play);
+    SkulltulaFamily_FacePlayer(this, play);
 }
 
-void EnSth_RewardUnobtainedTalk(EnSth* this, PlayState* play) {
+void SkulltulaFamily_RewardUnobtainedTalk(SkulltulaFamily* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_CloseTextbox(play);
-        EnSth_SetupAction(this, EnSth_GiveReward);
-        EnSth_GivePlayerItem(this, play);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_GiveReward);
+        SkulltulaFamily_GivePlayerItem(this, play);
     }
-    EnSth_FacePlayer(this, play);
+    SkulltulaFamily_FacePlayer(this, play);
 }
 
-void EnSth_RewardUnobtainedWait(EnSth* this, PlayState* play) {
+void SkulltulaFamily_RewardUnobtainedWait(SkulltulaFamily* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
-        EnSth_SetupAction(this, EnSth_RewardUnobtainedTalk);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_RewardUnobtainedTalk);
     } else {
         if (this->actor.params == 0) {
             this->actor.textId = 0x28;
@@ -295,12 +295,12 @@ void EnSth_RewardUnobtainedWait(EnSth* this, PlayState* play) {
             Actor_OfferTalk(&this->actor, play, 100.0f);
         }
     }
-    EnSth_LookAtPlayer(this, play);
+    SkulltulaFamily_LookAtPlayer(this, play);
 }
 
-void EnSth_ChildRewardObtainedWait(EnSth* this, PlayState* play) {
+void SkulltulaFamily_ChildRewardObtainedWait(SkulltulaFamily* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
-        EnSth_SetupAction(this, EnSth_RewardObtainedTalk);
+        SkulltulaFamily_SetupAction(this, SkulltulaFamily_RewardObtainedTalk);
     } else {
         if (gSaveContext.save.info.inventory.gsTokens < 50) {
             this->actor.textId = 0x20;
@@ -311,17 +311,17 @@ void EnSth_ChildRewardObtainedWait(EnSth* this, PlayState* play) {
             Actor_OfferTalk(&this->actor, play, 100.0f);
         }
     }
-    EnSth_LookAtPlayer(this, play);
+    SkulltulaFamily_LookAtPlayer(this, play);
 }
 
-void EnSth_Update(Actor* thisx, PlayState* play) {
-    EnSth* this = (EnSth*)thisx;
+void SkulltulaFamily_Update(Actor* thisx, PlayState* play) {
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
 
     this->actionFunc(this, play);
 }
 
-void EnSth_Update2(Actor* thisx, PlayState* play) {
-    EnSth* this = (EnSth*)thisx;
+void SkulltulaFamily_Update2(Actor* thisx, PlayState* play) {
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
     STACK_PAD(s32);
 
     Collider_UpdateCylinder(&this->actor, &this->collider);
@@ -343,8 +343,8 @@ void EnSth_Update2(Actor* thisx, PlayState* play) {
     }
 }
 
-s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnSth* this = (EnSth*)thisx;
+s32 SkulltulaFamily_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
 
     s32 fidgetFrequency;
 
@@ -367,9 +367,9 @@ s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
     return 0;
 }
 
-void EnSth_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+void SkulltulaFamily_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     static Vec3f sHeadFocusOffset = { 700.0f, 400.0f, 0.0f };
-    EnSth* this = (EnSth*)thisx;
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
 
     if (limbIndex == 15) {
         Matrix_MultVec3f(&sHeadFocusOffset, &this->actor.focus.pos);
@@ -383,7 +383,7 @@ void EnSth_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
     }
 }
 
-Gfx* EnSth_AllocColorDList(GraphicsContext* play, u8 envR, u8 envG, u8 envB, u8 envA) {
+Gfx* SkulltulaFamily_AllocColorDList(GraphicsContext* play, u8 envR, u8 envG, u8 envB, u8 envA) {
     Gfx* dList;
 
     dList = GRAPH_ALLOC(play, 2 * sizeof(Gfx));
@@ -393,11 +393,11 @@ Gfx* EnSth_AllocColorDList(GraphicsContext* play, u8 envR, u8 envG, u8 envB, u8 
     return dList;
 }
 
-void EnSth_Draw(Actor* thisx, PlayState* play) {
+void SkulltulaFamily_Draw(Actor* thisx, PlayState* play) {
     static Color_RGB8 sShirtColors[6] = {
         { 190, 110, 0 }, { 0, 180, 110 }, { 0, 255, 80 }, { 255, 160, 60 }, { 190, 230, 250 }, { 240, 230, 120 },
     };
-    EnSth* this = (EnSth*)thisx;
+    SkulltulaFamily* this = (SkulltulaFamily*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_sth.c", 2133);
@@ -406,16 +406,16 @@ void EnSth_Draw(Actor* thisx, PlayState* play) {
     Gfx_SetupDL_37Opa(play->state.gfxCtx);
 
     gSPSegment(POLY_OPA_DISP++, 0x08,
-               EnSth_AllocColorDList(play->state.gfxCtx, sShirtColors[this->actor.params].r,
+               SkulltulaFamily_AllocColorDList(play->state.gfxCtx, sShirtColors[this->actor.params].r,
                                      sShirtColors[this->actor.params].g, sShirtColors[this->actor.params].b, 255));
 
     if (this->actor.params == 0) {
-        gSPSegment(POLY_OPA_DISP++, 0x09, EnSth_AllocColorDList(play->state.gfxCtx, 190, 110, 0, 255));
+        gSPSegment(POLY_OPA_DISP++, 0x09, SkulltulaFamily_AllocColorDList(play->state.gfxCtx, 190, 110, 0, 255));
     } else {
-        gSPSegment(POLY_OPA_DISP++, 0x09, EnSth_AllocColorDList(play->state.gfxCtx, 90, 110, 130, 255));
+        gSPSegment(POLY_OPA_DISP++, 0x09, SkulltulaFamily_AllocColorDList(play->state.gfxCtx, 90, 110, 130, 255));
     }
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnSth_OverrideLimbDraw, EnSth_PostLimbDraw, &this->actor);
+                          SkulltulaFamily_OverrideLimbDraw, SkulltulaFamily_PostLimbDraw, &this->actor);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_sth.c", 2176);
 }

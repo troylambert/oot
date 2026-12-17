@@ -4,12 +4,12 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnRl;
+struct Rauru;
 
-typedef void (*EnRlActionFunc)(struct EnRl*, struct PlayState*);
-typedef void (*EnRlDrawFunc)(struct EnRl*, struct PlayState*);
+typedef void (*RauruActionFunc)(struct Rauru*, struct PlayState*);
+typedef void (*RauruDrawFunc)(struct Rauru*, struct PlayState*);
 
-typedef struct EnRl {
+typedef struct Rauru {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
     /* 0x0190 */ s16 eyeTextureIndex;
@@ -20,6 +20,6 @@ typedef struct EnRl {
     /* 0x01A0 */ s32 alpha;
     /* 0x01A4 */ u32 lightBallSpawned;
     /* 0x01A8 */ s32 lightMedallionGiven;
-} EnRl; // size = 0x01AC
+} Rauru; // size = 0x01AC
 
 #endif

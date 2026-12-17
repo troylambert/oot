@@ -1286,7 +1286,16 @@ def main(argv: list[str] | None = None) -> int:
     load_actors()
     load_scene_names()
 
-    server = Server((args.host, args.port), Handler, verbose=args.verbose)
+    try:
+        server = Server((args.host, args.port), Handler, verbose=args.verbose)
+    except OSError as exc:
+        print(
+            f"error: cannot listen on {args.host}:{args.port} ({exc.strerror or exc}).\n"
+            f"       A copy of the editor may already be running - open "
+            f"http://localhost:{args.port}/ or pass --port {args.port + 1}.",
+            file=sys.stderr,
+        )
+        return 2
     url = f"http://localhost:{args.port}/"
     print(f"OoT room actor editor running at {url}")
     if not SCENES_DIR.exists():

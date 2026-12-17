@@ -30,24 +30,24 @@
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
 
-void EnHeishi1_Init(Actor* thisx, PlayState* play2);
-void EnHeishi1_Destroy(Actor* thisx, PlayState* play);
-void EnHeishi1_Update(Actor* thisx, PlayState* play);
-void EnHeishi1_Draw(Actor* thisx, PlayState* play);
+void CourtyardGuard_Init(Actor* thisx, PlayState* play2);
+void CourtyardGuard_Destroy(Actor* thisx, PlayState* play);
+void CourtyardGuard_Update(Actor* thisx, PlayState* play);
+void CourtyardGuard_Draw(Actor* thisx, PlayState* play);
 
-void EnHeishi1_SetupWait(EnHeishi1* this, PlayState* play);
-void EnHeishi1_SetupWalk(EnHeishi1* this, PlayState* play);
-void EnHeishi1_SetupMoveToLink(EnHeishi1* this, PlayState* play);
-void EnHeishi1_SetupTurnTowardLink(EnHeishi1* this, PlayState* play);
-void EnHeishi1_SetupKick(EnHeishi1* this, PlayState* play);
-void EnHeishi1_SetupWaitNight(EnHeishi1* this, PlayState* play);
+void CourtyardGuard_SetupWait(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_SetupWalk(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_SetupMoveToLink(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_SetupTurnTowardLink(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_SetupKick(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_SetupWaitNight(CourtyardGuard* this, PlayState* play);
 
-void EnHeishi1_Wait(EnHeishi1* this, PlayState* play);
-void EnHeishi1_Walk(EnHeishi1* this, PlayState* play);
-void EnHeishi1_MoveToLink(EnHeishi1* this, PlayState* play);
-void EnHeishi1_TurnTowardLink(EnHeishi1* this, PlayState* play);
-void EnHeishi1_Kick(EnHeishi1* this, PlayState* play);
-void EnHeishi1_WaitNight(EnHeishi1* this, PlayState* play);
+void CourtyardGuard_Wait(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_Walk(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_MoveToLink(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_TurnTowardLink(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_Kick(CourtyardGuard* this, PlayState* play);
+void CourtyardGuard_WaitNight(CourtyardGuard* this, PlayState* play);
 
 static s32 sPlayerIsCaught = false;
 
@@ -56,11 +56,11 @@ ActorProfile En_Heishi1_Profile = {
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_SD,
-    /**/ sizeof(EnHeishi1),
-    /**/ EnHeishi1_Init,
-    /**/ EnHeishi1_Destroy,
-    /**/ EnHeishi1_Update,
-    /**/ EnHeishi1_Draw,
+    /**/ sizeof(CourtyardGuard),
+    /**/ CourtyardGuard_Init,
+    /**/ CourtyardGuard_Destroy,
+    /**/ CourtyardGuard_Update,
+    /**/ CourtyardGuard_Draw,
 };
 
 static f32 sAnimParamsInit[][8] = {
@@ -83,9 +83,9 @@ static s32 sBgCamIndices[] = {
 
 static s16 sWaypoints[] = { 0, 4, 1, 5, 2, 6, 3, 7 };
 
-void EnHeishi1_Init(Actor* thisx, PlayState* play2) {
+void CourtyardGuard_Init(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
-    EnHeishi1* this = (EnHeishi1*)thisx;
+    CourtyardGuard* this = (CourtyardGuard*)thisx;
     Vec3f rupeePos;
     s32 i;
 
@@ -139,24 +139,24 @@ void EnHeishi1_Init(Actor* thisx, PlayState* play2) {
     if (this->type != 5) {
         if (((gSaveContext.save.dayTime < CLOCK_TIME(17, 18) - 1) || IS_DAY) &&
             !GET_EVENTCHKINF(EVENTCHKINF_ZELDA_FLED_CASTLE)) {
-            this->actionFunc = EnHeishi1_SetupWalk;
+            this->actionFunc = CourtyardGuard_SetupWalk;
         } else {
             Actor_Kill(&this->actor);
         }
     } else {
         if ((gSaveContext.save.dayTime > CLOCK_TIME(17, 18) - 1) || !IS_DAY ||
             GET_EVENTCHKINF(EVENTCHKINF_ZELDA_FLED_CASTLE)) {
-            this->actionFunc = EnHeishi1_SetupWaitNight;
+            this->actionFunc = CourtyardGuard_SetupWaitNight;
         } else {
             Actor_Kill(&this->actor);
         }
     }
 }
 
-void EnHeishi1_Destroy(Actor* thisx, PlayState* play) {
+void CourtyardGuard_Destroy(Actor* thisx, PlayState* play) {
 }
 
-void EnHeishi1_SetupWalk(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupWalk(CourtyardGuard* this, PlayState* play) {
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiWalkAnim);
 
     Animation_Change(&this->skelAnime, &gEnHeishiWalkAnim, this->animSpeed, 0.0f, (s16)frameCount, ANIMMODE_LOOP,
@@ -164,10 +164,10 @@ void EnHeishi1_SetupWalk(EnHeishi1* this, PlayState* play) {
     this->bodyTurnSpeed = 0.0f;
     this->moveSpeed = 0.0f;
     this->headDirection = Rand_ZeroFloat(1.99f);
-    this->actionFunc = EnHeishi1_Walk;
+    this->actionFunc = CourtyardGuard_Walk;
 }
 
-void EnHeishi1_Walk(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_Walk(CourtyardGuard* this, PlayState* play) {
     Path* path;
     Vec3s* pointPos;
     f32 pathDiffX;
@@ -234,13 +234,13 @@ void EnHeishi1_Walk(EnHeishi1* this, PlayState* play) {
                         return;
                     }
                 }
-                this->actionFunc = EnHeishi1_SetupWait;
+                this->actionFunc = CourtyardGuard_SetupWait;
             }
         }
     }
 }
 
-void EnHeishi1_SetupMoveToLink(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupMoveToLink(CourtyardGuard* this, PlayState* play) {
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiWalkAnim);
 
     Animation_Change(&this->skelAnime, &gEnHeishiWalkAnim, 3.0f, 0.0f, (s16)frameCount, ANIMMODE_LOOP, -3.0f);
@@ -248,10 +248,10 @@ void EnHeishi1_SetupMoveToLink(EnHeishi1* this, PlayState* play) {
     this->moveSpeed = 0.0f;
     Message_StartTextbox(play, 0x702D, &this->actor);
     Interface_SetDoAction(play, DO_ACTION_STOP);
-    this->actionFunc = EnHeishi1_MoveToLink;
+    this->actionFunc = CourtyardGuard_MoveToLink;
 }
 
-void EnHeishi1_MoveToLink(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_MoveToLink(CourtyardGuard* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     SkelAnime_Update(&this->skelAnime);
@@ -263,11 +263,11 @@ void EnHeishi1_MoveToLink(EnHeishi1* this, PlayState* play) {
     Math_ApproachZeroF(&this->headAngle, 0.5f, 2000.0f);
 
     if (this->actor.xzDistToPlayer < 70.0f) {
-        this->actionFunc = EnHeishi1_SetupTurnTowardLink;
+        this->actionFunc = CourtyardGuard_SetupTurnTowardLink;
     }
 }
 
-void EnHeishi1_SetupWait(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupWait(CourtyardGuard* this, PlayState* play) {
     s16 rand;
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiIdleAnim);
 
@@ -277,10 +277,10 @@ void EnHeishi1_SetupWait(EnHeishi1* this, PlayState* play) {
     this->headDirection = Rand_ZeroFloat(1.99f);
     rand = Rand_ZeroFloat(50.0f);
     this->waitTimer = rand + 50;
-    this->actionFunc = EnHeishi1_Wait;
+    this->actionFunc = CourtyardGuard_Wait;
 }
 
-void EnHeishi1_Wait(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_Wait(CourtyardGuard* this, PlayState* play) {
     s16 randOffset;
     s32 i;
 
@@ -318,7 +318,7 @@ void EnHeishi1_Wait(EnHeishi1* this, PlayState* play) {
                             }
                             this->waypointTimer = 5;
                         }
-                        this->actionFunc = EnHeishi1_SetupWalk;
+                        this->actionFunc = CourtyardGuard_SetupWalk;
                     } else {
                         this->headBehaviorDecided = false;
                     }
@@ -338,15 +338,15 @@ void EnHeishi1_Wait(EnHeishi1* this, PlayState* play) {
     }
 }
 
-void EnHeishi1_SetupTurnTowardLink(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupTurnTowardLink(CourtyardGuard* this, PlayState* play) {
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiIdleAnim);
 
     Animation_Change(&this->skelAnime, &gEnHeishiIdleAnim, 1.0f, 0.0f, (s16)frameCount, ANIMMODE_LOOP, -10.0f);
     this->kickTimer = 30;
-    this->actionFunc = EnHeishi1_TurnTowardLink;
+    this->actionFunc = CourtyardGuard_TurnTowardLink;
 }
 
-void EnHeishi1_TurnTowardLink(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_TurnTowardLink(CourtyardGuard* this, PlayState* play) {
     SkelAnime_Update(&this->skelAnime);
 
     if (this->type != 5) {
@@ -356,18 +356,18 @@ void EnHeishi1_TurnTowardLink(EnHeishi1* this, PlayState* play) {
     }
 
     if (this->kickTimer == 0) {
-        this->actionFunc = EnHeishi1_SetupKick;
+        this->actionFunc = CourtyardGuard_SetupKick;
     }
 }
 
-void EnHeishi1_SetupKick(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupKick(CourtyardGuard* this, PlayState* play) {
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiIdleAnim);
 
     Animation_Change(&this->skelAnime, &gEnHeishiIdleAnim, 1.0f, 0.0f, (s16)frameCount, ANIMMODE_LOOP, -10.0f);
-    this->actionFunc = EnHeishi1_Kick;
+    this->actionFunc = CourtyardGuard_Kick;
 }
 
-void EnHeishi1_Kick(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_Kick(CourtyardGuard* this, PlayState* play) {
     SkelAnime_Update(&this->skelAnime);
     if (!this->loadStarted) {
         // if dialog state is 5 and textbox has been advanced, kick player out
@@ -386,14 +386,14 @@ void EnHeishi1_Kick(EnHeishi1* this, PlayState* play) {
     }
 }
 
-void EnHeishi1_SetupWaitNight(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_SetupWaitNight(CourtyardGuard* this, PlayState* play) {
     f32 frameCount = Animation_GetLastFrame(&gEnHeishiIdleAnim);
 
     Animation_Change(&this->skelAnime, &gEnHeishiIdleAnim, 1.0f, 0.0f, (s16)frameCount, ANIMMODE_LOOP, -10.0f);
-    this->actionFunc = EnHeishi1_WaitNight;
+    this->actionFunc = CourtyardGuard_WaitNight;
 }
 
-void EnHeishi1_WaitNight(EnHeishi1* this, PlayState* play) {
+void CourtyardGuard_WaitNight(CourtyardGuard* this, PlayState* play) {
     SkelAnime_Update(&this->skelAnime);
 
     if (this->actor.xzDistToPlayer < 100.0f) {
@@ -401,12 +401,12 @@ void EnHeishi1_WaitNight(EnHeishi1* this, PlayState* play) {
         Sfx_PlaySfxCentered(NA_SE_SY_FOUND);
         PRINTF(VT_FGCOL(GREEN) T("☆☆☆☆☆ 発見！ ☆☆☆☆☆ \n", "☆☆☆☆☆ Discovered! ☆☆☆☆☆ \n") VT_RST);
         Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_1);
-        this->actionFunc = EnHeishi1_SetupKick;
+        this->actionFunc = CourtyardGuard_SetupKick;
     }
 }
 
-void EnHeishi1_Update(Actor* thisx, PlayState* play) {
-    EnHeishi1* this = (EnHeishi1*)thisx;
+void CourtyardGuard_Update(Actor* thisx, PlayState* play) {
+    CourtyardGuard* this = (CourtyardGuard*)thisx;
     s16 path;
     u8 i;
     STACK_PAD(s32);
@@ -440,7 +440,7 @@ void EnHeishi1_Update(Actor* thisx, PlayState* play) {
             path = this->path * 2;
             if ((sBgCamIndices[path] == activeCam->bgCamIndex) || (sBgCamIndices[path + 1] == activeCam->bgCamIndex)) {
                 if (!sPlayerIsCaught) {
-                    if ((this->actionFunc == EnHeishi1_Walk) || (this->actionFunc == EnHeishi1_Wait)) {
+                    if ((this->actionFunc == CourtyardGuard_Walk) || (this->actionFunc == CourtyardGuard_Wait)) {
                         Vec3f searchBallVel;
                         Vec3f searchBallAccel = { 0.0f, 0.0f, 0.0f };
                         Vec3f searchBallMult = { 0.0f, 0.0f, 20.0f };
@@ -486,7 +486,7 @@ void EnHeishi1_Update(Actor* thisx, PlayState* play) {
                                                VT_RST);
                                     Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_1);
                                     sPlayerIsCaught = true;
-                                    this->actionFunc = EnHeishi1_SetupMoveToLink;
+                                    this->actionFunc = CourtyardGuard_SetupMoveToLink;
                                 }
                             }
                         }
@@ -497,8 +497,8 @@ void EnHeishi1_Update(Actor* thisx, PlayState* play) {
     }
 }
 
-s32 EnHeishi1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnHeishi1* this = (EnHeishi1*)thisx;
+s32 CourtyardGuard_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    CourtyardGuard* this = (CourtyardGuard*)thisx;
 
     // turn the guards head to match the direction he is looking
     if (limbIndex == 16) {
@@ -508,13 +508,13 @@ s32 EnHeishi1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3
     return false;
 }
 
-void EnHeishi1_Draw(Actor* thisx, PlayState* play) {
+void CourtyardGuard_Draw(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
-    EnHeishi1* this = (EnHeishi1*)thisx;
+    CourtyardGuard* this = (CourtyardGuard*)thisx;
     Vec3f matrixScale = { 0.3f, 0.3f, 0.3f };
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, EnHeishi1_OverrideLimbDraw, NULL,
+    SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, CourtyardGuard_OverrideLimbDraw, NULL,
                       this);
     func_80033C30(&this->actor.world.pos, &matrixScale, 0xFF, play);
 

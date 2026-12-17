@@ -48,29 +48,29 @@
 #define CURSOR_COLOR_A 255
 #endif
 
-void EnOssan_Init(Actor* thisx, PlayState* play);
-void EnOssan_Destroy(Actor* thisx, PlayState* play);
-void EnOssan_Update(Actor* thisx, PlayState* play);
-void EnOssan_DrawKokiriShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawPotionShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawBombchuShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawBazaarShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawZoraShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawGoronShopkeeper(Actor* thisx, PlayState* play);
-void EnOssan_DrawHappyMaskShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_Init(Actor* thisx, PlayState* play);
+void Shopkeeper_Destroy(Actor* thisx, PlayState* play);
+void Shopkeeper_Update(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawKokiriShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawPotionShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawBombchuShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawBazaarShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawZoraShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawGoronShopkeeper(Actor* thisx, PlayState* play);
+void Shopkeeper_DrawHappyMaskShopkeeper(Actor* thisx, PlayState* play);
 
-void EnOssan_InitActionFunc(EnOssan* this, PlayState* play);
-void EnOssan_MainActionFunc(EnOssan* this, PlayState* play);
+void Shopkeeper_InitActionFunc(Shopkeeper* this, PlayState* play);
+void Shopkeeper_MainActionFunc(Shopkeeper* this, PlayState* play);
 
-void EnOssan_TalkDefaultShopkeeper(PlayState* play);
-void EnOssan_TalkKokiriShopkeeper(PlayState* play);
-void EnOssan_TalkKakarikoPotionShopkeeper(PlayState* play);
-void EnOssan_TalkBombchuShopkeeper(PlayState* play);
-void EnOssan_TalkMarketPotionShopkeeper(PlayState* play);
-void EnOssan_TalkBazaarShopkeeper(PlayState* play);
-void EnOssan_TalkZoraShopkeeper(PlayState* play);
-void EnOssan_TalkGoronShopkeeper(PlayState* play);
-void EnOssan_TalkHappyMaskShopkeeper(PlayState* play);
+void Shopkeeper_TalkDefaultShopkeeper(PlayState* play);
+void Shopkeeper_TalkKokiriShopkeeper(PlayState* play);
+void Shopkeeper_TalkKakarikoPotionShopkeeper(PlayState* play);
+void Shopkeeper_TalkBombchuShopkeeper(PlayState* play);
+void Shopkeeper_TalkMarketPotionShopkeeper(PlayState* play);
+void Shopkeeper_TalkBazaarShopkeeper(PlayState* play);
+void Shopkeeper_TalkZoraShopkeeper(PlayState* play);
+void Shopkeeper_TalkGoronShopkeeper(PlayState* play);
+void Shopkeeper_TalkHappyMaskShopkeeper(PlayState* play);
 
 s16 ShopItemDisp_Default(s16 v);
 s16 ShopItemDisp_SpookyMask(s16 v);
@@ -80,67 +80,67 @@ s16 ShopItemDisp_ZoraMask(s16 v);
 s16 ShopItemDisp_GoronMask(s16 v);
 s16 ShopItemDisp_GerudoMask(s16 v);
 
-void EnOssan_InitKokiriShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitPotionShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitBombchuShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitBazaarShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitZoraShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitGoronShopkeeper(EnOssan* this, PlayState* play);
-void EnOssan_InitHappyMaskShopkeeper(EnOssan* this, PlayState* play);
+void Shopkeeper_InitKokiriShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitPotionShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitBombchuShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitBazaarShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitZoraShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitGoronShopkeeper(Shopkeeper* this, PlayState* play);
+void Shopkeeper_InitHappyMaskShopkeeper(Shopkeeper* this, PlayState* play);
 
-void EnOssan_State_Idle(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_StartConversation(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_FacingShopkeeper(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_TalkingToShopkeeper(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_LookToLeftShelf(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_LookToRightShelf(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_BrowseLeftShelf(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_BrowseRightShelf(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_LookFromShelfToShopkeeper(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_ItemSelected(EnOssan* this, PlayState* play2, Player* player);
-void EnOssan_State_SelectMilkBottle(EnOssan* this, PlayState* play2, Player* player);
-void EnOssan_State_SelectWeirdEgg(EnOssan* this, PlayState* play2, Player* player);
-void EnOssan_State_SelectUnimplementedItem(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_SelectBombs(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_CantGetItem(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_GiveItemWithFanfare(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_ItemPurchased(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_ContinueShoppingPrompt(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_GiveLonLonMilk(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_DisplayOnlyBombDialog(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_WaitForDisplayOnlyBombDialog(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_21(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_22(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_QuickBuyDialog(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_SelectMaskItem(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_LendMaskOfTruth(EnOssan* this, PlayState* play, Player* player);
-void EnOssan_State_GiveDiscountDialog(EnOssan* this, PlayState* play, Player* player);
+void Shopkeeper_State_Idle(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_StartConversation(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_FacingShopkeeper(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_TalkingToShopkeeper(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_LookToLeftShelf(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_LookToRightShelf(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_BrowseLeftShelf(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_BrowseRightShelf(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_LookFromShelfToShopkeeper(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_ItemSelected(Shopkeeper* this, PlayState* play2, Player* player);
+void Shopkeeper_State_SelectMilkBottle(Shopkeeper* this, PlayState* play2, Player* player);
+void Shopkeeper_State_SelectWeirdEgg(Shopkeeper* this, PlayState* play2, Player* player);
+void Shopkeeper_State_SelectUnimplementedItem(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_SelectBombs(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_CantGetItem(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_GiveItemWithFanfare(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_ItemPurchased(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_ContinueShoppingPrompt(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_GiveLonLonMilk(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_DisplayOnlyBombDialog(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_WaitForDisplayOnlyBombDialog(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_21(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_22(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_QuickBuyDialog(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_SelectMaskItem(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_LendMaskOfTruth(Shopkeeper* this, PlayState* play, Player* player);
+void Shopkeeper_State_GiveDiscountDialog(Shopkeeper* this, PlayState* play, Player* player);
 
-void EnOssan_Obj3ToSeg6(EnOssan* this, PlayState* play);
+void Shopkeeper_Obj3ToSeg6(Shopkeeper* this, PlayState* play);
 
-void EnOssan_StartShopping(PlayState* play, EnOssan* this);
+void Shopkeeper_StartShopping(PlayState* play, Shopkeeper* this);
 
-void EnOssan_WaitForBlink(EnOssan* this);
-void EnOssan_Blink(EnOssan* this);
+void Shopkeeper_WaitForBlink(Shopkeeper* this);
+void Shopkeeper_Blink(Shopkeeper* this);
 
-u16 EnOssan_SetupHelloDialog(EnOssan* this);
+u16 Shopkeeper_SetupHelloDialog(Shopkeeper* this);
 
-s32 EnOssan_TakeItemOffShelf(EnOssan* this);
-s32 EnOssan_ReturnItemToShelf(EnOssan* this);
-void EnOssan_ResetItemPosition(EnOssan* this);
-void EnOssan_SetStateGiveDiscountDialog(PlayState* play, EnOssan* this);
+s32 Shopkeeper_TakeItemOffShelf(Shopkeeper* this);
+s32 Shopkeeper_ReturnItemToShelf(Shopkeeper* this);
+void Shopkeeper_ResetItemPosition(Shopkeeper* this);
+void Shopkeeper_SetStateGiveDiscountDialog(PlayState* play, Shopkeeper* this);
 
 #define CURSOR_INVALID 0xFF
 
 ActorProfile En_Ossan_Profile = {
-    /**/ ACTOR_EN_OSSAN,
+    /**/ ACTOR_SHOPKEEPER,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,
-    /**/ sizeof(EnOssan),
-    /**/ EnOssan_Init,
-    /**/ EnOssan_Destroy,
-    /**/ EnOssan_Update,
+    /**/ sizeof(Shopkeeper),
+    /**/ Shopkeeper_Init,
+    /**/ Shopkeeper_Destroy,
+    /**/ Shopkeeper_Update,
     /**/ NULL,
 };
 
@@ -200,11 +200,11 @@ static s16 sShopkeeperObjectIds[][3] = {
     { OBJECT_OS, OBJECT_ID_MAX, OBJECT_ID_MAX },
 };
 
-static EnOssanTalkOwnerFunc sShopkeeperTalkOwner[] = {
-    EnOssan_TalkKokiriShopkeeper,       EnOssan_TalkKakarikoPotionShopkeeper, EnOssan_TalkBombchuShopkeeper,
-    EnOssan_TalkMarketPotionShopkeeper, EnOssan_TalkBazaarShopkeeper,         EnOssan_TalkDefaultShopkeeper,
-    EnOssan_TalkDefaultShopkeeper,      EnOssan_TalkZoraShopkeeper,           EnOssan_TalkGoronShopkeeper,
-    EnOssan_TalkDefaultShopkeeper,      EnOssan_TalkHappyMaskShopkeeper,
+static ShopkeeperTalkOwnerFunc sShopkeeperTalkOwner[] = {
+    Shopkeeper_TalkKokiriShopkeeper,       Shopkeeper_TalkKakarikoPotionShopkeeper, Shopkeeper_TalkBombchuShopkeeper,
+    Shopkeeper_TalkMarketPotionShopkeeper, Shopkeeper_TalkBazaarShopkeeper,         Shopkeeper_TalkDefaultShopkeeper,
+    Shopkeeper_TalkDefaultShopkeeper,      Shopkeeper_TalkZoraShopkeeper,           Shopkeeper_TalkGoronShopkeeper,
+    Shopkeeper_TalkDefaultShopkeeper,      Shopkeeper_TalkHappyMaskShopkeeper,
 };
 
 static f32 sShopkeeperScale[] = {
@@ -318,7 +318,7 @@ static ShopItem sShopkeeperStores[][8] = {
       { SI_BUNNY_HOOD, -80, 52, -3 },
       { SI_SPOOKY_MASK, -80, 76, -3 } },
 };
-static EnOssanGetGirlAParamsFunc sShopItemReplaceFunc[] = {
+static ShopkeeperGetGirlAParamsFunc sShopItemReplaceFunc[] = {
     ShopItemDisp_Default,   ShopItemDisp_Default,    ShopItemDisp_Default, ShopItemDisp_Default,
     ShopItemDisp_Default,   ShopItemDisp_Default,    ShopItemDisp_Default, ShopItemDisp_Default,
     ShopItemDisp_Default,   ShopItemDisp_Default,    ShopItemDisp_Default, ShopItemDisp_Default,
@@ -342,11 +342,11 @@ static InitChainEntry sInitChain[] = {
 // When selecting an item to buy, this is the position the item moves to
 static Vec3f sSelectedItemPosition[] = { { 17.0f, 58.0f, 30.0f }, { -17.0f, 58.0f, 30.0f } };
 
-static EnOssanInitFunc sInitFuncs[] = {
-    EnOssan_InitKokiriShopkeeper, EnOssan_InitPotionShopkeeper,    EnOssan_InitBombchuShopkeeper,
-    EnOssan_InitPotionShopkeeper, EnOssan_InitBazaarShopkeeper,    EnOssan_InitBazaarShopkeeper,
-    EnOssan_InitBazaarShopkeeper, EnOssan_InitZoraShopkeeper,      EnOssan_InitGoronShopkeeper,
-    EnOssan_InitBazaarShopkeeper, EnOssan_InitHappyMaskShopkeeper,
+static ShopkeeperInitFunc sInitFuncs[] = {
+    Shopkeeper_InitKokiriShopkeeper, Shopkeeper_InitPotionShopkeeper,    Shopkeeper_InitBombchuShopkeeper,
+    Shopkeeper_InitPotionShopkeeper, Shopkeeper_InitBazaarShopkeeper,    Shopkeeper_InitBazaarShopkeeper,
+    Shopkeeper_InitBazaarShopkeeper, Shopkeeper_InitZoraShopkeeper,      Shopkeeper_InitGoronShopkeeper,
+    Shopkeeper_InitBazaarShopkeeper, Shopkeeper_InitHappyMaskShopkeeper,
 };
 
 static Vec3f sShopkeeperPositionOffsets[] = {
@@ -355,37 +355,37 @@ static Vec3f sShopkeeperPositionOffsets[] = {
     { 0.0f, 0.0f, 15.0f }, { 0.0f, 0.0f, 0.0f },  { 0.0f, 0.0f, 26.0f },
 };
 
-static EnOssanStateFunc sStateFunc[] = {
-    EnOssan_State_Idle,
-    EnOssan_State_StartConversation,
-    EnOssan_State_FacingShopkeeper,
-    EnOssan_State_TalkingToShopkeeper,
-    EnOssan_State_LookToLeftShelf,
-    EnOssan_State_LookToRightShelf,
-    EnOssan_State_BrowseLeftShelf,
-    EnOssan_State_BrowseRightShelf,
-    EnOssan_State_LookFromShelfToShopkeeper,
-    EnOssan_State_ItemSelected,
-    EnOssan_State_SelectMilkBottle,
-    EnOssan_State_SelectWeirdEgg,
-    EnOssan_State_SelectUnimplementedItem,
-    EnOssan_State_SelectBombs,
-    EnOssan_State_CantGetItem,
-    EnOssan_State_GiveItemWithFanfare,
-    EnOssan_State_ItemPurchased,
-    EnOssan_State_ContinueShoppingPrompt,
-    EnOssan_State_GiveLonLonMilk,
-    EnOssan_State_DisplayOnlyBombDialog,
-    EnOssan_State_WaitForDisplayOnlyBombDialog,
-    EnOssan_State_21,
-    EnOssan_State_22,
-    EnOssan_State_QuickBuyDialog,
-    EnOssan_State_SelectMaskItem,
-    EnOssan_State_LendMaskOfTruth,
-    EnOssan_State_GiveDiscountDialog,
+static ShopkeeperStateFunc sStateFunc[] = {
+    Shopkeeper_State_Idle,
+    Shopkeeper_State_StartConversation,
+    Shopkeeper_State_FacingShopkeeper,
+    Shopkeeper_State_TalkingToShopkeeper,
+    Shopkeeper_State_LookToLeftShelf,
+    Shopkeeper_State_LookToRightShelf,
+    Shopkeeper_State_BrowseLeftShelf,
+    Shopkeeper_State_BrowseRightShelf,
+    Shopkeeper_State_LookFromShelfToShopkeeper,
+    Shopkeeper_State_ItemSelected,
+    Shopkeeper_State_SelectMilkBottle,
+    Shopkeeper_State_SelectWeirdEgg,
+    Shopkeeper_State_SelectUnimplementedItem,
+    Shopkeeper_State_SelectBombs,
+    Shopkeeper_State_CantGetItem,
+    Shopkeeper_State_GiveItemWithFanfare,
+    Shopkeeper_State_ItemPurchased,
+    Shopkeeper_State_ContinueShoppingPrompt,
+    Shopkeeper_State_GiveLonLonMilk,
+    Shopkeeper_State_DisplayOnlyBombDialog,
+    Shopkeeper_State_WaitForDisplayOnlyBombDialog,
+    Shopkeeper_State_21,
+    Shopkeeper_State_22,
+    Shopkeeper_State_QuickBuyDialog,
+    Shopkeeper_State_SelectMaskItem,
+    Shopkeeper_State_LendMaskOfTruth,
+    Shopkeeper_State_GiveDiscountDialog,
 };
 
-void EnOssan_SetupAction(EnOssan* this, EnOssanActionFunc actionFunc) {
+void Shopkeeper_SetupAction(Shopkeeper* this, ShopkeeperActionFunc actionFunc) {
     this->actionFunc = actionFunc;
 }
 
@@ -441,7 +441,7 @@ s16 ShopItemDisp_GerudoMask(s16 v) {
     return -1;
 }
 
-void EnOssan_SpawnItemsOnShelves(EnOssan* this, PlayState* play, ShopItem* shopItems) {
+void Shopkeeper_SpawnItemsOnShelves(Shopkeeper* this, PlayState* play, ShopItem* shopItems) {
     EnTana* shelves;
     s16 itemParams;
     s32 i;
@@ -466,7 +466,7 @@ void EnOssan_SpawnItemsOnShelves(EnOssan* this, PlayState* play, ShopItem* shopI
     }
 }
 
-void EnOssan_UpdateShopOfferings(EnOssan* this, PlayState* play) {
+void Shopkeeper_UpdateShopOfferings(Shopkeeper* this, PlayState* play) {
     s32 i;
     ShopItem* storeItems;
     ShopItem* shopItem;
@@ -491,11 +491,11 @@ void EnOssan_UpdateShopOfferings(EnOssan* this, PlayState* play) {
     }
 }
 
-void EnOssan_TalkDefaultShopkeeper(PlayState* play) {
+void Shopkeeper_TalkDefaultShopkeeper(PlayState* play) {
     Message_ContinueTextbox(play, 0x9E);
 }
 
-void EnOssan_TalkKakarikoPotionShopkeeper(PlayState* play) {
+void Shopkeeper_TalkKakarikoPotionShopkeeper(PlayState* play) {
     if (play->spawn == 0) {
         Message_ContinueTextbox(play, 0x5046);
     } else {
@@ -503,15 +503,15 @@ void EnOssan_TalkKakarikoPotionShopkeeper(PlayState* play) {
     }
 }
 
-void EnOssan_TalkMarketPotionShopkeeper(PlayState* play) {
+void Shopkeeper_TalkMarketPotionShopkeeper(PlayState* play) {
     Message_ContinueTextbox(play, 0x504E);
 }
 
-void EnOssan_TalkKokiriShopkeeper(PlayState* play) {
+void Shopkeeper_TalkKokiriShopkeeper(PlayState* play) {
     Message_ContinueTextbox(play, 0x10BA);
 }
 
-void EnOssan_TalkBazaarShopkeeper(PlayState* play) {
+void Shopkeeper_TalkBazaarShopkeeper(PlayState* play) {
     if (play->spawn == 0) {
         Message_ContinueTextbox(play, 0x9D);
     } else {
@@ -519,11 +519,11 @@ void EnOssan_TalkBazaarShopkeeper(PlayState* play) {
     }
 }
 
-void EnOssan_TalkBombchuShopkeeper(PlayState* play) {
+void Shopkeeper_TalkBombchuShopkeeper(PlayState* play) {
     Message_ContinueTextbox(play, 0x7076);
 }
 
-void EnOssan_TalkZoraShopkeeper(PlayState* play) {
+void Shopkeeper_TalkZoraShopkeeper(PlayState* play) {
     if (LINK_AGE_IN_YEARS == YEARS_CHILD) {
         Message_ContinueTextbox(play, 0x403A);
     } else {
@@ -532,7 +532,7 @@ void EnOssan_TalkZoraShopkeeper(PlayState* play) {
 }
 
 // Goron City, Goron
-void EnOssan_TalkGoronShopkeeper(PlayState* play) {
+void Shopkeeper_TalkGoronShopkeeper(PlayState* play) {
     if (LINK_AGE_IN_YEARS == YEARS_CHILD) {
         if (GET_EVENTCHKINF(EVENTCHKINF_25)) {
             Message_ContinueTextbox(play, 0x3028);
@@ -549,7 +549,7 @@ void EnOssan_TalkGoronShopkeeper(PlayState* play) {
 }
 
 // Happy Mask Shop
-void EnOssan_TalkHappyMaskShopkeeper(PlayState* play) {
+void Shopkeeper_TalkHappyMaskShopkeeper(PlayState* play) {
     if (GET_ITEMGETINF(ITEMGETINF_38)       // Sold Keaton Mask
         && GET_ITEMGETINF(ITEMGETINF_39)    // Sold Skull Mask
         && GET_ITEMGETINF(ITEMGETINF_3A)    // Sold Spooky Mask
@@ -567,12 +567,12 @@ void EnOssan_TalkHappyMaskShopkeeper(PlayState* play) {
     }
 }
 
-void EnOssan_UpdateCameraDirection(EnOssan* this, PlayState* play, f32 cameraFaceAngle) {
+void Shopkeeper_UpdateCameraDirection(Shopkeeper* this, PlayState* play, f32 cameraFaceAngle) {
     this->cameraFaceAngle = cameraFaceAngle;
     Camera_SetCameraData(GET_ACTIVE_CAM(play), CAM_DATA_SET_2 | CAM_DATA_SET_3, NULL, NULL, cameraFaceAngle, 0, 0);
 }
 
-s32 EnOssan_TryGetObjBankIndices(EnOssan* this, PlayState* play, s16* objectIds) {
+s32 Shopkeeper_TryGetObjBankIndices(Shopkeeper* this, PlayState* play, s16* objectIds) {
     if (objectIds[1] != OBJECT_ID_MAX) {
         this->objectSlot2 = Object_GetSlot(&play->objectCtx, objectIds[1]);
         if (this->objectSlot2 < 0) {
@@ -592,8 +592,8 @@ s32 EnOssan_TryGetObjBankIndices(EnOssan* this, PlayState* play, s16* objectIds)
     return true;
 }
 
-void EnOssan_Init(Actor* thisx, PlayState* play) {
-    EnOssan* this = (EnOssan*)thisx;
+void Shopkeeper_Init(Actor* thisx, PlayState* play) {
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
     s16* objectIds;
 
@@ -641,7 +641,7 @@ void EnOssan_Init(Actor* thisx, PlayState* play) {
         return;
     }
 
-    if (EnOssan_TryGetObjBankIndices(this, play, objectIds) == 0) {
+    if (Shopkeeper_TryGetObjBankIndices(this, play, objectIds) == 0) {
         Actor_Kill(&this->actor);
         PRINTF_COLOR_ERROR();
         PRINTF(T("予備バンクが無いよ！！(%s)\n", "There is no spare bank!! (%s)\n"),
@@ -652,16 +652,16 @@ void EnOssan_Init(Actor* thisx, PlayState* play) {
     }
 
     Actor_ProcessInitChain(&this->actor, sInitChain);
-    EnOssan_SetupAction(this, EnOssan_InitActionFunc);
+    Shopkeeper_SetupAction(this, Shopkeeper_InitActionFunc);
 }
 
-void EnOssan_Destroy(Actor* thisx, PlayState* play) {
-    EnOssan* this = (EnOssan*)thisx;
+void Shopkeeper_Destroy(Actor* thisx, PlayState* play) {
+    Shopkeeper* this = (Shopkeeper*)thisx;
     SkelAnime_Free(&this->skelAnime, play);
     Collider_DestroyCylinder(play, &this->collider);
 }
 
-void EnOssan_UpdateCursorPos(PlayState* play, EnOssan* this) {
+void Shopkeeper_UpdateCursorPos(PlayState* play, Shopkeeper* this) {
     s16 x;
     s16 y;
 
@@ -670,7 +670,7 @@ void EnOssan_UpdateCursorPos(PlayState* play, EnOssan* this) {
     this->cursorY = y;
 }
 
-void EnOssan_EndInteraction(PlayState* play, EnOssan* this) {
+void Shopkeeper_EndInteraction(PlayState* play, Shopkeeper* this) {
     Player* player = GET_PLAYER(play);
 
     PRINTF(VT_FGCOL(YELLOW) T("%s[%d]:★★★ 会話終了！！ ★★★", "%s[%d]:★★★ End of conversation!! ★★★") VT_RST "\n",
@@ -685,21 +685,21 @@ void EnOssan_EndInteraction(PlayState* play, EnOssan* this) {
     this->drawCursor = 0;
     this->stickLeftPrompt.isEnabled = false;
     this->stickRightPrompt.isEnabled = false;
-    EnOssan_UpdateCameraDirection(this, play, 0.0f);
-    this->actor.textId = EnOssan_SetupHelloDialog(this);
+    Shopkeeper_UpdateCameraDirection(this, play, 0.0f);
+    this->actor.textId = Shopkeeper_SetupHelloDialog(this);
     this->stateFlag = OSSAN_STATE_IDLE;
 }
 
-s32 EnOssan_TestEndInteraction(EnOssan* this, PlayState* play, Input* input) {
+s32 Shopkeeper_TestEndInteraction(Shopkeeper* this, PlayState* play, Input* input) {
     if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
-        EnOssan_EndInteraction(play, this);
+        Shopkeeper_EndInteraction(play, this);
         return true;
     } else {
         return false;
     }
 }
 
-s32 EnOssan_TestCancelOption(EnOssan* this, PlayState* play, Input* input) {
+s32 Shopkeeper_TestCancelOption(Shopkeeper* this, PlayState* play, Input* input) {
     if (CHECK_BTN_ALL(input->press.button, BTN_B)) {
         this->stateFlag = this->tempStateFlag;
         Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
@@ -709,20 +709,20 @@ s32 EnOssan_TestCancelOption(EnOssan* this, PlayState* play, Input* input) {
     }
 }
 
-void EnOssan_SetStateStartShopping(PlayState* play, EnOssan* this, u8 skipHelloState) {
+void Shopkeeper_SetStateStartShopping(PlayState* play, Shopkeeper* this, u8 skipHelloState) {
     YREG(31) = 1;
     this->headRot = this->headTargetRot = 0;
     Interface_SetDoAction(play, DO_ACTION_NEXT);
-    EnOssan_UpdateCameraDirection(this, play, 0);
+    Shopkeeper_UpdateCameraDirection(this, play, 0);
 
     if (!skipHelloState) {
         this->stateFlag = OSSAN_STATE_START_CONVERSATION;
     } else {
-        EnOssan_StartShopping(play, this);
+        Shopkeeper_StartShopping(play, this);
     }
 }
 
-void EnOssan_StartShopping(PlayState* play, EnOssan* this) {
+void Shopkeeper_StartShopping(PlayState* play, Shopkeeper* this) {
     this->stateFlag = OSSAN_STATE_FACING_SHOPKEEPER;
 
     if (this->actor.params == OSSAN_TYPE_MASK) {
@@ -740,10 +740,10 @@ void EnOssan_StartShopping(PlayState* play, EnOssan* this) {
     Interface_SetDoAction(play, DO_ACTION_DECIDE);
     this->stickRightPrompt.isEnabled = true;
     this->stickLeftPrompt.isEnabled = true;
-    EnOssan_UpdateCameraDirection(this, play, 0.0f);
+    Shopkeeper_UpdateCameraDirection(this, play, 0.0f);
 }
 
-void EnOssan_ChooseTalkToOwner(PlayState* play, EnOssan* this) {
+void Shopkeeper_ChooseTalkToOwner(PlayState* play, Shopkeeper* this) {
     this->stateFlag = OSSAN_STATE_TALKING_TO_SHOPKEEPER;
     sShopkeeperTalkOwner[this->actor.params](play);
     Interface_SetDoAction(play, DO_ACTION_DECIDE);
@@ -751,26 +751,26 @@ void EnOssan_ChooseTalkToOwner(PlayState* play, EnOssan* this) {
     this->stickRightPrompt.isEnabled = false;
 }
 
-void EnOssan_SetLookToShopkeeperFromShelf(PlayState* play, EnOssan* this) {
+void Shopkeeper_SetLookToShopkeeperFromShelf(PlayState* play, Shopkeeper* this) {
     Sfx_PlaySfxCentered(NA_SE_SY_CURSOR);
     this->drawCursor = 0;
     this->stateFlag = OSSAN_STATE_LOOK_SHOPKEEPER;
 }
 
-void EnOssan_State_Idle(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_Idle(Shopkeeper* this, PlayState* play, Player* player) {
     this->headTargetRot = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
         PRINTF(VT_FGCOL(YELLOW) T("★★★ 会話開始！！ ★★★", "★★★ Start conversation!! ★★★") VT_RST "\n");
         player->stateFlags2 |= PLAYER_STATE2_29;
         Play_SetShopBrowsingViewpoint(play);
-        EnOssan_SetStateStartShopping(play, this, false);
+        Shopkeeper_SetStateStartShopping(play, this, false);
     } else if (this->actor.xzDistToPlayer < 100.0f) {
         Actor_OfferTalk(&this->actor, play, 100);
     }
 }
 
-void EnOssan_UpdateJoystickInputState(PlayState* play, EnOssan* this) {
+void Shopkeeper_UpdateJoystickInputState(PlayState* play, Shopkeeper* this) {
     Input* input = &play->state.input[0];
     s8 stickX = input->rel.stick_x;
     s8 stickY = input->rel.stick_y;
@@ -818,7 +818,7 @@ void EnOssan_UpdateJoystickInputState(PlayState* play, EnOssan* this) {
     }
 }
 
-u8 EnOssan_SetCursorIndexFromNeutral(EnOssan* this, u8 shelfOffset) {
+u8 Shopkeeper_SetCursorIndexFromNeutral(Shopkeeper* this, u8 shelfOffset) {
     u8 i;
 
     // if cursor is on the top shelf
@@ -852,7 +852,7 @@ u8 EnOssan_SetCursorIndexFromNeutral(EnOssan* this, u8 shelfOffset) {
     return CURSOR_INVALID;
 }
 
-u8 EnOssan_CursorRight(EnOssan* this, u8 cursorIndex, u8 shelfSlotMin) {
+u8 Shopkeeper_CursorRight(Shopkeeper* this, u8 cursorIndex, u8 shelfSlotMin) {
     u8 c = shelfSlotMin + 4;
 
     while (cursorIndex >= shelfSlotMin && cursorIndex < c) {
@@ -866,7 +866,7 @@ u8 EnOssan_CursorRight(EnOssan* this, u8 cursorIndex, u8 shelfSlotMin) {
     return CURSOR_INVALID;
 }
 
-u8 EnOssan_CursorLeft(EnOssan* this, u8 cursorIndex, u8 shelfSlotMax) {
+u8 Shopkeeper_CursorLeft(Shopkeeper* this, u8 cursorIndex, u8 shelfSlotMax) {
 
     while (cursorIndex < shelfSlotMax) {
         cursorIndex += 2;
@@ -878,7 +878,7 @@ u8 EnOssan_CursorLeft(EnOssan* this, u8 cursorIndex, u8 shelfSlotMax) {
 }
 
 // pay salesman back
-void EnOssan_TryPaybackMask(EnOssan* this, PlayState* play) {
+void Shopkeeper_TryPaybackMask(Shopkeeper* this, PlayState* play) {
     s16 price = sMaskPaymentPrice[this->happyMaskShopState];
 
     if (gSaveContext.save.info.playerData.rupees < price) {
@@ -909,19 +909,19 @@ void EnOssan_TryPaybackMask(EnOssan* this, PlayState* play) {
     this->stateFlag = OSSAN_STATE_START_CONVERSATION;
 }
 
-void EnOssan_State_StartConversation(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_StartConversation(Shopkeeper* this, PlayState* play, Player* player) {
     u8 dialogState = Message_GetState(&play->msgCtx);
 
     if (this->actor.params == OSSAN_TYPE_MASK && dialogState == TEXT_STATE_CHOICE) {
-        if (!EnOssan_TestEndInteraction(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
+        if (!Shopkeeper_TestEndInteraction(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
             STACK_PAD(s32);
 
             switch (play->msgCtx.choiceIndex) {
                 case 0:
-                    EnOssan_StartShopping(play, this);
+                    Shopkeeper_StartShopping(play, this);
                     break;
                 case 1:
-                    EnOssan_EndInteraction(play, this);
+                    Shopkeeper_EndInteraction(play, this);
                     break;
             }
         }
@@ -934,13 +934,13 @@ void EnOssan_State_StartConversation(EnOssan* this, PlayState* play, Player* pla
                 this->stateFlag = OSSAN_STATE_LEND_MASK_OF_TRUTH;
                 return;
             case OSSAN_HAPPY_STATE_BORROWED_FIRST_MASK:
-                EnOssan_EndInteraction(play, this);
+                Shopkeeper_EndInteraction(play, this);
                 return;
             case OSSAN_HAPPY_STATE_REQUEST_PAYMENT_KEATON_MASK:
             case OSSAN_HAPPY_STATE_REQUEST_PAYMENT_SPOOKY_MASK:
             case OSSAN_HAPPY_STATE_REQUEST_PAYMENT_SKULL_MASK:
             case OSSAN_HAPPY_STATE_REQUEST_PAYMENT_BUNNY_HOOD:
-                EnOssan_TryPaybackMask(this, play);
+                Shopkeeper_TryPaybackMask(this, play);
                 return;
             case OSSAN_HAPPY_STATE_ANGRY:
                 play->nextEntranceIndex = ENTR_MARKET_DAY_9;
@@ -949,40 +949,40 @@ void EnOssan_State_StartConversation(EnOssan* this, PlayState* play, Player* pla
                 return;
         }
 
-        if (!EnOssan_TestEndInteraction(this, play, &play->state.input[0])) {
+        if (!Shopkeeper_TestEndInteraction(this, play, &play->state.input[0])) {
             PRINTF(T("「スティック左右で品物みてくれ！」\n", "「Shop around by moving the stick left and right!」\n"));
-            EnOssan_StartShopping(play, this);
+            Shopkeeper_StartShopping(play, this);
         }
     }
 
     if (1) {}
 }
 
-s32 EnOssan_FacingShopkeeperDialogResult(EnOssan* this, PlayState* play) {
+s32 Shopkeeper_FacingShopkeeperDialogResult(Shopkeeper* this, PlayState* play) {
     switch (play->msgCtx.choiceIndex) {
         case 0:
-            EnOssan_ChooseTalkToOwner(play, this);
+            Shopkeeper_ChooseTalkToOwner(play, this);
             return true;
         case 1:
-            EnOssan_EndInteraction(play, this);
+            Shopkeeper_EndInteraction(play, this);
             return true;
         default:
             return false;
     }
 }
 
-void EnOssan_State_FacingShopkeeper(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_FacingShopkeeper(Shopkeeper* this, PlayState* play, Player* player) {
     u8 nextIndex;
 
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE) &&
-        !EnOssan_TestEndInteraction(this, play, &play->state.input[0])) {
-        if (Message_ShouldAdvance(play) && EnOssan_FacingShopkeeperDialogResult(this, play)) {
+        !Shopkeeper_TestEndInteraction(this, play, &play->state.input[0])) {
+        if (Message_ShouldAdvance(play) && Shopkeeper_FacingShopkeeperDialogResult(this, play)) {
             Sfx_PlaySfxCentered(NA_SE_SY_DECIDE);
             return;
         }
         // Stick Left
         if (this->stickAccumX < 0) {
-            nextIndex = EnOssan_SetCursorIndexFromNeutral(this, 4);
+            nextIndex = Shopkeeper_SetCursorIndexFromNeutral(this, 4);
             if (nextIndex != CURSOR_INVALID) {
                 this->cursorIndex = nextIndex;
                 this->stateFlag = OSSAN_STATE_LOOK_SHELF_LEFT;
@@ -991,7 +991,7 @@ void EnOssan_State_FacingShopkeeper(EnOssan* this, PlayState* play, Player* play
                 Sfx_PlaySfxCentered(NA_SE_SY_CURSOR);
             }
         } else if (this->stickAccumX > 0) {
-            nextIndex = EnOssan_SetCursorIndexFromNeutral(this, 0);
+            nextIndex = Shopkeeper_SetCursorIndexFromNeutral(this, 0);
             if (nextIndex != CURSOR_INVALID) {
                 this->cursorIndex = nextIndex;
                 this->stateFlag = OSSAN_STATE_LOOK_SHELF_RIGHT;
@@ -1003,24 +1003,24 @@ void EnOssan_State_FacingShopkeeper(EnOssan* this, PlayState* play, Player* play
     }
 }
 
-void EnOssan_State_TalkingToShopkeeper(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_TalkingToShopkeeper(Shopkeeper* this, PlayState* play, Player* player) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
-        EnOssan_StartShopping(play, this);
+        Shopkeeper_StartShopping(play, this);
     }
 }
 
-void EnOssan_State_LookToLeftShelf(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_LookToLeftShelf(Shopkeeper* this, PlayState* play, Player* player) {
     Math_ApproachF(&this->cameraFaceAngle, 30.0f, 0.5f, 10.0f);
 
     if (this->cameraFaceAngle > 29.5f) {
-        EnOssan_UpdateCameraDirection(this, play, 30.0f);
+        Shopkeeper_UpdateCameraDirection(this, play, 30.0f);
     }
 
-    EnOssan_UpdateCameraDirection(this, play, this->cameraFaceAngle);
+    Shopkeeper_UpdateCameraDirection(this, play, this->cameraFaceAngle);
 
     if (this->cameraFaceAngle >= 30.0f) {
-        EnOssan_UpdateCameraDirection(this, play, 30.0f);
-        EnOssan_UpdateCursorPos(play, this);
+        Shopkeeper_UpdateCameraDirection(this, play, 30.0f);
+        Shopkeeper_UpdateCursorPos(play, this);
         this->stateFlag = OSSAN_STATE_BROWSE_LEFT_SHELF;
         Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
     } else {
@@ -1028,18 +1028,18 @@ void EnOssan_State_LookToLeftShelf(EnOssan* this, PlayState* play, Player* playe
     }
 }
 
-void EnOssan_State_LookToRightShelf(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_LookToRightShelf(Shopkeeper* this, PlayState* play, Player* player) {
     Math_ApproachF(&this->cameraFaceAngle, -30.0f, 0.5f, 10.0f);
 
     if (this->cameraFaceAngle < -29.5f) {
-        EnOssan_UpdateCameraDirection(this, play, -30.0f);
+        Shopkeeper_UpdateCameraDirection(this, play, -30.0f);
     }
 
-    EnOssan_UpdateCameraDirection(this, play, this->cameraFaceAngle);
+    Shopkeeper_UpdateCameraDirection(this, play, this->cameraFaceAngle);
 
     if (this->cameraFaceAngle <= -30.0f) {
-        EnOssan_UpdateCameraDirection(this, play, -30.0f);
-        EnOssan_UpdateCursorPos(play, this);
+        Shopkeeper_UpdateCameraDirection(this, play, -30.0f);
+        Shopkeeper_UpdateCursorPos(play, this);
         this->stateFlag = OSSAN_STATE_BROWSE_RIGHT_SHELF;
         Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
     } else {
@@ -1047,7 +1047,7 @@ void EnOssan_State_LookToRightShelf(EnOssan* this, PlayState* play, Player* play
     }
 }
 
-void EnOssan_CursorUpDown(EnOssan* this) {
+void Shopkeeper_CursorUpDown(Shopkeeper* this) {
     u8 curTemp = this->cursorIndex;
     u8 curScanTemp;
 
@@ -1132,10 +1132,10 @@ void EnOssan_CursorUpDown(EnOssan* this) {
     }
 }
 
-s32 EnOssan_HasPlayerSelectedItem(PlayState* play, EnOssan* this, Input* input) {
+s32 Shopkeeper_HasPlayerSelectedItem(PlayState* play, Shopkeeper* this, Input* input) {
     EnGirlA* selectedItem = this->shelfSlots[this->cursorIndex];
 
-    if (EnOssan_TestEndInteraction(this, play, input)) {
+    if (Shopkeeper_TestEndInteraction(this, play, input)) {
         return true;
     }
     if (Message_ShouldAdvance(play)) {
@@ -1195,14 +1195,14 @@ s32 EnOssan_HasPlayerSelectedItem(PlayState* play, EnOssan* this, Input* input) 
     return false;
 }
 
-void EnOssan_State_BrowseLeftShelf(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_BrowseLeftShelf(Shopkeeper* this, PlayState* play, Player* player) {
     s32 a;
     s32 b;
     u8 prevIndex = this->cursorIndex;
     s32 c;
     s32 d;
 
-    if (!EnOssan_ReturnItemToShelf(this)) {
+    if (!Shopkeeper_ReturnItemToShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2152);
         this->delayTimer = 3;
         return;
@@ -1213,41 +1213,41 @@ void EnOssan_State_BrowseLeftShelf(EnOssan* this, PlayState* play, Player* playe
     }
     this->drawCursor = 0xFF;
     this->stickRightPrompt.isEnabled = true;
-    EnOssan_UpdateCursorPos(play, this);
+    Shopkeeper_UpdateCursorPos(play, this);
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) &&
-        !EnOssan_HasPlayerSelectedItem(play, this, &play->state.input[0])) {
+        !Shopkeeper_HasPlayerSelectedItem(play, this, &play->state.input[0])) {
         if (this->moveHorizontal) {
             if (this->stickAccumX > 0) {
-                a = EnOssan_CursorRight(this, this->cursorIndex, 4);
+                a = Shopkeeper_CursorRight(this, this->cursorIndex, 4);
                 if (a != CURSOR_INVALID) {
                     this->cursorIndex = a;
                 } else {
-                    EnOssan_SetLookToShopkeeperFromShelf(play, this);
+                    Shopkeeper_SetLookToShopkeeperFromShelf(play, this);
                     return;
                 }
             } else if (this->stickAccumX < 0) {
-                b = EnOssan_CursorLeft(this, this->cursorIndex, 8);
+                b = Shopkeeper_CursorLeft(this, this->cursorIndex, 8);
                 if (b != CURSOR_INVALID) {
                     this->cursorIndex = b;
                 }
             }
         } else {
             if (this->stickAccumX > 0 && this->stickAccumX > 500) {
-                c = EnOssan_CursorRight(this, this->cursorIndex, 4);
+                c = Shopkeeper_CursorRight(this, this->cursorIndex, 4);
                 if (c != CURSOR_INVALID) {
                     this->cursorIndex = c;
                 } else {
-                    EnOssan_SetLookToShopkeeperFromShelf(play, this);
+                    Shopkeeper_SetLookToShopkeeperFromShelf(play, this);
                     return;
                 }
             } else if (this->stickAccumX < 0 && this->stickAccumX < -500) {
-                d = EnOssan_CursorLeft(this, this->cursorIndex, 8);
+                d = Shopkeeper_CursorLeft(this, this->cursorIndex, 8);
                 if (d != CURSOR_INVALID) {
                     this->cursorIndex = d;
                 }
             }
         }
-        EnOssan_CursorUpDown(this);
+        Shopkeeper_CursorUpDown(this);
         if (this->cursorIndex != prevIndex) {
             Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
             Sfx_PlaySfxCentered(NA_SE_SY_CURSOR);
@@ -1255,13 +1255,13 @@ void EnOssan_State_BrowseLeftShelf(EnOssan* this, PlayState* play, Player* playe
     }
 }
 
-void EnOssan_State_BrowseRightShelf(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_BrowseRightShelf(Shopkeeper* this, PlayState* play, Player* player) {
     STACK_PADS(s32, 2);
     u8 prevIndex;
     u8 nextIndex;
 
     prevIndex = this->cursorIndex;
-    if (!EnOssan_ReturnItemToShelf(this)) {
+    if (!Shopkeeper_ReturnItemToShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2244);
         this->delayTimer = 3;
         return;
@@ -1272,41 +1272,41 @@ void EnOssan_State_BrowseRightShelf(EnOssan* this, PlayState* play, Player* play
     }
     this->drawCursor = 0xFF;
     this->stickLeftPrompt.isEnabled = true;
-    EnOssan_UpdateCursorPos(play, this);
+    Shopkeeper_UpdateCursorPos(play, this);
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) &&
-        !EnOssan_HasPlayerSelectedItem(play, this, &play->state.input[0])) {
+        !Shopkeeper_HasPlayerSelectedItem(play, this, &play->state.input[0])) {
         if (this->moveHorizontal) {
             if (this->stickAccumX < 0) {
-                nextIndex = EnOssan_CursorRight(this, this->cursorIndex, 0);
+                nextIndex = Shopkeeper_CursorRight(this, this->cursorIndex, 0);
                 if (nextIndex != CURSOR_INVALID) {
                     this->cursorIndex = nextIndex;
                 } else {
-                    EnOssan_SetLookToShopkeeperFromShelf(play, this);
+                    Shopkeeper_SetLookToShopkeeperFromShelf(play, this);
                     return;
                 }
             } else if (this->stickAccumX > 0) {
-                nextIndex = EnOssan_CursorLeft(this, this->cursorIndex, 4);
+                nextIndex = Shopkeeper_CursorLeft(this, this->cursorIndex, 4);
                 if (nextIndex != CURSOR_INVALID) {
                     this->cursorIndex = nextIndex;
                 }
             }
         } else {
             if (this->stickAccumX < 0 && this->stickAccumX < -500) {
-                nextIndex = EnOssan_CursorRight(this, this->cursorIndex, 0);
+                nextIndex = Shopkeeper_CursorRight(this, this->cursorIndex, 0);
                 if (nextIndex != CURSOR_INVALID) {
                     this->cursorIndex = nextIndex;
                 } else {
-                    EnOssan_SetLookToShopkeeperFromShelf(play, this);
+                    Shopkeeper_SetLookToShopkeeperFromShelf(play, this);
                     return;
                 }
             } else if (this->stickAccumX > 0 && this->stickAccumX > 500) {
-                nextIndex = EnOssan_CursorLeft(this, this->cursorIndex, 4);
+                nextIndex = Shopkeeper_CursorLeft(this, this->cursorIndex, 4);
                 if (nextIndex != CURSOR_INVALID) {
                     this->cursorIndex = nextIndex;
                 }
             }
         }
-        EnOssan_CursorUpDown(this);
+        Shopkeeper_CursorUpDown(this);
         if (this->cursorIndex != prevIndex) {
             Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
             Sfx_PlaySfxCentered(NA_SE_SY_CURSOR);
@@ -1314,34 +1314,34 @@ void EnOssan_State_BrowseRightShelf(EnOssan* this, PlayState* play, Player* play
     }
 }
 
-void EnOssan_State_LookFromShelfToShopkeeper(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_LookFromShelfToShopkeeper(Shopkeeper* this, PlayState* play, Player* player) {
     Math_ApproachF(&this->cameraFaceAngle, 0.0f, 0.5f, 10.0f);
     if ((this->cameraFaceAngle < 0.5f) && (this->cameraFaceAngle > -0.5f)) {
-        EnOssan_UpdateCameraDirection(this, play, 0.0f);
+        Shopkeeper_UpdateCameraDirection(this, play, 0.0f);
     }
-    EnOssan_UpdateCameraDirection(this, play, this->cameraFaceAngle);
+    Shopkeeper_UpdateCameraDirection(this, play, this->cameraFaceAngle);
     if (this->cameraFaceAngle == 0.0f) {
-        EnOssan_StartShopping(play, this);
+        Shopkeeper_StartShopping(play, this);
     }
 }
 
-void EnOssan_State_DisplayOnlyBombDialog(EnOssan* this, PlayState* play, Player* player) {
-    if (!EnOssan_ReturnItemToShelf(this)) {
+void Shopkeeper_State_DisplayOnlyBombDialog(Shopkeeper* this, PlayState* play, Player* player) {
+    if (!Shopkeeper_ReturnItemToShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2355);
         return;
     }
     Math_ApproachF(&this->cameraFaceAngle, 0.0f, 0.5f, 10.0f);
     if (this->cameraFaceAngle < 0.5f && this->cameraFaceAngle > -0.5f) {
-        EnOssan_UpdateCameraDirection(this, play, 0.0f);
+        Shopkeeper_UpdateCameraDirection(this, play, 0.0f);
     }
-    EnOssan_UpdateCameraDirection(this, play, this->cameraFaceAngle);
+    Shopkeeper_UpdateCameraDirection(this, play, this->cameraFaceAngle);
     if (this->cameraFaceAngle == 0.0f) {
         Message_ContinueTextbox(play, 0x3010);
         this->stateFlag = OSSAN_STATE_WAIT_FOR_DISPLAY_ONLY_BOMB_DIALOG;
     }
 }
 
-void EnOssan_GiveItemWithFanfare(PlayState* play, EnOssan* this) {
+void Shopkeeper_GiveItemWithFanfare(PlayState* play, Shopkeeper* this) {
     Player* player = GET_PLAYER(play);
 
     PRINTF("\n" VT_FGCOL(YELLOW) T("初めて手にいれた！！", "I got it for the first time!!") VT_RST "\n\n");
@@ -1352,30 +1352,30 @@ void EnOssan_GiveItemWithFanfare(PlayState* play, EnOssan* this) {
     Play_SetViewpoint(play, VIEWPOINT_LOCKED);
     Interface_ChangeHudVisibilityMode(HUD_VISIBILITY_ALL);
     this->drawCursor = 0;
-    EnOssan_UpdateCameraDirection(this, play, 0.0f);
+    Shopkeeper_UpdateCameraDirection(this, play, 0.0f);
     this->stateFlag = OSSAN_STATE_GIVE_ITEM_FANFARE;
     PRINTF(VT_FGCOL(YELLOW) T("持ち上げ開始！！", "Start lifting!!") VT_RST "\n\n");
 }
 
-void EnOssan_SetStateCantGetItem(PlayState* play, EnOssan* this, u16 textId) {
+void Shopkeeper_SetStateCantGetItem(PlayState* play, Shopkeeper* this, u16 textId) {
     Message_ContinueTextbox(play, textId);
     this->stateFlag = OSSAN_STATE_CANT_GET_ITEM;
 }
 
-void EnOssan_SetStateQuickBuyDialog(PlayState* play, EnOssan* this, u16 textId) {
+void Shopkeeper_SetStateQuickBuyDialog(PlayState* play, Shopkeeper* this, u16 textId) {
     Message_ContinueTextbox(play, textId);
     this->stateFlag = OSSAN_STATE_QUICK_BUY;
 }
 
-void EnOssan_HandleCanBuyItem(PlayState* play, EnOssan* this) {
+void Shopkeeper_HandleCanBuyItem(PlayState* play, Shopkeeper* this) {
     EnGirlA* selectedItem = this->shelfSlots[this->cursorIndex];
 
     switch (selectedItem->canBuyFunc(play, selectedItem)) {
         case CANBUY_RESULT_SUCCESS_FANFARE:
             if (selectedItem->actor.params == SI_HYLIAN_SHIELD && GET_INFTABLE(INFTABLE_76)) {
-                EnOssan_SetStateGiveDiscountDialog(play, this);
+                Shopkeeper_SetStateGiveDiscountDialog(play, this);
             } else {
-                EnOssan_GiveItemWithFanfare(play, this);
+                Shopkeeper_GiveItemWithFanfare(play, this);
                 this->drawCursor = 0;
                 this->shopItemSelectedTween = 0.0f;
                 selectedItem->setOutOfStockFunc(play, selectedItem);
@@ -1383,31 +1383,31 @@ void EnOssan_HandleCanBuyItem(PlayState* play, EnOssan* this) {
             break;
         case CANBUY_RESULT_SUCCESS:
             selectedItem->itemGiveFunc(play, selectedItem);
-            EnOssan_SetStateQuickBuyDialog(play, this, 0x84);
+            Shopkeeper_SetStateQuickBuyDialog(play, this, 0x84);
             this->drawCursor = 0;
             this->shopItemSelectedTween = 0.0f;
             selectedItem->setOutOfStockFunc(play, selectedItem);
             break;
         case CANBUY_RESULT_CANT_GET_NOW:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x86);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x86);
             break;
         case CANBUY_RESULT_NEED_BOTTLE:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x96);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x96);
             break;
         case CANBUY_RESULT_NEED_RUPEES:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x85);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x85);
             break;
         case CANBUY_RESULT_CANT_GET_NOW_5:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x86);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x86);
             break;
     }
 }
 
-void EnOssan_HandleCanBuyLonLonMilk(PlayState* play, EnOssan* this) {
+void Shopkeeper_HandleCanBuyLonLonMilk(PlayState* play, Shopkeeper* this) {
     EnGirlA* item = this->shelfSlots[this->cursorIndex];
 
     switch (item->canBuyFunc(play, item)) {
@@ -1418,76 +1418,76 @@ void EnOssan_HandleCanBuyLonLonMilk(PlayState* play, EnOssan* this) {
             break;
         case CANBUY_RESULT_SUCCESS:
             item->itemGiveFunc(play, item);
-            EnOssan_SetStateQuickBuyDialog(play, this, 0x98);
+            Shopkeeper_SetStateQuickBuyDialog(play, this, 0x98);
             this->drawCursor = 0;
             this->shopItemSelectedTween = 0.0f;
             item->setOutOfStockFunc(play, item);
             break;
         case CANBUY_RESULT_NEED_BOTTLE:
-            EnOssan_SetStateCantGetItem(play, this, 0x96);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x96);
             break;
         case CANBUY_RESULT_NEED_RUPEES:
-            EnOssan_SetStateCantGetItem(play, this, 0x85);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x85);
             break;
     }
 }
 
-void EnOssan_HandleCanBuyWeirdEgg(PlayState* play, EnOssan* this) {
+void Shopkeeper_HandleCanBuyWeirdEgg(PlayState* play, Shopkeeper* this) {
     EnGirlA* item = this->shelfSlots[this->cursorIndex];
 
     switch (item->canBuyFunc(play, item)) {
         case CANBUY_RESULT_SUCCESS_FANFARE:
-            EnOssan_GiveItemWithFanfare(play, this);
+            Shopkeeper_GiveItemWithFanfare(play, this);
             this->drawCursor = 0;
             this->shopItemSelectedTween = 0.0f;
             item->setOutOfStockFunc(play, item);
             break;
         case CANBUY_RESULT_SUCCESS:
             item->itemGiveFunc(play, item);
-            EnOssan_SetStateQuickBuyDialog(play, this, 0x9A);
+            Shopkeeper_SetStateQuickBuyDialog(play, this, 0x9A);
             this->drawCursor = 0;
             this->shopItemSelectedTween = 0.0f;
             item->setOutOfStockFunc(play, item);
             break;
         case CANBUY_RESULT_CANT_GET_NOW:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x9D);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x9D);
             break;
         case CANBUY_RESULT_NEED_RUPEES:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x85);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x85);
             break;
     }
 }
 
-void EnOssan_HandleCanBuyBombs(PlayState* play, EnOssan* this) {
+void Shopkeeper_HandleCanBuyBombs(PlayState* play, Shopkeeper* this) {
     EnGirlA* item = this->shelfSlots[this->cursorIndex];
 
     switch (item->canBuyFunc(play, item)) {
         case CANBUY_RESULT_SUCCESS_FANFARE:
         case CANBUY_RESULT_SUCCESS:
             item->itemGiveFunc(play, item);
-            EnOssan_SetStateQuickBuyDialog(play, this, 0x84);
+            Shopkeeper_SetStateQuickBuyDialog(play, this, 0x84);
             this->drawCursor = 0;
             this->shopItemSelectedTween = 0.0f;
             item->setOutOfStockFunc(play, item);
             break;
         case CANBUY_RESULT_CANT_GET_NOW:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x86);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x86);
             break;
         case CANBUY_RESULT_NEED_RUPEES:
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
-            EnOssan_SetStateCantGetItem(play, this, 0x85);
+            Shopkeeper_SetStateCantGetItem(play, this, 0x85);
             break;
     }
 }
 
-void EnOssan_BuyGoronCityBombs(PlayState* play, EnOssan* this) {
+void Shopkeeper_BuyGoronCityBombs(PlayState* play, Shopkeeper* this) {
     if (LINK_AGE_IN_YEARS == YEARS_CHILD) {
         if (!GET_EVENTCHKINF(EVENTCHKINF_25)) {
             if (GET_INFTABLE(INFTABLE_FC)) {
-                EnOssan_SetStateCantGetItem(play, this, 0x302E);
+                Shopkeeper_SetStateCantGetItem(play, this, 0x302E);
             } else {
                 this->stickLeftPrompt.isEnabled = false;
                 this->stickRightPrompt.isEnabled = false;
@@ -1495,25 +1495,25 @@ void EnOssan_BuyGoronCityBombs(PlayState* play, EnOssan* this) {
                 this->stateFlag = OSSAN_STATE_DISPLAY_ONLY_BOMB_DIALOG;
             }
         } else {
-            EnOssan_HandleCanBuyBombs(play, this);
+            Shopkeeper_HandleCanBuyBombs(play, this);
         }
     } else {
-        EnOssan_HandleCanBuyBombs(play, this);
+        Shopkeeper_HandleCanBuyBombs(play, this);
     }
 }
 
-void EnOssan_State_ItemSelected(EnOssan* this, PlayState* play2, Player* player) {
+void Shopkeeper_State_ItemSelected(Shopkeeper* this, PlayState* play2, Player* player) {
     PlayState* play = play2; // Necessary for OKs
 
-    if (!EnOssan_TakeItemOffShelf(this)) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2654);
         return;
     }
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE &&
-        !EnOssan_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
+        !Shopkeeper_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0:
-                EnOssan_HandleCanBuyItem(play, this);
+                Shopkeeper_HandleCanBuyItem(play, this);
                 break;
             case 1:
                 this->stateFlag = this->tempStateFlag;
@@ -1523,18 +1523,18 @@ void EnOssan_State_ItemSelected(EnOssan* this, PlayState* play2, Player* player)
     }
 }
 
-void EnOssan_State_SelectMilkBottle(EnOssan* this, PlayState* play2, Player* player) {
+void Shopkeeper_State_SelectMilkBottle(Shopkeeper* this, PlayState* play2, Player* player) {
     PlayState* play = play2; // Need for OK
 
-    if (!EnOssan_TakeItemOffShelf(this)) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2693);
         return;
     }
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE &&
-        !EnOssan_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
+        !Shopkeeper_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0:
-                EnOssan_HandleCanBuyLonLonMilk(play, this);
+                Shopkeeper_HandleCanBuyLonLonMilk(play, this);
                 break;
             case 1:
                 this->stateFlag = this->tempStateFlag;
@@ -1544,18 +1544,18 @@ void EnOssan_State_SelectMilkBottle(EnOssan* this, PlayState* play2, Player* pla
     }
 }
 
-void EnOssan_State_SelectWeirdEgg(EnOssan* this, PlayState* play2, Player* player) {
+void Shopkeeper_State_SelectWeirdEgg(Shopkeeper* this, PlayState* play2, Player* player) {
     PlayState* play = play2; // Needed for OK
 
-    if (!EnOssan_TakeItemOffShelf(this)) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2732);
         return;
     }
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE &&
-        !EnOssan_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
+        !Shopkeeper_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0:
-                EnOssan_HandleCanBuyWeirdEgg(play, this);
+                Shopkeeper_HandleCanBuyWeirdEgg(play, this);
                 break;
             case 1:
                 this->stateFlag = this->tempStateFlag;
@@ -1565,8 +1565,8 @@ void EnOssan_State_SelectWeirdEgg(EnOssan* this, PlayState* play2, Player* playe
     }
 }
 
-void EnOssan_State_SelectUnimplementedItem(EnOssan* this, PlayState* play, Player* player) {
-    if (!EnOssan_TakeItemOffShelf(this)) {
+void Shopkeeper_State_SelectUnimplementedItem(Shopkeeper* this, PlayState* play, Player* player) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2771);
         return;
     }
@@ -1576,21 +1576,21 @@ void EnOssan_State_SelectUnimplementedItem(EnOssan* this, PlayState* play, Playe
     }
 }
 
-void EnOssan_State_SelectBombs(EnOssan* this, PlayState* play, Player* player) {
-    if (!EnOssan_TakeItemOffShelf(this)) {
+void Shopkeeper_State_SelectBombs(Shopkeeper* this, PlayState* play, Player* player) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2798);
         return;
     }
     PRINTF(T("店主の依頼 ( %d )\n", "Shopkeeper's request ( %d )\n"), GET_INFTABLE(INFTABLE_FC));
     if (this->actor.params != OSSAN_TYPE_GORON) {
-        EnOssan_State_ItemSelected(this, play, player);
+        Shopkeeper_State_ItemSelected(this, play, player);
         return;
     }
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE &&
-        !EnOssan_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
+        !Shopkeeper_TestCancelOption(this, play, &play->state.input[0]) && Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0:
-                EnOssan_BuyGoronCityBombs(play, this);
+                Shopkeeper_BuyGoronCityBombs(play, this);
                 break;
             case 1:
                 this->stateFlag = this->tempStateFlag;
@@ -1600,11 +1600,11 @@ void EnOssan_State_SelectBombs(EnOssan* this, PlayState* play, Player* player) {
     }
 }
 
-void EnOssan_State_SelectMaskItem(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_SelectMaskItem(Shopkeeper* this, PlayState* play, Player* player) {
     u8 talkState = Message_GetState(&play->msgCtx);
     EnGirlA* item = this->shelfSlots[this->cursorIndex];
 
-    if (!EnOssan_TakeItemOffShelf(this)) {
+    if (!Shopkeeper_TakeItemOffShelf(this)) {
         PRINTF("%s[%d]:" VT_FGCOL(GREEN) T("ズーム中！！", "Zooming!!") VT_RST "\n", "../z_en_oB1.c", 2845);
         return;
     }
@@ -1613,7 +1613,7 @@ void EnOssan_State_SelectMaskItem(EnOssan* this, PlayState* play, Player* player
             this->stateFlag = this->tempStateFlag;
             Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
         }
-    } else if (talkState == TEXT_STATE_CHOICE && !EnOssan_TestCancelOption(this, play, &play->state.input[0]) &&
+    } else if (talkState == TEXT_STATE_CHOICE && !Shopkeeper_TestCancelOption(this, play, &play->state.input[0]) &&
                Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0:
@@ -1636,7 +1636,7 @@ void EnOssan_State_SelectMaskItem(EnOssan* this, PlayState* play, Player* player
                     case SI_GERUDO_MASK:
                         break;
                 }
-                EnOssan_GiveItemWithFanfare(play, this);
+                Shopkeeper_GiveItemWithFanfare(play, this);
                 this->drawCursor = 0;
                 this->shopItemSelectedTween = 0.0f;
                 item->setOutOfStockFunc(play, item);
@@ -1649,19 +1649,19 @@ void EnOssan_State_SelectMaskItem(EnOssan* this, PlayState* play, Player* player
     }
 }
 
-void EnOssan_State_CantGetItem(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_CantGetItem(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
         this->stateFlag = this->tempStateFlag;
         Message_ContinueTextbox(play, this->shelfSlots[this->cursorIndex]->actor.textId);
     }
 }
 
-void EnOssan_State_QuickBuyDialog(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_QuickBuyDialog(Shopkeeper* this, PlayState* play, Player* player) {
     EnGirlA* item;
 
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
         this->shopItemSelectedTween = 0.0f;
-        EnOssan_ResetItemPosition(this);
+        Shopkeeper_ResetItemPosition(this);
         item = this->shelfSlots[this->cursorIndex];
         item->updateStockedItemFunc(play, item);
         this->stateFlag = this->tempStateFlag;
@@ -1669,7 +1669,7 @@ void EnOssan_State_QuickBuyDialog(EnOssan* this, PlayState* play, Player* player
     }
 }
 
-void EnOssan_State_GiveItemWithFanfare(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_GiveItemWithFanfare(Shopkeeper* this, PlayState* play, Player* player) {
     // The player sets itself as the parent actor to signal that it has obtained the give item request
     if (Actor_HasParent(&this->actor, play)) {
         this->actor.parent = NULL;
@@ -1679,25 +1679,25 @@ void EnOssan_State_GiveItemWithFanfare(EnOssan* this, PlayState* play, Player* p
     Actor_OfferGetItem(&this->actor, play, this->shelfSlots[this->cursorIndex]->getItemId, 120.0f, 120.0f);
 }
 
-void EnOssan_State_ItemPurchased(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_ItemPurchased(Shopkeeper* this, PlayState* play, Player* player) {
     EnGirlA* item;
     EnGirlA* itemTemp;
 
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) && Message_ShouldAdvance(play)) {
         if (this->actor.params == OSSAN_TYPE_MASK) {
             itemTemp = this->shelfSlots[this->cursorIndex];
-            EnOssan_ResetItemPosition(this);
+            Shopkeeper_ResetItemPosition(this);
             item = this->shelfSlots[this->cursorIndex];
             item->updateStockedItemFunc(play, item);
             if (itemTemp->actor.params == SI_MASK_OF_TRUTH && !GET_ITEMGETINF(ITEMGETINF_3F)) {
                 SET_ITEMGETINF(ITEMGETINF_3F);
                 Message_ContinueTextbox(play, 0x70AB);
                 this->happyMaskShopState = OSSAN_HAPPY_STATE_BORROWED_FIRST_MASK;
-                EnOssan_UpdateShopOfferings(this, play);
+                Shopkeeper_UpdateShopOfferings(this, play);
                 this->stateFlag = OSSAN_STATE_START_CONVERSATION;
                 return;
             } else {
-                EnOssan_EndInteraction(play, this);
+                Shopkeeper_EndInteraction(play, this);
                 return;
             }
         }
@@ -1708,16 +1708,16 @@ void EnOssan_State_ItemPurchased(EnOssan* this, PlayState* play, Player* player)
     }
 }
 
-void EnOssan_State_ContinueShoppingPrompt(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_ContinueShoppingPrompt(Shopkeeper* this, PlayState* play, Player* player) {
     EnGirlA* selectedItem;
     u8 talkState = Message_GetState(&play->msgCtx);
 
     if (talkState == TEXT_STATE_CHOICE) {
         if (Message_ShouldAdvance(play)) {
-            EnOssan_ResetItemPosition(this);
+            Shopkeeper_ResetItemPosition(this);
             selectedItem = this->shelfSlots[this->cursorIndex];
             selectedItem->updateStockedItemFunc(play, selectedItem);
-            if (!EnOssan_TestEndInteraction(this, play, &play->state.input[0])) {
+            if (!Shopkeeper_TestEndInteraction(this, play, &play->state.input[0])) {
                 STACK_PAD(s32);
 
                 switch (play->msgCtx.choiceIndex) {
@@ -1727,39 +1727,39 @@ void EnOssan_State_ContinueShoppingPrompt(EnOssan* this, PlayState* play, Player
                         player->stateFlags2 |= PLAYER_STATE2_29;
                         Play_SetViewpoint(play, VIEWPOINT_PIVOT);
                         Message_StartTextbox(play, this->actor.textId, &this->actor);
-                        EnOssan_SetStateStartShopping(play, this, true);
+                        Shopkeeper_SetStateStartShopping(play, this, true);
                         Actor_OfferTalkExchangeEquiCylinder(&this->actor, play, 100.0f, -1);
                         break;
                     case 1:
                     default:
                         PRINTF(VT_FGCOL(YELLOW) T("★★★ やめるよ！！ ★★★", "★★★ I'm quitting!! ★★★") VT_RST "\n");
-                        EnOssan_EndInteraction(play, this);
+                        Shopkeeper_EndInteraction(play, this);
                         break;
                 }
             }
         }
     } else if (talkState == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
-        EnOssan_ResetItemPosition(this);
+        Shopkeeper_ResetItemPosition(this);
         selectedItem = this->shelfSlots[this->cursorIndex];
         selectedItem->updateStockedItemFunc(play, selectedItem);
         player->actor.shape.rot.y += 0x8000;
         player->stateFlags2 |= PLAYER_STATE2_29;
         Play_SetViewpoint(play, VIEWPOINT_PIVOT);
         Message_StartTextbox(play, this->actor.textId, &this->actor);
-        EnOssan_SetStateStartShopping(play, this, true);
+        Shopkeeper_SetStateStartShopping(play, this, true);
         Actor_OfferTalkExchangeEquiCylinder(&this->actor, play, 100.0f, -1);
     }
 }
 
-void EnOssan_State_WaitForDisplayOnlyBombDialog(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_WaitForDisplayOnlyBombDialog(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
         SET_INFTABLE(INFTABLE_FC);
-        EnOssan_StartShopping(play, this);
+        Shopkeeper_StartShopping(play, this);
     }
 }
 
 // Unreachable
-void EnOssan_State_21(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_21(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_DONE_HAS_NEXT && Message_ShouldAdvance(play)) {
         this->stateFlag = OSSAN_STATE_22;
         Message_ContinueTextbox(play, 0x3012);
@@ -1768,46 +1768,46 @@ void EnOssan_State_21(EnOssan* this, PlayState* play, Player* player) {
 }
 
 // Unreachable
-void EnOssan_State_22(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_22(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
-        EnOssan_StartShopping(play, this);
+        Shopkeeper_StartShopping(play, this);
     }
 }
 
-void EnOssan_State_GiveLonLonMilk(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_GiveLonLonMilk(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
-        EnOssan_GiveItemWithFanfare(play, this);
+        Shopkeeper_GiveItemWithFanfare(play, this);
     }
 }
 
 // For giving Mask of Truth when you first sell all masks
-void EnOssan_State_LendMaskOfTruth(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_LendMaskOfTruth(Shopkeeper* this, PlayState* play, Player* player) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT && Message_ShouldAdvance(play)) {
         SET_ITEMGETINF(ITEMGETINF_2A);
         this->cursorIndex = 2;
-        EnOssan_GiveItemWithFanfare(play, this);
+        Shopkeeper_GiveItemWithFanfare(play, this);
     }
 }
 
 // Hylian Shield discount dialog
-void EnOssan_SetStateGiveDiscountDialog(PlayState* play, EnOssan* this) {
+void Shopkeeper_SetStateGiveDiscountDialog(PlayState* play, Shopkeeper* this) {
     Message_ContinueTextbox(play, 0x71B2);
     this->stateFlag = OSSAN_STATE_DISCOUNT_DIALOG;
 }
 
-void EnOssan_State_GiveDiscountDialog(EnOssan* this, PlayState* play, Player* player) {
+void Shopkeeper_State_GiveDiscountDialog(Shopkeeper* this, PlayState* play, Player* player) {
     EnGirlA* selectedItem;
 
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_DONE && Message_ShouldAdvance(play)) {
         selectedItem = this->shelfSlots[this->cursorIndex];
-        EnOssan_GiveItemWithFanfare(play, this);
+        Shopkeeper_GiveItemWithFanfare(play, this);
         this->drawCursor = 0;
         this->shopItemSelectedTween = 0.0f;
         selectedItem->setOutOfStockFunc(play, selectedItem);
     }
 }
 
-void EnOssan_PositionSelectedItem(EnOssan* this) {
+void Shopkeeper_PositionSelectedItem(Shopkeeper* this) {
     EnGirlA* item;
     u8 i;
     u8 i2;
@@ -1830,18 +1830,18 @@ void EnOssan_PositionSelectedItem(EnOssan* this) {
     item->actor.world.pos.z = this->shelves->actor.world.pos.z + tz;
 }
 
-void EnOssan_ResetItemPosition(EnOssan* this) {
+void Shopkeeper_ResetItemPosition(Shopkeeper* this) {
     this->shopItemSelectedTween = 0.0f;
-    EnOssan_PositionSelectedItem(this);
+    Shopkeeper_PositionSelectedItem(this);
 }
 
 // returns true if animation has completed
-s32 EnOssan_TakeItemOffShelf(EnOssan* this) {
+s32 Shopkeeper_TakeItemOffShelf(Shopkeeper* this) {
     Math_ApproachF(&this->shopItemSelectedTween, 1.0f, 1.0f, 0.15f);
     if (this->shopItemSelectedTween >= 0.85f) {
         this->shopItemSelectedTween = 1.0f;
     }
-    EnOssan_PositionSelectedItem(this);
+    Shopkeeper_PositionSelectedItem(this);
     if (this->shopItemSelectedTween == 1.0f) {
         return true;
     } else {
@@ -1850,12 +1850,12 @@ s32 EnOssan_TakeItemOffShelf(EnOssan* this) {
 }
 
 // returns true if animation has completed
-s32 EnOssan_ReturnItemToShelf(EnOssan* this) {
+s32 Shopkeeper_ReturnItemToShelf(Shopkeeper* this) {
     Math_ApproachF(&this->shopItemSelectedTween, 0.0f, 1.0f, 0.15f);
     if (this->shopItemSelectedTween <= 0.15f) {
         this->shopItemSelectedTween = 0.0f;
     }
-    EnOssan_PositionSelectedItem(this);
+    Shopkeeper_PositionSelectedItem(this);
     if (this->shopItemSelectedTween == 0.0f) {
         return true;
     } else {
@@ -1863,7 +1863,7 @@ s32 EnOssan_ReturnItemToShelf(EnOssan* this) {
     }
 }
 
-void EnOssan_UpdateItemSelectedProperty(EnOssan* this) {
+void Shopkeeper_UpdateItemSelectedProperty(Shopkeeper* this) {
     EnGirlA** temp_a1 = this->shelfSlots;
     s32 i;
 
@@ -1888,7 +1888,7 @@ void EnOssan_UpdateItemSelectedProperty(EnOssan* this) {
     }
 }
 
-void EnOssan_UpdateCursorAnim(EnOssan* this) {
+void Shopkeeper_UpdateCursorAnim(Shopkeeper* this) {
     f32 t;
 
     t = this->cursorAnimTween;
@@ -1912,7 +1912,7 @@ void EnOssan_UpdateCursorAnim(EnOssan* this) {
     this->cursorAnimTween = t;
 }
 
-void EnOssan_UpdateStickDirectionPromptAnim(EnOssan* this) {
+void Shopkeeper_UpdateStickDirectionPromptAnim(Shopkeeper* this) {
     f32 arrowAnimTween;
     f32 new_var3;       // likely fake temp
     s32 new_var2 = 255; // likely fake temp
@@ -1968,17 +1968,17 @@ void EnOssan_UpdateStickDirectionPromptAnim(EnOssan* this) {
     this->stickLeftPrompt.stickTexY = this->stickRightPrompt.stickTexY = 95.0f;
 }
 
-void EnOssan_WaitForBlink(EnOssan* this) {
+void Shopkeeper_WaitForBlink(Shopkeeper* this) {
     s16 decr = this->blinkTimer - 1;
 
     if (decr != 0) {
         this->blinkTimer = decr;
     } else {
-        this->blinkFunc = EnOssan_Blink;
+        this->blinkFunc = Shopkeeper_Blink;
     }
 }
 
-void EnOssan_Blink(EnOssan* this) {
+void Shopkeeper_Blink(Shopkeeper* this) {
     s16 decr;
     s16 eyeTextureIdxTemp;
 
@@ -1991,14 +1991,14 @@ void EnOssan_Blink(EnOssan* this) {
     if (eyeTextureIdxTemp > 2) {
         this->eyeTextureIdx = 0;
         this->blinkTimer = (s32)(Rand_ZeroOne() * 60.0f) + 20;
-        this->blinkFunc = EnOssan_WaitForBlink;
+        this->blinkFunc = Shopkeeper_WaitForBlink;
     } else {
         this->eyeTextureIdx = eyeTextureIdxTemp;
         this->blinkTimer = 1;
     }
 }
 
-s32 EnOssan_AreShopkeeperObjectsLoaded(EnOssan* this, PlayState* play) {
+s32 Shopkeeper_AreShopkeeperObjectsLoaded(Shopkeeper* this, PlayState* play) {
     if (Object_IsLoaded(&play->objectCtx, this->objectSlot1)) {
         if (this->objectSlot2 >= 0 && !Object_IsLoaded(&play->objectCtx, this->objectSlot2)) {
             return false;
@@ -2011,60 +2011,60 @@ s32 EnOssan_AreShopkeeperObjectsLoaded(EnOssan* this, PlayState* play) {
     return false;
 }
 
-void EnOssan_InitBazaarShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitBazaarShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gObjectOssanSkel, &gObjectOssanAnim_000338, NULL, NULL, 0);
-    this->actor.draw = EnOssan_DrawBazaarShopkeeper;
+    this->actor.draw = Shopkeeper_DrawBazaarShopkeeper;
     this->obj3ToSeg6Func = NULL;
 }
 
-void EnOssan_InitKokiriShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitKokiriShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gKm1Skel, NULL, NULL, NULL, 0);
     gSegments[6] = OS_K0_TO_PHYSICAL(play->objectCtx.slots[this->objectSlot3].segment);
     Animation_Change(&this->skelAnime, &object_masterkokiri_Anim_0004A8, 1.0f, 0.0f,
                      Animation_GetLastFrame(&object_masterkokiri_Anim_0004A8), 0, 0.0f);
-    this->actor.draw = EnOssan_DrawKokiriShopkeeper;
-    this->obj3ToSeg6Func = EnOssan_Obj3ToSeg6;
+    this->actor.draw = Shopkeeper_DrawKokiriShopkeeper;
+    this->obj3ToSeg6Func = Shopkeeper_Obj3ToSeg6;
     Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_EN_ELF, this->actor.world.pos.x,
                        this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, FAIRY_KOKIRI);
 }
 
-void EnOssan_InitGoronShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitGoronShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gGoronSkel, NULL, NULL, NULL, 0);
     gSegments[6] = OS_K0_TO_PHYSICAL(play->objectCtx.slots[this->objectSlot3].segment);
     Animation_Change(&this->skelAnime, &gGoronShopkeeperAnim, 1.0f, 0.0f, Animation_GetLastFrame(&gGoronShopkeeperAnim),
                      0, 0.0f);
-    this->actor.draw = EnOssan_DrawGoronShopkeeper;
-    this->obj3ToSeg6Func = EnOssan_Obj3ToSeg6;
+    this->actor.draw = Shopkeeper_DrawGoronShopkeeper;
+    this->obj3ToSeg6Func = Shopkeeper_Obj3ToSeg6;
 }
 
-void EnOssan_InitZoraShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitZoraShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gZoraSkel, NULL, NULL, NULL, 0);
     gSegments[6] = OS_K0_TO_PHYSICAL(play->objectCtx.slots[this->objectSlot3].segment);
     Animation_Change(&this->skelAnime, &gZoraShopkeeperAnim, 1.0f, 0.0f, Animation_GetLastFrame(&gZoraShopkeeperAnim),
                      0, 0.0f);
-    this->actor.draw = EnOssan_DrawZoraShopkeeper;
-    this->obj3ToSeg6Func = EnOssan_Obj3ToSeg6;
+    this->actor.draw = Shopkeeper_DrawZoraShopkeeper;
+    this->obj3ToSeg6Func = Shopkeeper_Obj3ToSeg6;
 }
 
-void EnOssan_InitPotionShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitPotionShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &object_ds2_Skel_004258, &object_ds2_Anim_0002E4, NULL, NULL, 0);
-    this->actor.draw = EnOssan_DrawPotionShopkeeper;
+    this->actor.draw = Shopkeeper_DrawPotionShopkeeper;
     this->obj3ToSeg6Func = NULL;
 }
 
-void EnOssan_InitHappyMaskShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitHappyMaskShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gHappyMaskSalesmanSkel, &gHappyMaskSalesmanIdleAnim, NULL, NULL, 0);
-    this->actor.draw = EnOssan_DrawHappyMaskShopkeeper;
+    this->actor.draw = Shopkeeper_DrawHappyMaskShopkeeper;
     this->obj3ToSeg6Func = NULL;
 }
 
-void EnOssan_InitBombchuShopkeeper(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitBombchuShopkeeper(Shopkeeper* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &gBombchuShopkeeperSkel, &gBombchuShopkeeperIdleAnim, NULL, NULL, 0);
-    this->actor.draw = EnOssan_DrawBombchuShopkeeper;
+    this->actor.draw = Shopkeeper_DrawBombchuShopkeeper;
     this->obj3ToSeg6Func = NULL;
 }
 
-u16 EnOssan_SetupHelloDialog(EnOssan* this) {
+u16 Shopkeeper_SetupHelloDialog(Shopkeeper* this) {
     this->happyMaskShopState = OSSAN_HAPPY_STATE_NONE;
     // mask shop messages
     if (this->actor.params == OSSAN_TYPE_MASK) {
@@ -2127,10 +2127,10 @@ u16 EnOssan_SetupHelloDialog(EnOssan* this) {
     return 0x9E;
 }
 
-void EnOssan_InitActionFunc(EnOssan* this, PlayState* play) {
+void Shopkeeper_InitActionFunc(Shopkeeper* this, PlayState* play) {
     ShopItem* items;
 
-    if (EnOssan_AreShopkeeperObjectsLoaded(this, play)) {
+    if (Shopkeeper_AreShopkeeperObjectsLoaded(this, play)) {
         this->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
         this->actor.objectSlot = this->objectSlot1;
         Actor_SetObjectDependency(play, &this->actor);
@@ -2156,7 +2156,7 @@ void EnOssan_InitActionFunc(EnOssan* this, PlayState* play) {
 
         ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawCircle, 20.0f);
         sInitFuncs[this->actor.params](this, play);
-        this->actor.textId = EnOssan_SetupHelloDialog(this);
+        this->actor.textId = Shopkeeper_SetupHelloDialog(this);
         this->cursorY = this->cursorX = 100.0f;
         this->actor.colChkInfo.mass = MASS_IMMOVABLE;
         this->actor.colChkInfo.cylRadius = 50;
@@ -2211,28 +2211,28 @@ void EnOssan_InitActionFunc(EnOssan* this, PlayState* play) {
         this->stickAnimTween = 0;
         this->shopItemSelectedTween = 0;
         Actor_SetScale(&this->actor, sShopkeeperScale[this->actor.params]);
-        EnOssan_SpawnItemsOnShelves(this, play, items);
+        Shopkeeper_SpawnItemsOnShelves(this, play, items);
         this->headRot = this->headTargetRot = 0;
         this->blinkTimer = 20;
         this->eyeTextureIdx = 0;
-        this->blinkFunc = EnOssan_WaitForBlink;
+        this->blinkFunc = Shopkeeper_WaitForBlink;
         this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-        EnOssan_SetupAction(this, EnOssan_MainActionFunc);
+        Shopkeeper_SetupAction(this, Shopkeeper_MainActionFunc);
     }
 }
 
-void EnOssan_Obj3ToSeg6(EnOssan* this, PlayState* play) {
+void Shopkeeper_Obj3ToSeg6(Shopkeeper* this, PlayState* play) {
     gSegments[6] = OS_K0_TO_PHYSICAL(play->objectCtx.slots[this->objectSlot3].segment);
 }
 
-void EnOssan_MainActionFunc(EnOssan* this, PlayState* play) {
+void Shopkeeper_MainActionFunc(Shopkeeper* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     this->blinkFunc(this);
-    EnOssan_UpdateJoystickInputState(play, this);
-    EnOssan_UpdateItemSelectedProperty(this);
-    EnOssan_UpdateStickDirectionPromptAnim(this);
-    EnOssan_UpdateCursorAnim(this);
+    Shopkeeper_UpdateJoystickInputState(play, this);
+    Shopkeeper_UpdateItemSelectedProperty(this);
+    Shopkeeper_UpdateStickDirectionPromptAnim(this);
+    Shopkeeper_UpdateCursorAnim(this);
     Math_StepToS(&this->headRot, this->headTargetRot, 0x190);
 
     if (player != NULL) {
@@ -2252,16 +2252,16 @@ void EnOssan_MainActionFunc(EnOssan* this, PlayState* play) {
     SkelAnime_Update(&this->skelAnime);
 }
 
-void EnOssan_Update(Actor* thisx, PlayState* play) {
-    EnOssan* this = (EnOssan*)thisx;
+void Shopkeeper_Update(Actor* thisx, PlayState* play) {
+    Shopkeeper* this = (Shopkeeper*)thisx;
 
     this->timer++;
     this->actionFunc(this, play);
 }
 
-s32 EnOssan_OverrideLimbDrawDefaultShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+s32 Shopkeeper_OverrideLimbDrawDefaultShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
                                               void* thisx) {
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
 
     if (limbIndex == 8) {
         rot->x += this->headRot;
@@ -2269,7 +2269,7 @@ s32 EnOssan_OverrideLimbDrawDefaultShopkeeper(PlayState* play, s32 limbIndex, Gf
     return 0;
 }
 
-void EnOssan_DrawCursor(PlayState* play, EnOssan* this, f32 x, f32 y, f32 z, u8 drawCursor) {
+void Shopkeeper_DrawCursor(PlayState* play, Shopkeeper* this, f32 x, f32 y, f32 z, u8 drawCursor) {
     s32 ulx, uly, lrx, lry;
     f32 w;
     s32 dsdx;
@@ -2292,7 +2292,7 @@ void EnOssan_DrawCursor(PlayState* play, EnOssan* this, f32 x, f32 y, f32 z, u8 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4215);
 }
 
-void EnOssan_DrawTextRec(PlayState* play, s32 r, s32 g, s32 b, s32 a, f32 x, f32 y, f32 z, s32 s, s32 t, f32 dx,
+void Shopkeeper_DrawTextRec(PlayState* play, s32 r, s32 g, s32 b, s32 a, f32 x, f32 y, f32 z, s32 s, s32 t, f32 dx,
                          f32 dy) {
     f32 texCoordScale;
     s32 ulx, uly, lrx, lry;
@@ -2319,7 +2319,7 @@ void EnOssan_DrawTextRec(PlayState* play, s32 r, s32 g, s32 b, s32 a, f32 x, f32
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4242);
 }
 
-void EnOssan_DrawStickDirectionPrompts(PlayState* play, EnOssan* this) {
+void Shopkeeper_DrawStickDirectionPrompts(PlayState* play, Shopkeeper* this) {
     s32 drawStickLeftPrompt = this->stickLeftPrompt.isEnabled;
     s32 drawStickRightPrompt = this->stickRightPrompt.isEnabled;
 
@@ -2331,13 +2331,13 @@ void EnOssan_DrawStickDirectionPrompts(PlayState* play, EnOssan* this) {
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, G_TX_NOMASK, G_TX_NOLOD,
                             G_TX_NOLOD);
         if (drawStickLeftPrompt) {
-            EnOssan_DrawTextRec(play, this->stickLeftPrompt.arrowColorR, this->stickLeftPrompt.arrowColorG,
+            Shopkeeper_DrawTextRec(play, this->stickLeftPrompt.arrowColorR, this->stickLeftPrompt.arrowColorG,
                                 this->stickLeftPrompt.arrowColorB, this->stickLeftPrompt.arrowColorA,
                                 this->stickLeftPrompt.arrowTexX, this->stickLeftPrompt.arrowTexY,
                                 this->stickLeftPrompt.z, 0, 0, -1.0f, 1.0f);
         }
         if (drawStickRightPrompt) {
-            EnOssan_DrawTextRec(play, this->stickRightPrompt.arrowColorR, this->stickRightPrompt.arrowColorG,
+            Shopkeeper_DrawTextRec(play, this->stickRightPrompt.arrowColorR, this->stickRightPrompt.arrowColorG,
                                 this->stickRightPrompt.arrowColorB, this->stickRightPrompt.arrowColorA,
                                 this->stickRightPrompt.arrowTexX, this->stickRightPrompt.arrowTexY,
                                 this->stickRightPrompt.z, 0, 0, 1.0f, 1.0f);
@@ -2346,13 +2346,13 @@ void EnOssan_DrawStickDirectionPrompts(PlayState* play, EnOssan* this) {
                             G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, G_TX_NOMASK, G_TX_NOLOD,
                             G_TX_NOLOD);
         if (drawStickLeftPrompt) {
-            EnOssan_DrawTextRec(play, this->stickLeftPrompt.stickColorR, this->stickLeftPrompt.stickColorG,
+            Shopkeeper_DrawTextRec(play, this->stickLeftPrompt.stickColorR, this->stickLeftPrompt.stickColorG,
                                 this->stickLeftPrompt.stickColorB, this->stickLeftPrompt.stickColorA,
                                 this->stickLeftPrompt.stickTexX, this->stickLeftPrompt.stickTexY,
                                 this->stickLeftPrompt.z, 0, 0, -1.0f, 1.0f);
         }
         if (drawStickRightPrompt) {
-            EnOssan_DrawTextRec(play, this->stickRightPrompt.stickColorR, this->stickRightPrompt.stickColorG,
+            Shopkeeper_DrawTextRec(play, this->stickRightPrompt.stickColorR, this->stickRightPrompt.stickColorG,
                                 this->stickRightPrompt.stickColorB, this->stickRightPrompt.stickColorA,
                                 this->stickRightPrompt.stickTexX, this->stickRightPrompt.stickTexY,
                                 this->stickRightPrompt.z, 0, 0, 1.0f, 1.0f);
@@ -2361,9 +2361,9 @@ void EnOssan_DrawStickDirectionPrompts(PlayState* play, EnOssan* this) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4300);
 }
 
-void EnOssan_DrawBazaarShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawBazaarShopkeeper(Actor* thisx, PlayState* play) {
     static void* sBazaarShopkeeperEyeTextures[] = { gOssanEyeOpenTex, gOssanEyeHalfTex, gOssanEyeClosedTex };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4320);
@@ -2371,21 +2371,21 @@ void EnOssan_DrawBazaarShopkeeper(Actor* thisx, PlayState* play) {
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sBazaarShopkeeperEyeTextures[this->eyeTextureIdx]));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnOssan_OverrideLimbDrawDefaultShopkeeper, NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+                          Shopkeeper_OverrideLimbDrawDefaultShopkeeper, NULL, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4340);
 }
 
-s32 EnOssan_OverrideLimbDrawKokiriShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+s32 Shopkeeper_OverrideLimbDrawKokiriShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
                                              void* thisx) {
     static void* sKokiriShopkeeperEyeTextures[] = {
         gKokiriShopkeeperEyeDefaultTex,
         gKokiriShopkeeperEyeHalfTex,
         gKokiriShopkeeperEyeOpenTex,
     };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4354);
@@ -2402,14 +2402,14 @@ s32 EnOssan_OverrideLimbDrawKokiriShopkeeper(PlayState* play, s32 limbIndex, Gfx
     return 0;
 }
 
-Gfx* EnOssan_EmptyDList(GraphicsContext* gfxCtx) {
+Gfx* Shopkeeper_EmptyDList(GraphicsContext* gfxCtx) {
     Gfx* disp = GRAPH_ALLOC(gfxCtx, sizeof(Gfx));
 
     gSPEndDisplayList(disp);
     return disp;
 }
 
-Gfx* EnOssan_SetEnvColor(GraphicsContext* gfxCtx, u8 r, u8 g, u8 b, u8 a) {
+Gfx* Shopkeeper_SetEnvColor(GraphicsContext* gfxCtx, u8 r, u8 g, u8 b, u8 a) {
     Gfx* disp = GRAPH_ALLOC(gfxCtx, sizeof(Gfx) * 2);
 
     gDPSetEnvColor(disp, r, g, b, a);
@@ -2417,29 +2417,29 @@ Gfx* EnOssan_SetEnvColor(GraphicsContext* gfxCtx, u8 r, u8 g, u8 b, u8 a) {
     return disp;
 }
 
-void EnOssan_DrawKokiriShopkeeper(Actor* thisx, PlayState* play) {
-    EnOssan* this = (EnOssan*)thisx;
+void Shopkeeper_DrawKokiriShopkeeper(Actor* thisx, PlayState* play) {
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4409);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 255);
-    gSPSegment(POLY_OPA_DISP++, 0x08, EnOssan_SetEnvColor(play->state.gfxCtx, 0, 130, 70, 255));
-    gSPSegment(POLY_OPA_DISP++, 0x09, EnOssan_SetEnvColor(play->state.gfxCtx, 110, 170, 20, 255));
-    gSPSegment(POLY_OPA_DISP++, 0x0C, EnOssan_EmptyDList(play->state.gfxCtx));
+    gSPSegment(POLY_OPA_DISP++, 0x08, Shopkeeper_SetEnvColor(play->state.gfxCtx, 0, 130, 70, 255));
+    gSPSegment(POLY_OPA_DISP++, 0x09, Shopkeeper_SetEnvColor(play->state.gfxCtx, 110, 170, 20, 255));
+    gSPSegment(POLY_OPA_DISP++, 0x0C, Shopkeeper_EmptyDList(play->state.gfxCtx));
 
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnOssan_OverrideLimbDrawKokiriShopkeeper, NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+                          Shopkeeper_OverrideLimbDrawKokiriShopkeeper, NULL, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4434);
 }
 
-void EnOssan_DrawGoronShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawGoronShopkeeper(Actor* thisx, PlayState* play) {
     static void* sGoronShopkeeperEyeTextures[] = { gGoronCsEyeOpenTex, gGoronCsEyeHalfTex, gGoronCsEyeClosedTex };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4455);
@@ -2449,15 +2449,15 @@ void EnOssan_DrawGoronShopkeeper(Actor* thisx, PlayState* play) {
     gSPSegment(POLY_OPA_DISP++, 0x09, SEGMENTED_TO_VIRTUAL(gGoronCsMouthNeutralTex));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4476);
 }
 
-s32 EnOssan_OverrideLimbDrawZoraShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+s32 Shopkeeper_OverrideLimbDrawZoraShopkeeper(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
                                            void* thisx) {
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
 
     if (limbIndex == 15) {
         rot->x += this->headRot;
@@ -2465,33 +2465,33 @@ s32 EnOssan_OverrideLimbDrawZoraShopkeeper(PlayState* play, s32 limbIndex, Gfx**
     return 0;
 }
 
-void EnOssan_DrawZoraShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawZoraShopkeeper(Actor* thisx, PlayState* play) {
     static void* sZoraShopkeeperEyeTextures[] = { gZoraEyeOpenTex, gZoraEyeHalfTex, gZoraEyeClosedTex };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4506);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 255);
-    gSPSegment(POLY_OPA_DISP++, 0x0C, EnOssan_EmptyDList(play->state.gfxCtx));
+    gSPSegment(POLY_OPA_DISP++, 0x0C, Shopkeeper_EmptyDList(play->state.gfxCtx));
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sZoraShopkeeperEyeTextures[this->eyeTextureIdx]));
 
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnOssan_OverrideLimbDrawZoraShopkeeper, NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+                          Shopkeeper_OverrideLimbDrawZoraShopkeeper, NULL, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4531);
 }
 
-void EnOssan_DrawPotionShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawPotionShopkeeper(Actor* thisx, PlayState* play) {
     static void* sPotionShopkeeperEyeTextures[] = {
         gPotionShopkeeperEyeOpenTex,
         gPotionShopkeeperEyeHalfTex,
         gPotionShopkeeperEyeClosedTex,
     };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4544);
@@ -2500,15 +2500,15 @@ void EnOssan_DrawPotionShopkeeper(Actor* thisx, PlayState* play) {
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sPotionShopkeeperEyeTextures[this->eyeTextureIdx]));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4564);
 }
 
-void EnOssan_DrawHappyMaskShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawHappyMaskShopkeeper(Actor* thisx, PlayState* play) {
     static void* sHappyMaskShopkeeperEyeTextures[] = { gHappyMaskSalesmanEyeClosedTex, gHappyMaskSalesmanEyeOpenTex };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4578);
@@ -2519,19 +2519,19 @@ void EnOssan_DrawHappyMaskShopkeeper(Actor* thisx, PlayState* play) {
                SEGMENTED_TO_VIRTUAL(sHappyMaskShopkeeperEyeTextures[this->happyMaskShopkeeperEyeIdx]));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4598);
 }
 
-void EnOssan_DrawBombchuShopkeeper(Actor* thisx, PlayState* play) {
+void Shopkeeper_DrawBombchuShopkeeper(Actor* thisx, PlayState* play) {
     static void* sBombchuShopkeeperEyeTextures[] = {
         gBombchuShopkeeperEyeOpenTex,
         gBombchuShopkeeperEyeHalfTex,
         gBombchuShopkeeperEyeClosedTex,
     };
-    EnOssan* this = (EnOssan*)thisx;
+    Shopkeeper* this = (Shopkeeper*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4611);
@@ -2541,8 +2541,8 @@ void EnOssan_DrawBombchuShopkeeper(Actor* thisx, PlayState* play) {
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sBombchuShopkeeperEyeTextures[this->eyeTextureIdx]));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, this);
-    EnOssan_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
-    EnOssan_DrawStickDirectionPrompts(play, this);
+    Shopkeeper_DrawCursor(play, this, this->cursorX, this->cursorY, this->cursorZ, this->drawCursor);
+    Shopkeeper_DrawStickDirectionPrompts(play, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_oB1.c", 4631);
 }

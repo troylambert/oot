@@ -10,13 +10,13 @@
 #define ENRU1_SWITCH_FLAG(thisx) PARAMS_GET_U((thisx)->params, 8, 8)
 #define ENRU1_TYPE(thisx) PARAMS_GET_U((thisx)->params, 0, 8)
 
-struct EnRu1;
+struct ChildRuto;
 
-typedef void (*EnRu1ActionFunc)(struct EnRu1*, struct PlayState*);
-typedef void (*EnRu1DrawFunc)(struct EnRu1*, struct PlayState*);
-typedef void (*EnRu1PreLimbDrawFunc)(struct EnRu1*, struct PlayState*, s32, Vec3s*);
+typedef void (*ChildRutoActionFunc)(struct ChildRuto*, struct PlayState*);
+typedef void (*ChildRutoDrawFunc)(struct ChildRuto*, struct PlayState*);
+typedef void (*ChildRutoPreLimbDrawFunc)(struct ChildRuto*, struct PlayState*, s32, Vec3s*);
 
-typedef struct EnRu1 {
+typedef struct ChildRuto {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
     /* 0x0190 */ Vec3s jointTable[17];
@@ -58,9 +58,9 @@ typedef struct EnRu1 {
     /* 0x0364 */ Vec3f treadStartPos;
     /* 0x0370 */ f32 carryIdleTimer;
     /* 0x0374 */ NpcInteractInfo interactInfo;
-} EnRu1; // size = 0x039C
+} ChildRuto; // size = 0x039C
 
-typedef enum EnRu1Action {
+typedef enum ChildRutoAction {
     /*  0 */ ENRU1_ACTION_FOUNTAIN_GAZING_AT_LINK,
     /*  1 */ ENRU1_ACTION_FOUNTAIN_DIVING,
     /*  2 */ ENRU1_ACTION_FOUNTAIN_RESURFACING,
@@ -107,15 +107,15 @@ typedef enum EnRu1Action {
     /* 43 */ ENRU1_ACTION_BEING_ABDUCTED,
     /* 44 */ ENRU1_ACTION_THRONE_IDLE,
     /* 45 */ ENRU1_ACTION_THRONE_TALK
-} EnRu1Action;
+} ChildRutoAction;
 
-typedef enum EnRu1DrawConfig {
+typedef enum ChildRutoDrawConfig {
     /* 0 */ ENRU1_DRAW_NOTHING,
     /* 1 */ ENRU1_DRAW_OPA,
     /* 2 */ ENRU1_DRAW_XLU
-} EnRu1DrawConfig;
+} ChildRutoDrawConfig;
 
-typedef enum EnRu1Type {
+typedef enum ChildRutoType {
     /*  0 */ ENRU1_TYPE_BOSS_ROOM,
     /*  1 */ ENRU1_TYPE_FOUNTAIN,
     /*  2 */ ENRU1_TYPE_HOLES_ROOM,
@@ -127,29 +127,29 @@ typedef enum EnRu1Type {
     /* 10 */ ENRU1_TYPE_DEBUG = 10,
 #endif
     ENRU1_TYPE_MAX
-} EnRu1Type;
+} ChildRutoType;
 
-typedef enum EnRu1Eyes {
+typedef enum ChildRutoEyes {
     /* 0 */ ENRU1_EYES_OPEN,
     /* 1 */ ENRU1_EYES_HALF_BLINK,
     /* 2 */ ENRU1_EYES_CLOSED,
     /* 3 */ ENRU1_EYES_UP,
     /* 4 */ ENRU1_EYES_GAZING,
     /* 5 */ ENRU1_EYES_BLUSH
-} EnRu1Eyes;
+} ChildRutoEyes;
 
-typedef enum EnRu1Mouth {
+typedef enum ChildRutoMouth {
     /* 0 */ ENRU1_MOUTH_SMILING,
     /* 1 */ ENRU1_MOUTH_FROWNING,
     /* 2 */ ENRU1_MOUTH_OPEN
-} EnRu1Mouth;
+} ChildRutoMouth;
 
-typedef enum EnRu1WaterState {
+typedef enum ChildRutoWaterState {
     /* 0 */ ENRU1_WATER_OUTSIDE,
     /* 1 */ ENRU1_WATER_IMMERSED,
     /* 2 */ ENRU1_WATER_BOBBING,
     /* 3 */ ENRU1_WATER_SINKING
-} EnRu1WaterState;
+} ChildRutoWaterState;
 
 typedef enum RutoLimb {
     /*  0 */ RUTO_CHILD_NONE,

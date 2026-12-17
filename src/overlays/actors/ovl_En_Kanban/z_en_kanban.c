@@ -49,16 +49,16 @@
 #define UPPERRIGHT_HALF (PART_POST_UPPER | PART_UPPER_RIGHT | PART_RIGHT_UPPER | PART_UPPER_LEFT | PART_RIGHT_LOWER)
 #define ALL_PARTS (LEFT_HALF | RIGHT_HALF | PART_POST_UPPER | PART_POST_LOWER)
 
-typedef enum EnKanbanActionState {
+typedef enum CuttableSignActionState {
     ENKANBAN_SIGN,
     ENKANBAN_AIR,
     ENKANBAN_UNUSED,
     ENKANBAN_GROUND,
     ENKANBAN_WATER,
     ENKANBAN_REPAIR
-} EnKanbanActionState;
+} CuttableSignActionState;
 
-typedef enum EnKanbanPiece {
+typedef enum CuttableSignPiece {
     PIECE_WHOLE_SIGN,
     PIECE_UPPER_HALF,
     PIECE_LOWER_HALF,
@@ -79,32 +79,32 @@ typedef enum EnKanbanPiece {
     PIECE_POST_UPPER,
     PIECE_POST_LOWER,
     PIECE_OTHER = 100
-} EnKanbanPiece;
+} CuttableSignPiece;
 
-typedef enum EnKanbanCutType {
+typedef enum CuttableSignCutType {
     CUT_POST,
     CUT_VERT_L,
     CUT_HORIZ,
     CUT_DIAG_L, // lower left to upper right
     CUT_DIAG_R, // upper left to lower right
     CUT_VERT_R
-} EnKanbanCutType;
+} CuttableSignCutType;
 
-void EnKanban_Init(Actor* thisx, PlayState* play);
-void EnKanban_Destroy(Actor* thisx, PlayState* play);
-void EnKanban_Update(Actor* thisx, PlayState* play2);
-void EnKanban_Draw(Actor* thisx, PlayState* play);
+void CuttableSign_Init(Actor* thisx, PlayState* play);
+void CuttableSign_Destroy(Actor* thisx, PlayState* play);
+void CuttableSign_Update(Actor* thisx, PlayState* play2);
+void CuttableSign_Draw(Actor* thisx, PlayState* play);
 
 ActorProfile En_Kanban_Profile = {
-    /**/ ACTOR_EN_KANBAN,
+    /**/ ACTOR_CUTTABLE_SIGN,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_KANBAN,
-    /**/ sizeof(EnKanban),
-    /**/ EnKanban_Init,
-    /**/ EnKanban_Destroy,
-    /**/ EnKanban_Update,
-    /**/ EnKanban_Draw,
+    /**/ sizeof(CuttableSign),
+    /**/ CuttableSign_Init,
+    /**/ CuttableSign_Destroy,
+    /**/ CuttableSign_Update,
+    /**/ CuttableSign_Draw,
 };
 
 static ColliderCylinderInit sCylinderInit = {
@@ -213,7 +213,7 @@ static u16 sCutFlags[] = {
     /* CUT_DIAG_R */ UPPERRIGHT_HALF, /* CUT_VERT_R */ RIGHT_HALF,
 };
 
-void EnKanban_SetFloorRot(EnKanban* this) {
+void CuttableSign_SetFloorRot(CuttableSign* this) {
     f32 nx;
     f32 ny;
     f32 nz;
@@ -228,8 +228,8 @@ void EnKanban_SetFloorRot(EnKanban* this) {
     }
 }
 
-void EnKanban_Init(Actor* thisx, PlayState* play) {
-    EnKanban* this = (EnKanban*)thisx;
+void CuttableSign_Init(Actor* thisx, PlayState* play) {
+    CuttableSign* this = (CuttableSign*)thisx;
 
     Actor_SetScale(&this->actor, 0.01f);
     if (this->actor.params != ENKANBAN_PIECE) {
@@ -250,23 +250,23 @@ void EnKanban_Init(Actor* thisx, PlayState* play) {
         this->bounceX = 1;
         this->partFlags = 0xFFFF;
         Actor_UpdateBgCheckInfo(play, &this->actor, 10.0f, 10.0f, 50.0f, UPDBGCHECKINFO_FLAG_2);
-        EnKanban_SetFloorRot(this);
+        CuttableSign_SetFloorRot(this);
         if (LINK_IS_CHILD) {
             this->actor.world.pos.y -= 15.0f;
         }
     }
 }
 
-void EnKanban_Destroy(Actor* thisx, PlayState* play) {
+void CuttableSign_Destroy(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
-    EnKanban* this = (EnKanban*)thisx;
+    CuttableSign* this = (CuttableSign*)thisx;
 
     if (this->actionState == ENKANBAN_SIGN) {
         Collider_DestroyCylinder(play, &this->collider);
     }
 }
 
-void EnKanban_Message(EnKanban* this, PlayState* play) {
+void CuttableSign_Message(CuttableSign* this, PlayState* play) {
     if (!this->msgFlag) {
         if (this->msgTimer == 0) {
             if (ABS((s16)(this->actor.yawTowardsPlayer - this->actor.shape.rot.y)) < 0x2800) {
@@ -287,12 +287,12 @@ void EnKanban_Message(EnKanban* this, PlayState* play) {
     }
 }
 
-void EnKanban_Update(Actor* thisx, PlayState* play2) {
+void CuttableSign_Update(Actor* thisx, PlayState* play2) {
     u8 bounced = false;
     PlayState* play = play2;
-    EnKanban* this = (EnKanban*)thisx;
-    EnKanban* signpost;
-    EnKanban* piece;
+    CuttableSign* this = (CuttableSign*)thisx;
+    CuttableSign* signpost;
+    CuttableSign* piece;
     Player* player = GET_PLAYER(play);
     Vec3f offset;
 
@@ -309,12 +309,12 @@ void EnKanban_Update(Actor* thisx, PlayState* play2) {
                 this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
             }
             if (this->partFlags == 0xFFFF) {
-                EnKanban_Message(this, play);
+                CuttableSign_Message(this, play);
             }
             if ((this->invincibilityTimer == 0) && (this->collider.base.acFlags & AC_HIT)) {
                 this->collider.base.acFlags &= ~AC_HIT;
                 this->invincibilityTimer = 6;
-                piece = (EnKanban*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_EN_KANBAN,
+                piece = (CuttableSign*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_CUTTABLE_SIGN,
                                                       this->actor.world.pos.x, this->actor.world.pos.y,
                                                       this->actor.world.pos.z, this->actor.shape.rot.x,
                                                       this->actor.shape.rot.y, this->actor.shape.rot.z, ENKANBAN_PIECE);
@@ -474,7 +474,7 @@ void EnKanban_Update(Actor* thisx, PlayState* play2) {
 
             this->actor.world.pos.z += ((this->actor.world.pos.y - this->actor.floorHeight) * -50.0f) / 100.0f;
             Actor_UpdateBgCheckInfo(play, &this->actor, 10.0f, 10.0f, 50.0f, UPDBGCHECKINFO_FLAG_2);
-            EnKanban_SetFloorRot(this);
+            CuttableSign_SetFloorRot(this);
 
             this->actor.world.pos.x = tempX;
             this->actor.world.pos.y = tempY;
@@ -615,7 +615,7 @@ void EnKanban_Update(Actor* thisx, PlayState* play2) {
         }
         case ENKANBAN_GROUND:
         case ENKANBAN_WATER:
-            signpost = (EnKanban*)this->actor.parent;
+            signpost = (CuttableSign*)this->actor.parent;
 
             if (signpost->partFlags == 0xFFFF) {
                 Actor_Kill(&this->actor);
@@ -772,7 +772,7 @@ void EnKanban_Update(Actor* thisx, PlayState* play2) {
             s16 pDiff;
             s16 yDiff;
             s16 rDiff;
-            signpost = (EnKanban*)this->actor.parent;
+            signpost = (CuttableSign*)this->actor.parent;
 
             if (signpost->partFlags == 0xFFFF) {
                 Actor_Kill(&this->actor);
@@ -832,8 +832,8 @@ static Gfx sShadowDL[16] = {
 #include "assets/overlays/ovl_En_Kanban/sShadowDL.inc.c"
 };
 
-void EnKanban_Draw(Actor* thisx, PlayState* play) {
-    EnKanban* this = (EnKanban*)thisx;
+void CuttableSign_Draw(Actor* thisx, PlayState* play) {
+    CuttableSign* this = (CuttableSign*)thisx;
     f32 zShift;
     f32 zShift2;
     s16 i;

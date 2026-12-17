@@ -36,7 +36,7 @@
 #define TALON_STATE_FLAG_TRACKING_PLAYER (1 << 0)
 #define TALON_STATE_FLAG_GIVING_MILK_REFILL (1 << 1)
 #define TALON_STATE_FLAG_SUPPRESS_BLINK (1 << 2)
-// This has no effect, see EnTa_OverrideLimbDraw for details
+// This has no effect, see Talon_OverrideLimbDraw for details
 #define TALON_STATE_FLAG_SUPPRESS_ROCKING_ANIM (1 << 3)
 #define TALON_STATE_FLAG_ANIMATION_FINISHED (1 << 4)
 #define TALON_STATE_FLAG_CUCCO_GAME_START_EVENT_TRIGGERED (1 << 5)
@@ -57,39 +57,39 @@ typedef enum TalonCanBuyMilkResult {
     /* 2 */ TALON_CANBUYMILK_SUCCESS
 } TalonCanBuyMilkResult;
 
-void EnTa_Init(Actor* thisx, PlayState* play2);
-void EnTa_Destroy(Actor* thisx, PlayState* play);
-void EnTa_Update(Actor* thisx, PlayState* play);
-void EnTa_Draw(Actor* thisx, PlayState* play);
+void Talon_Init(Actor* thisx, PlayState* play2);
+void Talon_Destroy(Actor* thisx, PlayState* play);
+void Talon_Update(Actor* thisx, PlayState* play);
+void Talon_Draw(Actor* thisx, PlayState* play);
 
-void EnTa_IdleAsleepInCastle(EnTa* this, PlayState* play);
-void EnTa_IdleAsleepInLonLonHouse(EnTa* this, PlayState* play);
-void EnTa_IdleAsleepInKakariko(EnTa* this, PlayState* play);
-void EnTa_IdleAwakeInCastle(EnTa* this, PlayState* play);
-void EnTa_IdleAwakeInKakariko(EnTa* this, PlayState* play);
-void EnTa_IdleAtRanch(EnTa* this, PlayState* play);
-void EnTa_RunCuccoGame(EnTa* this, PlayState* play);
-void EnTa_IdleSittingInLonLonHouse(EnTa* this, PlayState* play);
-void EnTa_IdleAfterCuccoGameFinished(EnTa* this, PlayState* play);
+void Talon_IdleAsleepInCastle(Talon* this, PlayState* play);
+void Talon_IdleAsleepInLonLonHouse(Talon* this, PlayState* play);
+void Talon_IdleAsleepInKakariko(Talon* this, PlayState* play);
+void Talon_IdleAwakeInCastle(Talon* this, PlayState* play);
+void Talon_IdleAwakeInKakariko(Talon* this, PlayState* play);
+void Talon_IdleAtRanch(Talon* this, PlayState* play);
+void Talon_RunCuccoGame(Talon* this, PlayState* play);
+void Talon_IdleSittingInLonLonHouse(Talon* this, PlayState* play);
+void Talon_IdleAfterCuccoGameFinished(Talon* this, PlayState* play);
 
-void EnTa_BlinkWaitUntilNext(EnTa* this);
-void EnTa_BlinkAdvanceState(EnTa* this);
+void Talon_BlinkWaitUntilNext(Talon* this);
+void Talon_BlinkAdvanceState(Talon* this);
 
-void EnTa_AnimRepeatCurrent(EnTa* this);
-void EnTa_AnimSleeping(EnTa* this);
-void EnTa_AnimSitSleeping(EnTa* this);
-void EnTa_AnimRunToEnd(EnTa* this);
+void Talon_AnimRepeatCurrent(Talon* this);
+void Talon_AnimSleeping(Talon* this);
+void Talon_AnimSitSleeping(Talon* this);
+void Talon_AnimRunToEnd(Talon* this);
 
 ActorProfile En_Ta_Profile = {
-    /**/ ACTOR_EN_TA,
+    /**/ ACTOR_TALON,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_TA,
-    /**/ sizeof(EnTa),
-    /**/ EnTa_Init,
-    /**/ EnTa_Destroy,
-    /**/ EnTa_Update,
-    /**/ EnTa_Draw,
+    /**/ sizeof(Talon),
+    /**/ Talon_Init,
+    /**/ Talon_Destroy,
+    /**/ Talon_Update,
+    /**/ Talon_Draw,
 };
 
 static ColliderCylinderInit sCylinderInit = {
@@ -112,12 +112,12 @@ static ColliderCylinderInit sCylinderInit = {
     { 30, 40, 0, { 0, 0, 0 } },
 };
 
-void EnTa_SetupAction(EnTa* this, EnTaActionFunc actionFunc, EnTaAnimFunc animFunc) {
+void Talon_SetupAction(Talon* this, TalonActionFunc actionFunc, TalonAnimFunc animFunc) {
     this->actionFunc = actionFunc;
     this->animFunc = animFunc;
 }
 
-void EnTa_SetTextForTalkInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_SetTextForTalkInLonLonHouse(Talon* this, PlayState* play) {
     u16 maskReactionTextId = MaskReaction_GetTextId(play, MASK_REACTION_SET_TALON);
 
     // Check if cucco game was just finished
@@ -154,8 +154,8 @@ void EnTa_SetTextForTalkInLonLonHouse(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_Init(Actor* thisx, PlayState* play2) {
-    EnTa* this = (EnTa*)thisx;
+void Talon_Init(Actor* thisx, PlayState* play2) {
+    Talon* this = (Talon*)thisx;
     PlayState* play = play2;
 
     ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawCircle, 36.0f);
@@ -169,7 +169,7 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
     this->rapidBlinks = 0;
     this->nodOffTimer = 0;
     this->blinkTimer = 20;
-    this->blinkFunc = EnTa_BlinkWaitUntilNext;
+    this->blinkFunc = Talon_BlinkWaitUntilNext;
     Actor_SetScale(&this->actor, 0.01f);
     this->actor.attentionRangeType = ATTENTION_RANGE_6;
     this->actor.velocity.y = -4.0f;
@@ -184,12 +184,12 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
             } else if (!LINK_IS_ADULT) {
                 Actor_Kill(&this->actor);
             } else if (GET_EVENTCHKINF(EVENTCHKINF_TALON_WOKEN_IN_KAKARIKO)) {
-                EnTa_SetupAction(this, EnTa_IdleAwakeInKakariko, EnTa_AnimRepeatCurrent);
+                Talon_SetupAction(this, Talon_IdleAwakeInKakariko, Talon_AnimRepeatCurrent);
                 this->eyeIndex = TALON_EYE_INDEX_OPEN;
                 Animation_PlayOnce(&this->skelAnime, &gTalonStandAnim);
                 this->currentAnimation = &gTalonStandAnim;
             } else {
-                EnTa_SetupAction(this, EnTa_IdleAsleepInKakariko, EnTa_AnimSleeping);
+                Talon_SetupAction(this, Talon_IdleAsleepInKakariko, Talon_AnimSleeping);
                 this->eyeIndex = TALON_EYE_INDEX_CLOSED;
                 Animation_PlayOnce(&this->skelAnime, &gTalonSleepAnim);
                 this->currentAnimation = &gTalonSleepAnim;
@@ -207,7 +207,7 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
                 Actor_Kill(&this->actor);
                 PRINTF(VT_FGCOL(CYAN) T(" 夜はいない \n", " He's not here at night \n") VT_RST);
             } else {
-                EnTa_SetupAction(this, EnTa_IdleAtRanch, EnTa_AnimRepeatCurrent);
+                Talon_SetupAction(this, Talon_IdleAtRanch, Talon_AnimRepeatCurrent);
                 this->eyeIndex = TALON_EYE_INDEX_OPEN;
                 Animation_PlayOnce(&this->skelAnime, &gTalonStandAnim);
                 this->currentAnimation = &gTalonStandAnim;
@@ -220,12 +220,12 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
                 if (GET_EVENTCHKINF(EVENTCHKINF_TALON_RETURNED_FROM_CASTLE)) {
                     Actor_Kill(&this->actor);
                 } else if (GET_EVENTCHKINF(EVENTCHKINF_TALON_WOKEN_IN_CASTLE)) {
-                    EnTa_SetupAction(this, EnTa_IdleAwakeInCastle, EnTa_AnimRepeatCurrent);
+                    Talon_SetupAction(this, Talon_IdleAwakeInCastle, Talon_AnimRepeatCurrent);
                     this->eyeIndex = TALON_EYE_INDEX_OPEN;
                     Animation_PlayOnce(&this->skelAnime, &gTalonStandAnim);
                     this->currentAnimation = &gTalonStandAnim;
                 } else {
-                    EnTa_SetupAction(this, EnTa_IdleAsleepInCastle, EnTa_AnimSleeping);
+                    Talon_SetupAction(this, Talon_IdleAsleepInCastle, Talon_AnimSleeping);
                     this->eyeIndex = TALON_EYE_INDEX_CLOSED;
                     Animation_PlayOnce(&this->skelAnime, &gTalonSleepAnim);
                     this->currentAnimation = &gTalonSleepAnim;
@@ -251,22 +251,22 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
                         this->superCuccos[2] = (EnNiw*)Actor_Spawn(
                             &play->actorCtx, play, ACTOR_EN_NIW, this->actor.world.pos.x + 20.0f,
                             this->actor.world.pos.y + 40.0f, this->actor.world.pos.z - 30.0f, 0, 0, 0, 0xD);
-                        EnTa_SetTextForTalkInLonLonHouse(this, play);
+                        Talon_SetTextForTalkInLonLonHouse(this, play);
 
                         if (GET_EVENTINF(EVENTINF_CUCCO_GAME_FINISHED)) {
-                            EnTa_SetupAction(this, EnTa_IdleAfterCuccoGameFinished, EnTa_AnimRunToEnd);
+                            Talon_SetupAction(this, Talon_IdleAfterCuccoGameFinished, Talon_AnimRunToEnd);
                             Animation_Change(&this->skelAnime, &gTalonSitWakeUpAnim, 1.0f,
                                              Animation_GetLastFrame(&gTalonSitWakeUpAnim) - 1.0f,
                                              Animation_GetLastFrame(&gTalonSitWakeUpAnim), ANIMMODE_ONCE, 0.0f);
                             CLEAR_EVENTINF(EVENTINF_CUCCO_GAME_FINISHED);
                         } else {
-                            EnTa_SetupAction(this, EnTa_IdleSittingInLonLonHouse, EnTa_AnimSitSleeping);
+                            Talon_SetupAction(this, Talon_IdleSittingInLonLonHouse, Talon_AnimSitSleeping);
                             this->eyeIndex = TALON_EYE_INDEX_OPEN;
                             Animation_PlayOnce(&this->skelAnime, &gTalonSitSleepingAnim);
                             this->currentAnimation = &gTalonSitSleepingAnim;
                         }
                     } else {
-                        EnTa_SetupAction(this, EnTa_IdleAsleepInLonLonHouse, EnTa_AnimSleeping);
+                        Talon_SetupAction(this, Talon_IdleAsleepInLonLonHouse, Talon_AnimSleeping);
                         this->eyeIndex = TALON_EYE_INDEX_CLOSED;
                         Animation_PlayOnce(&this->skelAnime, &gTalonSleepAnim);
                         this->currentAnimation = &gTalonSleepAnim;
@@ -274,7 +274,7 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
                     }
                 }
             } else {
-                EnTa_SetupAction(this, EnTa_IdleAsleepInCastle, EnTa_AnimSleeping);
+                Talon_SetupAction(this, Talon_IdleAsleepInCastle, Talon_AnimSleeping);
                 this->eyeIndex = TALON_EYE_INDEX_CLOSED;
                 Animation_PlayOnce(&this->skelAnime, &gTalonSleepAnim);
                 this->currentAnimation = &gTalonSleepAnim;
@@ -284,14 +284,14 @@ void EnTa_Init(Actor* thisx, PlayState* play2) {
     }
 }
 
-void EnTa_DecreaseShadowSize(EnTa* this) {
+void Talon_DecreaseShadowSize(Talon* this) {
     if (this->actor.shape.shadowScale > 36.0f) {
         this->actor.shape.shadowScale -= 0.8f;
     }
 }
 
-void EnTa_Destroy(Actor* thisx, PlayState* play) {
-    EnTa* this = (EnTa*)thisx;
+void Talon_Destroy(Actor* thisx, PlayState* play) {
+    Talon* this = (Talon*)thisx;
 
     Collider_DestroyCylinder(play, &this->collider);
 
@@ -305,7 +305,7 @@ void EnTa_Destroy(Actor* thisx, PlayState* play) {
     }
 }
 
-s32 EnTa_RequestTalk(EnTa* this, PlayState* play, u16 textId) {
+s32 Talon_RequestTalk(Talon* this, PlayState* play, u16 textId) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
         return true;
     }
@@ -320,57 +320,57 @@ s32 EnTa_RequestTalk(EnTa* this, PlayState* play, u16 textId) {
     return false;
 }
 
-void EnTa_SleepTalkInKakariko(EnTa* this, PlayState* play) {
+void Talon_SleepTalkInKakariko(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_IdleAsleepInKakariko, EnTa_AnimSleeping);
+        Talon_SetupAction(this, Talon_IdleAsleepInKakariko, Talon_AnimSleeping);
     }
 }
 
-void EnTa_SleepTalkInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_SleepTalkInLonLonHouse(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_IdleAsleepInLonLonHouse, EnTa_AnimSleeping);
+        Talon_SetupAction(this, Talon_IdleAsleepInLonLonHouse, Talon_AnimSleeping);
     }
 }
 
-void EnTa_SetupAwake(EnTa* this) {
+void Talon_SetupAwake(Talon* this) {
     if (!LINK_IS_ADULT) {
-        EnTa_SetupAction(this, EnTa_IdleAwakeInCastle, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_IdleAwakeInCastle, Talon_AnimRepeatCurrent);
         SET_EVENTCHKINF(EVENTCHKINF_TALON_WOKEN_IN_CASTLE);
     } else {
-        EnTa_SetupAction(this, EnTa_IdleAwakeInKakariko, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_IdleAwakeInKakariko, Talon_AnimRepeatCurrent);
         SET_EVENTCHKINF(EVENTCHKINF_TALON_WOKEN_IN_KAKARIKO);
     }
 }
 
-void EnTa_TalkWakingUp2(EnTa* this, PlayState* play) {
+void Talon_TalkWakingUp2(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAwake(this);
+        Talon_SetupAwake(this);
     }
-    EnTa_DecreaseShadowSize(this);
+    Talon_DecreaseShadowSize(this);
     this->stateFlags |= TALON_STATE_FLAG_SUPPRESS_BLINK;
 }
 
-void EnTa_TalkWakingUp1(EnTa* this, PlayState* play) {
+void Talon_TalkWakingUp1(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAwake(this);
+        Talon_SetupAwake(this);
         this->blinkTimer = 1;
-        this->blinkFunc = EnTa_BlinkAdvanceState;
+        this->blinkFunc = Talon_BlinkAdvanceState;
     }
 
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_DONE) {
         // Half-open eyes once the textbox reaches its end
         this->eyeIndex = TALON_EYE_INDEX_HALF;
-        EnTa_SetupAction(this, EnTa_TalkWakingUp2, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_TalkWakingUp2, Talon_AnimRepeatCurrent);
     }
-    EnTa_DecreaseShadowSize(this);
+    Talon_DecreaseShadowSize(this);
     this->stateFlags |= TALON_STATE_FLAG_SUPPRESS_BLINK;
 }
 
-void EnTa_WakeUp(EnTa* this, PlayState* play) {
+void Talon_WakeUp(Talon* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_SUPPRESS_BLINK;
 
     if (this->timer == 0) {
-        EnTa_SetupAction(this, EnTa_TalkWakingUp1, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_TalkWakingUp1, Talon_AnimRepeatCurrent);
         this->rapidBlinks = 3;
         this->timer = 60;
         Animation_PlayOnce(&this->skelAnime, &gTalonWakeUpAnim);
@@ -379,13 +379,13 @@ void EnTa_WakeUp(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_SleepTalkInCastle(EnTa* this, PlayState* play) {
+void Talon_SleepTalkInCastle(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_IdleAsleepInCastle, EnTa_AnimSleeping);
+        Talon_SetupAction(this, Talon_IdleAsleepInCastle, Talon_AnimSleeping);
     }
 }
 
-void EnTa_IdleAsleepInCastle(EnTa* this, PlayState* play) {
+void Talon_IdleAsleepInCastle(Talon* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
@@ -394,7 +394,7 @@ void EnTa_IdleAsleepInCastle(EnTa* this, PlayState* play) {
         switch (exchangeItemId) {
             case EXCH_ITEM_CHICKEN:
                 player->actor.textId = 0x702B;
-                EnTa_SetupAction(this, EnTa_WakeUp, EnTa_AnimRepeatCurrent);
+                Talon_SetupAction(this, Talon_WakeUp, Talon_AnimRepeatCurrent);
                 this->timer = 40;
                 break;
 
@@ -402,7 +402,7 @@ void EnTa_IdleAsleepInCastle(EnTa* this, PlayState* play) {
                 if (exchangeItemId != EXCH_ITEM_NONE) {
                     player->actor.textId = 0x702A;
                 }
-                EnTa_SetupAction(this, EnTa_SleepTalkInCastle, EnTa_AnimSleeping);
+                Talon_SetupAction(this, Talon_SleepTalkInCastle, Talon_AnimSleeping);
                 break;
         }
     } else {
@@ -411,16 +411,16 @@ void EnTa_IdleAsleepInCastle(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_IdleAsleepInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_IdleAsleepInLonLonHouse(Talon* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_SleepTalkInLonLonHouse, EnTa_AnimSleeping);
+        Talon_SetupAction(this, Talon_SleepTalkInLonLonHouse, Talon_AnimSleeping);
     }
 
     this->actor.textId = 0x204B;
     Actor_OfferTalk(&this->actor, play, 100.0f);
 }
 
-void EnTa_IdleAsleepInKakariko(EnTa* this, PlayState* play) {
+void Talon_IdleAsleepInKakariko(Talon* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
@@ -429,7 +429,7 @@ void EnTa_IdleAsleepInKakariko(EnTa* this, PlayState* play) {
         switch (exchangeItemId) {
             case EXCH_ITEM_POCKET_CUCCO:
                 player->actor.textId = 0x702B;
-                EnTa_SetupAction(this, EnTa_WakeUp, EnTa_AnimRepeatCurrent);
+                Talon_SetupAction(this, Talon_WakeUp, Talon_AnimRepeatCurrent);
                 this->timer = 40;
                 break;
 
@@ -437,7 +437,7 @@ void EnTa_IdleAsleepInKakariko(EnTa* this, PlayState* play) {
                 if (exchangeItemId != EXCH_ITEM_NONE) {
                     player->actor.textId = 0x5015;
                 }
-                EnTa_SetupAction(this, EnTa_SleepTalkInKakariko, EnTa_AnimSleeping);
+                Talon_SetupAction(this, Talon_SleepTalkInKakariko, Talon_AnimSleeping);
                 break;
         }
     } else {
@@ -446,7 +446,7 @@ void EnTa_IdleAsleepInKakariko(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_RunWithAccelerationAndSfx(EnTa* this, PlayState* play) {
+void Talon_RunWithAccelerationAndSfx(Talon* this, PlayState* play) {
     s32 framesMod12 = (s32)play->state.frames % 12;
 
     if (framesMod12 == 0 || framesMod12 == 6) {
@@ -458,79 +458,79 @@ void EnTa_RunWithAccelerationAndSfx(EnTa* this, PlayState* play) {
     Actor_MoveXZGravity(&this->actor);
 }
 
-void EnTa_RunAwayRunOutOfGate(EnTa* this, PlayState* play) {
+void Talon_RunAwayRunOutOfGate(Talon* this, PlayState* play) {
     // Spawn dust particles
     func_80033480(play, &this->actor.world.pos, 50.0f, 2, 250, 20, 1);
-    EnTa_RunWithAccelerationAndSfx(this, play);
+    Talon_RunWithAccelerationAndSfx(this, play);
 
     if (this->timer == 0) {
         Actor_Kill(&this->actor);
     }
 }
 
-void EnTa_RunAwayTurnTowardsGate(EnTa* this, PlayState* play) {
+void Talon_RunAwayTurnTowardsGate(Talon* this, PlayState* play) {
     this->actor.world.rot.y += 0xC00;
     this->actor.shape.rot.y += 0xC00;
 
     if (this->timer == 0) {
-        EnTa_SetupAction(this, EnTa_RunAwayRunOutOfGate, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayRunOutOfGate, Talon_AnimRepeatCurrent);
         this->timer = 60;
     }
 }
 
-void EnTa_RunAwayRunWest(EnTa* this, PlayState* play) {
+void Talon_RunAwayRunWest(Talon* this, PlayState* play) {
     // Spawn dust particles
     func_80033480(play, &this->actor.world.pos, 50.0f, 2, 250, 20, 1);
-    EnTa_RunWithAccelerationAndSfx(this, play);
+    Talon_RunWithAccelerationAndSfx(this, play);
 
     if (this->timer == 0) {
-        EnTa_SetupAction(this, EnTa_RunAwayTurnTowardsGate, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayTurnTowardsGate, Talon_AnimRepeatCurrent);
         this->timer = 5;
     }
 }
 
-void EnTa_RunAwayTurnWest(EnTa* this, PlayState* play) {
+void Talon_RunAwayTurnWest(Talon* this, PlayState* play) {
     this->actor.world.rot.y -= 0xD00;
     this->actor.shape.rot.y -= 0xD00;
 
     if (this->timer == 0) {
-        EnTa_SetupAction(this, EnTa_RunAwayRunWest, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayRunWest, Talon_AnimRepeatCurrent);
         this->timer = 65;
     }
 }
 
-void EnTa_RunAwayRunSouth(EnTa* this, PlayState* play) {
+void Talon_RunAwayRunSouth(Talon* this, PlayState* play) {
     // Spawn dust particles
     func_80033480(play, &this->actor.world.pos, 50.0f, 2, 250, 20, 1);
 
-    EnTa_RunWithAccelerationAndSfx(this, play);
+    Talon_RunWithAccelerationAndSfx(this, play);
 
     if (this->timer == 20) {
         Message_CloseTextbox(play);
     }
     if (this->timer == 0) {
         this->timer = 5;
-        EnTa_SetupAction(this, EnTa_RunAwayTurnWest, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayTurnWest, Talon_AnimRepeatCurrent);
     }
 }
 
-void EnTa_RunAwayStart(EnTa* this, PlayState* play) {
+void Talon_RunAwayStart(Talon* this, PlayState* play) {
     this->actor.world.rot.y -= 0xC00;
     this->actor.shape.rot.y -= 0xC00;
 
     if (this->timer == 0) {
         Actor_PlaySfx(&this->actor, NA_SE_VO_TA_CRY_1);
-        EnTa_SetupAction(this, EnTa_RunAwayRunSouth, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayRunSouth, Talon_AnimRepeatCurrent);
         this->timer = 65;
         this->actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     }
 }
 
-void EnTa_TalkAwakeInCastle(EnTa* this, PlayState* play) {
+void Talon_TalkAwakeInCastle(Talon* this, PlayState* play) {
     if (Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) {
         // Start the running away cutscene
         OnePointCutscene_Init(play, 4175, -99, &this->actor, CAM_ID_MAIN);
-        EnTa_SetupAction(this, EnTa_RunAwayStart, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_RunAwayStart, Talon_AnimRepeatCurrent);
         this->timer = 5;
         SET_EVENTCHKINF(EVENTCHKINF_TALON_RETURNED_FROM_CASTLE);
         Animation_PlayOnce(&this->skelAnime, &gTalonRunTransitionAnim);
@@ -539,46 +539,46 @@ void EnTa_TalkAwakeInCastle(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_IdleAwakeInCastle(EnTa* this, PlayState* play) {
-    if (EnTa_RequestTalk(this, play, 0x702C)) {
-        EnTa_SetupAction(this, EnTa_TalkAwakeInCastle, EnTa_AnimRepeatCurrent);
+void Talon_IdleAwakeInCastle(Talon* this, PlayState* play) {
+    if (Talon_RequestTalk(this, play, 0x702C)) {
+        Talon_SetupAction(this, Talon_TalkAwakeInCastle, Talon_AnimRepeatCurrent);
     }
-    EnTa_DecreaseShadowSize(this);
+    Talon_DecreaseShadowSize(this);
 }
 
-void EnTa_TalkAwakeInKakariko(EnTa* this, PlayState* play) {
+void Talon_TalkAwakeInKakariko(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_IdleAwakeInKakariko, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_IdleAwakeInKakariko, Talon_AnimRepeatCurrent);
     }
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_IdleAwakeInKakariko(EnTa* this, PlayState* play) {
+void Talon_IdleAwakeInKakariko(Talon* this, PlayState* play) {
     if (GET_EVENTCHKINF(EVENTCHKINF_EPONA_OBTAINED)) {
-        if (EnTa_RequestTalk(this, play, 0x5017)) {
-            EnTa_SetupAction(this, EnTa_TalkAwakeInKakariko, EnTa_AnimRepeatCurrent);
+        if (Talon_RequestTalk(this, play, 0x5017)) {
+            Talon_SetupAction(this, Talon_TalkAwakeInKakariko, Talon_AnimRepeatCurrent);
             SET_EVENTCHKINF(EVENTCHKINF_TALON_RETURNED_FROM_KAKARIKO);
         }
-    } else if (EnTa_RequestTalk(this, play, 0x5016)) {
-        EnTa_SetupAction(this, EnTa_TalkAwakeInKakariko, EnTa_AnimRepeatCurrent);
+    } else if (Talon_RequestTalk(this, play, 0x5016)) {
+        Talon_SetupAction(this, Talon_TalkAwakeInKakariko, Talon_AnimRepeatCurrent);
     }
-    EnTa_DecreaseShadowSize(this);
+    Talon_DecreaseShadowSize(this);
 }
 
-void EnTa_TalkAtRanch(EnTa* this, PlayState* play) {
+void Talon_TalkAtRanch(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupAction(this, EnTa_IdleAtRanch, EnTa_AnimRepeatCurrent);
+        Talon_SetupAction(this, Talon_IdleAtRanch, Talon_AnimRepeatCurrent);
     }
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_IdleAtRanch(EnTa* this, PlayState* play) {
-    if (EnTa_RequestTalk(this, play, 0x2055)) {
-        EnTa_SetupAction(this, EnTa_TalkAtRanch, EnTa_AnimRepeatCurrent);
+void Talon_IdleAtRanch(Talon* this, PlayState* play) {
+    if (Talon_RequestTalk(this, play, 0x2055)) {
+        Talon_SetupAction(this, Talon_TalkAtRanch, Talon_AnimRepeatCurrent);
     }
 }
 
-s32 EnTa_CheckCanBuyMilk(void) {
+s32 Talon_CheckCanBuyMilk(void) {
     if (gSaveContext.save.info.playerData.rupees < 30) {
         return TALON_CANBUYMILK_NOT_ENOUGH_RUPEES;
     } else if (!Inventory_HasEmptyBottle()) {
@@ -588,7 +588,7 @@ s32 EnTa_CheckCanBuyMilk(void) {
     }
 }
 
-void EnTa_CreateFloorCamera(EnTa* this, PlayState* play) {
+void Talon_CreateFloorCamera(Talon* this, PlayState* play) {
     Vec3f subCamEye;
     Vec3f subCamAt;
 
@@ -608,13 +608,13 @@ void EnTa_CreateFloorCamera(EnTa* this, PlayState* play) {
     Play_SetCameraAtEye(play, this->subCamId, &subCamAt, &subCamEye);
 }
 
-void EnTa_RemoveFloorCamera(EnTa* this, PlayState* play) {
+void Talon_RemoveFloorCamera(Talon* this, PlayState* play) {
     Play_ChangeCameraStatus(play, this->returnToCamId, CAM_STAT_ACTIVE);
     Play_ClearCamera(play, this->subCamId);
 }
 
-void EnTa_SetupActionWithSleepAnimation(EnTa* this, EnTaActionFunc actionFunc) {
-    EnTa_SetupAction(this, actionFunc, EnTa_AnimSitSleeping);
+void Talon_SetupActionWithSleepAnimation(Talon* this, TalonActionFunc actionFunc) {
+    Talon_SetupAction(this, actionFunc, Talon_AnimSitSleeping);
     this->eyeIndex = TALON_EYE_INDEX_CLOSED;
     Animation_Change(&this->skelAnime, &gTalonSitSleepingAnim, 1.0f, 0.0f,
                      Animation_GetLastFrame(&gTalonSitSleepingAnim), ANIMMODE_ONCE, -5.0f);
@@ -622,24 +622,24 @@ void EnTa_SetupActionWithSleepAnimation(EnTa* this, EnTaActionFunc actionFunc) {
     this->currentAnimation = &gTalonSitSleepingAnim;
 }
 
-void EnTa_SetupActionWithWakeUpAnimation(EnTa* this, EnTaActionFunc actionFunc) {
+void Talon_SetupActionWithWakeUpAnimation(Talon* this, TalonActionFunc actionFunc) {
     this->eyeIndex = TALON_EYE_INDEX_HALF;
-    EnTa_SetupAction(this, actionFunc, EnTa_AnimRunToEnd);
+    Talon_SetupAction(this, actionFunc, Talon_AnimRunToEnd);
     this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
     Animation_Change(&this->skelAnime, &gTalonSitWakeUpAnim, 1.0f, 0.0f, Animation_GetLastFrame(&gTalonSitWakeUpAnim),
                      ANIMMODE_ONCE, -5.0f);
 }
 
-void EnTa_TalkNotEnoughRupees(EnTa* this, PlayState* play) {
+void Talon_TalkNotEnoughRupees(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_CloseTextbox(play);
-        EnTa_SetupActionWithSleepAnimation(this, EnTa_IdleSittingInLonLonHouse);
-        EnTa_SetTextForTalkInLonLonHouse(this, play);
+        Talon_SetupActionWithSleepAnimation(this, Talon_IdleSittingInLonLonHouse);
+        Talon_SetTextForTalkInLonLonHouse(this, play);
     }
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-s32 EnTa_IsPlayerHoldingSuperCucco(EnTa* this, PlayState* play, s32 cuccoIdx) {
+s32 Talon_IsPlayerHoldingSuperCucco(Talon* this, PlayState* play, s32 cuccoIdx) {
     Player* player = GET_PLAYER(play);
     Actor* interactRangeActor;
 
@@ -653,7 +653,7 @@ s32 EnTa_IsPlayerHoldingSuperCucco(EnTa* this, PlayState* play, s32 cuccoIdx) {
     return false;
 }
 
-void EnTa_TalkFoundSuperCucco(EnTa* this, PlayState* play) {
+void Talon_TalkFoundSuperCucco(Talon* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
@@ -665,7 +665,7 @@ void EnTa_TalkFoundSuperCucco(EnTa* this, PlayState* play) {
         this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
         Message_CloseTextbox(play);
         lastFoundSuperCuccoIdx = this->lastFoundSuperCuccoIdx;
-        this->actionFunc = EnTa_RunCuccoGame;
+        this->actionFunc = Talon_RunCuccoGame;
 
         // Make the found cucco fly directly upwards and then forget about it
         this->superCuccos[lastFoundSuperCuccoIdx]->actor.gravity = 0.1f;
@@ -685,9 +685,9 @@ void EnTa_TalkFoundSuperCucco(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_IdleFoundSuperCucco(EnTa* this, PlayState* play) {
+void Talon_IdleFoundSuperCucco(Talon* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
-        this->actionFunc = EnTa_TalkFoundSuperCucco;
+        this->actionFunc = Talon_TalkFoundSuperCucco;
         // Unset auto-talking
         this->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
     } else {
@@ -696,7 +696,7 @@ void EnTa_IdleFoundSuperCucco(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-s32 EnTa_GetSuperCuccosCount(EnTa* this, PlayState* play) {
+s32 Talon_GetSuperCuccosCount(Talon* this, PlayState* play) {
     s32 count;
     s32 i;
 
@@ -708,7 +708,7 @@ s32 EnTa_GetSuperCuccosCount(EnTa* this, PlayState* play) {
     return count;
 }
 
-void EnTa_AnimateHandsUpDown(EnTa* this) {
+void Talon_AnimateHandsUpDown(Talon* this) {
     if (this->stateFlags & TALON_STATE_FLAG_ANIMATION_FINISHED) {
         if (this->stateFlags & TALON_STATE_FLAG_RAISING_HANDS) {
             Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 17.0f, 22.0f, ANIMMODE_ONCE, 0.0f);
@@ -721,19 +721,19 @@ void EnTa_AnimateHandsUpDown(EnTa* this) {
     }
 }
 
-void EnTa_TransitionToPostCuccoGame(EnTa* this, PlayState* play) {
-    EnTa_AnimateHandsUpDown(this);
+void Talon_TransitionToPostCuccoGame(Talon* this, PlayState* play) {
+    Talon_AnimateHandsUpDown(this);
 
     if (this->timer == 0) {
         if (this->stateFlags & TALON_STATE_FLAG_FLOOR_CAMERA_ACTIVE) {
             this->stateFlags &= ~TALON_STATE_FLAG_FLOOR_CAMERA_ACTIVE;
-            EnTa_RemoveFloorCamera(this, play);
+            Talon_RemoveFloorCamera(this, play);
         }
     }
 }
 
-void EnTa_TalkCuccoGameEnd(EnTa* this, PlayState* play) {
-    EnTa_AnimateHandsUpDown(this);
+void Talon_TalkCuccoGameEnd(Talon* this, PlayState* play) {
+    Talon_AnimateHandsUpDown(this);
 
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         play->nextEntranceIndex = ENTR_LON_LON_BUILDINGS_2;
@@ -748,12 +748,12 @@ void EnTa_TalkCuccoGameEnd(EnTa* this, PlayState* play) {
 
         play->transitionTrigger = TRANS_TRIGGER_START;
         SET_EVENTINF(EVENTINF_CUCCO_GAME_FINISHED);
-        this->actionFunc = EnTa_TransitionToPostCuccoGame;
+        this->actionFunc = Talon_TransitionToPostCuccoGame;
         this->timer = 22;
     }
 }
 
-void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
+void Talon_RunCuccoGame(Talon* this, PlayState* play) {
     s32 i;
 
     for (i = 0; i < ARRAY_COUNT(this->superCuccos); i++) {
@@ -762,7 +762,7 @@ void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
                 this->superCuccos[i]->actor.gravity -= 0.03f;
             }
 
-            if (EnTa_IsPlayerHoldingSuperCucco(this, play, i)) {
+            if (Talon_IsPlayerHoldingSuperCucco(this, play, i)) {
                 if (this->superCuccoTimers[i] > 0) {
                     // Wait until the cucco's timer runs out after
                     // acknowledging that the player picked it up.
@@ -772,14 +772,14 @@ void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
                     Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 8.0f, 29.0f, ANIMMODE_ONCE, -10.0f);
                     this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
 
-                    switch (EnTa_GetSuperCuccosCount(this, play)) {
+                    switch (Talon_GetSuperCuccosCount(this, play)) {
                         case 1:
                             // Last cucco found, end the game
                             gSaveContext.timerState = TIMER_STATE_OFF;
                             Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_1);
 
                             Message_StartTextbox(play, 0x2084, &this->actor);
-                            this->actionFunc = EnTa_TalkCuccoGameEnd;
+                            this->actionFunc = Talon_TalkCuccoGameEnd;
                             Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 8.0f, 29.0f, ANIMMODE_ONCE,
                                              -10.0f);
                             this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
@@ -802,7 +802,7 @@ void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
                             Actor_PlaySfx(&this->actor, NA_SE_VO_TA_SURPRISE);
                             break;
                     }
-                    this->actionFunc = EnTa_IdleFoundSuperCucco;
+                    this->actionFunc = Talon_IdleFoundSuperCucco;
 
                     // Automatically talk to player
                     this->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
@@ -828,8 +828,8 @@ void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
 
         // Time's up text
         Message_StartTextbox(play, 0x2081, &this->actor);
-        this->actionFunc = EnTa_TalkCuccoGameEnd;
-        EnTa_CreateFloorCamera(this, play);
+        this->actionFunc = Talon_TalkCuccoGameEnd;
+        Talon_CreateFloorCamera(this, play);
         CLEAR_EVENTINF(EVENTINF_CUCCO_GAME_WON);
         this->stateFlags |= TALON_STATE_FLAG_FLOOR_CAMERA_ACTIVE;
         Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 8.0f, 29.0f, ANIMMODE_ONCE, -10.0f);
@@ -840,7 +840,7 @@ void EnTa_RunCuccoGame(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_ThrowSuperCuccos(EnTa* this, PlayState* play) {
+void Talon_ThrowSuperCuccos(Talon* this, PlayState* play) {
     s32 i;
 
     if (this->timer > 35) {
@@ -882,7 +882,7 @@ void EnTa_ThrowSuperCuccos(EnTa* this, PlayState* play) {
     }
 
     if (this->timer == 0) {
-        EnTa_SetupAction(this, EnTa_RunCuccoGame, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_RunCuccoGame, Talon_AnimRunToEnd);
         this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
         Animation_Change(&this->skelAnime, &gTalonSitWakeUpAnim, 1.0f,
                          Animation_GetLastFrame(&gTalonSitWakeUpAnim) - 1.0f,
@@ -891,9 +891,9 @@ void EnTa_ThrowSuperCuccos(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_StartingCuccoGame3(EnTa* this, PlayState* play) {
+void Talon_StartingCuccoGame3(Talon* this, PlayState* play) {
     if (this->timer == 0 && this->stateFlags & TALON_STATE_FLAG_CUCCO_GAME_START_EVENT_TRIGGERED) {
-        EnTa_SetupAction(this, EnTa_ThrowSuperCuccos, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_ThrowSuperCuccos, Talon_AnimRunToEnd);
         this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
         // Play hand raise animation again so that it looks like Talon throws the cuccos
         Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 1.0f,
@@ -914,9 +914,9 @@ void EnTa_StartingCuccoGame3(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_StartingCuccoGame2(EnTa* this, PlayState* play) {
+void Talon_StartingCuccoGame2(Talon* this, PlayState* play) {
     if (this->stateFlags & TALON_STATE_FLAG_ANIMATION_FINISHED) {
-        EnTa_SetupAction(this, EnTa_StartingCuccoGame3, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_StartingCuccoGame3, Talon_AnimRunToEnd);
         this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
         Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 0.0f, 1.0f, ANIMMODE_ONCE, 0.0f);
         this->timer = 5;
@@ -927,9 +927,9 @@ void EnTa_StartingCuccoGame2(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_StartingCuccoGame1(EnTa* this, PlayState* play) {
+void Talon_StartingCuccoGame1(Talon* this, PlayState* play) {
     if (this->stateFlags & TALON_STATE_FLAG_ANIMATION_FINISHED) {
-        EnTa_SetupAction(this, EnTa_StartingCuccoGame2, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_StartingCuccoGame2, Talon_AnimRunToEnd);
         this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
         Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, -1.0f, 29.0f, 0.0f, ANIMMODE_ONCE, 10.0f);
     }
@@ -939,26 +939,26 @@ void EnTa_StartingCuccoGame1(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_StartCuccoGame(EnTa* this, PlayState* play) {
-    EnTa_SetupAction(this, EnTa_StartingCuccoGame1, EnTa_AnimRunToEnd);
+void Talon_StartCuccoGame(Talon* this, PlayState* play) {
+    Talon_SetupAction(this, Talon_StartingCuccoGame1, Talon_AnimRunToEnd);
     this->stateFlags &= ~TALON_STATE_FLAG_ANIMATION_FINISHED;
     Animation_Change(&this->skelAnime, &gTalonSitHandsUpAnim, 1.0f, 8.0f, 29.0f, ANIMMODE_ONCE, -10.0f);
     Message_ContinueTextbox(play, 0x2080);
     this->stateFlags &= ~TALON_STATE_FLAG_CUCCO_GAME_START_EVENT_TRIGGERED;
 }
 
-void EnTa_TalkGeneralInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_TalkGeneralInLonLonHouse(Talon* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
-        EnTa_SetupActionWithSleepAnimation(this, EnTa_IdleSittingInLonLonHouse);
-        EnTa_SetTextForTalkInLonLonHouse(this, play);
+        Talon_SetupActionWithSleepAnimation(this, Talon_IdleSittingInLonLonHouse);
+        Talon_SetTextForTalkInLonLonHouse(this, play);
     }
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_GiveItemInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_GiveItemInLonLonHouse(Talon* this, PlayState* play) {
     if (Actor_HasParent(&this->actor, play)) {
         this->actor.parent = NULL;
-        this->actionFunc = EnTa_TalkGeneralInLonLonHouse;
+        this->actionFunc = Talon_TalkGeneralInLonLonHouse;
         if (!(this->stateFlags & TALON_STATE_FLAG_GIVING_MILK_REFILL)) {
             SET_ITEMGETINF(ITEMGETINF_TALON_BOTTLE);
         }
@@ -971,33 +971,33 @@ void EnTa_GiveItemInLonLonHouse(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_TalkAfterCuccoGameFirstWon(EnTa* this, PlayState* play) {
+void Talon_TalkAfterCuccoGameFirstWon(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_CloseTextbox(play);
         this->stateFlags &= ~TALON_STATE_FLAG_GIVING_MILK_REFILL;
-        EnTa_SetupAction(this, EnTa_GiveItemInLonLonHouse, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_GiveItemInLonLonHouse, Talon_AnimRunToEnd);
         Actor_OfferGetItem(&this->actor, play, GI_BOTTLE_MILK_FULL, 10000.0f, 50.0f);
     }
 }
 
-void EnTa_WaitBuyMilkOrPlayCuccoGameResponse(EnTa* this, PlayState* play) {
+void Talon_WaitBuyMilkOrPlayCuccoGameResponse(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE) && Message_ShouldAdvance(play)) {
         switch (play->msgCtx.choiceIndex) {
             case 0: // Buy milk
-                switch (EnTa_CheckCanBuyMilk()) {
+                switch (Talon_CheckCanBuyMilk()) {
                     case TALON_CANBUYMILK_NOT_ENOUGH_RUPEES:
                         Message_ContinueTextbox(play, 0x85);
-                        EnTa_SetupAction(this, EnTa_TalkNotEnoughRupees, EnTa_AnimRunToEnd);
+                        Talon_SetupAction(this, Talon_TalkNotEnoughRupees, Talon_AnimRunToEnd);
                         break;
 
                     case TALON_CANBUYMILK_NO_EMPTY_BOTTLE:
                         Message_ContinueTextbox(play, 0x208A);
-                        EnTa_SetupAction(this, EnTa_TalkGeneralInLonLonHouse, EnTa_AnimRunToEnd);
+                        Talon_SetupAction(this, Talon_TalkGeneralInLonLonHouse, Talon_AnimRunToEnd);
                         break;
 
                     case TALON_CANBUYMILK_SUCCESS:
                         this->stateFlags |= TALON_STATE_FLAG_GIVING_MILK_REFILL;
-                        EnTa_SetupAction(this, EnTa_GiveItemInLonLonHouse, EnTa_AnimRunToEnd);
+                        Talon_SetupAction(this, Talon_GiveItemInLonLonHouse, Talon_AnimRunToEnd);
                         Rupees_ChangeBy(-30);
                         Actor_OfferGetItem(&this->actor, play, GI_MILK, 10000.0f, 50.0f);
                         break;
@@ -1007,16 +1007,16 @@ void EnTa_WaitBuyMilkOrPlayCuccoGameResponse(EnTa* this, PlayState* play) {
             case 1: // Play cucco game
                 if (gSaveContext.save.info.playerData.rupees < 10) {
                     Message_ContinueTextbox(play, 0x85);
-                    EnTa_SetupAction(this, EnTa_TalkNotEnoughRupees, EnTa_AnimRunToEnd);
+                    Talon_SetupAction(this, Talon_TalkNotEnoughRupees, Talon_AnimRunToEnd);
                 } else {
                     Rupees_ChangeBy(-10);
-                    EnTa_StartCuccoGame(this, play);
+                    Talon_StartCuccoGame(this, play);
                 }
                 break;
 
             case 2: // Cancel
-                EnTa_SetupActionWithSleepAnimation(this, EnTa_IdleSittingInLonLonHouse);
-                EnTa_SetTextForTalkInLonLonHouse(this, play);
+                Talon_SetupActionWithSleepAnimation(this, Talon_IdleSittingInLonLonHouse);
+                Talon_SetTextForTalkInLonLonHouse(this, play);
                 break;
         }
     }
@@ -1026,7 +1026,7 @@ void EnTa_WaitBuyMilkOrPlayCuccoGameResponse(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_WaitForPlayCuccoGameResponse(EnTa* this, PlayState* play) {
+void Talon_WaitForPlayCuccoGameResponse(Talon* this, PlayState* play) {
     s32 price;
 
     // Check if this is a retry
@@ -1041,16 +1041,16 @@ void EnTa_WaitForPlayCuccoGameResponse(EnTa* this, PlayState* play) {
             case 0:
                 if (gSaveContext.save.info.playerData.rupees < price) {
                     Message_ContinueTextbox(play, 0x85);
-                    EnTa_SetupAction(this, EnTa_TalkNotEnoughRupees, EnTa_AnimRunToEnd);
+                    Talon_SetupAction(this, Talon_TalkNotEnoughRupees, Talon_AnimRunToEnd);
                 } else {
                     Rupees_ChangeBy(-price);
-                    EnTa_StartCuccoGame(this, play);
+                    Talon_StartCuccoGame(this, play);
                 }
                 break;
 
             case 1:
-                EnTa_SetupActionWithSleepAnimation(this, EnTa_IdleSittingInLonLonHouse);
-                EnTa_SetTextForTalkInLonLonHouse(this, play);
+                Talon_SetupActionWithSleepAnimation(this, Talon_IdleSittingInLonLonHouse);
+                Talon_SetTextForTalkInLonLonHouse(this, play);
                 break;
         }
     }
@@ -1060,10 +1060,10 @@ void EnTa_WaitForPlayCuccoGameResponse(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_WaitForMarryMalonResponse(EnTa* this, PlayState* play) {
+void Talon_WaitForMarryMalonResponse(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_CHOICE) && Message_ShouldAdvance(play)) {
         Message_ContinueTextbox(play, 0x2087);
-        EnTa_SetupAction(this, EnTa_TalkAfterCuccoGameFirstWon, EnTa_AnimRunToEnd);
+        Talon_SetupAction(this, Talon_TalkAfterCuccoGameFirstWon, Talon_AnimRunToEnd);
     }
 
     if (this->stateFlags & TALON_STATE_FLAG_ANIMATION_FINISHED) {
@@ -1071,17 +1071,17 @@ void EnTa_WaitForMarryMalonResponse(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_ContinueTalkInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_ContinueTalkInLonLonHouse(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         SET_INFTABLE(INFTABLE_TALKED_TO_TALON_IN_RANCH_HOUSE);
         if (GET_ITEMGETINF(ITEMGETINF_TALON_BOTTLE)) {
             // Play cucco game or buy milk
             Message_ContinueTextbox(play, 0x208B);
-            EnTa_SetupAction(this, EnTa_WaitBuyMilkOrPlayCuccoGameResponse, EnTa_AnimRunToEnd);
+            Talon_SetupAction(this, Talon_WaitBuyMilkOrPlayCuccoGameResponse, Talon_AnimRunToEnd);
         } else {
             // Play cucco game?
             Message_ContinueTextbox(play, 0x207F);
-            EnTa_SetupAction(this, EnTa_WaitForPlayCuccoGameResponse, EnTa_AnimRunToEnd);
+            Talon_SetupAction(this, Talon_WaitForPlayCuccoGameResponse, Talon_AnimRunToEnd);
         }
     }
 
@@ -1090,45 +1090,45 @@ void EnTa_ContinueTalkInLonLonHouse(EnTa* this, PlayState* play) {
     }
 }
 
-void EnTa_TalkAfterCuccoGameWon(EnTa* this, PlayState* play) {
+void Talon_TalkAfterCuccoGameWon(Talon* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         if (Inventory_HasEmptyBottle()) {
             Message_CloseTextbox(play);
             this->stateFlags |= TALON_STATE_FLAG_GIVING_MILK_REFILL;
-            EnTa_SetupAction(this, EnTa_GiveItemInLonLonHouse, EnTa_AnimRunToEnd);
+            Talon_SetupAction(this, Talon_GiveItemInLonLonHouse, Talon_AnimRunToEnd);
             Actor_OfferGetItem(&this->actor, play, GI_MILK, 10000.0f, 50.0f);
         } else {
             Message_ContinueTextbox(play, 0x208A);
-            EnTa_SetupAction(this, EnTa_TalkGeneralInLonLonHouse, EnTa_AnimRunToEnd);
+            Talon_SetupAction(this, Talon_TalkGeneralInLonLonHouse, Talon_AnimRunToEnd);
         }
     }
 }
 
-void EnTa_IdleSittingInLonLonHouse(EnTa* this, PlayState* play) {
+void Talon_IdleSittingInLonLonHouse(Talon* this, PlayState* play) {
     u16 maskReactionTextId = MaskReaction_GetTextId(play, MASK_REACTION_SET_TALON);
 
-    EnTa_SetTextForTalkInLonLonHouse(this, play);
+    Talon_SetTextForTalkInLonLonHouse(this, play);
 
-    if (EnTa_RequestTalk(this, play, this->actor.textId)) {
+    if (Talon_RequestTalk(this, play, this->actor.textId)) {
         Actor_PlaySfx(&this->actor, NA_SE_VO_TA_SURPRISE);
 
         if (maskReactionTextId != 0) {
-            EnTa_SetupActionWithWakeUpAnimation(this, EnTa_TalkGeneralInLonLonHouse);
+            Talon_SetupActionWithWakeUpAnimation(this, Talon_TalkGeneralInLonLonHouse);
         } else {
             SET_INFTABLE(INFTABLE_TALKED_TO_TALON_IN_RANCH_HOUSE);
 
             switch (this->actor.textId) {
                 case 0x207E: // First time talking in Lon Lon House
                 case 0x207F: // Play cucco game
-                    EnTa_SetupActionWithWakeUpAnimation(this, EnTa_WaitForPlayCuccoGameResponse);
+                    Talon_SetupActionWithWakeUpAnimation(this, Talon_WaitForPlayCuccoGameResponse);
                     break;
 
                 case 0x208B: // Play cucco game or buy milk
-                    EnTa_SetupActionWithWakeUpAnimation(this, EnTa_WaitBuyMilkOrPlayCuccoGameResponse);
+                    Talon_SetupActionWithWakeUpAnimation(this, Talon_WaitBuyMilkOrPlayCuccoGameResponse);
                     break;
 
                 default:
-                    EnTa_SetupActionWithWakeUpAnimation(this, EnTa_ContinueTalkInLonLonHouse);
+                    Talon_SetupActionWithWakeUpAnimation(this, Talon_ContinueTalkInLonLonHouse);
                     break;
             }
         }
@@ -1136,19 +1136,19 @@ void EnTa_IdleSittingInLonLonHouse(EnTa* this, PlayState* play) {
     this->stateFlags &= ~TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_IdleAfterCuccoGameFinished(EnTa* this, PlayState* play) {
+void Talon_IdleAfterCuccoGameFinished(Talon* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
         switch (this->actor.textId) {
             case 0x2085: // Retry?
-                this->actionFunc = EnTa_WaitForPlayCuccoGameResponse;
+                this->actionFunc = Talon_WaitForPlayCuccoGameResponse;
                 break;
 
             case 0x2086: // Initial win
-                this->actionFunc = EnTa_WaitForMarryMalonResponse;
+                this->actionFunc = Talon_WaitForMarryMalonResponse;
                 break;
 
             case 0x2088: // Later win
-                this->actionFunc = EnTa_TalkAfterCuccoGameWon;
+                this->actionFunc = Talon_TalkAfterCuccoGameWon;
                 break;
         }
         this->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
@@ -1159,17 +1159,17 @@ void EnTa_IdleAfterCuccoGameFinished(EnTa* this, PlayState* play) {
     this->stateFlags |= TALON_STATE_FLAG_TRACKING_PLAYER;
 }
 
-void EnTa_BlinkWaitUntilNext(EnTa* this) {
+void Talon_BlinkWaitUntilNext(Talon* this) {
     s16 blinkTimer = this->blinkTimer - 1;
 
     if (blinkTimer != 0) {
         this->blinkTimer = blinkTimer;
     } else {
-        this->blinkFunc = EnTa_BlinkAdvanceState;
+        this->blinkFunc = Talon_BlinkAdvanceState;
     }
 }
 
-void EnTa_BlinkAdvanceState(EnTa* this) {
+void Talon_BlinkAdvanceState(Talon* this) {
     s16 blinkTimer = this->blinkTimer - 1;
 
     if (blinkTimer != 0) {
@@ -1190,7 +1190,7 @@ void EnTa_BlinkAdvanceState(EnTa* this) {
                 blinkTimer = (s32)(Rand_ZeroOne() * 60.0f) + 20;
             }
             this->blinkTimer = blinkTimer;
-            this->blinkFunc = EnTa_BlinkWaitUntilNext;
+            this->blinkFunc = Talon_BlinkWaitUntilNext;
         } else {
             this->eyeIndex = nextEyeIndex;
             this->blinkTimer = 1;
@@ -1198,13 +1198,13 @@ void EnTa_BlinkAdvanceState(EnTa* this) {
     }
 }
 
-void EnTa_AnimRepeatCurrent(EnTa* this) {
+void Talon_AnimRepeatCurrent(Talon* this) {
     if (SkelAnime_Update(&this->skelAnime)) {
         Animation_PlayOnce(&this->skelAnime, this->currentAnimation);
     }
 }
 
-void EnTa_AnimSleeping(EnTa* this) {
+void Talon_AnimSleeping(Talon* this) {
     if (SkelAnime_Update(&this->skelAnime)) {
         Animation_PlayOnce(&this->skelAnime, this->currentAnimation);
         Actor_PlaySfx(&this->actor, NA_SE_VO_TA_SLEEP);
@@ -1212,10 +1212,10 @@ void EnTa_AnimSleeping(EnTa* this) {
     this->stateFlags |= TALON_STATE_FLAG_SUPPRESS_ROCKING_ANIM | TALON_STATE_FLAG_SUPPRESS_BLINK;
 }
 
-void EnTa_AnimSitSleeping(EnTa* this) {
+void Talon_AnimSitSleeping(Talon* this) {
     if (this->nodOffTimer > 0) {
         // Pause the sleep animation until the nodding timer is at zero.
-        // The torso and arms will still do the rocking movement because of EnTa_OverrideLimbDraw
+        // The torso and arms will still do the rocking movement because of Talon_OverrideLimbDraw
         this->nodOffTimer--;
     } else {
         if (SkelAnime_Update(&this->skelAnime)) {
@@ -1236,7 +1236,7 @@ void EnTa_AnimSitSleeping(EnTa* this) {
     this->stateFlags |= TALON_STATE_FLAG_SUPPRESS_BLINK;
 }
 
-void EnTa_AnimRunToEnd(EnTa* this) {
+void Talon_AnimRunToEnd(Talon* this) {
     if (!(this->stateFlags & TALON_STATE_FLAG_ANIMATION_FINISHED)) {
         if (SkelAnime_Update(&this->skelAnime)) {
             this->stateFlags |= TALON_STATE_FLAG_ANIMATION_FINISHED;
@@ -1245,8 +1245,8 @@ void EnTa_AnimRunToEnd(EnTa* this) {
     }
 }
 
-void EnTa_Update(Actor* thisx, PlayState* play) {
-    EnTa* this = (EnTa*)thisx;
+void Talon_Update(Actor* thisx, PlayState* play) {
+    Talon* this = (Talon*)thisx;
     STACK_PAD(s32);
 
     Collider_UpdateCylinder(&this->actor, &this->collider);
@@ -1276,10 +1276,10 @@ void EnTa_Update(Actor* thisx, PlayState* play) {
     }
 }
 
-s32 EnTa_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnTa* this = (EnTa*)thisx;
+s32 Talon_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    Talon* this = (Talon*)thisx;
 
-    // Turn head and chest towards the target (the rotation steps are calculated in EnTa_Update)
+    // Turn head and chest towards the target (the rotation steps are calculated in Talon_Update)
     switch (limbIndex) {
         case TALON_LIMB_CHEST:
             rot->x += this->torsoRot.y;
@@ -1312,22 +1312,22 @@ s32 EnTa_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
     return false;
 }
 
-void EnTa_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+void Talon_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     static Vec3f headOffset = { 1100.0f, 1000.0f, 0.0f };
-    EnTa* this = (EnTa*)thisx;
+    Talon* this = (Talon*)thisx;
 
     if (limbIndex == TALON_LIMB_HEAD) {
         Matrix_MultVec3f(&headOffset, &this->actor.focus.pos);
     }
 }
 
-void EnTa_Draw(Actor* thisx, PlayState* play) {
+void Talon_Draw(Actor* thisx, PlayState* play) {
     static void* eyeTextures[] = {
         gTalonEyeOpenTex,
         gTalonEyeHalfTex,
         gTalonEyeClosedTex,
     };
-    EnTa* this = (EnTa*)thisx;
+    Talon* this = (Talon*)thisx;
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_ta.c", 2381);
@@ -1338,7 +1338,7 @@ void EnTa_Draw(Actor* thisx, PlayState* play) {
     gSPSegment(POLY_OPA_DISP++, 0x9, SEGMENTED_TO_VIRTUAL(gTalonHeadSkinTex));
 
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnTa_OverrideLimbDraw, EnTa_PostLimbDraw, this);
+                          Talon_OverrideLimbDraw, Talon_PostLimbDraw, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_ta.c", 2400);
 }

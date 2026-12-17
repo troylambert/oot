@@ -431,6 +431,19 @@ canvas {
   font-size: 12px;
 }
 
+.sidebar-message {
+  padding: 12px 10px;
+  line-height: 1.55;
+}
+
+.sidebar-message p {
+  margin: 0 0 10px;
+}
+
+.sidebar-message button {
+  width: auto;
+}
+
 .canvas-empty {
   position: absolute;
   inset: 0;

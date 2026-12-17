@@ -4,16 +4,16 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnHeishi1;
+struct CourtyardGuard;
 
-typedef void (*EnHeishi1ActionFunc)(struct EnHeishi1*, struct PlayState*);
+typedef void (*CourtyardGuardActionFunc)(struct CourtyardGuard*, struct PlayState*);
 
-typedef struct EnHeishi1 {
+typedef struct CourtyardGuard {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
     /* 0x0190 */ Vec3s jointTable[17];
     /* 0x01F6 */ Vec3s morphTable[17];
-    /* 0x025C */ EnHeishi1ActionFunc actionFunc;
+    /* 0x025C */ CourtyardGuardActionFunc actionFunc;
     /* 0x0260 */ s16 activeTimer;
     /* 0x0262 */ s16 headDirection;
     /* 0x0264 */ s16 headBehaviorDecided;
@@ -50,6 +50,6 @@ typedef struct EnHeishi1 {
         s16 timers[3];
     };
     /* 0x02AA */ s16 waypoint;
-} EnHeishi1; // size = 0x02AC
+} CourtyardGuard; // size = 0x02AC
 
 #endif

@@ -387,7 +387,7 @@ void func_8086DA1C(BgBdanSwitch* this, PlayState* play) {
     Actor* heldActor = GET_PLAYER(play)->heldActor;
 
     if (DynaPolyActor_IsPlayerOnTop(&this->dyna)) {
-        if (heldActor != NULL && heldActor->id == ACTOR_EN_RU1) {
+        if (heldActor != NULL && heldActor->id == ACTOR_CHILD_RUTO) {
             if (this->unk_1D8 <= 0) {
                 func_8086D944(this);
                 func_8086D4B4(this, play);

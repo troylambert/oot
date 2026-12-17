@@ -4,11 +4,11 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnGo;
+struct Goron;
 
-typedef void (*EnGoActionFunc)(struct EnGo*, struct PlayState*);
-typedef u16 (*callback1_80A3ED24)(struct PlayState*, struct EnGo*);
-typedef s16 (*callback2_80A3ED24)(struct PlayState*, struct EnGo*);
+typedef void (*GoronActionFunc)(struct Goron*, struct PlayState*);
+typedef u16 (*callback1_80A3ED24)(struct PlayState*, struct Goron*);
+typedef s16 (*callback2_80A3ED24)(struct PlayState*, struct Goron*);
 
 // WIP type docs
 // /* 0x00 */ GORON1_CITY_LINK,
@@ -24,7 +24,7 @@ typedef s16 (*callback2_80A3ED24)(struct PlayState*, struct EnGo*);
 
 #define EN_GO_EFFECT_COUNT 20
 
-typedef struct EnGoEffect {
+typedef struct GoronEffect {
     /* 0x0000 */ u8 type;
     /* 0x0001 */ u8 timer;
     /* 0x0002 */ u8 initialTimer;
@@ -35,12 +35,12 @@ typedef struct EnGoEffect {
     /* 0x0014 */ Vec3f pos;
     /* 0x0020 */ Vec3f velocity;
     /* 0x002C */ Vec3f accel;
-} EnGoEffect; // size = 0x38
+} GoronEffect; // size = 0x38
 
-typedef struct EnGo {
+typedef struct Goron {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
-    /* 0x0190 */ EnGoActionFunc actionFunc;
+    /* 0x0190 */ GoronActionFunc actionFunc;
     /* 0x0194 */ ColliderCylinder collider;
     /* 0x01E0 */ NpcInteractInfo interactInfo;
     /* 0x0208 */ char unk_208[0x4];
@@ -56,7 +56,7 @@ typedef struct EnGo {
     /* 0x021E */ s16 unk_21E;
     /* 0x0220 */ s16 fidgetTableY[18];
     /* 0x0244 */ s16 fidgetTableZ[18];
-    /* 0x0268 */ EnGoEffect effects[EN_GO_EFFECT_COUNT];
-} EnGo; // size = 0x06C8
+    /* 0x0268 */ GoronEffect effects[EN_GO_EFFECT_COUNT];
+} Goron; // size = 0x06C8
 
 #endif

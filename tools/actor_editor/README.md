@@ -63,7 +63,8 @@ The UI is served at <http://localhost:8777/>. Useful flags:
    - `F` fits the view, `Esc` clears the selection, arrow keys nudge by 10
      (hold `Shift` for 100), `Ctrl+S` saves.
    Actor labels use human-readable descriptions from `include/tables/actor_table.h`
-   when available; the saved `ACTOR_*` identifiers remain unchanged.
+   when available; actor ID numbers remain stable even if their source-level
+   `ACTOR_*` names are updated.
 4. **Save changes** writes the `.inc.c` and updates
    `#define LENGTH_<symbol>` in the room `.h`. Nothing is written until you save.
 5. **Revert** restores the list to its original contents.

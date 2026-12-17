@@ -223,7 +223,7 @@ void func_80A89A6C(EnJsjutan* this, PlayState* play) {
 
         actorProfessor = play->actorCtx.actorLists[ACTORCAT_NPC].head;
         while (actorProfessor != NULL) {
-            if (actorProfessor->id == ACTOR_EN_MK) {
+            if (actorProfessor->id == ACTOR_LAKESIDE_PROFESSOR) {
                 break;
             }
             actorProfessor = actorProfessor->next;

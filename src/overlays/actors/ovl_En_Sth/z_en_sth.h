@@ -4,11 +4,11 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnSth;
+struct SkulltulaFamily;
 
-typedef void (*EnSthActionFunc)(struct EnSth*, struct PlayState*);
+typedef void (*SkulltulaFamilyActionFunc)(struct SkulltulaFamily*, struct PlayState*);
 
-typedef struct EnSth {
+typedef struct SkulltulaFamily {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ ColliderCylinder collider;
     /* 0x0198 */ SkelAnime skelAnime;
@@ -22,7 +22,7 @@ typedef struct EnSth {
     /* 0x02B2 */ u16 unk_2B2;
     /* 0x02B4 */ s16 unk_2B4;
     /* 0x02B6 */ s16 unk_2B6;
-    /* 0x02B8 */ EnSthActionFunc actionFunc;
-} EnSth; // size = 0x02BC
+    /* 0x02B8 */ SkulltulaFamilyActionFunc actionFunc;
+} SkulltulaFamily; // size = 0x02BC
 
 #endif

@@ -320,7 +320,7 @@ void EnExRuppy_Kill(EnExRuppy* this, PlayState* play) {
 }
 
 void EnExRuppy_WaitToBlowUp(EnExRuppy* this, PlayState* play) {
-    EnHeishi1* parent;
+    CourtyardGuard* parent;
     Vec3f accel = { 0.0f, 0.1f, 0.0f };
     Vec3f velocity = { 0.0f, 0.0f, 0.0f };
     f32 distToBlowUp = 50.0f;
@@ -332,11 +332,11 @@ void EnExRuppy_WaitToBlowUp(EnExRuppy* this, PlayState* play) {
         distToBlowUp = 30.0f;
     }
     if (this->actor.xyzDistToPlayerSq < SQ(distToBlowUp)) {
-        // It is only a supposition that `EnHeishi1` is the parent actor type, as the `ENEXRUPPY_TYPE_BOMB_*` types are
-        // unused. This supposition is based on:
-        // 1. `EnHeishi1` does spawn `EnExRuppy` (with `ENEXRUPPY_TYPE_HYRULE_COURTYARD`), and
+        // It is only a supposition that `CourtyardGuard` is the parent actor type, as the
+        // `ENEXRUPPY_TYPE_BOMB_*` types are unused. This supposition is based on:
+        // 1. `CourtyardGuard` does spawn `EnExRuppy` (with `ENEXRUPPY_TYPE_HYRULE_COURTYARD`), and
         // 2. the `linkDetected` field lines up and setting it to true on explosion makes sense.
-        parent = (EnHeishi1*)this->actor.parent;
+        parent = (CourtyardGuard*)this->actor.parent;
         if (parent != NULL) {
             if (parent->actor.update != NULL) {
                 parent->linkDetected = true;

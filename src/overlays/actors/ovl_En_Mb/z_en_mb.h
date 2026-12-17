@@ -4,11 +4,11 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnMb;
+struct Moblin;
 
-typedef void (*EnMbActionFunc)(struct EnMb*, struct PlayState*);
+typedef void (*MoblinActionFunc)(struct Moblin*, struct PlayState*);
 
-typedef enum EnMbState {
+typedef enum MoblinState {
     /*  0 */ ENMB_STATE_SPEAR_SPEARPATH_DAMAGED,
     /*  1 */ ENMB_STATE_CLUB_DEAD,
     /*  2 */ ENMB_STATE_CLUB_KNEELING_DAMAGED,
@@ -18,17 +18,17 @@ typedef enum EnMbState {
     /*  9 */ ENMB_STATE_WALK = 9,
     /* 10 */ ENMB_STATE_ATTACK,
     /* 11 */ ENMB_STATE_ATTACK_END
-} EnMbState;
+} MoblinState;
 
-typedef struct EnMb {
+typedef struct Moblin {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ Vec3s bodyPartsPos[10];
     /* 0x0188 */ u8 damageReaction;
     /* 0x018C */ SkelAnime skelAnime;
     /* 0x01D0 */ Vec3s jointTable[28];
     /* 0x0278 */ Vec3s morphTable[28];
-    /* 0x0320 */ EnMbState state;
-    /* 0x0324 */ EnMbActionFunc actionFunc;
+    /* 0x0320 */ MoblinState state;
+    /* 0x0324 */ MoblinActionFunc actionFunc;
     /* 0x0328 */ s16 iceEffectTimer;
     /* 0x032A */ s16 timer1;
     /* 0x032C */ s16 timer2;
@@ -48,6 +48,6 @@ typedef struct EnMb {
     /* 0x03B4 */ ColliderQuad attackCollider; // for attacking the player
     /* 0x0434 */ ColliderTris frontShieldingCollider; // Moblins don't have shields, but this acts as one
     /* 0x0454 */ ColliderTrisElement frontShieldingColliderElements[2];
-} EnMb; // size = 0x050C
+} Moblin; // size = 0x050C
 
 #endif

@@ -24,34 +24,34 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
-void EnZl1_Init(Actor* thisx, PlayState* play);
-void EnZl1_Destroy(Actor* thisx, PlayState* play);
-void EnZl1_Update(Actor* thisx, PlayState* play);
-void EnZl1_Draw(Actor* thisx, PlayState* play);
+void ChildZelda_Init(Actor* thisx, PlayState* play);
+void ChildZelda_Destroy(Actor* thisx, PlayState* play);
+void ChildZelda_Update(Actor* thisx, PlayState* play);
+void ChildZelda_Draw(Actor* thisx, PlayState* play);
 
-void func_80B4AE18(EnZl1* this);
-void func_80B4AF18(EnZl1* this, PlayState* play);
-void func_80B4B010(EnZl1* this, PlayState* play);
-void func_80B4B240(EnZl1* this, PlayState* play);
-void func_80B4B8B4(EnZl1* this, PlayState* play);
-void func_80B4BBC4(EnZl1* this, PlayState* play);
-void func_80B4BC78(EnZl1* this, PlayState* play);
-void func_80B4BF2C(EnZl1* this, PlayState* play);
+void func_80B4AE18(ChildZelda* this);
+void func_80B4AF18(ChildZelda* this, PlayState* play);
+void func_80B4B010(ChildZelda* this, PlayState* play);
+void func_80B4B240(ChildZelda* this, PlayState* play);
+void func_80B4B8B4(ChildZelda* this, PlayState* play);
+void func_80B4BBC4(ChildZelda* this, PlayState* play);
+void func_80B4BC78(ChildZelda* this, PlayState* play);
+void func_80B4BF2C(ChildZelda* this, PlayState* play);
 
 extern CutsceneData gTriforceCreationStartCs[];
 
 #include "z_en_zl1_camera_data.inc.c"
 
 ActorProfile En_Zl1_Profile = {
-    /**/ ACTOR_EN_ZL1,
+    /**/ ACTOR_CHILD_ZELDA,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_ZL1,
-    /**/ sizeof(EnZl1),
-    /**/ EnZl1_Init,
-    /**/ EnZl1_Destroy,
-    /**/ EnZl1_Update,
-    /**/ EnZl1_Draw,
+    /**/ sizeof(ChildZelda),
+    /**/ ChildZelda_Init,
+    /**/ ChildZelda_Destroy,
+    /**/ ChildZelda_Update,
+    /**/ ChildZelda_Draw,
 };
 
 static ColliderCylinderInit sCylinderInit = {
@@ -88,9 +88,9 @@ void func_80B4AB40(void) {
 void func_80B4AB48(void) {
 }
 
-void EnZl1_Init(Actor* thisx, PlayState* play) {
+void ChildZelda_Init(Actor* thisx, PlayState* play) {
     f32 frameCount;
-    EnZl1* this = (EnZl1*)thisx;
+    ChildZelda* this = (ChildZelda*)thisx;
 
     frameCount = Animation_GetLastFrame(&gChildZelda1Anim_12118);
     SkelAnime_InitFlex(play, &this->skelAnime, &gChildZelda1Skel, NULL, NULL, NULL, 0);
@@ -127,14 +127,14 @@ void EnZl1_Init(Actor* thisx, PlayState* play) {
     }
 }
 
-void EnZl1_Destroy(Actor* thisx, PlayState* play) {
-    EnZl1* this = (EnZl1*)thisx;
+void ChildZelda_Destroy(Actor* thisx, PlayState* play) {
+    ChildZelda* this = (ChildZelda*)thisx;
 
     SkelAnime_Free(&this->skelAnime, play);
     Collider_DestroyCylinder(play, &this->collider);
 }
 
-void func_80B4AE18(EnZl1* this) {
+void func_80B4AE18(ChildZelda* this) {
     if ((this->skelAnime.animation == &gChildZelda1Anim_10B38) && (this->skelAnime.curFrame < 26.0f)) {
         this->unk_1F4 = gChildZelda1EyeOpenLookingRightTex;
         this->unk_1F8 = gChildZelda1EyeOpenLookingLeftTex;
@@ -151,7 +151,7 @@ void func_80B4AE18(EnZl1* this) {
     }
 }
 
-void func_80B4AF18(EnZl1* this, PlayState* play) {
+void func_80B4AF18(ChildZelda* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     STACK_PAD(s32);
 
@@ -171,7 +171,7 @@ void func_80B4AF18(EnZl1* this, PlayState* play) {
     CollisionCheck_SetOC(play, &play->colChkCtx, &this->collider.base);
 }
 
-void func_80B4B010(EnZl1* this, PlayState* play) {
+void func_80B4B010(ChildZelda* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     STACK_PADS(s32, 3);
     Vec3f subCamAt = { -460.0f, 118.0f, 0.0f };
@@ -209,7 +209,7 @@ void func_80B4B010(EnZl1* this, PlayState* play) {
     }
 }
 
-void func_80B4B240(EnZl1* this, PlayState* play) {
+void func_80B4B240(ChildZelda* this, PlayState* play) {
     Vec3f subCamAt = { -427.0f, 108.0, 26.0 };
     Vec3f subCamEye = { -340.0f, 108.0f, 98.0f };
     STACK_PAD(s32);
@@ -357,12 +357,12 @@ void func_80B4B834(CsCmdActorCue* cue, Vec3f* dest) {
     dest->z = cue->endPos.z;
 }
 
-void func_80B4B874(EnZl1* this, PlayState* play) {
+void func_80B4B874(ChildZelda* this, PlayState* play) {
     this->skelAnime.movementFlags |= ANIM_FLAG_UPDATE_XZ;
     AnimTaskQueue_AddActorMovement(play, &this->actor, &this->skelAnime, 1.0f);
 }
 
-void func_80B4B8B4(EnZl1* this, PlayState* play) {
+void func_80B4B8B4(ChildZelda* this, PlayState* play) {
     AnimationHeader* spB0[] = {
         NULL,
         NULL,
@@ -436,7 +436,7 @@ void func_80B4B8B4(EnZl1* this, PlayState* play) {
     }
 }
 
-void func_80B4BBC4(EnZl1* this, PlayState* play) {
+void func_80B4BBC4(ChildZelda* this, PlayState* play) {
     STACK_PAD(s32);
     f32 frameCount = Animation_GetLastFrame(&gChildZelda1Anim_00438);
     Player* player = GET_PLAYER(play);
@@ -450,7 +450,7 @@ void func_80B4BBC4(EnZl1* this, PlayState* play) {
     this->actionFunc = func_80B4BF2C;
 }
 
-void func_80B4BC78(EnZl1* this, PlayState* play) {
+void func_80B4BC78(ChildZelda* this, PlayState* play) {
     AnimationHeader* sp90[] = {
         NULL,
         NULL,
@@ -516,7 +516,7 @@ void func_80B4BC78(EnZl1* this, PlayState* play) {
     }
 }
 
-void func_80B4BF2C(EnZl1* this, PlayState* play) {
+void func_80B4BF2C(ChildZelda* this, PlayState* play) {
     STACK_PAD(s32);
     MessageContext* msgCtx = &play->msgCtx;
     Player* player = GET_PLAYER(play);
@@ -593,9 +593,9 @@ void func_80B4BF2C(EnZl1* this, PlayState* play) {
     Actor_TrackPlayer(play, &this->actor, &this->unk_200, &this->unk_206, this->actor.focus.pos);
 }
 
-void EnZl1_Update(Actor* thisx, PlayState* play) {
+void ChildZelda_Update(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
-    EnZl1* this = (EnZl1*)thisx;
+    ChildZelda* this = (ChildZelda*)thisx;
 
     if ((this->actionFunc != func_80B4B8B4) && (this->actionFunc != func_80B4BC78)) {
         SkelAnime_Update(&this->skelAnime);
@@ -612,8 +612,8 @@ void EnZl1_Update(Actor* thisx, PlayState* play) {
     func_80B4AE18(this);
 }
 
-s32 EnZl1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnZl1* this = (EnZl1*)thisx;
+s32 ChildZelda_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    ChildZelda* this = (ChildZelda*)thisx;
 
     if ((limbIndex == 4) || (limbIndex == 3) || (limbIndex == 6) || (limbIndex == 5)) {
         *dList = NULL;
@@ -633,17 +633,17 @@ s32 EnZl1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
     return 0;
 }
 
-void EnZl1_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+void ChildZelda_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     Vec3f vec = { 0.0f, 0.0f, 0.0f };
-    EnZl1* this = (EnZl1*)thisx;
+    ChildZelda* this = (ChildZelda*)thisx;
 
     if (limbIndex == 17) {
         Matrix_MultVec3f(&vec, &this->actor.focus.pos);
     }
 }
 
-void EnZl1_Draw(Actor* thisx, PlayState* play) {
-    EnZl1* this = (EnZl1*)thisx;
+void ChildZelda_Draw(Actor* thisx, PlayState* play) {
+    ChildZelda* this = (ChildZelda*)thisx;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_girlB.c", 2011);
 
@@ -653,7 +653,7 @@ void EnZl1_Draw(Actor* thisx, PlayState* play) {
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnZl1_OverrideLimbDraw, EnZl1_PostLimbDraw, this);
+                          ChildZelda_OverrideLimbDraw, ChildZelda_PostLimbDraw, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_girlB.c", 2046);
 }

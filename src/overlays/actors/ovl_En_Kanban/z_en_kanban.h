@@ -4,9 +4,9 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnKanban;
+struct CuttableSign;
 
-typedef struct EnKanban {
+typedef struct CuttableSign {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ char unk_14C[4];
     /* 0x0150 */ u8 frameCount;
@@ -36,7 +36,7 @@ typedef struct EnKanban {
     /* 0x019D */ u8 msgTimer;
     /* 0x019E */ u8 ocarinaFlag;
     /* 0x01A0 */ ColliderCylinder collider;
-} EnKanban; // size = 0x01EC
+} CuttableSign; // size = 0x01EC
 
 #define ENKANBAN_PIECE ((s16)0xFFDD)
 #define ENKANBAN_FISHING 0x300

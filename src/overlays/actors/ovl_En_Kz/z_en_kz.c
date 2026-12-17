@@ -25,29 +25,29 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY)
 
-void EnKz_Init(Actor* thisx, PlayState* play);
-void EnKz_Destroy(Actor* thisx, PlayState* play);
-void EnKz_Update(Actor* thisx, PlayState* play);
-void EnKz_Draw(Actor* thisx, PlayState* play);
+void KingZora_Init(Actor* thisx, PlayState* play);
+void KingZora_Destroy(Actor* thisx, PlayState* play);
+void KingZora_Update(Actor* thisx, PlayState* play);
+void KingZora_Draw(Actor* thisx, PlayState* play);
 
-void EnKz_PreMweepWait(EnKz* this, PlayState* play);
-void EnKz_SetupMweep(EnKz* this, PlayState* play);
-void EnKz_Mweep(EnKz* this, PlayState* play);
-void EnKz_StopMweep(EnKz* this, PlayState* play);
-void EnKz_Wait(EnKz* this, PlayState* play);
-void EnKz_SetupGetItem(EnKz* this, PlayState* play);
-void EnKz_StartTimer(EnKz* this, PlayState* play);
+void KingZora_PreMweepWait(KingZora* this, PlayState* play);
+void KingZora_SetupMweep(KingZora* this, PlayState* play);
+void KingZora_Mweep(KingZora* this, PlayState* play);
+void KingZora_StopMweep(KingZora* this, PlayState* play);
+void KingZora_Wait(KingZora* this, PlayState* play);
+void KingZora_SetupGetItem(KingZora* this, PlayState* play);
+void KingZora_StartTimer(KingZora* this, PlayState* play);
 
 ActorProfile En_Kz_Profile = {
-    /**/ ACTOR_EN_KZ,
+    /**/ ACTOR_KING_ZORA,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_KZ,
-    /**/ sizeof(EnKz),
-    /**/ EnKz_Init,
-    /**/ EnKz_Destroy,
-    /**/ EnKz_Update,
-    /**/ EnKz_Draw,
+    /**/ sizeof(KingZora),
+    /**/ KingZora_Init,
+    /**/ KingZora_Destroy,
+    /**/ KingZora_Update,
+    /**/ KingZora_Draw,
 };
 
 static ColliderCylinderInit sCylinderInit = {
@@ -72,11 +72,11 @@ static ColliderCylinderInit sCylinderInit = {
 
 static CollisionCheckInfoInit2 sColChkInfoInit = { 0, 0, 0, 0, MASS_IMMOVABLE };
 
-typedef enum EnKzAnimation {
+typedef enum KingZoraAnimation {
     /* 0 */ ENKZ_ANIM_0,
     /* 1 */ ENKZ_ANIM_1,
     /* 2 */ ENKZ_ANIM_2
-} EnKzAnimation;
+} KingZoraAnimation;
 
 static AnimationInfo sAnimationInfo[] = {
     { &gKzIdleAnim, 1.0f, 0.0f, -1.0f, ANIMMODE_LOOP, 0.0f },
@@ -84,7 +84,7 @@ static AnimationInfo sAnimationInfo[] = {
     { &gKzMweepAnim, 1.0f, 0.0f, -1.0f, ANIMMODE_LOOP, -10.0f },
 };
 
-u16 EnKz_GetTextIdChild(PlayState* play, EnKz* this) {
+u16 KingZora_GetTextIdChild(PlayState* play, KingZora* this) {
     Player* player = GET_PLAYER(play);
 
     if (CHECK_QUEST_ITEM(QUEST_ZORA_SAPPHIRE)) {
@@ -97,7 +97,7 @@ u16 EnKz_GetTextIdChild(PlayState* play, EnKz* this) {
     }
 }
 
-u16 EnKz_GetTextIdAdult(PlayState* play, EnKz* this) {
+u16 KingZora_GetTextIdAdult(PlayState* play, KingZora* this) {
     Player* player = GET_PLAYER(play);
 
     if (INV_CONTENT(ITEM_TRADE_ADULT) >= ITEM_EYEBALL_FROG) {
@@ -116,8 +116,8 @@ u16 EnKz_GetTextIdAdult(PlayState* play, EnKz* this) {
     }
 }
 
-u16 EnKz_GetTextId(PlayState* play, Actor* thisx) {
-    EnKz* this = (EnKz*)thisx;
+u16 KingZora_GetTextId(PlayState* play, Actor* thisx) {
+    KingZora* this = (KingZora*)thisx;
     u16 textId = MaskReaction_GetTextId(play, MASK_REACTION_SET_KING_ZORA);
 
     if (textId != 0) {
@@ -125,14 +125,14 @@ u16 EnKz_GetTextId(PlayState* play, Actor* thisx) {
     }
 
     if (LINK_IS_ADULT) {
-        return EnKz_GetTextIdAdult(play, this);
+        return KingZora_GetTextIdAdult(play, this);
     } else {
-        return EnKz_GetTextIdChild(play, this);
+        return KingZora_GetTextIdChild(play, this);
     }
 }
 
-s16 EnKz_UpdateTalkState(PlayState* play, Actor* thisx) {
-    EnKz* this = (EnKz*)thisx;
+s16 KingZora_UpdateTalkState(PlayState* play, Actor* thisx) {
+    KingZora* this = (KingZora*)thisx;
     s16 talkState = NPC_TALK_STATE_TALKING;
 
     switch (Message_GetState(&play->msgCtx)) {
@@ -191,7 +191,7 @@ s16 EnKz_UpdateTalkState(PlayState* play, Actor* thisx) {
             if (this->actor.textId == 0x4014) {
                 if (play->msgCtx.choiceIndex == 0) {
 #if OOT_VERSION >= PAL_1_0
-                    EnKz_SetupGetItem(this, play);
+                    KingZora_SetupGetItem(this, play);
 #endif
                     talkState = NPC_TALK_STATE_ACTION;
                 } else {
@@ -220,7 +220,7 @@ s16 EnKz_UpdateTalkState(PlayState* play, Actor* thisx) {
     return talkState;
 }
 
-void EnKz_UpdateEyes(EnKz* this) {
+void KingZora_UpdateEyes(KingZora* this) {
     if (DECR(this->blinkTimer) == 0) {
         this->eyeIdx++;
         if (this->eyeIdx >= 3) {
@@ -235,7 +235,7 @@ void EnKz_UpdateEyes(EnKz* this) {
  *
  * @see Npc_UpdateTalking
  */
-s32 EnKz_UpdateTalking(PlayState* play, Actor* thisx, s16* talkState, f32 interactRange, NpcGetTextIdFunc getTextId,
+s32 KingZora_UpdateTalking(PlayState* play, Actor* thisx, s16* talkState, f32 interactRange, NpcGetTextIdFunc getTextId,
                        NpcUpdateTalkStateFunc updateTalkState) {
     Player* player = GET_PLAYER(play);
     s16 x;
@@ -288,7 +288,7 @@ s32 EnKz_UpdateTalking(PlayState* play, Actor* thisx, s16* talkState, f32 intera
     return false;
 }
 
-void func_80A9CB18(EnKz* this, PlayState* play) {
+void func_80A9CB18(KingZora* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 #if OOT_VERSION < PAL_1_0
     f32 yaw;
@@ -302,8 +302,8 @@ void func_80A9CB18(EnKz* this, PlayState* play) {
     this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
 #endif
 
-    if (EnKz_UpdateTalking(play, &this->actor, &this->interactInfo.talkState, 340.0f, EnKz_GetTextId,
-                           EnKz_UpdateTalkState)) {
+    if (KingZora_UpdateTalking(play, &this->actor, &this->interactInfo.talkState, 340.0f, KingZora_GetTextId,
+                           KingZora_UpdateTalkState)) {
         if ((this->actor.textId == 0x401A) && !GET_EVENTCHKINF(EVENTCHKINF_GAVE_LETTER_TO_KING_ZORA)) {
             if (Actor_GetPlayerExchangeItemId(play) == EXCH_ITEM_BOTTLE_RUTOS_LETTER) {
                 this->actor.textId = 0x401B;
@@ -341,7 +341,7 @@ void func_80A9CB18(EnKz* this, PlayState* play) {
     }
 }
 
-s32 EnKz_FollowPath(EnKz* this, PlayState* play) {
+s32 KingZora_FollowPath(KingZora* this, PlayState* play) {
     Path* path;
     Vec3s* pointPos;
     f32 pathDiffX;
@@ -369,7 +369,7 @@ s32 EnKz_FollowPath(EnKz* this, PlayState* play) {
     return 0;
 }
 
-s32 EnKz_SetMovedPos(EnKz* this, PlayState* play) {
+s32 KingZora_SetMovedPos(KingZora* this, PlayState* play) {
     Path* path;
     Vec3s* lastPointPos;
 
@@ -388,8 +388,8 @@ s32 EnKz_SetMovedPos(EnKz* this, PlayState* play) {
     return 1;
 }
 
-void EnKz_Init(Actor* thisx, PlayState* play) {
-    EnKz* this = (EnKz*)thisx;
+void KingZora_Init(Actor* thisx, PlayState* play) {
+    KingZora* this = (KingZora*)thisx;
     STACK_PAD(s32);
 
     SkelAnime_InitFlex(play, &this->skelanime, &gKzSkel, NULL, this->jointTable, this->morphTable, 12);
@@ -403,7 +403,7 @@ void EnKz_Init(Actor* thisx, PlayState* play) {
     Animation_ChangeByInfo(&this->skelanime, sAnimationInfo, ENKZ_ANIM_0);
 
     if (GET_EVENTCHKINF(EVENTCHKINF_GAVE_LETTER_TO_KING_ZORA)) {
-        EnKz_SetMovedPos(this, play);
+        KingZora_SetMovedPos(this, play);
     }
 
     if (LINK_IS_ADULT) {
@@ -411,29 +411,29 @@ void EnKz_Init(Actor* thisx, PlayState* play) {
             Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_BG_ICE_SHELTER, this->actor.world.pos.x,
                                this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0x04FF);
         }
-        this->actionFunc = EnKz_Wait;
+        this->actionFunc = KingZora_Wait;
     } else {
-        this->actionFunc = EnKz_PreMweepWait;
+        this->actionFunc = KingZora_PreMweepWait;
     }
 }
 
-void EnKz_Destroy(Actor* thisx, PlayState* play) {
-    EnKz* this = (EnKz*)thisx;
+void KingZora_Destroy(Actor* thisx, PlayState* play) {
+    KingZora* this = (KingZora*)thisx;
 
     Collider_DestroyCylinder(play, &this->collider);
 }
 
-void EnKz_PreMweepWait(EnKz* this, PlayState* play) {
+void KingZora_PreMweepWait(KingZora* this, PlayState* play) {
     if (this->interactInfo.talkState == NPC_TALK_STATE_ACTION) {
         Animation_ChangeByInfo(&this->skelanime, sAnimationInfo, ENKZ_ANIM_2);
         this->interactInfo.talkState = NPC_TALK_STATE_IDLE;
-        this->actionFunc = EnKz_SetupMweep;
+        this->actionFunc = KingZora_SetupMweep;
     } else {
         Actor_UpdateFidgetTables(play, this->fidgetTableY, this->fidgetTableZ, 12);
     }
 }
 
-void EnKz_SetupMweep(EnKz* this, PlayState* play) {
+void KingZora_SetupMweep(KingZora* this, PlayState* play) {
     UNUSED Vec3f zeroVec = { 0.0f, 0.0f, 0.0f };
     Vec3f subCamAt;
     Vec3f subCamEye;
@@ -450,10 +450,10 @@ void EnKz_SetupMweep(EnKz* this, PlayState* play) {
     Play_SetCameraAtEye(play, this->subCamId, &subCamAt, &subCamEye);
     Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_8);
     this->actor.speed = 0.1f;
-    this->actionFunc = EnKz_Mweep;
+    this->actionFunc = KingZora_Mweep;
 }
 
-void EnKz_Mweep(EnKz* this, PlayState* play) {
+void KingZora_Mweep(KingZora* this, PlayState* play) {
     UNUSED Vec3f zeroVec = { 0.0f, 0.0f, 0.0f };
     Vec3f subCamAt;
     Vec3f subCamEye;
@@ -464,39 +464,39 @@ void EnKz_Mweep(EnKz* this, PlayState* play) {
     subCamEye.y += -100.0f;
     subCamEye.z += 260.0f;
     Play_SetCameraAtEye(play, this->subCamId, &subCamAt, &subCamEye);
-    if ((EnKz_FollowPath(this, play) == 1) && (this->waypoint == 0)) {
+    if ((KingZora_FollowPath(this, play) == 1) && (this->waypoint == 0)) {
         Animation_ChangeByInfo(&this->skelanime, sAnimationInfo, ENKZ_ANIM_1);
         Inventory_ReplaceItem(play, ITEM_BOTTLE_RUTOS_LETTER, ITEM_BOTTLE_EMPTY);
-        EnKz_SetMovedPos(this, play);
+        KingZora_SetMovedPos(this, play);
         SET_EVENTCHKINF(EVENTCHKINF_GAVE_LETTER_TO_KING_ZORA);
         this->actor.speed = 0.0;
-        this->actionFunc = EnKz_StopMweep;
+        this->actionFunc = KingZora_StopMweep;
     }
     if (this->skelanime.curFrame == 13.0f) {
         Actor_PlaySfx(&this->actor, NA_SE_VO_KZ_MOVE);
     }
 }
 
-void EnKz_StopMweep(EnKz* this, PlayState* play) {
+void KingZora_StopMweep(KingZora* this, PlayState* play) {
     Play_ChangeCameraStatus(play, this->returnToCamId, CAM_STAT_ACTIVE);
     Play_ClearCamera(play, this->subCamId);
     Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_7);
-    this->actionFunc = EnKz_Wait;
+    this->actionFunc = KingZora_Wait;
 }
 
-void EnKz_Wait(EnKz* this, PlayState* play) {
+void KingZora_Wait(KingZora* this, PlayState* play) {
     if (this->interactInfo.talkState == NPC_TALK_STATE_ACTION) {
 #if OOT_VERSION < PAL_1_0
         this->interactInfo.talkState = NPC_TALK_STATE_IDLE;
 #endif
-        this->actionFunc = EnKz_SetupGetItem;
-        EnKz_SetupGetItem(this, play);
+        this->actionFunc = KingZora_SetupGetItem;
+        KingZora_SetupGetItem(this, play);
     } else {
         Actor_UpdateFidgetTables(play, this->fidgetTableY, this->fidgetTableZ, 12);
     }
 }
 
-void EnKz_SetupGetItem(EnKz* this, PlayState* play) {
+void KingZora_SetupGetItem(KingZora* this, PlayState* play) {
     s32 getItemId;
     f32 xzRange;
     f32 yRange;
@@ -504,7 +504,7 @@ void EnKz_SetupGetItem(EnKz* this, PlayState* play) {
     if (Actor_HasParent(&this->actor, play)) {
         this->actor.parent = NULL;
         this->interactInfo.talkState = NPC_TALK_STATE_TALKING;
-        this->actionFunc = EnKz_StartTimer;
+        this->actionFunc = KingZora_StartTimer;
     } else {
 #if OOT_VERSION < PAL_1_0
         getItemId = Actor_GetPlayerExchangeItemId(play) == EXCH_ITEM_PRESCRIPTION ? GI_EYEBALL_FROG : GI_TUNIC_ZORA;
@@ -517,7 +517,7 @@ void EnKz_SetupGetItem(EnKz* this, PlayState* play) {
     }
 }
 
-void EnKz_StartTimer(EnKz* this, PlayState* play) {
+void KingZora_StartTimer(KingZora* this, PlayState* play) {
 #if OOT_VERSION < PAL_1_0
     if (this->interactInfo.talkState == NPC_TALK_STATE_ITEM_GIVEN)
 #else
@@ -529,12 +529,12 @@ void EnKz_StartTimer(EnKz* this, PlayState* play) {
             CLEAR_EVENTINF(EVENTINF_MARATHON_ACTIVE);
         }
         this->interactInfo.talkState = NPC_TALK_STATE_IDLE;
-        this->actionFunc = EnKz_Wait;
+        this->actionFunc = KingZora_Wait;
     }
 }
 
-void EnKz_Update(Actor* thisx, PlayState* play) {
-    EnKz* this = (EnKz*)thisx;
+void KingZora_Update(Actor* thisx, PlayState* play) {
+    KingZora* this = (KingZora*)thisx;
     STACK_PAD(s32);
 
     if (LINK_IS_ADULT && !GET_INFTABLE(INFTABLE_138)) {
@@ -543,20 +543,20 @@ void EnKz_Update(Actor* thisx, PlayState* play) {
     Collider_UpdateCylinder(&this->actor, &this->collider);
     CollisionCheck_SetOC(play, &play->colChkCtx, &this->collider.base);
     SkelAnime_Update(&this->skelanime);
-    EnKz_UpdateEyes(this);
+    KingZora_UpdateEyes(this);
     Actor_MoveXZGravity(&this->actor);
 #if OOT_VERSION < PAL_1_0
     func_80A9CB18(this, play);
 #else
-    if (this->actionFunc != EnKz_StartTimer) {
+    if (this->actionFunc != KingZora_StartTimer) {
         func_80A9CB18(this, play);
     }
 #endif
     this->actionFunc(this, play);
 }
 
-s32 EnKz_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnKz* this = (EnKz*)thisx;
+s32 KingZora_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    KingZora* this = (KingZora*)thisx;
 
     if (limbIndex == 8 || limbIndex == 9 || limbIndex == 10) {
         rot->y += Math_SinS(this->fidgetTableY[limbIndex]) * FIDGET_AMPLITUDE;
@@ -566,8 +566,8 @@ s32 EnKz_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
     return false;
 }
 
-void EnKz_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
-    EnKz* this = (EnKz*)thisx;
+void KingZora_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+    KingZora* this = (KingZora*)thisx;
     Vec3f mult = { 2600.0f, 0.0f, 0.0f };
 
     if (limbIndex == 11) {
@@ -575,20 +575,20 @@ void EnKz_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, 
     }
 }
 
-void EnKz_Draw(Actor* thisx, PlayState* play) {
+void KingZora_Draw(Actor* thisx, PlayState* play) {
     static void* sEyeSegments[] = {
         gKzEyeOpenTex,
         gKzEyeHalfTex,
         gKzEyeClosedTex,
     };
-    EnKz* this = (EnKz*)thisx;
+    KingZora* this = (KingZora*)thisx;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_kz.c", 1259);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sEyeSegments[this->eyeIdx]));
     Gfx_SetupDL_37Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelanime.skeleton, this->skelanime.jointTable, this->skelanime.dListCount,
-                          EnKz_OverrideLimbDraw, EnKz_PostLimbDraw, this);
+                          KingZora_OverrideLimbDraw, KingZora_PostLimbDraw, this);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_kz.c", 1281);
 }

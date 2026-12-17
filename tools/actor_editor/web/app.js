@@ -120,8 +120,27 @@ function selectedEntry() {
 document.addEventListener('DOMContentLoaded', () => {
   bindEvents();
   resizeCanvas();
-  refreshAll().catch((error) => toast(error.message, 'bad'));
+  boot();
 });
+
+// The server may still be starting (or briefly restarting after make setup),
+// so retry a few times before giving up and showing an inline error.
+async function boot(attempt = 0) {
+  try {
+    await refreshAll();
+  } catch (error) {
+    if (attempt < 5) {
+      setTimeout(() => boot(attempt + 1), Math.min(250 * 2 ** attempt, 2000));
+      return;
+    }
+    console.error(error);
+    renderSidebarMessage(
+      `Could not reach the editor server (${error.message}). Is it still running?`,
+      { retry: true }
+    );
+    toast(`Could not reach the editor server: ${error.message}`, 'bad');
+  }
+}
 
 async function refreshAll() {
   await Promise.all([refreshStatus(), loadActors(), loadScenes({ restore: true })]);
@@ -158,7 +177,13 @@ async function loadActors() {
 }
 
 async function loadScenes({ restore = false, preserveSelection = false } = {}) {
-  const data = await api('/api/scenes');
+  let data;
+  try {
+    data = await api('/api/scenes');
+  } catch (error) {
+    renderSidebarMessage(`Could not load the scene list (${error.message}).`, { retry: true });
+    throw error;
+  }
   state.scenes = data.scenes || [];
   renderSidebar();
 
@@ -294,11 +319,33 @@ function renderSidebar() {
     const empty = document.createElement('div');
     empty.className = 'empty';
     empty.style.padding = '10px';
-    empty.textContent = 'No scenes match the search.';
+    empty.textContent = query
+      ? 'No scenes match the search.'
+      : 'No scenes found — run make setup to extract the assets.';
     fragment.appendChild(empty);
   }
 
   container.replaceChildren(fragment);
+}
+
+function renderSidebarMessage(text, { retry = false } = {}) {
+  const box = document.createElement('div');
+  box.className = 'empty sidebar-message';
+  const label = document.createElement('p');
+  label.textContent = text;
+  box.appendChild(label);
+  if (retry) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ghost';
+    button.textContent = 'Retry';
+    button.addEventListener('click', () => {
+      box.replaceChildren(Object.assign(document.createElement('p'), { textContent: 'Loading…' }));
+      boot(5);
+    });
+    box.appendChild(button);
+  }
+  $('#sceneList').replaceChildren(box);
 }
 
 function buildRoomRow(scene, room) {

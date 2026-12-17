@@ -21,23 +21,23 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
-void EnMk_Init(Actor* thisx, PlayState* play);
-void EnMk_Destroy(Actor* thisx, PlayState* play);
-void EnMk_Update(Actor* thisx, PlayState* play);
-void EnMk_Draw(Actor* thisx, PlayState* play);
+void LakesideProfessor_Init(Actor* thisx, PlayState* play);
+void LakesideProfessor_Destroy(Actor* thisx, PlayState* play);
+void LakesideProfessor_Update(Actor* thisx, PlayState* play);
+void LakesideProfessor_Draw(Actor* thisx, PlayState* play);
 
-void EnMk_Wait(EnMk* this, PlayState* play);
+void LakesideProfessor_Wait(LakesideProfessor* this, PlayState* play);
 
 ActorProfile En_Mk_Profile = {
-    /**/ ACTOR_EN_MK,
+    /**/ ACTOR_LAKESIDE_PROFESSOR,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_MK,
-    /**/ sizeof(EnMk),
-    /**/ EnMk_Init,
-    /**/ EnMk_Destroy,
-    /**/ EnMk_Update,
-    /**/ EnMk_Draw,
+    /**/ sizeof(LakesideProfessor),
+    /**/ LakesideProfessor_Init,
+    /**/ LakesideProfessor_Destroy,
+    /**/ LakesideProfessor_Update,
+    /**/ LakesideProfessor_Draw,
 };
 
 static ColliderCylinderInit sCylinderInit = {
@@ -60,8 +60,8 @@ static ColliderCylinderInit sCylinderInit = {
     { 30, 40, 0, { 0, 0, 0 } },
 };
 
-void EnMk_Init(Actor* thisx, PlayState* play) {
-    EnMk* this = (EnMk*)thisx;
+void LakesideProfessor_Init(Actor* thisx, PlayState* play) {
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
     STACK_PAD(s32);
 
     this->actor.minVelocityY = -4.0f;
@@ -75,7 +75,7 @@ void EnMk_Init(Actor* thisx, PlayState* play) {
     this->actor.colChkInfo.mass = MASS_IMMOVABLE;
     Actor_SetScale(&this->actor, 0.01f);
 
-    this->actionFunc = EnMk_Wait;
+    this->actionFunc = LakesideProfessor_Wait;
     this->flags = 0;
     this->swimFlag = 0;
     this->actor.attentionRangeType = ATTENTION_RANGE_6;
@@ -85,22 +85,22 @@ void EnMk_Init(Actor* thisx, PlayState* play) {
     }
 }
 
-void EnMk_Destroy(Actor* thisx, PlayState* play) {
-    EnMk* this = (EnMk*)thisx;
+void LakesideProfessor_Destroy(Actor* thisx, PlayState* play) {
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
 
     Collider_DestroyCylinder(play, &this->collider);
 }
 
-void func_80AACA40(EnMk* this, PlayState* play) {
+void func_80AACA40(LakesideProfessor* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
         this->actor.flags &= ~ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
-        this->actionFunc = EnMk_Wait;
+        this->actionFunc = LakesideProfessor_Wait;
     }
 
     this->flags |= 1;
 }
 
-void func_80AACA94(EnMk* this, PlayState* play) {
+void func_80AACA94(LakesideProfessor* this, PlayState* play) {
     if (Actor_HasParent(&this->actor, play) != 0) {
         this->actor.parent = NULL;
         this->actionFunc = func_80AACA40;
@@ -111,14 +111,14 @@ void func_80AACA94(EnMk* this, PlayState* play) {
     }
 }
 
-void func_80AACB14(EnMk* this, PlayState* play) {
+void func_80AACB14(LakesideProfessor* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
         this->actionFunc = func_80AACA94;
         Actor_OfferGetItem(&this->actor, play, GI_EYE_DROPS, 10000.0f, 50.0f);
     }
 }
 
-void func_80AACB6C(EnMk* this, PlayState* play) {
+void func_80AACB6C(LakesideProfessor* this, PlayState* play) {
     if (Actor_TalkOfferAccepted(&this->actor, play)) {
         this->actionFunc = func_80AACB14;
     }
@@ -126,7 +126,7 @@ void func_80AACB6C(EnMk* this, PlayState* play) {
     this->flags |= 1;
 }
 
-void func_80AACBAC(EnMk* this, PlayState* play) {
+void func_80AACBAC(LakesideProfessor* this, PlayState* play) {
     if (this->timer > 0) {
         this->timer--;
         this->actor.shape.rot.y -= 0x800;
@@ -136,7 +136,7 @@ void func_80AACBAC(EnMk* this, PlayState* play) {
     }
 }
 
-void func_80AACC04(EnMk* this, PlayState* play) {
+void func_80AACC04(LakesideProfessor* this, PlayState* play) {
     if (this->timer > 0) {
         this->timer--;
     } else {
@@ -148,7 +148,7 @@ void func_80AACC04(EnMk* this, PlayState* play) {
     }
 }
 
-void func_80AACCA0(EnMk* this, PlayState* play) {
+void func_80AACCA0(LakesideProfessor* this, PlayState* play) {
     if (this->timer > 0) {
         this->timer--;
         this->actor.shape.rot.y += 0x800;
@@ -161,7 +161,7 @@ void func_80AACCA0(EnMk* this, PlayState* play) {
     }
 }
 
-void func_80AACD48(EnMk* this, PlayState* play) {
+void func_80AACD48(LakesideProfessor* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
@@ -178,7 +178,7 @@ void func_80AACD48(EnMk* this, PlayState* play) {
     this->flags |= 1;
 }
 
-void func_80AACE2C(EnMk* this, PlayState* play) {
+void func_80AACE2C(LakesideProfessor* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_ContinueTextbox(play, 0x4001);
         Animation_Change(&this->skelAnime, &object_mk_Anim_000AC0, 1.0f, 0.0f,
@@ -190,7 +190,7 @@ void func_80AACE2C(EnMk* this, PlayState* play) {
     this->flags |= 1;
 }
 
-void func_80AACEE8(EnMk* this, PlayState* play) {
+void func_80AACEE8(LakesideProfessor* this, PlayState* play) {
     if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
         Message_ContinueTextbox(play, 0x4000);
         Animation_Change(&this->skelAnime, &object_mk_Anim_000AC0, 1.0f, 0.0f,
@@ -202,7 +202,7 @@ void func_80AACEE8(EnMk* this, PlayState* play) {
     this->flags |= 1;
 }
 
-void func_80AACFA0(EnMk* this, PlayState* play) {
+void func_80AACFA0(LakesideProfessor* this, PlayState* play) {
     if (Actor_HasParent(&this->actor, play)) {
         this->actor.parent = NULL;
         this->actionFunc = func_80AACA40;
@@ -212,7 +212,7 @@ void func_80AACFA0(EnMk* this, PlayState* play) {
     }
 }
 
-void func_80AAD014(EnMk* this, PlayState* play) {
+void func_80AAD014(LakesideProfessor* this, PlayState* play) {
     if (Actor_TextboxIsClosing(&this->actor, play)) {
         this->actionFunc = func_80AACFA0;
         Actor_OfferGetItem(&this->actor, play, GI_HEART_PIECE, 10000.0f, 50.0f);
@@ -221,7 +221,7 @@ void func_80AAD014(EnMk* this, PlayState* play) {
     this->flags |= 1;
 }
 
-void EnMk_Wait(EnMk* this, PlayState* play) {
+void LakesideProfessor_Wait(LakesideProfessor* this, PlayState* play) {
     s16 angle;
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
@@ -291,8 +291,8 @@ void EnMk_Wait(EnMk* this, PlayState* play) {
     }
 }
 
-void EnMk_Update(Actor* thisx, PlayState* play) {
-    EnMk* this = (EnMk*)thisx;
+void LakesideProfessor_Update(Actor* thisx, PlayState* play) {
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
     STACK_PAD(s32);
     Vec3s vec;
     Player* player;
@@ -354,8 +354,8 @@ void EnMk_Update(Actor* thisx, PlayState* play) {
     }
 }
 
-s32 EnMk_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
-    EnMk* this = (EnMk*)thisx;
+s32 LakesideProfessor_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, void* thisx) {
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
 
     if (limbIndex == 11) {
         rot->y -= this->headRotation.y;
@@ -365,19 +365,19 @@ s32 EnMk_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
     return false;
 }
 
-void EnMk_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+void LakesideProfessor_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     static Vec3f D_80AAD64C = { 1000.0f, -100.0f, 0.0f };
-    EnMk* this = (EnMk*)thisx;
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
 
     if (limbIndex == 11) {
         Matrix_MultVec3f(&D_80AAD64C, &this->actor.focus.pos);
     }
 }
 
-void EnMk_Draw(Actor* thisx, PlayState* play) {
-    EnMk* this = (EnMk*)thisx;
+void LakesideProfessor_Draw(Actor* thisx, PlayState* play) {
+    LakesideProfessor* this = (LakesideProfessor*)thisx;
 
     Gfx_SetupDL_37Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
-                          EnMk_OverrideLimbDraw, EnMk_PostLimbDraw, &this->actor);
+                          LakesideProfessor_OverrideLimbDraw, LakesideProfessor_PostLimbDraw, &this->actor);
 }

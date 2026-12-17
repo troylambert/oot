@@ -4,13 +4,13 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnOssan;
+struct Shopkeeper;
 
-typedef void (*EnOssanActionFunc)(struct EnOssan*, struct PlayState*);
-typedef void (*EnOssanTalkOwnerFunc)(struct PlayState*);
-typedef void (*EnOssanInitFunc)(struct EnOssan*, struct PlayState*);
-typedef s16 (*EnOssanGetGirlAParamsFunc)(s16);
-typedef void (*EnOssanStateFunc)(struct EnOssan*, struct PlayState*, struct Player*);
+typedef void (*ShopkeeperActionFunc)(struct Shopkeeper*, struct PlayState*);
+typedef void (*ShopkeeperTalkOwnerFunc)(struct PlayState*);
+typedef void (*ShopkeeperInitFunc)(struct Shopkeeper*, struct PlayState*);
+typedef s16 (*ShopkeeperGetGirlAParamsFunc)(s16);
+typedef void (*ShopkeeperStateFunc)(struct Shopkeeper*, struct PlayState*, struct Player*);
 
 typedef struct StickDirectionPrompt {
     /* 0x00 */ u32 stickColorR;
@@ -31,11 +31,11 @@ typedef struct StickDirectionPrompt {
 
 #define ColChanMix(c1, c2, m) (c1 - (s32)(c2 * m)) & 0xFF
 
-typedef struct EnOssan {
+typedef struct Shopkeeper {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
-    /* 0x0190 */ EnOssanActionFunc actionFunc;
-    /* 0x0194 */ void (*obj3ToSeg6Func)(struct EnOssan*, struct PlayState*);
+    /* 0x0190 */ ShopkeeperActionFunc actionFunc;
+    /* 0x0194 */ void (*obj3ToSeg6Func)(struct Shopkeeper*, struct PlayState*);
     /* 0x0198 */ ColliderCylinder collider; // unused
     /* 0x01E4 */ s16 timer;
     /* 0x01E6 */ s16 delayTimer;
@@ -48,7 +48,7 @@ typedef struct EnOssan {
     /* 0x01F0 */ s16 headTargetRot;
     /* 0x01F2 */ s16 eyeTextureIdx;
     /* 0x01F4 */ s16 blinkTimer;
-    /* 0x01F8 */ void (*blinkFunc)(struct EnOssan*);
+    /* 0x01F8 */ void (*blinkFunc)(struct Shopkeeper*);
     /* 0x01FC */ s16 stateFlag;
     /* 0x01FE */ s16 tempStateFlag;
     /* 0x0200 */ struct EnGirlA* shelfSlots[8];
@@ -79,7 +79,7 @@ typedef struct EnOssan {
     /* 0x02CD */ u8 stickAnimState;
     /* 0x02D0 */ f32 shopItemSelectedTween;
     /* 0x02D4 */ f32 cameraFaceAngle; // stored in degrees
-} EnOssan; // size = 0x02D8
+} Shopkeeper; // size = 0x02D8
 
 typedef enum OssanType {
     /*  0 */ OSSAN_TYPE_KOKIRI,
@@ -95,7 +95,7 @@ typedef enum OssanType {
     /* 10 */ OSSAN_TYPE_MASK
 } OssanType;
 
-typedef enum EnOssanState {
+typedef enum ShopkeeperState {
     /*  0 */ OSSAN_STATE_IDLE,
     /*  1 */ OSSAN_STATE_START_CONVERSATION,
     /*  2 */ OSSAN_STATE_FACING_SHOPKEEPER,
@@ -123,9 +123,9 @@ typedef enum EnOssanState {
     /* 24 */ OSSAN_STATE_SELECT_ITEM_MASK,
     /* 25 */ OSSAN_STATE_LEND_MASK_OF_TRUTH, // First time all masks are sold
     /* 26 */ OSSAN_STATE_DISCOUNT_DIALOG     // Hylian Shield Discount
-} EnOssanState;
+} ShopkeeperState;
 
-typedef enum EnOssanHappyMaskState {
+typedef enum ShopkeeperHappyMaskState {
     OSSAN_HAPPY_STATE_REQUEST_PAYMENT_KEATON_MASK,
     OSSAN_HAPPY_STATE_REQUEST_PAYMENT_SPOOKY_MASK,
     OSSAN_HAPPY_STATE_REQUEST_PAYMENT_SKULL_MASK,
@@ -134,6 +134,6 @@ typedef enum EnOssanHappyMaskState {
     OSSAN_HAPPY_STATE_ANGRY,          // Give me my money man!
     OSSAN_HAPPY_STATE_ALL_MASKS_SOLD, // All masks have been sold
     OSSAN_HAPPY_STATE_NONE = 8        // No Action / Payment received!
-} EnOssanHappyMaskState;
+} ShopkeeperHappyMaskState;
 
 #endif

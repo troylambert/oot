@@ -651,7 +651,7 @@ void BossVa_Init(Actor* thisx, PlayState* play2) {
             Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_BOSS_VA, 0.0f, 80.0f, 400.0f, 0, 0, 0,
                                BOSSVA_DOOR);
             if (Flags_GetClear(play, play->roomCtx.curRoom.num)) {
-                warpId = ACTOR_EN_RU1;
+                warpId = ACTOR_CHILD_RUTO;
                 if (GET_EVENTCHKINF(EVENTCHKINF_37)) {
                     warpId = ACTOR_DOOR_WARP1;
                 }
@@ -1678,7 +1678,7 @@ void BossVa_BodyDeath(BossVa* this, PlayState* play) {
                     }
                 }
 
-                Actor_Spawn(&play->actorCtx, play, ACTOR_EN_RU1, sWarpPos[sp7C].x, sWarpPos[sp7C].y, sWarpPos[sp7C].z,
+                Actor_Spawn(&play->actorCtx, play, ACTOR_CHILD_RUTO, sWarpPos[sp7C].x, sWarpPos[sp7C].y, sWarpPos[sp7C].z,
                             0, 0, 0, 0);
             }
             FALLTHROUGH;

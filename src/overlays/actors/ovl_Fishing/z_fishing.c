@@ -999,7 +999,7 @@ void Fishing_Init(Actor* thisx, PlayState* play2) {
         }
 
         Fishing_InitPondProps(this, play);
-        Actor_SpawnAsChild(&play->actorCtx, thisx, play, ACTOR_EN_KANBAN, 53.0f, -17.0f, 982.0f, 0, 0, 0,
+        Actor_SpawnAsChild(&play->actorCtx, thisx, play, ACTOR_CUTTABLE_SIGN, 53.0f, -17.0f, 982.0f, 0, 0, 0,
                            ENKANBAN_FISHING);
         Actor_Spawn(&play->actorCtx, play, ACTOR_FISHING, 0.0f, 0.0f, 0.0f, 0, 0, 0, 200);
 

@@ -4,14 +4,14 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnKz;
+struct KingZora;
 
-typedef void (*EnKzActionFunc)(struct EnKz*, struct PlayState*);
+typedef void (*KingZoraActionFunc)(struct KingZora*, struct PlayState*);
 
-typedef struct EnKz {
+typedef struct KingZora {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelanime;
-    /* 0x0190 */ EnKzActionFunc actionFunc;
+    /* 0x0190 */ KingZoraActionFunc actionFunc;
     /* 0x0194 */ ColliderCylinder collider;
     /* 0x01E0 */ NpcInteractInfo interactInfo;
     /* 0x0208 */ u8 sfxPlayed;
@@ -26,6 +26,6 @@ typedef struct EnKz {
     /* 0x025E */ Vec3s morphTable[12];
     /* 0x02A6 */ s16 fidgetTableY[12];
     /* 0x02BE */ s16 fidgetTableZ[12];
-} EnKz; // size = 0x02D8
+} KingZora; // size = 0x02D8
 
 #endif

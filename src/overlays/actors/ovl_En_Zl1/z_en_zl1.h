@@ -4,14 +4,14 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnZl1;
+struct ChildZelda;
 
-typedef void (*EnZl1ActionFunc)(struct EnZl1*, struct PlayState*);
+typedef void (*ChildZeldaActionFunc)(struct ChildZelda*, struct PlayState*);
 
-typedef struct EnZl1 {
+typedef struct ChildZelda {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
-    /* 0x0190 */ EnZl1ActionFunc actionFunc;
+    /* 0x0190 */ ChildZeldaActionFunc actionFunc;
     /* 0x0194 */ ColliderCylinder collider;
     /* 0x01E0 */ char unk_1E0[0x2];
     /* 0x01E2 */ s16 unk_1E2;
@@ -28,6 +28,6 @@ typedef struct EnZl1 {
     /* 0x01FE */ s16 unk_1FE;
     /* 0x0200 */ Vec3s unk_200;
     /* 0x0206 */ Vec3s unk_206;
-} EnZl1; // size = 0x020C
+} ChildZelda; // size = 0x020C
 
 #endif

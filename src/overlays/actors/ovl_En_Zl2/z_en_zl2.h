@@ -4,12 +4,12 @@
 #include "ultra64.h"
 #include "actor.h"
 
-struct EnZl2;
+struct AdultZelda;
 
-typedef void (*EnZl2ActionFunc)(struct EnZl2*, struct PlayState*);
-typedef void (*EnZl2DrawFunc)(struct EnZl2*, struct PlayState*);
+typedef void (*AdultZeldaActionFunc)(struct AdultZelda*, struct PlayState*);
+typedef void (*AdultZeldaDrawFunc)(struct AdultZelda*, struct PlayState*);
 
-typedef struct EnZl2 {
+typedef struct AdultZelda {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
     /* 0x0190 */ s16 eyeTexIndex;
@@ -38,6 +38,6 @@ typedef struct EnZl2 {
     /* 0x0274 */ s32 zl2Anime1ObjectSlot;
     /* 0x0278 */ f32 unk_278;
     /* 0x027C */ f32 unk_27C;
-} EnZl2; // size = 0x0280
+} AdultZelda; // size = 0x0280
 
 #endif

@@ -5381,7 +5381,7 @@ s32 Player_ActionHandler_1(Player* this, PlayState* play) {
 
     if ((this->doorType != PLAYER_DOORTYPE_NONE) &&
         (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) ||
-         ((this->heldActor != NULL) && (this->heldActor->id == ACTOR_EN_RU1)))) {
+         ((this->heldActor != NULL) && (this->heldActor->id == ACTOR_CHILD_RUTO)))) {
         if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A) || (Player_Action_TryOpeningDoor == this->actionFunc)) {
             doorActor = this->doorActor;
 
@@ -9135,7 +9135,7 @@ s32 func_80842DF4(PlayState* play, Player* this) {
             if (this->meleeWeaponAnimation < PLAYER_MWA_SPIN_ATTACK_1H) {
                 Actor* at = this->meleeWeaponQuads[temp1 ? 1 : 0].base.at;
 
-                if ((at != NULL) && (at->id != ACTOR_EN_KANBAN)) {
+                if ((at != NULL) && (at->id != ACTOR_CUTTABLE_SIGN)) {
                     func_80832630(play);
                 }
             }
@@ -9472,7 +9472,7 @@ void Player_Action_80843CEC(Player* this, PlayState* play) {
 void func_80843E14(Player* this, u16 sfxId) {
     Player_PlayVoiceSfx(this, sfxId);
 
-    if ((this->heldActor != NULL) && (this->heldActor->id == ACTOR_EN_RU1)) {
+    if ((this->heldActor != NULL) && (this->heldActor->id == ACTOR_CHILD_RUTO)) {
         Actor_PlaySfx(this->heldActor, NA_SE_VO_RT_FALL);
     }
 }
@@ -10917,7 +10917,7 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
             } else if ((Player_Action_8084E3C4 != this->actionFunc) && !(this->stateFlags2 & PLAYER_STATE2_CRAWLING)) {
                 if ((this->doorType != PLAYER_DOORTYPE_NONE) &&
                     (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) ||
-                     ((heldActor != NULL) && (heldActor->id == ACTOR_EN_RU1)))) {
+                     ((heldActor != NULL) && (heldActor->id == ACTOR_CHILD_RUTO)))) {
                     doAction = DO_ACTION_OPEN;
                 } else if ((!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) || (heldActor == NULL)) &&
                            (interactRangeActor != NULL) &&

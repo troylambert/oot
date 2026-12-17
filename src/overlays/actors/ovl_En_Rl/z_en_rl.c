@@ -23,32 +23,32 @@
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
 
-void EnRl_Init(Actor* thisx, PlayState* play);
-void EnRl_Destroy(Actor* thisx, PlayState* play);
-void EnRl_Update(Actor* thisx, PlayState* play);
-void EnRl_Draw(Actor* thisx, PlayState* play);
+void Rauru_Init(Actor* thisx, PlayState* play);
+void Rauru_Destroy(Actor* thisx, PlayState* play);
+void Rauru_Update(Actor* thisx, PlayState* play);
+void Rauru_Draw(Actor* thisx, PlayState* play);
 
-void func_80AE7798(EnRl* this, PlayState* play);
-void func_80AE77B8(EnRl* this, PlayState* play);
-void func_80AE77F8(EnRl* this, PlayState* play);
-void func_80AE7838(EnRl* this, PlayState* play);
-void func_80AE7C64(EnRl* this, PlayState* play);
-void func_80AE7C94(EnRl* this, PlayState* play);
-void func_80AE7CE8(EnRl* this, PlayState* play);
-void func_80AE7D40(EnRl* this, PlayState* play);
-void func_80AE7FD0(EnRl* this, PlayState* play);
-void func_80AE7FDC(EnRl* this, PlayState* play);
-void func_80AE7D94(EnRl* this, PlayState* play);
+void func_80AE7798(Rauru* this, PlayState* play);
+void func_80AE77B8(Rauru* this, PlayState* play);
+void func_80AE77F8(Rauru* this, PlayState* play);
+void func_80AE7838(Rauru* this, PlayState* play);
+void func_80AE7C64(Rauru* this, PlayState* play);
+void func_80AE7C94(Rauru* this, PlayState* play);
+void func_80AE7CE8(Rauru* this, PlayState* play);
+void func_80AE7D40(Rauru* this, PlayState* play);
+void func_80AE7FD0(Rauru* this, PlayState* play);
+void func_80AE7FDC(Rauru* this, PlayState* play);
+void func_80AE7D94(Rauru* this, PlayState* play);
 
 static void* D_80AE81A0[] = { object_rl_Tex_003620, object_rl_Tex_003960, object_rl_Tex_003B60 };
 
-void EnRl_Destroy(Actor* thisx, PlayState* play) {
-    EnRl* this = (EnRl*)thisx;
+void Rauru_Destroy(Actor* thisx, PlayState* play) {
+    Rauru* this = (Rauru*)thisx;
 
     SkelAnime_Free(&this->skelAnime, play);
 }
 
-void func_80AE72D0(EnRl* this) {
+void func_80AE72D0(Rauru* this) {
     STACK_PADS(s32, 3);
     s16* timer = &this->timer;
     s16* eyeTextureIndex = &this->eyeTextureIndex;
@@ -64,7 +64,7 @@ void func_80AE72D0(EnRl* this) {
 }
 
 #if DEBUG_FEATURES
-void func_80AE7358(EnRl* this) {
+void func_80AE7358(Rauru* this) {
     Animation_Change(&this->skelAnime, &object_rl_Anim_000A3C, 1.0f, 0.0f,
                      Animation_GetLastFrame(&object_rl_Anim_000A3C), ANIMMODE_LOOP, 0.0f);
     this->action = 4;
@@ -75,7 +75,7 @@ void func_80AE7358(EnRl* this) {
     this->unk_19C = 0.0f;
 }
 
-void func_80AE73D8(EnRl* this, PlayState* play) {
+void func_80AE73D8(Rauru* this, PlayState* play) {
     static s32 D_80AE81AC = 0;
 
     if (play->csCtx.state == CS_STATE_IDLE) {
@@ -91,15 +91,15 @@ void func_80AE73D8(EnRl* this, PlayState* play) {
 }
 #endif
 
-void func_80AE744C(EnRl* this, PlayState* play) {
+void func_80AE744C(Rauru* this, PlayState* play) {
     Actor_UpdateBgCheckInfo(play, &this->actor, 75.0f, 30.0f, 30.0f, UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_2);
 }
 
-s32 EnRl_UpdateSkelAnime(EnRl* this) {
+s32 Rauru_UpdateSkelAnime(Rauru* this) {
     return SkelAnime_Update(&this->skelAnime);
 }
 
-s32 func_80AE74B4(EnRl* this, PlayState* play, u16 cueId, s32 cueChannel) {
+s32 func_80AE74B4(Rauru* this, PlayState* play, u16 cueId, s32 cueChannel) {
     CsCmdActorCue* cue;
 
     if (play->csCtx.state != CS_STATE_IDLE) {
@@ -112,7 +112,7 @@ s32 func_80AE74B4(EnRl* this, PlayState* play, u16 cueId, s32 cueChannel) {
     return false;
 }
 
-s32 func_80AE74FC(EnRl* this, PlayState* play, u16 cueId, s32 cueChannel) {
+s32 func_80AE74FC(Rauru* this, PlayState* play, u16 cueId, s32 cueChannel) {
     CsCmdActorCue* cue;
 
     if (play->csCtx.state != CS_STATE_IDLE) {
@@ -125,11 +125,11 @@ s32 func_80AE74FC(EnRl* this, PlayState* play, u16 cueId, s32 cueChannel) {
     return false;
 }
 
-void func_80AE7544(EnRl* this, PlayState* play) {
+void func_80AE7544(Rauru* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &object_rl_Skel_007B38, &object_rl_Anim_000A3C, NULL, NULL, 0);
 }
 
-void func_80AE7590(EnRl* this, PlayState* play) {
+void func_80AE7590(Rauru* this, PlayState* play) {
     STACK_PAD(s32);
     Player* player;
     Vec3f pos;
@@ -148,7 +148,7 @@ void func_80AE7590(EnRl* this, PlayState* play) {
     }
 }
 
-void func_80AE7668(EnRl* this, PlayState* play) {
+void func_80AE7668(Rauru* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     this->drawConfig = 1;
@@ -156,7 +156,7 @@ void func_80AE7668(EnRl* this, PlayState* play) {
     player->actor.world.rot.y = player->actor.shape.rot.y = this->actor.world.rot.y + 0x8000;
 }
 
-void func_80AE7698(EnRl* this, PlayState* play) {
+void func_80AE7698(Rauru* this, PlayState* play) {
     CsCmdActorCue* cue;
 
     if (play->csCtx.state != CS_STATE_IDLE) {
@@ -170,7 +170,7 @@ void func_80AE7698(EnRl* this, PlayState* play) {
     }
 }
 
-void func_80AE772C(EnRl* this, s32 arg1) {
+void func_80AE772C(Rauru* this, s32 arg1) {
     if (arg1) {
         Animation_Change(&this->skelAnime, &object_rl_Anim_000830, 1.0f, 0.0f,
                          Animation_GetLastFrame(&object_rl_Anim_000830), ANIMMODE_LOOP, 0.0f);
@@ -178,45 +178,45 @@ void func_80AE772C(EnRl* this, s32 arg1) {
     }
 }
 
-void func_80AE7798(EnRl* this, PlayState* play) {
+void func_80AE7798(Rauru* this, PlayState* play) {
     func_80AE7668(this, play);
 }
 
-void func_80AE77B8(EnRl* this, PlayState* play) {
+void func_80AE77B8(Rauru* this, PlayState* play) {
     func_80AE744C(this, play);
-    EnRl_UpdateSkelAnime(this);
+    Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE7698(this, play);
 }
 
-void func_80AE77F8(EnRl* this, PlayState* play) {
+void func_80AE77F8(Rauru* this, PlayState* play) {
     s32 animFinished;
 
     func_80AE744C(this, play);
-    animFinished = EnRl_UpdateSkelAnime(this);
+    animFinished = Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE772C(this, animFinished);
 }
 
-void func_80AE7838(EnRl* this, PlayState* play) {
+void func_80AE7838(Rauru* this, PlayState* play) {
     func_80AE744C(this, play);
-    EnRl_UpdateSkelAnime(this);
+    Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE7590(this, play);
 }
 
-void func_80AE7878(EnRl* this, PlayState* play) {
+void func_80AE7878(Rauru* this, PlayState* play) {
     SkelAnime_InitFlex(play, &this->skelAnime, &object_rl_Skel_007B38, &object_rl_Anim_000A3C, NULL, NULL, 0);
     this->action = 4;
     this->actor.shape.shadowAlpha = 0;
 }
 
-void func_80AE78D4(EnRl* this, PlayState* play) {
+void func_80AE78D4(Rauru* this, PlayState* play) {
     Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_DEMO_6K, this->actor.world.pos.x,
                        kREG(18) + 22.0f + this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 5);
 }
 
-void func_80AE7954(EnRl* this, PlayState* play) {
+void func_80AE7954(Rauru* this, PlayState* play) {
     if (func_80AE74B4(this, play, 4, 0)) {
         this->action = 5;
         this->drawConfig = 2;
@@ -226,7 +226,7 @@ void func_80AE7954(EnRl* this, PlayState* play) {
     }
 }
 
-void func_80AE79A4(EnRl* this, PlayState* play) {
+void func_80AE79A4(Rauru* this, PlayState* play) {
     f32* unk_19C = &this->unk_19C;
     s32 alpha = 255;
 
@@ -256,7 +256,7 @@ void func_80AE79A4(EnRl* this, PlayState* play) {
     this->actor.shape.shadowAlpha = alpha;
 }
 
-void func_80AE7AF8(EnRl* this, PlayState* play) {
+void func_80AE7AF8(Rauru* this, PlayState* play) {
     if (func_80AE74B4(this, play, 3, 0)) {
         f32 frame = Animation_GetLastFrame(&object_rl_Anim_00040C);
 
@@ -275,7 +275,7 @@ void func_80AE7AF8(EnRl* this, PlayState* play) {
     }
 }
 
-void func_80AE7BF8(EnRl* this, s32 arg1) {
+void func_80AE7BF8(Rauru* this, s32 arg1) {
     if (arg1 != 0) {
         Animation_Change(&this->skelAnime, &object_rl_Anim_000830, 1.0f, 0.0f,
                          Animation_GetLastFrame(&object_rl_Anim_000830), ANIMMODE_LOOP, 0.0f);
@@ -283,16 +283,16 @@ void func_80AE7BF8(EnRl* this, s32 arg1) {
     }
 }
 
-void func_80AE7C64(EnRl* this, PlayState* play) {
+void func_80AE7C64(Rauru* this, PlayState* play) {
     func_80AE7954(this, play);
 #if DEBUG_FEATURES
     func_80AE73D8(this, play);
 #endif
 }
 
-void func_80AE7C94(EnRl* this, PlayState* play) {
+void func_80AE7C94(Rauru* this, PlayState* play) {
     func_80AE744C(this, play);
-    EnRl_UpdateSkelAnime(this);
+    Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE79A4(this, play);
 #if DEBUG_FEATURES
@@ -300,11 +300,11 @@ void func_80AE7C94(EnRl* this, PlayState* play) {
 #endif
 }
 
-void func_80AE7CE8(EnRl* this, PlayState* play) {
+void func_80AE7CE8(Rauru* this, PlayState* play) {
     s32 animFinished;
 
     func_80AE744C(this, play);
-    animFinished = EnRl_UpdateSkelAnime(this);
+    animFinished = Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE7BF8(this, animFinished);
 #if DEBUG_FEATURES
@@ -312,9 +312,9 @@ void func_80AE7CE8(EnRl* this, PlayState* play) {
 #endif
 }
 
-void func_80AE7D40(EnRl* this, PlayState* play) {
+void func_80AE7D40(Rauru* this, PlayState* play) {
     func_80AE744C(this, play);
-    EnRl_UpdateSkelAnime(this);
+    Rauru_UpdateSkelAnime(this);
     func_80AE72D0(this);
     func_80AE7AF8(this, play);
 #if DEBUG_FEATURES
@@ -322,7 +322,7 @@ void func_80AE7D40(EnRl* this, PlayState* play) {
 #endif
 }
 
-void func_80AE7D94(EnRl* this, PlayState* play) {
+void func_80AE7D94(Rauru* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s16 temp = this->eyeTextureIndex;
     void* tex = D_80AE81A0[temp];
@@ -343,13 +343,13 @@ void func_80AE7D94(EnRl* this, PlayState* play) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_rl_inKenjyanomaDemo02.c", 331);
 }
 
-static EnRlActionFunc sActionFuncs[] = {
+static RauruActionFunc sActionFuncs[] = {
     func_80AE7798, func_80AE77B8, func_80AE77F8, func_80AE7838,
     func_80AE7C64, func_80AE7C94, func_80AE7CE8, func_80AE7D40,
 };
 
-void EnRl_Update(Actor* thisx, PlayState* play) {
-    EnRl* this = (EnRl*)thisx;
+void Rauru_Update(Actor* thisx, PlayState* play) {
+    Rauru* this = (Rauru*)thisx;
 
     if ((this->action < 0) || (this->action > 7) || (sActionFuncs[this->action] == NULL)) {
         PRINTF(VT_FGCOL(RED) T("メインモードがおかしい!!!!!!!!!!!!!!!!!!!!!!!!!\n",
@@ -359,8 +359,8 @@ void EnRl_Update(Actor* thisx, PlayState* play) {
     sActionFuncs[this->action](this, play);
 }
 
-void EnRl_Init(Actor* thisx, PlayState* play) {
-    EnRl* this = (EnRl*)thisx;
+void Rauru_Init(Actor* thisx, PlayState* play) {
+    Rauru* this = (Rauru*)thisx;
 
     ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawCircle, 50.0f);
     if (this->actor.params == 2) {
@@ -369,10 +369,10 @@ void EnRl_Init(Actor* thisx, PlayState* play) {
         func_80AE7544(this, play);
     }
 }
-void func_80AE7FD0(EnRl* this, PlayState* play) {
+void func_80AE7FD0(Rauru* this, PlayState* play) {
 }
 
-void func_80AE7FDC(EnRl* this, PlayState* play) {
+void func_80AE7FDC(Rauru* this, PlayState* play) {
     STACK_PADS(s32, 2);
     s16 temp = this->eyeTextureIndex;
     void* tex = D_80AE81A0[temp];
@@ -392,14 +392,14 @@ void func_80AE7FDC(EnRl* this, PlayState* play) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_rl.c", 437);
 }
 
-static EnRlDrawFunc sDrawFuncs[] = {
+static RauruDrawFunc sDrawFuncs[] = {
     func_80AE7FD0,
     func_80AE7FDC,
     func_80AE7D94,
 };
 
-void EnRl_Draw(Actor* thisx, PlayState* play) {
-    EnRl* this = (EnRl*)thisx;
+void Rauru_Draw(Actor* thisx, PlayState* play) {
+    Rauru* this = (Rauru*)thisx;
 
     if (this->drawConfig < 0 || this->drawConfig >= 3 || sDrawFuncs[this->drawConfig] == NULL) {
         PRINTF(VT_FGCOL(RED) T("描画モードがおかしい!!!!!!!!!!!!!!!!!!!!!!!!!\n",
@@ -410,13 +410,13 @@ void EnRl_Draw(Actor* thisx, PlayState* play) {
 }
 
 ActorProfile En_Rl_Profile = {
-    /**/ ACTOR_EN_RL,
+    /**/ ACTOR_RAURU,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_RL,
-    /**/ sizeof(EnRl),
-    /**/ EnRl_Init,
-    /**/ EnRl_Destroy,
-    /**/ EnRl_Update,
-    /**/ EnRl_Draw,
+    /**/ sizeof(Rauru),
+    /**/ Rauru_Init,
+    /**/ Rauru_Destroy,
+    /**/ Rauru_Update,
+    /**/ Rauru_Draw,
 };

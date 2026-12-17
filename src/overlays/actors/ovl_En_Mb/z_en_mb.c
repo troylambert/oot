@@ -36,11 +36,11 @@
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_HOSTILE | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
-typedef enum EnMbType {
+typedef enum MoblinType {
     /* -1 */ ENMB_TYPE_SPEAR_GUARD = -1,
     /*  0 */ ENMB_TYPE_CLUB,
     /*  1 */ ENMB_TYPE_SPEAR_PATROL
-} EnMbType;
+} MoblinType;
 
 #define ENMB_ATTACK_NONE 0
 #define ENMB_ATTACK_SPEAR 1
@@ -49,7 +49,7 @@ typedef enum EnMbType {
 #define ENMB_ATTACK_CLUB_LEFT 3
 
 /* Spear and Club moblins use a different skeleton but the limbs are organized the same */
-typedef enum EnMbLimb {
+typedef enum MoblinLimb {
     /*  1 */ ENMB_LIMB_ROOT = 1,
     /*  3 */ ENMB_LIMB_WAIST = 3,
     /*  6 */ ENMB_LIMB_CHEST = 6,
@@ -66,48 +66,48 @@ typedef enum EnMbLimb {
     /* 25 */ ENMB_LIMB_RTHIGH = 25,
     /* 26 */ ENMB_LIMB_RSHIN,
     /* 27 */ ENMB_LIMB_RFOOT
-} EnMbLimb;
+} MoblinLimb;
 
-void EnMb_Init(Actor* thisx, PlayState* play);
-void EnMb_Destroy(Actor* thisx, PlayState* play);
-void EnMb_Update(Actor* thisx, PlayState* play);
-void EnMb_Draw(Actor* thisx, PlayState* play);
+void Moblin_Init(Actor* thisx, PlayState* play);
+void Moblin_Destroy(Actor* thisx, PlayState* play);
+void Moblin_Update(Actor* thisx, PlayState* play);
+void Moblin_Draw(Actor* thisx, PlayState* play);
 
 ActorProfile En_Mb_Profile = {
-    /**/ ACTOR_EN_MB,
+    /**/ ACTOR_MOBLIN,
     /**/ ACTORCAT_ENEMY,
     /**/ FLAGS,
     /**/ OBJECT_MB,
-    /**/ sizeof(EnMb),
-    /**/ EnMb_Init,
-    /**/ EnMb_Destroy,
-    /**/ EnMb_Update,
-    /**/ EnMb_Draw,
+    /**/ sizeof(Moblin),
+    /**/ Moblin_Init,
+    /**/ Moblin_Destroy,
+    /**/ Moblin_Update,
+    /**/ Moblin_Draw,
 };
 
-void EnMb_SetupSpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play);
-void EnMb_SetupClubWaitPlayerNear(EnMb* this);
-void EnMb_SpearGuardLookAround(EnMb* this, PlayState* play);
-void EnMb_SetupSpearGuardLookAround(EnMb* this);
-void EnMb_SetupSpearDamaged(EnMb* this);
-void EnMb_SpearGuardWalk(EnMb* this, PlayState* play);
-void EnMb_SpearGuardPrepareAndCharge(EnMb* this, PlayState* play);
-void EnMb_SpearPatrolPrepareAndCharge(EnMb* this, PlayState* play);
-void EnMb_SpearEndChargeQuick(EnMb* this, PlayState* play);
-void EnMb_Stunned(EnMb* this, PlayState* play);
-void EnMb_ClubDead(EnMb* this, PlayState* play);
-void EnMb_ClubDamagedWhileKneeling(EnMb* this, PlayState* play);
-void EnMb_ClubWaitPlayerNear(EnMb* this, PlayState* play);
-void EnMb_ClubAttack(EnMb* this, PlayState* play);
-void EnMb_SpearDead(EnMb* this, PlayState* play);
-void EnMb_SpearDamaged(EnMb* this, PlayState* play);
-void EnMb_SetupSpearDead(EnMb* this);
-void EnMb_SpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play);
-void EnMb_SpearPatrolWalkTowardsWaypoint(EnMb* this, PlayState* play);
-void EnMb_SpearPatrolEndCharge(EnMb* this, PlayState* play);
-void EnMb_SpearPatrolImmediateCharge(EnMb* this, PlayState* play);
-void EnMb_ClubWaitAfterAttack(EnMb* this, PlayState* play);
-void EnMb_ClubDamaged(EnMb* this, PlayState* play);
+void Moblin_SetupSpearPatrolTurnTowardsWaypoint(Moblin* this, PlayState* play);
+void Moblin_SetupClubWaitPlayerNear(Moblin* this);
+void Moblin_SpearGuardLookAround(Moblin* this, PlayState* play);
+void Moblin_SetupSpearGuardLookAround(Moblin* this);
+void Moblin_SetupSpearDamaged(Moblin* this);
+void Moblin_SpearGuardWalk(Moblin* this, PlayState* play);
+void Moblin_SpearGuardPrepareAndCharge(Moblin* this, PlayState* play);
+void Moblin_SpearPatrolPrepareAndCharge(Moblin* this, PlayState* play);
+void Moblin_SpearEndChargeQuick(Moblin* this, PlayState* play);
+void Moblin_Stunned(Moblin* this, PlayState* play);
+void Moblin_ClubDead(Moblin* this, PlayState* play);
+void Moblin_ClubDamagedWhileKneeling(Moblin* this, PlayState* play);
+void Moblin_ClubWaitPlayerNear(Moblin* this, PlayState* play);
+void Moblin_ClubAttack(Moblin* this, PlayState* play);
+void Moblin_SpearDead(Moblin* this, PlayState* play);
+void Moblin_SpearDamaged(Moblin* this, PlayState* play);
+void Moblin_SetupSpearDead(Moblin* this);
+void Moblin_SpearPatrolTurnTowardsWaypoint(Moblin* this, PlayState* play);
+void Moblin_SpearPatrolWalkTowardsWaypoint(Moblin* this, PlayState* play);
+void Moblin_SpearPatrolEndCharge(Moblin* this, PlayState* play);
+void Moblin_SpearPatrolImmediateCharge(Moblin* this, PlayState* play);
+void Moblin_ClubWaitAfterAttack(Moblin* this, PlayState* play);
+void Moblin_ClubDamaged(Moblin* this, PlayState* play);
 
 static ColliderCylinderInit sBodyColliderInit = {
     {
@@ -187,13 +187,13 @@ static ColliderQuadInit sAttackColliderQuadInit = {
     { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
 };
 
-typedef enum EnMbDamageReaction {
+typedef enum MoblinDamageReaction {
     /* 0x0 */ ENMB_DMG_REACT_IGNORE,
     /* 0x1 */ ENMB_DMG_REACT_STUN,
     /* 0x5 */ ENMB_DMG_REACT_FREEZE = 0x5,
     /* 0x6 */ ENMB_DMG_REACT_STUN_ICE,
     /* 0xF */ ENMB_DMG_REACT_DEFAULT = 0xF
-} EnMbDamageReaction;
+} MoblinDamageReaction;
 
 static DamageTable sSpearMoblinDamageTable = {
     /* Deku nut      */ DMG_ENTRY(0, ENMB_DMG_REACT_FREEZE),
@@ -271,12 +271,12 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(lockOnArrowOffset, 5300, ICHAIN_STOP),
 };
 
-void EnMb_SetupAction(EnMb* this, EnMbActionFunc actionFunc) {
+void Moblin_SetupAction(Moblin* this, MoblinActionFunc actionFunc) {
     this->actionFunc = actionFunc;
 }
 
-void EnMb_Init(Actor* thisx, PlayState* play) {
-    EnMb* this = (EnMb*)thisx;
+void Moblin_Init(Actor* thisx, PlayState* play) {
+    Moblin* this = (Moblin*)thisx;
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
     s16 relYawFromPlayer;
@@ -301,7 +301,7 @@ void EnMb_Init(Actor* thisx, PlayState* play) {
             this->actor.colChkInfo.mass = MASS_HEAVY;
             this->maxHomeDist = 1000.0f;
             this->playerDetectionRange = 1750.0f;
-            EnMb_SetupSpearGuardLookAround(this);
+            Moblin_SetupSpearGuardLookAround(this);
             break;
         case ENMB_TYPE_CLUB:
             SkelAnime_InitFlex(play, &this->skelAnime, &gEnMbClubSkel, &gEnMbClubStandStillClubDownAnim,
@@ -330,7 +330,7 @@ void EnMb_Init(Actor* thisx, PlayState* play) {
             ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawFeet, 90.0f);
             this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
             this->actor.naviEnemyId += NAVI_ENEMY_MOBLIN_CLUB - NAVI_ENEMY_MOBLIN;
-            EnMb_SetupClubWaitPlayerNear(this);
+            Moblin_SetupClubWaitPlayerNear(this);
             break;
         default: /* Spear Patrol */
             SkelAnime_InitFlex(play, &this->skelAnime, &gEnMbSpearSkel, &gEnMbSpearStandStillAnim, this->jointTable,
@@ -345,27 +345,27 @@ void EnMb_Init(Actor* thisx, PlayState* play) {
             this->maxHomeDist = 350.0f;
             this->playerDetectionRange = 1750.0f;
             this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-            EnMb_SetupSpearPatrolTurnTowardsWaypoint(this, play);
+            Moblin_SetupSpearPatrolTurnTowardsWaypoint(this, play);
             break;
     }
 }
 
-void EnMb_Destroy(Actor* thisx, PlayState* play) {
-    EnMb* this = (EnMb*)thisx;
+void Moblin_Destroy(Actor* thisx, PlayState* play) {
+    Moblin* this = (Moblin*)thisx;
 
     Collider_DestroyTris(play, &this->frontShieldingCollider);
     Collider_DestroyCylinder(play, &this->bodyCollider);
     Collider_DestroyQuad(play, &this->attackCollider);
 }
 
-void EnMb_FaceWaypoint(EnMb* this, PlayState* play) {
+void Moblin_FaceWaypoint(Moblin* this, PlayState* play) {
     s16 yawToWaypoint = Math_Vec3f_Yaw(&this->actor.world.pos, &this->waypointPos);
 
     this->actor.shape.rot.y = yawToWaypoint;
     this->actor.world.rot.y = yawToWaypoint;
 }
 
-void EnMb_NextWaypoint(EnMb* this, PlayState* play) {
+void Moblin_NextWaypoint(Moblin* this, PlayState* play) {
     Path* path;
     Vec3s* waypointPos;
 
@@ -390,7 +390,7 @@ void EnMb_NextWaypoint(EnMb* this, PlayState* play) {
  * Note: the longest corridor in Sacred Forest Meadows is 800 units long,
  *       and they all are 100 units wide.
  */
-s32 EnMb_IsPlayerInCorridor(EnMb* this, PlayState* play) {
+s32 Moblin_IsPlayerInCorridor(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 xFromPlayer;
     f32 zFromPlayer;
@@ -424,7 +424,7 @@ s32 EnMb_IsPlayerInCorridor(EnMb* this, PlayState* play) {
     return false;
 }
 
-void EnMb_FindWaypointTowardsPlayer(EnMb* this, PlayState* play) {
+void Moblin_FindWaypointTowardsPlayer(Moblin* this, PlayState* play) {
     Path* path = &play->pathList[this->path];
     s16 yawToWaypoint;
     Vec3f waypointPosF;
@@ -452,42 +452,42 @@ void EnMb_FindWaypointTowardsPlayer(EnMb* this, PlayState* play) {
     }
 }
 
-void EnMb_SetupSpearGuardLookAround(EnMb* this) {
+void Moblin_SetupSpearGuardLookAround(Moblin* this) {
     Animation_MorphToLoop(&this->skelAnime, &gEnMbSpearLookLeftAndRightAnim, -4.0f);
     this->actor.speed = 0.0f;
     this->timer1 = Rand_S16Offset(30, 50);
     this->state = ENMB_STATE_IDLE;
-    EnMb_SetupAction(this, EnMb_SpearGuardLookAround);
+    Moblin_SetupAction(this, Moblin_SpearGuardLookAround);
 }
 
-void EnMb_SetupClubWaitPlayerNear(EnMb* this) {
+void Moblin_SetupClubWaitPlayerNear(Moblin* this) {
     Animation_PlayLoop(&this->skelAnime, &gEnMbClubStandStillClubDownAnim);
     this->actor.speed = 0.0f;
     this->timer1 = Rand_S16Offset(30, 50);
     this->state = ENMB_STATE_IDLE;
-    EnMb_SetupAction(this, EnMb_ClubWaitPlayerNear);
+    Moblin_SetupAction(this, Moblin_ClubWaitPlayerNear);
 }
 
-void EnMb_SetupSpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play) {
+void Moblin_SetupSpearPatrolTurnTowardsWaypoint(Moblin* this, PlayState* play) {
     Animation_MorphToLoop(&this->skelAnime, &gEnMbSpearLookLeftAndRightAnim, -4.0f);
     this->actor.speed = 0.0f;
     this->timer1 = Rand_S16Offset(40, 80);
     this->state = ENMB_STATE_IDLE;
-    EnMb_NextWaypoint(this, play);
-    EnMb_SetupAction(this, EnMb_SpearPatrolTurnTowardsWaypoint);
+    Moblin_NextWaypoint(this, play);
+    Moblin_SetupAction(this, Moblin_SpearPatrolTurnTowardsWaypoint);
 }
 
-void EnMb_SetupSpearGuardWalk(EnMb* this) {
+void Moblin_SetupSpearGuardWalk(Moblin* this) {
     Animation_Change(&this->skelAnime, &gEnMbSpearWalkAnim, 0.0f, 0.0f, Animation_GetLastFrame(&gEnMbSpearWalkAnim),
                      ANIMMODE_LOOP, -4.0f);
     this->actor.speed = 0.59999996f;
     this->timer1 = Rand_S16Offset(50, 70);
     this->unk_332 = 1;
     this->state = ENMB_STATE_WALK;
-    EnMb_SetupAction(this, EnMb_SpearGuardWalk);
+    Moblin_SetupAction(this, Moblin_SpearGuardWalk);
 }
 
-void EnMb_SetupSpearPatrolWalkTowardsWaypoint(EnMb* this) {
+void Moblin_SetupSpearPatrolWalkTowardsWaypoint(Moblin* this) {
     f32 frameCount = Animation_GetLastFrame(&gEnMbSpearWalkAnim);
 
     this->actor.speed = 0.59999996f;
@@ -495,10 +495,10 @@ void EnMb_SetupSpearPatrolWalkTowardsWaypoint(EnMb* this) {
     this->unk_332 = 1;
     this->state = ENMB_STATE_WALK;
     Animation_Change(&this->skelAnime, &gEnMbSpearWalkAnim, 0.0f, 0.0f, frameCount, ANIMMODE_LOOP_INTERP, -4.0f);
-    EnMb_SetupAction(this, EnMb_SpearPatrolWalkTowardsWaypoint);
+    Moblin_SetupAction(this, Moblin_SpearPatrolWalkTowardsWaypoint);
 }
 
-void EnMb_SetupSpearPrepareAndCharge(EnMb* this) {
+void Moblin_SetupSpearPrepareAndCharge(Moblin* this) {
     f32 frameCount = Animation_GetLastFrame(&gEnMbSpearPrepareChargeAnim);
 
     Animation_MorphToPlayOnce(&this->skelAnime, &gEnMbSpearPrepareChargeAnim, -4.0f);
@@ -507,23 +507,23 @@ void EnMb_SetupSpearPrepareAndCharge(EnMb* this) {
     this->timer3 = (s16)frameCount + 6;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_SPEAR_AT);
     if (this->actor.params == ENMB_TYPE_SPEAR_GUARD) {
-        EnMb_SetupAction(this, EnMb_SpearGuardPrepareAndCharge);
+        Moblin_SetupAction(this, Moblin_SpearGuardPrepareAndCharge);
     } else {
-        EnMb_SetupAction(this, EnMb_SpearPatrolPrepareAndCharge);
+        Moblin_SetupAction(this, Moblin_SpearPatrolPrepareAndCharge);
     }
 }
 
-void EnMb_SetupSpearPatrolImmediateCharge(EnMb* this) {
+void Moblin_SetupSpearPatrolImmediateCharge(Moblin* this) {
     Animation_PlayLoop(&this->skelAnime, &gEnMbSpearChargeAnim);
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_ATTACK);
     this->attack = ENMB_ATTACK_SPEAR;
     this->state = ENMB_STATE_ATTACK;
     this->timer3 = 3;
     this->actor.speed = 10.0f;
-    EnMb_SetupAction(this, EnMb_SpearPatrolImmediateCharge);
+    Moblin_SetupAction(this, Moblin_SpearPatrolImmediateCharge);
 }
 
-void EnMb_SetupClubAttack(EnMb* this) {
+void Moblin_SetupClubAttack(Moblin* this) {
     f32 frames = Animation_GetLastFrame(&gEnMbClubLiftClubAnim);
     s16 relYawFromPlayer;
 
@@ -540,19 +540,19 @@ void EnMb_SetupClubAttack(EnMb* this) {
         this->attack = ENMB_ATTACK_CLUB_LEFT;
     }
 
-    EnMb_SetupAction(this, EnMb_ClubAttack);
+    Moblin_SetupAction(this, Moblin_ClubAttack);
 }
 
-void EnMb_SetupSpearEndChargeQuick(EnMb* this) {
+void Moblin_SetupSpearEndChargeQuick(Moblin* this) {
     Animation_PlayOnce(&this->skelAnime, &gEnMbSpearSlowDownAnim);
     this->state = ENMB_STATE_ATTACK_END;
     this->timer1 = 0;
     this->timer3 = 5;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_SLIDE);
-    EnMb_SetupAction(this, EnMb_SpearEndChargeQuick);
+    Moblin_SetupAction(this, Moblin_SpearEndChargeQuick);
 }
 
-void EnMb_SetupSpearPatrolEndCharge(EnMb* this) {
+void Moblin_SetupSpearPatrolEndCharge(Moblin* this) {
     Animation_PlayOnce(&this->skelAnime, &gEnMbSpearSlowDownAnim);
     this->state = ENMB_STATE_ATTACK_END;
     this->actor.bgCheckFlags &= ~BGCHECKFLAG_GROUND;
@@ -561,38 +561,38 @@ void EnMb_SetupSpearPatrolEndCharge(EnMb* this) {
     this->actor.speed = -8.0f;
     this->actor.velocity.y = 6.0f;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_SLIDE);
-    EnMb_SetupAction(this, EnMb_SpearPatrolEndCharge);
+    Moblin_SetupAction(this, Moblin_SpearPatrolEndCharge);
 }
 
-void EnMb_SetupClubWaitAfterAttack(EnMb* this) {
+void Moblin_SetupClubWaitAfterAttack(Moblin* this) {
     f32 frameCount = Animation_GetLastFrame(&gEnMbClubStandStillClubDownAnim);
 
     this->state = ENMB_STATE_ATTACK_END;
     Animation_Change(&this->skelAnime, &gEnMbClubStandStillClubDownAnim, 5.0f, 0.0f, frameCount, ANIMMODE_ONCE_INTERP,
                      0.0f);
-    EnMb_SetupAction(this, EnMb_ClubWaitAfterAttack);
+    Moblin_SetupAction(this, Moblin_ClubWaitAfterAttack);
 }
 
-void EnMb_SetupClubDamaged(EnMb* this) {
+void Moblin_SetupClubDamaged(Moblin* this) {
     Animation_PlayOnce(&this->skelAnime, &gEnMbClubDamagedKneelAnim);
     this->state = ENMB_STATE_CLUB_KNEELING;
     this->timer1 = 0;
     this->timer3 = 20;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_DEAD);
-    EnMb_SetupAction(this, EnMb_ClubDamaged);
+    Moblin_SetupAction(this, Moblin_ClubDamaged);
 }
 
-void EnMb_SetupClubDamagedWhileKneeling(EnMb* this) {
+void Moblin_SetupClubDamagedWhileKneeling(Moblin* this) {
     f32 frames = Animation_GetLastFrame(&gEnMbClubBeatenKneelingAnim);
 
     this->state = ENMB_STATE_CLUB_KNEELING_DAMAGED;
     this->timer1 = 0;
     this->timer3 = 6;
     Animation_Change(&this->skelAnime, &gEnMbClubBeatenKneelingAnim, 1.0f, 4.0f, frames, ANIMMODE_ONCE_INTERP, 0.0f);
-    EnMb_SetupAction(this, EnMb_ClubDamagedWhileKneeling);
+    Moblin_SetupAction(this, Moblin_ClubDamagedWhileKneeling);
 }
 
-void EnMb_SetupClubDead(EnMb* this) {
+void Moblin_SetupClubDead(Moblin* this) {
     Animation_MorphToPlayOnce(&this->skelAnime, &gEnMbClubFallOnItsBackAnim, -4.0f);
     this->state = ENMB_STATE_CLUB_DEAD;
     this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
@@ -601,10 +601,10 @@ void EnMb_SetupClubDead(EnMb* this) {
     this->timer1 = 30;
     this->actor.speed = 0.0f;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_DEAD);
-    EnMb_SetupAction(this, EnMb_ClubDead);
+    Moblin_SetupAction(this, Moblin_ClubDead);
 }
 
-void EnMb_SetupStunned(EnMb* this) {
+void Moblin_SetupStunned(Moblin* this) {
     this->state = ENMB_STATE_STUNNED;
     this->actor.speed = 0.0f;
     Actor_SetColorFilter(&this->actor, COLORFILTER_COLORFLAG_BLUE, 120, COLORFILTER_BUFFLAG_OPA, 80);
@@ -616,10 +616,10 @@ void EnMb_SetupStunned(EnMb* this) {
         }
         Actor_PlaySfx(&this->actor, NA_SE_EN_GOMA_JR_FREEZE);
     }
-    EnMb_SetupAction(this, EnMb_Stunned);
+    Moblin_SetupAction(this, Moblin_Stunned);
 }
 
-void EnMb_Stunned(EnMb* this, PlayState* play) {
+void Moblin_Stunned(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if ((player->stateFlags2 & PLAYER_STATE2_7) && player->actor.parent == &this->actor) {
@@ -635,24 +635,24 @@ void EnMb_Stunned(EnMb* this, PlayState* play) {
     if (this->actor.colorFilterTimer == 0) {
         if (this->actor.params == ENMB_TYPE_CLUB) {
             if (this->actor.colChkInfo.health == 0) {
-                EnMb_SetupClubDead(this);
+                Moblin_SetupClubDead(this);
             } else if (this->state == ENMB_STATE_CLUB_KNEELING) {
                 /* dead code: the setup for this action sets state to something else */
-                EnMb_SetupClubDamagedWhileKneeling(this);
+                Moblin_SetupClubDamagedWhileKneeling(this);
             } else {
-                EnMb_SetupClubWaitPlayerNear(this);
+                Moblin_SetupClubWaitPlayerNear(this);
             }
         } else {
             if (this->actor.colChkInfo.health == 0) {
-                EnMb_SetupSpearDead(this);
+                Moblin_SetupSpearDead(this);
             } else {
-                EnMb_SetupSpearDamaged(this);
+                Moblin_SetupSpearDamaged(this);
             }
         }
     }
 }
 
-void EnMb_SpearGuardLookAround(EnMb* this, PlayState* play) {
+void Moblin_SpearGuardLookAround(Moblin* this, PlayState* play) {
     s16 timer1;
 
     SkelAnime_Update(&this->skelAnime);
@@ -663,11 +663,11 @@ void EnMb_SpearGuardLookAround(EnMb* this, PlayState* play) {
         timer1 = this->timer1;
     }
     if (timer1 == 0 && Animation_OnFrame(&this->skelAnime, 0.0f)) {
-        EnMb_SetupSpearGuardWalk(this);
+        Moblin_SetupSpearGuardWalk(this);
     }
 }
 
-void EnMb_SpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play) {
+void Moblin_SpearPatrolTurnTowardsWaypoint(Moblin* this, PlayState* play) {
     s16 relYawFromPlayer;
 
     SkelAnime_Update(&this->skelAnime);
@@ -676,19 +676,19 @@ void EnMb_SpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play) {
         this->yawToWaypoint = Math_Vec3f_Yaw(&this->actor.world.pos, &this->waypointPos);
         if (Math_SmoothStepToS(&this->actor.shape.rot.y, this->yawToWaypoint, 1, 0x3E8, 0) == 0) {
             this->actor.world.rot.y = this->actor.shape.rot.y;
-            EnMb_SetupSpearPatrolWalkTowardsWaypoint(this);
+            Moblin_SetupSpearPatrolWalkTowardsWaypoint(this);
         }
     } else {
         this->timer1--;
         Math_SmoothStepToS(&this->actor.shape.rot.y, this->actor.home.rot.y, 1, 0x3E8, 0);
     }
 
-    if (ABS(this->actor.yDistToPlayer) <= 20.0f && EnMb_IsPlayerInCorridor(this, play)) {
+    if (ABS(this->actor.yDistToPlayer) <= 20.0f && Moblin_IsPlayerInCorridor(this, play)) {
         relYawFromPlayer = this->actor.shape.rot.y - this->actor.yawTowardsPlayer;
         if (ABS(relYawFromPlayer) <= 0x4000 || (func_8002DDE4(play) && this->actor.xzDistToPlayer < 160.0f)) {
-            EnMb_FindWaypointTowardsPlayer(this, play);
+            Moblin_FindWaypointTowardsPlayer(this, play);
             Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_VOICE);
-            EnMb_SetupSpearPrepareAndCharge(this);
+            Moblin_SetupSpearPrepareAndCharge(this);
         }
     }
 }
@@ -696,7 +696,7 @@ void EnMb_SpearPatrolTurnTowardsWaypoint(EnMb* this, PlayState* play) {
 /**
  * Slow down and resume walking.
  */
-void EnMb_SpearEndChargeQuick(EnMb* this, PlayState* play) {
+void Moblin_SpearEndChargeQuick(Moblin* this, PlayState* play) {
     STACK_PAD(s32);
 
     Math_SmoothStepToF(&this->actor.speed, 0.0f, 0.5f, 1.0f, 0.0f);
@@ -716,26 +716,26 @@ void EnMb_SpearEndChargeQuick(EnMb* this, PlayState* play) {
             }
         } else {
             if (this->actor.params <= ENMB_TYPE_SPEAR_GUARD) {
-                EnMb_SetupSpearGuardWalk(this);
+                Moblin_SetupSpearGuardWalk(this);
                 this->timer1 = this->timer2 = this->timer3 = 80;
             } else {
-                EnMb_SetupSpearPatrolTurnTowardsWaypoint(this, play);
+                Moblin_SetupSpearPatrolTurnTowardsWaypoint(this, play);
             }
         }
     }
 }
 
-void EnMb_ClubWaitAfterAttack(EnMb* this, PlayState* play) {
+void Moblin_ClubWaitAfterAttack(Moblin* this, PlayState* play) {
     this->attack = ENMB_ATTACK_NONE;
     if (SkelAnime_Update(&this->skelAnime)) {
-        EnMb_SetupClubWaitPlayerNear(this);
+        Moblin_SetupClubWaitPlayerNear(this);
     }
 }
 
 /**
  * Slow down, charge again if the player is near, or resume walking.
  */
-void EnMb_SpearPatrolEndCharge(EnMb* this, PlayState* play) {
+void Moblin_SpearPatrolEndCharge(Moblin* this, PlayState* play) {
 #if OOT_VERSION >= PAL_1_0
     Player* player = GET_PLAYER(play);
 #endif
@@ -764,9 +764,9 @@ void EnMb_SpearPatrolEndCharge(EnMb* this, PlayState* play) {
             if (this->timer3 == 0) {
                 relYawFromPlayer = this->actor.shape.rot.y - this->actor.yawTowardsPlayer;
 
-                if (ABS(this->actor.yDistToPlayer) <= 20.0f && EnMb_IsPlayerInCorridor(this, play) &&
+                if (ABS(this->actor.yDistToPlayer) <= 20.0f && Moblin_IsPlayerInCorridor(this, play) &&
                     ABS(relYawFromPlayer) <= 0x4000 && this->actor.xzDistToPlayer <= 200.0f) {
-                    EnMb_SetupSpearPrepareAndCharge(this);
+                    Moblin_SetupSpearPrepareAndCharge(this);
                 } else {
                     lastFrame = Animation_GetLastFrame(&gEnMbSpearPrepareChargeAnim);
                     /* Play the charge animation in reverse: let go of the spear and stand normally */
@@ -795,9 +795,9 @@ void EnMb_SpearPatrolEndCharge(EnMb* this, PlayState* play) {
                     Math_Vec3f_Yaw(&this->actor.world.pos, &this->waypointPos) - this->actor.yawTowardsPlayer;
 
                 if (ABS(yawPlayerToWaypoint) <= 0x4000) {
-                    EnMb_SetupSpearPatrolTurnTowardsWaypoint(this, play);
+                    Moblin_SetupSpearPatrolTurnTowardsWaypoint(this, play);
                 } else {
-                    EnMb_SetupSpearPatrolWalkTowardsWaypoint(this);
+                    Moblin_SetupSpearPatrolWalkTowardsWaypoint(this);
                 }
             }
         }
@@ -807,7 +807,7 @@ void EnMb_SpearPatrolEndCharge(EnMb* this, PlayState* play) {
 /**
  * Prepare charge (animation), then charge until the player isn't in front.
  */
-void EnMb_SpearGuardPrepareAndCharge(EnMb* this, PlayState* play) {
+void Moblin_SpearGuardPrepareAndCharge(Moblin* this, PlayState* play) {
     s32 prevFrame;
     s16 relYawTowardsPlayerAbs = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
@@ -837,11 +837,11 @@ void EnMb_SpearGuardPrepareAndCharge(EnMb* this, PlayState* play) {
 
     if (relYawTowardsPlayerAbs > 0x1388) {
         this->attack = ENMB_ATTACK_NONE;
-        EnMb_SetupSpearEndChargeQuick(this);
+        Moblin_SetupSpearEndChargeQuick(this);
     }
 }
 
-void EnMb_ClubAttack(EnMb* this, PlayState* play) {
+void Moblin_ClubAttack(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     STACK_PAD(s32);
     Vec3f effSpawnPos;
@@ -893,7 +893,7 @@ void EnMb_ClubAttack(EnMb* this, PlayState* play) {
             Camera_RequestQuake(&play->mainCamera, 2, 25, 5);
             func_800358DC(&this->actor, &effSpawnPos, &this->actor.world.rot, flamesParams, 20, flamesUnused, play, -1,
                           NULL);
-            EnMb_SetupClubWaitAfterAttack(this);
+            Moblin_SetupClubWaitAfterAttack(this);
         }
     } else {
         if (this->timer3 != 0 && this->skelAnime.curFrame == 6.0f) {
@@ -908,7 +908,7 @@ void EnMb_ClubAttack(EnMb* this, PlayState* play) {
 /**
  * Prepare charge (animation), then charge to the end of the floor collision.
  */
-void EnMb_SpearPatrolPrepareAndCharge(EnMb* this, PlayState* play) {
+void Moblin_SpearPatrolPrepareAndCharge(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s32 prevFrame;
     s32 hasHitPlayer = false;
@@ -994,14 +994,14 @@ void EnMb_SpearPatrolPrepareAndCharge(EnMb* this, PlayState* play) {
         }
         this->attack = ENMB_ATTACK_NONE;
         this->actor.speed = -10.0f;
-        EnMb_SetupSpearPatrolEndCharge(this);
+        Moblin_SetupSpearPatrolEndCharge(this);
     }
 }
 
 /**
  * Charge and follow the path, until hitting the player or, after some time, reaching home.
  */
-void EnMb_SpearPatrolImmediateCharge(EnMb* this, PlayState* play) {
+void Moblin_SpearPatrolImmediateCharge(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     s32 prevFrame;
     s32 hasHitPlayer = false;
@@ -1075,24 +1075,24 @@ void EnMb_SpearPatrolImmediateCharge(EnMb* this, PlayState* play) {
 #endif
             this->attack = ENMB_ATTACK_NONE;
             this->actor.speed = -10.0f;
-            EnMb_SetupSpearPatrolEndCharge(this);
+            Moblin_SetupSpearPatrolEndCharge(this);
             this->timer3 = 1;
         } else {
             this->timer3--;
-            EnMb_NextWaypoint(this, play);
+            Moblin_NextWaypoint(this, play);
         }
     }
 
-    EnMb_FaceWaypoint(this, play);
+    Moblin_FaceWaypoint(this, play);
     this->actor.shape.rot.y = this->actor.world.rot.y;
 
     if (this->timer3 == 0 && Math_Vec3f_DistXZ(&this->actor.home.pos, &this->actor.world.pos) < 80.0f) {
         this->attack = ENMB_ATTACK_NONE;
-        EnMb_SetupSpearEndChargeQuick(this);
+        Moblin_SetupSpearEndChargeQuick(this);
     }
 }
 
-void EnMb_ClubDamaged(EnMb* this, PlayState* play) {
+void Moblin_ClubDamaged(Moblin* this, PlayState* play) {
     if (SkelAnime_Update(&this->skelAnime)) {
         if (this->timer3 != 0) {
             Animation_PlayOnce(&this->skelAnime, &gEnMbClubStandUpAnim);
@@ -1100,12 +1100,12 @@ void EnMb_ClubDamaged(EnMb* this, PlayState* play) {
             Rumble_Request(this->actor.xzDistToPlayer, 255, 20, 150);
             Camera_RequestQuake(&play->mainCamera, 2, 25, 5);
         } else {
-            EnMb_SetupClubWaitPlayerNear(this);
+            Moblin_SetupClubWaitPlayerNear(this);
         }
     }
 }
 
-void EnMb_ClubDamagedWhileKneeling(EnMb* this, PlayState* play) {
+void Moblin_ClubDamagedWhileKneeling(Moblin* this, PlayState* play) {
     if (SkelAnime_Update(&this->skelAnime)) {
         if (this->timer3 != 0) {
             this->timer3--;
@@ -1123,12 +1123,12 @@ void EnMb_ClubDamagedWhileKneeling(EnMb* this, PlayState* play) {
                 }
             }
         } else {
-            EnMb_SetupClubWaitPlayerNear(this);
+            Moblin_SetupClubWaitPlayerNear(this);
         }
     }
 }
 
-void EnMb_ClubDead(EnMb* this, PlayState* play) {
+void Moblin_ClubDead(Moblin* this, PlayState* play) {
     Vec3f effPos;
     Vec3f effPosBase;
 
@@ -1167,7 +1167,7 @@ void EnMb_ClubDead(EnMb* this, PlayState* play) {
 /**
  * Walk around the home point, face and charge the player if close.
  */
-void EnMb_SpearGuardWalk(EnMb* this, PlayState* play) {
+void Moblin_SpearGuardWalk(Moblin* this, PlayState* play) {
     s32 prevFrame;
     s32 beforeCurFrame;
     STACK_PADS(s32, 2);
@@ -1190,7 +1190,7 @@ void EnMb_SpearGuardWalk(EnMb* this, PlayState* play) {
         Math_SmoothStepToS(&this->actor.world.rot.y, this->actor.yawTowardsPlayer, 1, 0x2EE, 0);
         this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
         if (this->actor.xzDistToPlayer < 500.0f && relYawTowardsPlayer < 0x1388) {
-            EnMb_SetupSpearPrepareAndCharge(this);
+            Moblin_SetupSpearPrepareAndCharge(this);
         }
     } else {
         this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
@@ -1213,7 +1213,7 @@ void EnMb_SpearGuardWalk(EnMb* this, PlayState* play) {
                 this->timer1 = Rand_S16Offset(50, 70);
                 this->timer2 = Rand_S16Offset(15, 40);
             } else {
-                EnMb_SetupSpearGuardLookAround(this);
+                Moblin_SetupSpearGuardLookAround(this);
             }
         }
     }
@@ -1228,7 +1228,7 @@ void EnMb_SpearGuardWalk(EnMb* this, PlayState* play) {
     this->actor.shape.rot.y = this->actor.world.rot.y;
 }
 
-void EnMb_SpearPatrolWalkTowardsWaypoint(EnMb* this, PlayState* play) {
+void Moblin_SpearPatrolWalkTowardsWaypoint(Moblin* this, PlayState* play) {
     s32 prevFrame;
     s32 beforeCurFrame;
     s16 relYawTowardsPlayer;
@@ -1237,7 +1237,7 @@ void EnMb_SpearPatrolWalkTowardsWaypoint(EnMb* this, PlayState* play) {
 
     if (Math_Vec3f_DistXZ(&this->waypointPos, &this->actor.world.pos) <= 8.0f ||
         (Rand_ZeroOne() < 0.1f && Math_Vec3f_DistXZ(&this->actor.home.pos, &this->actor.world.pos) <= 4.0f)) {
-        EnMb_SetupSpearPatrolTurnTowardsWaypoint(this, play);
+        Moblin_SetupSpearPatrolTurnTowardsWaypoint(this, play);
     } else {
         Math_SmoothStepToF(&this->actor.speed, 0.59999996f, 0.1f, 1.0f, 0.0f);
         this->skelAnime.playSpeed = 2.0f * this->actor.speed;
@@ -1247,12 +1247,12 @@ void EnMb_SpearPatrolWalkTowardsWaypoint(EnMb* this, PlayState* play) {
     Math_SmoothStepToS(&this->actor.world.rot.y, this->yawToWaypoint, 1, 0x5DC, 0);
 
     yDistToPlayerAbs = (this->actor.yDistToPlayer >= 0.0f) ? this->actor.yDistToPlayer : -this->actor.yDistToPlayer;
-    if (yDistToPlayerAbs <= 20.0f && EnMb_IsPlayerInCorridor(this, play)) {
+    if (yDistToPlayerAbs <= 20.0f && Moblin_IsPlayerInCorridor(this, play)) {
         relYawTowardsPlayer = (this->actor.shape.rot.y - this->actor.yawTowardsPlayer);
         if (ABS(relYawTowardsPlayer) <= 0x4000 || (func_8002DDE4(play) && this->actor.xzDistToPlayer < 160.0f)) {
-            EnMb_FindWaypointTowardsPlayer(this, play);
+            Moblin_FindWaypointTowardsPlayer(this, play);
             Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_VOICE);
-            EnMb_SetupSpearPrepareAndCharge(this);
+            Moblin_SetupSpearPrepareAndCharge(this);
             return;
         }
     }
@@ -1283,7 +1283,7 @@ void EnMb_SpearPatrolWalkTowardsWaypoint(EnMb* this, PlayState* play) {
     this->actor.shape.rot.y = this->actor.world.rot.y;
 }
 
-void EnMb_ClubWaitPlayerNear(EnMb* this, PlayState* play) {
+void Moblin_ClubWaitPlayerNear(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     STACK_PAD(s32);
     s16 relYawFromPlayer = this->actor.world.rot.y - this->actor.yawTowardsPlayer;
@@ -1291,11 +1291,11 @@ void EnMb_ClubWaitPlayerNear(EnMb* this, PlayState* play) {
     SkelAnime_Update(&this->skelAnime);
     if (Math_Vec3f_DistXZ(&this->actor.home.pos, &player->actor.world.pos) < this->playerDetectionRange &&
         !(player->stateFlags1 & PLAYER_STATE1_26) && ABS(relYawFromPlayer) < 0x3E80) {
-        EnMb_SetupClubAttack(this);
+        Moblin_SetupClubAttack(this);
     }
 }
 
-void EnMb_SetupSpearDamaged(EnMb* this) {
+void Moblin_SetupSpearDamaged(Moblin* this) {
     s16 relYawTowardsPlayer = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
     if (ABS(relYawTowardsPlayer) <= 0x4000) {
@@ -1310,21 +1310,21 @@ void EnMb_SetupSpearDamaged(EnMb* this) {
     this->state = ENMB_STATE_SPEAR_SPEARPATH_DAMAGED;
     this->actor.shape.rot.y = this->actor.world.rot.y;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_DEAD);
-    EnMb_SetupAction(this, EnMb_SpearDamaged);
+    Moblin_SetupAction(this, Moblin_SpearDamaged);
 }
 
-void EnMb_SpearDamaged(EnMb* this, PlayState* play) {
+void Moblin_SpearDamaged(Moblin* this, PlayState* play) {
     Math_SmoothStepToF(&this->actor.speed, 0.0f, 1.0f, 0.5f, 0.0f);
     if (SkelAnime_Update(&this->skelAnime)) {
         if (this->actor.params <= ENMB_TYPE_SPEAR_GUARD) {
-            EnMb_SetupSpearGuardLookAround(this);
+            Moblin_SetupSpearGuardLookAround(this);
         } else {
-            EnMb_SetupSpearPatrolImmediateCharge(this);
+            Moblin_SetupSpearPatrolImmediateCharge(this);
         }
     }
 }
 
-void EnMb_SetupSpearDead(EnMb* this) {
+void Moblin_SetupSpearDead(Moblin* this) {
     s16 relYawTowardsPlayer = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
 
     if (ABS(relYawTowardsPlayer) <= 0x4000) {
@@ -1341,10 +1341,10 @@ void EnMb_SetupSpearDead(EnMb* this) {
     this->state = ENMB_STATE_SPEAR_SPEARPATH_DAMAGED;
     Actor_PlaySfx(&this->actor, NA_SE_EN_MORIBLIN_DEAD);
     this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
-    EnMb_SetupAction(this, EnMb_SpearDead);
+    Moblin_SetupAction(this, Moblin_SpearDead);
 }
 
-void EnMb_SpearDead(EnMb* this, PlayState* play) {
+void Moblin_SpearDead(Moblin* this, PlayState* play) {
 #if OOT_VERSION >= NTSC_1_1
     Player* player = GET_PLAYER(play);
 #endif
@@ -1394,12 +1394,12 @@ void EnMb_SpearDead(EnMb* this, PlayState* play) {
     }
 }
 
-void EnMb_SpearUpdateAttackCollider(Actor* thisx, PlayState* play) {
+void Moblin_SpearUpdateAttackCollider(Actor* thisx, PlayState* play) {
     Vec3f quadModel0 = { 1000.0f, 1500.0f, 0.0f };
     Vec3f quadModel1 = { -1000.0f, 1500.0f, 0.0f };
     Vec3f quadModel2 = { 1000.0f, 1500.0f, 4500.0f };
     Vec3f quadModel3 = { -1000.0f, 1500.0f, 4500.0f };
-    EnMb* this = (EnMb*)thisx;
+    Moblin* this = (Moblin*)thisx;
 
     if (this->actor.params >= ENMB_TYPE_SPEAR_PATROL) {
         quadModel0.x += 2000.0f;
@@ -1420,12 +1420,12 @@ void EnMb_SpearUpdateAttackCollider(Actor* thisx, PlayState* play) {
                              &this->attackCollider.dim.quad[3]);
 }
 
-void EnMb_ClubUpdateAttackCollider(Actor* thisx, PlayState* play) {
+void Moblin_ClubUpdateAttackCollider(Actor* thisx, PlayState* play) {
     static Vec3f quadModel[] = { { 1000.0f, 0.0f, 0.0f },
                                  { 1000.0f, 0.0f, 0.0f },
                                  { 1000.0f, -8000.0f, -1500.0f },
                                  { 1000.0f, -9000.0f, 2000.0f } };
-    EnMb* this = (EnMb*)thisx;
+    Moblin* this = (Moblin*)thisx;
 
     Matrix_MultVec3f(&quadModel[0], &this->attackCollider.dim.quad[1]);
     Matrix_MultVec3f(&quadModel[1], &this->attackCollider.dim.quad[0]);
@@ -1436,7 +1436,7 @@ void EnMb_ClubUpdateAttackCollider(Actor* thisx, PlayState* play) {
                              &this->attackCollider.dim.quad[3]);
 }
 
-void EnMb_CheckColliding(EnMb* this, PlayState* play) {
+void Moblin_CheckColliding(Moblin* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     if (this->frontShieldingCollider.base.acFlags & AC_HIT) {
@@ -1461,22 +1461,22 @@ void EnMb_CheckColliding(EnMb* this, PlayState* play) {
                 this->actor.colChkInfo.damageReaction == ENMB_DMG_REACT_STUN_ICE) {
                 if (this->state != ENMB_STATE_STUNNED) {
                     Actor_ApplyDamage(&this->actor);
-                    EnMb_SetupStunned(this);
+                    Moblin_SetupStunned(this);
                 }
             } else {
                 Actor_ApplyDamage(&this->actor);
                 Actor_SetColorFilter(&this->actor, COLORFILTER_COLORFLAG_RED, 250, COLORFILTER_BUFFLAG_OPA, 12);
                 if (this->actor.params == ENMB_TYPE_CLUB) {
                     if (this->actor.colChkInfo.health == 0) {
-                        EnMb_SetupClubDead(this);
+                        Moblin_SetupClubDead(this);
                     } else if (this->state != ENMB_STATE_CLUB_KNEELING) {
-                        EnMb_SetupClubDamaged(this);
+                        Moblin_SetupClubDamaged(this);
                     }
                 } else {
                     if (this->actor.colChkInfo.health == 0) {
-                        EnMb_SetupSpearDead(this);
+                        Moblin_SetupSpearDead(this);
                     } else {
-                        EnMb_SetupSpearDamaged(this);
+                        Moblin_SetupSpearDamaged(this);
                     }
                 }
             }
@@ -1484,11 +1484,11 @@ void EnMb_CheckColliding(EnMb* this, PlayState* play) {
     }
 }
 
-void EnMb_Update(Actor* thisx, PlayState* play) {
-    EnMb* this = (EnMb*)thisx;
+void Moblin_Update(Actor* thisx, PlayState* play) {
+    Moblin* this = (Moblin*)thisx;
     STACK_PAD(s32);
 
-    EnMb_CheckColliding(this, play);
+    Moblin_CheckColliding(this, play);
     if (thisx->colChkInfo.damageReaction != ENMB_DMG_REACT_FREEZE) {
         this->actionFunc(this, play);
         Actor_MoveXZGravity(thisx);
@@ -1515,20 +1515,20 @@ void EnMb_Update(Actor* thisx, PlayState* play) {
     }
 }
 
-void EnMb_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
+void Moblin_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     UNUSED static Vec3f unused = { 1100.0f, -700.0f, 0.0f };
     static Vec3f feetPos = { 0.0f, 0.0f, 0.0f };
     static Vec3f effSpawnOffsetFromLeftHand = { 0.0f, -8000.0f, 0.0f };
     static Vec3f zeroVec = { 0.0f, 0.0f, 0.0f };
     s32 bodyPart = -1;
-    EnMb* this = (EnMb*)thisx;
+    Moblin* this = (Moblin*)thisx;
     Vec3f bodyPartPos;
 
     if (this->actor.params == ENMB_TYPE_CLUB) {
         if (limbIndex == ENMB_LIMB_LHAND) {
             Matrix_MultVec3f(&effSpawnOffsetFromLeftHand, &this->effSpawnPos);
             if (this->attack > ENMB_ATTACK_NONE) {
-                EnMb_ClubUpdateAttackCollider(&this->actor, play);
+                Moblin_ClubUpdateAttackCollider(&this->actor, play);
             }
         }
         Actor_SetFeetPos(&this->actor, limbIndex, ENMB_LIMB_LFOOT, &feetPos, ENMB_LIMB_RFOOT, &feetPos);
@@ -1576,7 +1576,7 @@ void EnMb_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, 
     }
 }
 
-void EnMb_Draw(Actor* thisx, PlayState* play) {
+void Moblin_Draw(Actor* thisx, PlayState* play) {
     static Vec3f frontShieldingTriModel0[] = {
         { 4000.0f, 7000.0f, 3500.0f },
         { 4000.0f, 0.0f, 3500.0f },
@@ -1592,15 +1592,15 @@ void EnMb_Draw(Actor* thisx, PlayState* play) {
     Vec3f frontShieldingTri0[3];
     Vec3f frontShieldingTri1[3];
     s32 bodyPartIdx;
-    EnMb* this = (EnMb*)thisx;
+    Moblin* this = (Moblin*)thisx;
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
-                          EnMb_PostLimbDraw, thisx);
+                          Moblin_PostLimbDraw, thisx);
 
     if (thisx->params != ENMB_TYPE_CLUB) {
         if (this->attack > ENMB_ATTACK_NONE) {
-            EnMb_SpearUpdateAttackCollider(thisx, play);
+            Moblin_SpearUpdateAttackCollider(thisx, play);
         }
         for (i = 0; i < 3; i++) {
             Matrix_MultVec3f(&frontShieldingTriModel0[i], &frontShieldingTri0[i]);
