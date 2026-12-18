@@ -123,7 +123,7 @@ void BgHakaHuta_SpawnEnemies(BgHakaHuta* this, PlayState* play) {
         this->actionFunc = BgHakaHuta_Open;
         OnePointCutscene_Init(play, 6001, 999, &this->dyna.actor, CAM_ID_MAIN);
         if (this->unk_16A == 2) {
-            Actor_Spawn(&play->actorCtx, play, ACTOR_EN_FIREFLY,
+            Actor_Spawn(&play->actorCtx, play, ACTOR_FIRE_KEESE,
                         (this->dyna.actor.world.pos.x + (-25.0f) * Math_CosS(this->dyna.actor.shape.rot.y) +
                          40.0f * Math_SinS(this->dyna.actor.shape.rot.y)),
                         this->dyna.actor.world.pos.y - 10.0f,
@@ -131,7 +131,7 @@ void BgHakaHuta_SpawnEnemies(BgHakaHuta* this, PlayState* play) {
                          Math_CosS(this->dyna.actor.shape.rot.y) * 40.0f),
                         0, this->dyna.actor.shape.rot.y + 0x8000, 0, 2);
 
-            Actor_Spawn(&play->actorCtx, play, ACTOR_EN_FIREFLY,
+            Actor_Spawn(&play->actorCtx, play, ACTOR_FIRE_KEESE,
                         (this->dyna.actor.world.pos.x + (-25.0f) * (Math_CosS(this->dyna.actor.shape.rot.y)) +
                          Math_SinS(this->dyna.actor.shape.rot.y) * 80.0f),
                         this->dyna.actor.world.pos.y - 10.0f,

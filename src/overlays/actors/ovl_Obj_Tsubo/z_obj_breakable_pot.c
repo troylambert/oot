@@ -1,10 +1,10 @@
 /*
- * File: z_obj_tsubo.c
+ * File: z_obj_breakable_pot.c
  * Overlay: ovl_Obj_Tsubo
  * Description: Breakable pot
  */
 
-#include "z_obj_tsubo.h"
+#include "z_obj_breakable_pot.h"
 #include "src/overlays/effects/ovl_Effect_Ss_Kakera/z_eff_ss_kakera.h"
 
 #include "libc64/qrand.h"
@@ -51,7 +51,7 @@ static s16 D_80BA1B58 = 0;
 static s16 D_80BA1B5C = 0;
 
 ActorProfile Obj_Tsubo_Profile = {
-    /**/ ACTOR_OBJ_TSUBO,
+    /**/ ACTOR_BREAKABLE_POT,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,
@@ -152,7 +152,7 @@ void ObjTsubo_Init(Actor* thisx, PlayState* play) {
     this->requiredObjectSlot = Object_GetSlot(&play->objectCtx, sObjectIds[PARAMS_GET_U(this->actor.params, 8, 1)]);
     if (this->requiredObjectSlot < 0) {
         PRINTF(T("Error : バンク危険！ (arg_data 0x%04x)(%s %d)\n", "Error : Bank danger! (arg_data 0x%04x)(%s %d)\n"),
-               this->actor.params, "../z_obj_tsubo.c", 410);
+               this->actor.params, "../z_obj_breakable_pot.c", 410);
         Actor_Kill(&this->actor);
     } else {
         ObjTsubo_SetupWaitForObject(this);

@@ -1575,7 +1575,7 @@ beginseg
     name "ovl_En_Bubble"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Bubble/z_en_bubble.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Bubble/z_en_shabom.o"
 endseg
 
 beginseg
@@ -1701,14 +1701,14 @@ beginseg
     name "ovl_En_Dnt_Jiji"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Dnt_Jiji/z_en_dnt_jiji.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Dnt_Jiji/z_en_forest_stage_scrub_leader.o"
 endseg
 
 beginseg
     name "ovl_En_Dnt_Nomal"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Dnt_Nomal/z_en_dnt_nomal.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Dnt_Nomal/z_en_lost_woods_minigame_scrubs.o"
 endseg
 
 beginseg
@@ -1911,21 +1911,21 @@ beginseg
     name "ovl_En_Gb"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Gb/z_en_gb.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Gb/z_en_poe_seller.o"
 endseg
 
 beginseg
     name "ovl_En_Ge1"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ge1/z_en_ge1.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ge1/z_en_white_clothed_gerudo.o"
 endseg
 
 beginseg
     name "ovl_En_Ge2"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ge2/z_en_ge2.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ge2/z_en_purple_clothed_gerudo.o"
 endseg
 
 beginseg
@@ -2156,7 +2156,7 @@ beginseg
     name "ovl_En_It"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_It/z_en_it.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_It/z_en_dampe_gravedigging_spot.o"
 endseg
 
 beginseg
@@ -2282,7 +2282,7 @@ beginseg
     name "ovl_En_Ma3"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ma3/z_en_ma3.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Ma3/z_en_adult_malon_ranch.o"
 endseg
 
 beginseg
@@ -2373,7 +2373,7 @@ beginseg
     name "ovl_En_Nutsball"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Nutsball/z_en_nutsball.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Nutsball/z_en_scrub_nut_projectile.o"
 endseg
 
 beginseg
@@ -2416,7 +2416,7 @@ beginseg
     name "ovl_En_Okuta"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Okuta/z_en_okuta.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Okuta/z_en_octorok.o"
 endseg
 
 beginseg
@@ -2752,7 +2752,7 @@ beginseg
     name "ovl_En_Tubo_Trap"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Tubo_Trap/z_en_tubo_trap.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Tubo_Trap/z_en_flying_pot.o"
 endseg
 
 beginseg
@@ -2822,7 +2822,7 @@ beginseg
     name "ovl_En_Wf"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Wf/z_en_wf.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Wf/z_en_wolfos.o"
 endseg
 
 beginseg
@@ -2857,7 +2857,7 @@ beginseg
     name "ovl_En_Xc"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Xc/z_en_xc.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_En_Xc/z_en_sheik.o"
 endseg
 
 beginseg
@@ -3173,7 +3173,7 @@ beginseg
     name "ovl_Obj_Tsubo"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Obj_Tsubo/z_obj_tsubo.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Obj_Tsubo/z_obj_breakable_pot.o"
 endseg
 
 beginseg

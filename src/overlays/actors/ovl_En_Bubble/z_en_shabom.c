@@ -1,4 +1,4 @@
-#include "z_en_bubble.h"
+#include "z_en_shabom.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -422,7 +422,7 @@ void EnBubble_Draw(Actor* thisx, PlayState* play) {
     EnBubble* this = (EnBubble*)thisx;
     PlayState* play2 = (PlayState*)play;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_bubble.c", 1175);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_shabom.c", 1175);
 
     if (this->actionFunc != EnBubble_Disappear) {
         Gfx_SetupDL_25Xlu(play->state.gfxCtx);
@@ -435,11 +435,11 @@ void EnBubble_Draw(Actor* thisx, PlayState* play) {
         Matrix_Scale(this->graphicEccentricity + 1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
         Matrix_RotateZ(DEG_TO_RAD(-(f32)play->state.frames) * this->graphicRotSpeed, MTXMODE_APPLY);
 
-        MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_bubble.c", 1220);
+        MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_shabom.c", 1220);
         gSPDisplayList(POLY_XLU_DISP++, gBubbleDL);
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_bubble.c", 1226);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_shabom.c", 1226);
 
     if (this->actionFunc != EnBubble_Disappear) {
         this->actor.shape.shadowScale = (f32)((this->expansionWidth + 1.0f) * 0.2f);

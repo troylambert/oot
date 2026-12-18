@@ -46,7 +46,7 @@ static Gfx sSkulltulaUnusedDL[10] = {
 };
 
 ActorProfile En_St_Profile = {
-    /**/ ACTOR_EN_ST,
+    /**/ ACTOR_SKULLTULA,
     /**/ ACTORCAT_ENEMY,
     /**/ FLAGS,
     /**/ OBJECT_ST,

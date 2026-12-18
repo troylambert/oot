@@ -37,7 +37,7 @@ void EnBombf_Explode(EnBombf* this, PlayState* play);
 void EnBombf_SetupGrowBomb(EnBombf* this, s16 params);
 
 ActorProfile En_Bombf_Profile = {
-    /**/ ACTOR_EN_BOMBF,
+    /**/ ACTOR_BOMB_FLOWER,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_BOMBF,
@@ -164,7 +164,7 @@ void EnBombf_GrowBomb(EnBombf* this, PlayState* play) {
 
     if (this->flowerBombScale >= 1.0f) {
         if (Actor_HasParent(&this->actor, play)) {
-            bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_EN_BOMBF, this->actor.world.pos.x,
+            bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_BOMB_FLOWER, this->actor.world.pos.x,
                                                this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0);
             if (bombFlower != NULL) {
                 func_8002F5C4(&this->actor, &bombFlower->actor, play);
@@ -183,7 +183,7 @@ void EnBombf_GrowBomb(EnBombf* this, PlayState* play) {
             this->bombCollider.base.acFlags &= ~AC_HIT;
 
             if (this->bombCollider.base.ac->category != ACTORCAT_BOSS) {
-                bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_EN_BOMBF, this->actor.world.pos.x,
+                bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_BOMB_FLOWER, this->actor.world.pos.x,
                                                    this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0);
                 if (bombFlower != NULL) {
                     bombFlower->isFuseEnabled = true;
@@ -195,7 +195,7 @@ void EnBombf_GrowBomb(EnBombf* this, PlayState* play) {
             }
         } else {
             if (Player_IsBurningStickInRange(play, &this->actor.world.pos, 30.0f, 50.0f)) {
-                bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_EN_BOMBF, this->actor.world.pos.x,
+                bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_BOMB_FLOWER, this->actor.world.pos.x,
                                                    this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0);
                 if (bombFlower != NULL) {
                     bombFlower->timer = 100;

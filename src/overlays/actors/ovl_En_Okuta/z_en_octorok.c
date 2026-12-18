@@ -1,4 +1,4 @@
-#include "z_en_okuta.h"
+#include "z_en_octorok.h"
 
 #include "libc64/qrand.h"
 #include "gfx.h"
@@ -35,7 +35,7 @@ void EnOkuta_Freeze(EnOkuta* this, PlayState* play);
 void EnOkuta_ProjectileFly(EnOkuta* this, PlayState* play);
 
 ActorProfile En_Okuta_Profile = {
-    /**/ ACTOR_EN_OKUTA,
+    /**/ ACTOR_OCTOROK,
     /**/ ACTORCAT_ENEMY,
     /**/ FLAGS,
     /**/ OBJECT_OKUTA,
@@ -282,7 +282,7 @@ void EnOkuta_SpawnProjectile(EnOkuta* this, PlayState* play) {
     pos.x = this->actor.world.pos.x + (25.0f * sinY);
     pos.y = this->actor.world.pos.y - 6.0f;
     pos.z = this->actor.world.pos.z + (25.0f * cosY);
-    if (Actor_Spawn(&play->actorCtx, play, ACTOR_EN_OKUTA, pos.x, pos.y, pos.z, this->actor.shape.rot.x,
+    if (Actor_Spawn(&play->actorCtx, play, ACTOR_OCTOROK, pos.x, pos.y, pos.z, this->actor.shape.rot.x,
                     this->actor.shape.rot.y, this->actor.shape.rot.z, 0x10) != NULL) {
         pos.x = this->actor.world.pos.x + (40.0f * sinY);
         pos.z = this->actor.world.pos.z + (40.0f * cosY);
@@ -593,7 +593,7 @@ void EnOkuta_Update(Actor* thisx, PlayState* play2) {
     Vec3f prevPos;
     s32 canRestorePrevPos;
 
-    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_29))) {
+    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS))) {
         if (this->actor.params == 0) {
             EnOkuta_ColliderCheck(this, play);
             if (!BgCheck_GetWaterSurface(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z,
@@ -726,13 +726,13 @@ void EnOkuta_Draw(Actor* thisx, PlayState* play) {
         SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, EnOkuta_OverrideLimbDraw, NULL,
                           this);
     } else {
-        OPEN_DISPS(play->state.gfxCtx, "../z_en_okuta.c", 1653);
+        OPEN_DISPS(play->state.gfxCtx, "../z_en_octorok.c", 1653);
 
         Matrix_Mult(&play->billboardMtxF, MTXMODE_APPLY);
         Matrix_RotateZ(BINANG_TO_RAD(this->actor.home.rot.z), MTXMODE_APPLY);
-        MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_okuta.c", 1657);
+        MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_octorok.c", 1657);
         gSPDisplayList(POLY_OPA_DISP++, gOctorokProjectileDL);
 
-        CLOSE_DISPS(play->state.gfxCtx, "../z_en_okuta.c", 1662);
+        CLOSE_DISPS(play->state.gfxCtx, "../z_en_octorok.c", 1662);
     }
 }

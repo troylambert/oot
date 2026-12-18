@@ -1,10 +1,10 @@
 /*
- * File: z_en_dnt_jiji.c
+ * File: z_en_forest_stage_scrub_leader.c
  * Overlay: ovl_En_Dnt_Jiji
  * Description: Forest Stage scrub leader
  */
 
-#include "z_en_dnt_jiji.h"
+#include "z_en_forest_stage_scrub_leader.h"
 #include "src/overlays/actors/ovl_En_Dnt_Demo/z_en_dnt_demo.h"
 #include "src/overlays/effects/ovl_Effect_Ss_Hahen/z_eff_ss_hahen.h"
 
@@ -61,7 +61,7 @@ void EnDntJiji_Hide(EnDntJiji* this, PlayState* play);
 void EnDntJiji_Return(EnDntJiji* this, PlayState* play);
 
 ActorProfile En_Dnt_Jiji_Profile = {
-    /**/ ACTOR_EN_DNT_JIJI,
+    /**/ ACTOR_FOREST_STAGE_SCRUB_LEADER,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_DNS,
@@ -450,7 +450,7 @@ void EnDntJiji_Draw(Actor* thisx, PlayState* play) {
     static void* blinkTex[] = { gDntJijiEyeOpenTex, gDntJijiEyeHalfTex, gDntJijiEyeShutTex };
     EnDntJiji* this = (EnDntJiji*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_dnt_jiji.c", 1019);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_forest_stage_scrub_leader.c", 1019);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     Matrix_Push();
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(blinkTex[this->eyeState]));
@@ -458,7 +458,7 @@ void EnDntJiji_Draw(Actor* thisx, PlayState* play) {
     Matrix_Pop();
     Matrix_Translate(this->flowerPos.x, this->flowerPos.y, this->flowerPos.z, MTXMODE_NEW);
     Matrix_Scale(0.01f, 0.01f, 0.01f, MTXMODE_APPLY);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_dnt_jiji.c", 1040);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_forest_stage_scrub_leader.c", 1040);
     gSPDisplayList(POLY_OPA_DISP++, gDntJijiFlowerDL);
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_dnt_jiji.c", 1043);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_forest_stage_scrub_leader.c", 1043);
 }

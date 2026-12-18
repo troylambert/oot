@@ -693,7 +693,7 @@ s32 Camera_GetWaterBoxBgCamIndex(Camera* camera, f32* waterY) {
         return -1;
     }
 
-    if (!(camera->player->stateFlags1 & PLAYER_STATE1_27)) {
+    if (!(camera->player->stateFlags1 & PLAYER_STATE1_SWIMMING)) {
         // player is not swimming
         *waterY = BGCHECK_Y_MIN;
         return -1;
@@ -3785,7 +3785,7 @@ s32 Camera_KeepOn4(Camera* camera) {
                 roData->eyeDist = playerHeight * 1.6f * yNormal;
                 roData->pitchTarget = -2.0f;
                 roData->yawTarget = 120.0f;
-                roData->atOffsetPlayerForwards = player->stateFlags1 & PLAYER_STATE1_27 ? 0.0f : 20.0f;
+                roData->atOffsetPlayerForwards = player->stateFlags1 & PLAYER_STATE1_SWIMMING ? 0.0f : 20.0f;
                 roData->interfaceField = CAM_INTERFACE_FIELD(CAM_LETTERBOX_LARGE, CAM_HUD_VISIBILITY_NOTHING_ALT,
                                                              KEEPON4_FLAG_4 | KEEPON4_FLAG_1);
                 roData->initTimer = 0x1E;
@@ -5101,7 +5101,7 @@ s32 Camera_Unique0(Camera* camera) {
         camera->animState++;
     }
 
-    if (player->stateFlags1 & PLAYER_STATE1_29) {
+    if (player->stateFlags1 & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS) {
         rwData->initialPos = playerPosRot->pos;
     }
 
@@ -5109,7 +5109,7 @@ s32 Camera_Unique0(Camera* camera) {
         if (rwData->animTimer > 0) {
             rwData->animTimer--;
             rwData->initialPos = playerPosRot->pos;
-        } else if (!(player->stateFlags1 & PLAYER_STATE1_29) &&
+        } else if (!(player->stateFlags1 & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS) &&
                    ((OLib_Vec3fDistXZ(&playerPosRot->pos, &rwData->initialPos) >= 10.0f) ||
                     CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_A) ||
                     CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_B) ||
@@ -5137,7 +5137,7 @@ s32 Camera_Unique0(Camera* camera) {
             rwData->initialPos = playerPosRot->pos;
         }
 
-        if (!(player->stateFlags1 & PLAYER_STATE1_29) &&
+        if (!(player->stateFlags1 & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS) &&
             ((0.001f < camera->xzSpeed) || CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_A) ||
              CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_B) ||
              CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_CLEFT) ||
@@ -5350,7 +5350,7 @@ s32 Camera_Unique9(Camera* camera) {
                     Camera_UpdateInterface(
                         CAM_INTERFACE_FIELD(CAM_LETTERBOX_IGNORE, rwData->curKeyFrame->initField, 0));
                 } else { // initField is a PlayerCsAction
-                    if ((camera->player->stateFlags1 & PLAYER_STATE1_27) &&
+                    if ((camera->player->stateFlags1 & PLAYER_STATE1_SWIMMING) &&
                         (player->currentBoots != PLAYER_BOOTS_IRON)) {
                         Player_SetCsAction(camera->play, camera->target, PLAYER_CSACTION_8);
                         PRINTF("camera: demo: player demo set WAIT\n");
@@ -5743,7 +5743,7 @@ s32 Camera_Unique9(Camera* camera) {
         // Set the player's position
         camera->player->actor.world.pos.x = rwData->playerPos.x;
         camera->player->actor.world.pos.z = rwData->playerPos.z;
-        if (camera->player->stateFlags1 & PLAYER_STATE1_27 && player->currentBoots != PLAYER_BOOTS_IRON) {
+        if (camera->player->stateFlags1 & PLAYER_STATE1_SWIMMING && player->currentBoots != PLAYER_BOOTS_IRON) {
             camera->player->actor.world.pos.y = rwData->playerPos.y;
         }
     } else {
@@ -6623,9 +6623,9 @@ s32 Camera_Demo5(Camera* camera) {
 
     sDemo5PrevSfxFrame = camera->play->state.frames;
 
-    if (camera->player->stateFlags1 & PLAYER_STATE1_27 && (player->currentBoots != PLAYER_BOOTS_IRON)) {
+    if (camera->player->stateFlags1 & PLAYER_STATE1_SWIMMING && (player->currentBoots != PLAYER_BOOTS_IRON)) {
         // swimming, and not iron boots
-        player->stateFlags1 |= PLAYER_STATE1_29;
+        player->stateFlags1 |= PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
         // env frozen
         player->actor.freezeTimer = camera->timer;
     } else {
@@ -8311,7 +8311,7 @@ void Camera_Finish(Camera* camera) {
 
         if ((camera->parentCamId == CAM_ID_MAIN) && (camera->csId != 0)) {
             player->actor.freezeTimer = 0;
-            player->stateFlags1 &= ~PLAYER_STATE1_29;
+            player->stateFlags1 &= ~PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
 
             if (player->csAction != PLAYER_CSACTION_NONE) {
                 Player_SetCsActionWithHaltedActors(camera->play, &player->actor, PLAYER_CSACTION_7);

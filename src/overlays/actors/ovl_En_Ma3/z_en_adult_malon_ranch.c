@@ -1,10 +1,10 @@
 /*
- * File: z_en_ma3.c
+ * File: z_en_adult_malon_ranch.c
  * Overlay: En_Ma3
  * Description: Adult Malon (Ranch)
  */
 
-#include "z_en_ma3.h"
+#include "z_en_adult_malon_ranch.h"
 
 #include "attributes.h"
 #include "gfx.h"
@@ -38,7 +38,7 @@ void EnMa3_UpdateEyes(EnMa3* this);
 void func_80AA3200(EnMa3* this, PlayState* play);
 
 ActorProfile En_Ma3_Profile = {
-    /**/ ACTOR_EN_MA3,
+    /**/ ACTOR_ADULT_MALON_RANCH,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_MA2,
@@ -115,7 +115,7 @@ u16 EnMa3_GetTextId(PlayState* play, Actor* thisx) {
         return 0x2004;
     }
 
-    if (!(player->stateFlags1 & PLAYER_STATE1_23) &&
+    if (!(player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE) &&
         (Actor_FindNearby(play, thisx, ACTOR_EN_HORSE, 1, 1200.0f) == NULL)) {
         return 0x2001;
     }
@@ -406,7 +406,7 @@ void EnMa3_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
     EnMa3* this = (EnMa3*)thisx;
     Vec3f vec = { 900.0f, 0.0f, 0.0f };
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_ma3.c", 927);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_adult_malon_ranch.c", 927);
 
     if (limbIndex == MALON_ADULT_LIMB_HEAD) {
         Matrix_MultVec3f(&vec, &this->actor.focus.pos);
@@ -416,7 +416,7 @@ void EnMa3_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
         gSPDisplayList(POLY_OPA_DISP++, gMalonAdultBasketDL);
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_ma3.c", 950);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_adult_malon_ranch.c", 950);
 }
 
 void EnMa3_Draw(Actor* thisx, PlayState* play) {
@@ -427,7 +427,7 @@ void EnMa3_Draw(Actor* thisx, PlayState* play) {
     f32 distFromCamEye;
     STACK_PAD(s32);
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_ma3.c", 978);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_adult_malon_ranch.c", 978);
 
     activeCam = GET_ACTIVE_CAM(play);
     distFromCamEye = Math_Vec3f_DistXZ(&this->actor.world.pos, &activeCam->eye);
@@ -440,5 +440,5 @@ void EnMa3_Draw(Actor* thisx, PlayState* play) {
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                           EnMa3_OverrideLimbDraw, EnMa3_PostLimbDraw, this);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_ma3.c", 1013);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_adult_malon_ranch.c", 1013);
 }

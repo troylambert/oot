@@ -1,10 +1,10 @@
 /*
- * File: z_en_wf.c
+ * File: z_en_wolfos.c
  * Overlay: ovl_En_Wf
  * Description: Wolfos
  */
 
-#include "z_en_wf.h"
+#include "z_en_wolfos.h"
 #include "src/overlays/actors/ovl_En_Encount1/z_en_encount1.h"
 
 #include "libc64/qrand.h"
@@ -1396,7 +1396,7 @@ void EnWf_Draw(Actor* thisx, PlayState* play) {
     };
     EnWf* this = (EnWf*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_wf.c", 2157);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_wolfos.c", 2157);
     if ((this->action != ENWF_ACTION_WAIT_APPEAR) || !this->unk_300) {
         Gfx_SetupDL_25Opa(play->state.gfxCtx);
         if (this->actor.params == 0) {
@@ -1418,7 +1418,7 @@ void EnWf_Draw(Actor* thisx, PlayState* play) {
             }
         }
     }
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_wf.c", 2190);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_wolfos.c", 2190);
 }
 
 /**

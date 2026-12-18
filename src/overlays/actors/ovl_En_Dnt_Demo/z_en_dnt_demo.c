@@ -5,8 +5,8 @@
  */
 
 #include "z_en_dnt_demo.h"
-#include "src/overlays/actors/ovl_En_Dnt_Jiji/z_en_dnt_jiji.h"
-#include "src/overlays/actors/ovl_En_Dnt_Nomal/z_en_dnt_nomal.h"
+#include "src/overlays/actors/ovl_En_Dnt_Jiji/z_en_forest_stage_scrub_leader.h"
+#include "src/overlays/actors/ovl_En_Dnt_Nomal/z_en_lost_woods_minigame_scrubs.h"
 
 #include "attributes.h"
 #include "one_point_cutscene.h"
@@ -95,7 +95,7 @@ void EnDntDemo_Init(Actor* thisx, PlayState* play2) {
                T("☆☆☆☆☆ デグナッツお面品評会開始 ☆☆☆☆☆ \n", "☆☆☆☆☆ Deku Scrub mask competition start ☆☆☆☆☆ \n") VT_RST);
     for (i = 0; i < 9; i++) {
         this->scrubPos[i] = sScrubPos[i];
-        this->scrubs[i] = (EnDntNomal*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_EN_DNT_NOMAL,
+        this->scrubs[i] = (EnDntNomal*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_LOST_WOODS_MINIGAME_SCRUBS,
                                                           this->scrubPos[i].x, this->scrubPos[i].y, this->scrubPos[i].z,
                                                           0, 0, 0, i + ENDNTNOMAL_STAGE);
         if (this->scrubs[i] != NULL) {
@@ -108,7 +108,7 @@ void EnDntDemo_Init(Actor* thisx, PlayState* play2) {
     this->leaderPos.x = 4050.0f;
     this->leaderPos.y = -20.0f;
     this->leaderPos.z = 1000.0f;
-    this->leader = (EnDntJiji*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_EN_DNT_JIJI,
+    this->leader = (EnDntJiji*)Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_FOREST_STAGE_SCRUB_LEADER,
                                                   this->leaderPos.x, this->leaderPos.y, this->leaderPos.z, 0, 0, 0, 0);
     if (this->leader != NULL) {
         // onomatopoeia for the scrub sound?

@@ -250,7 +250,7 @@ void EnBoom_Update(Actor* thisx, PlayState* play) {
     EnBoom* this = (EnBoom*)thisx;
     Player* player = GET_PLAYER(play);
 
-    if (!(player->stateFlags1 & PLAYER_STATE1_29)) {
+    if (!(player->stateFlags1 & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS)) {
         this->actionFunc(this, play);
         Actor_SetFocus(&this->actor, 0.0f);
         this->activeTimer++;

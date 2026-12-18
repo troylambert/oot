@@ -171,7 +171,7 @@ void ObjKibako2_Kill(ObjKibako2* this, PlayState* play) {
     s16 params = this->dyna.actor.params;
 
     if (PARAMS_GET_NOSHIFT(params, 15, 1) == 0) {
-        Actor_Spawn(&play->actorCtx, play, ACTOR_EN_SW, this->dyna.actor.world.pos.x, this->dyna.actor.world.pos.y,
+        Actor_Spawn(&play->actorCtx, play, ACTOR_GOLD_SKULLTULA, this->dyna.actor.world.pos.x, this->dyna.actor.world.pos.y,
                     this->dyna.actor.world.pos.z, 0, this->dyna.actor.shape.rot.y, 0, params | 0x8000);
     }
     ObjKibako2_SpawnCollectible(this, play);

@@ -312,7 +312,7 @@ def load_actors() -> list[dict]:
     actors: list[dict] = []
     pattern = re.compile(
         r"/\*\s*0x([0-9A-Fa-f]+)\s*\*/\s*"
-        r"(DEFINE_ACTOR_INTERNAL|DEFINE_ACTOR_UNSET|DEFINE_ACTOR)\(([^)]*)\)"
+        r"(DEFINE_ACTOR_INTERNAL|DEFINE_ACTOR_UNSET|DEFINE_ACTOR)\((.*)\)"
     )
     if ACTOR_TABLE.exists():
         text = ACTOR_TABLE.read_text(encoding="utf-8")

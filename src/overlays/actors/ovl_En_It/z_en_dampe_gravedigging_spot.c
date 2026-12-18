@@ -1,10 +1,10 @@
 /*
- * File: z_en_it.c
+ * File: z_en_dampe_gravedigging_spot.c
  * Overlay: ovl_En_It
  * Description: Dampe's Minigame digging spot hitboxes
  */
 
-#include "z_en_it.h"
+#include "z_en_dampe_gravedigging_spot.h"
 
 #include "play_state.h"
 #include "stack_pad.h"
@@ -38,7 +38,7 @@ static ColliderCylinderInit sCylinderInit = {
 static CollisionCheckInfoInit2 sColChkInfoInit = { 0, 0, 0, 0, MASS_IMMOVABLE };
 
 ActorProfile En_It_Profile = {
-    /**/ ACTOR_EN_IT,
+    /**/ ACTOR_DAMPE_GRAVEDIGGING_SPOT,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,

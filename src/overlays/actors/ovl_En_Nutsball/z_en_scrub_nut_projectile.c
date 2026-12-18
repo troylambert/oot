@@ -1,10 +1,10 @@
 /*
- * File: z_en_nutsball.c
+ * File: z_en_scrub_nut_projectile.c
  * Overlay: ovl_En_Nutsball
  * Description: Projectile fired by deku scrubs
  */
 
-#include "z_en_nutsball.h"
+#include "z_en_scrub_nut_projectile.h"
 #include "src/overlays/effects/ovl_Effect_Ss_Hahen/z_eff_ss_hahen.h"
 
 #include "gfx.h"
@@ -34,7 +34,7 @@ void EnNutsball_WaitForObject(EnNutsball* this, PlayState* play);
 void EnNutsball_Projectile(EnNutsball* this, PlayState* play);
 
 ActorProfile En_Nutsball_Profile = {
-    /**/ ACTOR_EN_NUTSBALL,
+    /**/ ACTOR_DEKU_SCRUB_NUT_PROJECTILE,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,
@@ -158,7 +158,7 @@ void EnNutsball_Update(Actor* thisx, PlayState* play) {
     Player* player = GET_PLAYER(play);
     STACK_PAD(s32);
 
-    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_29)) ||
+    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS)) ||
         (this->actionFunc == EnNutsball_WaitForObject)) {
         this->actionFunc(this, play);
 
@@ -178,13 +178,13 @@ void EnNutsball_Update(Actor* thisx, PlayState* play) {
 void EnNutsball_Draw(Actor* thisx, PlayState* play) {
     EnNutsball* this = (EnNutsball*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_nutsball.c", 327);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_scrub_nut_projectile.c", 327);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     Matrix_Mult(&play->billboardMtxF, MTXMODE_APPLY);
     Matrix_RotateZ(this->actor.home.rot.z * 9.58738e-05f, MTXMODE_APPLY);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_nutsball.c", 333);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_scrub_nut_projectile.c", 333);
     gSPDisplayList(POLY_OPA_DISP++, sDLists[NUTSBALL_GET_TYPE(&this->actor)]);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_nutsball.c", 337);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_scrub_nut_projectile.c", 337);
 }

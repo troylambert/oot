@@ -34,7 +34,7 @@ void EnCrow_Damaged(EnCrow* this, PlayState* play);
 static Vec3f sZeroVecAccel = { 0.0f, 0.0f, 0.0f };
 
 ActorProfile En_Crow_Profile = {
-    /**/ ACTOR_EN_CROW,
+    /**/ ACTOR_GUAY,
     /**/ ACTORCAT_ENEMY,
     /**/ FLAGS,
     /**/ OBJECT_CROW,
@@ -291,7 +291,7 @@ void EnCrow_FlyIdle(EnCrow* this, PlayState* play) {
     if (this->timer != 0) {
         this->timer--;
     }
-    if ((this->timer == 0) && (this->actor.xzDistToPlayer < 300.0f) && !(player->stateFlags1 & PLAYER_STATE1_23) &&
+    if ((this->timer == 0) && (this->actor.xzDistToPlayer < 300.0f) && !(player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE) &&
         (this->actor.depthInWater < -40.0f) && (Player_GetMask(play) != PLAYER_MASK_SKULL)) {
         EnCrow_SetupDiveAttack(this);
     }
@@ -330,7 +330,7 @@ void EnCrow_DiveAttack(EnCrow* this, PlayState* play) {
 
     if ((this->timer == 0) || (Player_GetMask(play) == PLAYER_MASK_SKULL) || (this->collider.base.atFlags & AT_HIT) ||
         (this->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_WALL)) ||
-        (player->stateFlags1 & PLAYER_STATE1_23) || (this->actor.depthInWater > -40.0f)) {
+        (player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE) || (this->actor.depthInWater > -40.0f)) {
         if (this->collider.base.atFlags & AT_HIT) {
             this->collider.base.atFlags &= ~AT_HIT;
             Actor_PlaySfx(&this->actor, NA_SE_EN_KAICHO_ATTACK);

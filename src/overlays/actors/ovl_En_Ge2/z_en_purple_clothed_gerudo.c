@@ -1,10 +1,10 @@
 /*
- * File: z_en_ge2.c
+ * File: z_en_purple_clothed_gerudo.c
  * Overlay: ovl_En_Ge2
  * Description: Purple-clothed Gerudo
  */
 
-#include "z_en_ge2.h"
+#include "z_en_purple_clothed_gerudo.h"
 
 #include "attributes.h"
 #include "gfx.h"
@@ -73,7 +73,7 @@ void EnGe2_UpdateAfterTalk(Actor* thisx, PlayState* play);
 void EnGe2_UpdateStunned(Actor* thisx, PlayState* play2);
 
 ActorProfile En_Ge2_Profile = {
-    /**/ ACTOR_EN_GE2,
+    /**/ ACTOR_PURPLE_CLOTHED_GERUDO,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_GLA,
@@ -172,7 +172,7 @@ void EnGe2_Init(Actor* thisx, PlayState* play) {
             this->actor.attentionRangeType = ATTENTION_RANGE_6;
             break;
         default:
-            ASSERT(0, "0", "../z_en_ge2.c", 418);
+            ASSERT(0, "0", "../z_en_purple_clothed_gerudo.c", 418);
             break;
     }
 
@@ -664,7 +664,7 @@ void EnGe2_Draw(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
     EnGe2* this = (EnGe2*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_ge2.c", 1274);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_purple_clothed_gerudo.c", 1274);
 
     Gfx_SetupDL_37Opa(play->state.gfxCtx);
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(eyeTextures[this->eyeIndex]));
@@ -672,5 +672,5 @@ void EnGe2_Draw(Actor* thisx, PlayState* play) {
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                           EnGe2_OverrideLimbDraw, EnGe2_PostLimbDraw, this);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_ge2.c", 1291);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_purple_clothed_gerudo.c", 1291);
 }

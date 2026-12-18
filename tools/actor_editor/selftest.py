@@ -124,11 +124,20 @@ def check_file_write() -> int:
     return 0
 
 
+def check_actor_descriptions() -> int:
+    actors = {actor["enum"]: actor for actor in server.load_actors()}
+    actor = actors["ACTOR_ADULT_MALON_RANCH"]
+    assert actor["description"] == "Adult Malon (Ranch)", actor
+    print("actor table description parsing ok")
+    return 0
+
+
 def main() -> int:
     failures = 0
     failures += check_round_trip()
     failures += check_edit_round_trip()
     failures += check_file_write()
+    failures += check_actor_descriptions()
     print("OK" if failures == 0 else f"{failures} failure(s)")
     return 1 if failures else 0
 

@@ -320,7 +320,7 @@ static DamageTable sDamageTablePresets[] = {
         /* Unknown 2     */ DMG_ENTRY(0, 0x0),
     } },
     { {
-        // 9 Used by En_Bubble
+        // 9 Used by En_Shabom
         /* Deku nut      */ DMG_ENTRY(0, 0x0),
         /* Deku stick    */ DMG_ENTRY(2, 0x0),
         /* Slingshot     */ DMG_ENTRY(0, 0x0),

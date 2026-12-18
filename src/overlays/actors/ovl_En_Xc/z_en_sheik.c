@@ -1,10 +1,10 @@
 /*
- * File: z_en_xc.c
+ * File: z_en_sheik.c
  * Overlay: ovl_En_Xc
  * Description: Sheik
  */
 
-#include "z_en_xc.h"
+#include "z_en_sheik.h"
 #include "src/overlays/actors/ovl_En_Arrow/z_en_arrow.h"
 #include "src/overlays/actors/ovl_Door_Warp1/z_door_warp1.h"
 
@@ -391,7 +391,7 @@ s32 EnXc_SerenadeCS(EnXc* this, PlayState* play) {
         s32 stateFlags = player->stateFlags1;
 
         if (CHECK_OWNED_EQUIP(EQUIP_TYPE_BOOTS, EQUIP_INV_BOOTS_IRON) && !GET_EVENTCHKINF(EVENTCHKINF_52) &&
-            !(stateFlags & PLAYER_STATE1_29) && !Play_InCsMode(play)) {
+            !(stateFlags & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS) && !Play_InCsMode(play)) {
             STACK_PAD(s32);
 
             Cutscene_SetScript(play, gIceCavernSerenadeCs);
@@ -2482,7 +2482,7 @@ void EnXc_Draw(Actor* thisx, PlayState* play) {
 }
 
 ActorProfile En_Xc_Profile = {
-    /**/ ACTOR_EN_XC,
+    /**/ ACTOR_SHEIK,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_XC,

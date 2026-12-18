@@ -1,10 +1,10 @@
 /*
- * File: z_en_tubo_trap.c
+ * File: z_en_flying_pot.c
  * Overlay: ovl_En_Tubo_Trap
  * Description: Flying pot enemy
  */
 
-#include "z_en_tubo_trap.h"
+#include "z_en_flying_pot.h"
 #include "src/overlays/effects/ovl_Effect_Ss_Kakera/z_eff_ss_kakera.h"
 
 #include "libc64/qrand.h"

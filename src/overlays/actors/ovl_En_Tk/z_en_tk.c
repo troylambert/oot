@@ -250,7 +250,7 @@ s32 EnTk_CheckNextSpot(EnTk* this, PlayState* play) {
     prop = play->actorCtx.actorLists[ACTORCAT_PROP].head;
 
     while (prop != NULL) {
-        if (prop->id != ACTOR_EN_IT) {
+        if (prop->id != ACTOR_DAMPE_GRAVEDIGGING_SPOT) {
             prop = prop->next;
             continue;
         }

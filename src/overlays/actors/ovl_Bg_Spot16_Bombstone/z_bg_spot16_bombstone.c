@@ -444,7 +444,7 @@ void func_808B57E0(BgSpot16Bombstone* this, PlayState* play) {
     } else if (player->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) {
         playerHeldActor = player->heldActor;
         if (playerHeldActor != NULL && playerHeldActor->category == ACTORCAT_EXPLOSIVE &&
-            playerHeldActor->id == ACTOR_EN_BOMBF) {
+            playerHeldActor->id == ACTOR_BOMB_FLOWER) {
             sPlayerBomb = (EnBombf*)playerHeldActor;
         }
     }

@@ -188,10 +188,10 @@ void EnBomBowlPit_GiveReward(EnBomBowlPit* this, PlayState* play) {
     if ((this->rewardGetItemId == GI_BOMB_BAG_30) && (CUR_CAPACITY(UPG_BOMB_BAG) == 30)) {
         this->rewardGetItemId = GI_BOMB_BAG_40;
     }
-    player->stateFlags1 &= ~PLAYER_STATE1_29;
+    player->stateFlags1 &= ~PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
     this->actor.parent = NULL;
     Actor_OfferGetItem(&this->actor, play, this->rewardGetItemId, 2000.0f, 1000.0f);
-    player->stateFlags1 |= PLAYER_STATE1_29;
+    player->stateFlags1 |= PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
     this->actionFunc = EnBomBowlPit_WaitRewardGiven;
 }
 

@@ -39,7 +39,7 @@ void func_80B0DB00(EnSw* this, PlayState* play);
 void func_80B0D878(EnSw* this, PlayState* play);
 
 ActorProfile En_Sw_Profile = {
-    /**/ ACTOR_EN_SW,
+    /**/ ACTOR_GOLD_SKULLTULA,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_ST,

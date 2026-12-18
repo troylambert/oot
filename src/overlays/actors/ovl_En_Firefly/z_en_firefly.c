@@ -50,7 +50,7 @@ typedef enum EnFireflyBodyElementalType {
 } EnFireflyBodyElementalType;
 
 ActorProfile En_Firefly_Profile = {
-    /**/ ACTOR_EN_FIREFLY,
+    /**/ ACTOR_FIRE_KEESE,
     /**/ ACTORCAT_ENEMY,
     /**/ FLAGS,
     /**/ OBJECT_FIREFLY,

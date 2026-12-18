@@ -1,10 +1,10 @@
 /*
- * File: z_en_dnt_nomal
+ * File: z_en_lost_woods_minigame_scrubs
  * Overlay: ovl_En_Dnt_Nomal
  * Description: Lost Woods minigame scrubs
  */
 
-#include "z_en_dnt_nomal.h"
+#include "z_en_lost_woods_minigame_scrubs.h"
 #include "src/overlays/actors/ovl_En_Dnt_Demo/z_en_dnt_demo.h"
 #include "src/overlays/actors/ovl_En_Ex_Ruppy/z_en_ex_ruppy.h"
 #include "src/overlays/actors/ovl_En_Ex_Item/z_en_ex_item.h"
@@ -81,7 +81,7 @@ void EnDntNomal_StageAttack(EnDntNomal* this, PlayState* play);
 void EnDntNomal_StageReturn(EnDntNomal* this, PlayState* play);
 
 ActorProfile En_Dnt_Nomal_Profile = {
-    /**/ ACTOR_EN_DNT_NOMAL,
+    /**/ ACTOR_LOST_WOODS_MINIGAME_SCRUBS,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_GAMEPLAY_KEEP,
@@ -742,7 +742,7 @@ void EnDntNomal_StageAttack(EnDntNomal* this, PlayState* play) {
         spawnY = this->mouthPos.y + spawnOffset.y;
         spawnZ = this->mouthPos.z + spawnOffset.z;
 
-        nut = Actor_Spawn(&play->actorCtx, play, ACTOR_EN_NUTSBALL, spawnX, spawnY, spawnZ, this->actor.shape.rot.x,
+        nut = Actor_Spawn(&play->actorCtx, play, ACTOR_DEKU_SCRUB_NUT_PROJECTILE, spawnX, spawnY, spawnZ, this->actor.shape.rot.x,
                           this->actor.shape.rot.y, this->actor.shape.rot.z, 4);
         if (nut != NULL) {
             nut->velocity.y = spawnOffset.y * 0.5f;
@@ -872,11 +872,11 @@ s32 EnDntNomal_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec
     EnDntNomal* this = (EnDntNomal*)thisx;
 
     if ((limbIndex == 1) || (limbIndex == 3) || (limbIndex == 4) || (limbIndex == 5) || (limbIndex == 6)) {
-        OPEN_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1733);
+        OPEN_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1733);
         gDPPipeSync(POLY_OPA_DISP++);
         gDPSetEnvColor(POLY_OPA_DISP++, sLeafColors[this->type - ENDNTNOMAL_STAGE].r,
                        sLeafColors[this->type - ENDNTNOMAL_STAGE].g, sLeafColors[this->type - ENDNTNOMAL_STAGE].b, 255);
-        CLOSE_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1743);
+        CLOSE_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1743);
     }
     return false;
 }
@@ -900,7 +900,7 @@ void EnDntNomal_DrawStageScrub(Actor* thisx, PlayState* play) {
     Vec3f dustScale = { 0.25f, 0.25f, 0.25f };
     STACK_PAD(s32);
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1790);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1790);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(blinkTex[this->eyeState]));
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, EnDntNomal_OverrideLimbDraw,
@@ -910,9 +910,9 @@ void EnDntNomal_DrawStageScrub(Actor* thisx, PlayState* play) {
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetEnvColor(POLY_OPA_DISP++, sLeafColors[this->type - ENDNTNOMAL_STAGE].r,
                    sLeafColors[this->type - ENDNTNOMAL_STAGE].g, sLeafColors[this->type - ENDNTNOMAL_STAGE].b, 255);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_dnt_nomal.c", 1814);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1814);
     gSPDisplayList(POLY_OPA_DISP++, gDntStageFlowerDL);
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1817);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1817);
     if (this->actionFunc == EnDntNomal_StageCelebrate) {
         func_80033C30(&this->actor.world.pos, &dustScale, 255, play);
     }
@@ -921,12 +921,12 @@ void EnDntNomal_DrawStageScrub(Actor* thisx, PlayState* play) {
 void EnDntNomal_DrawTargetScrub(Actor* thisx, PlayState* play) {
     EnDntNomal* this = (EnDntNomal*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1833);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1833);
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, NULL, EnDntNomal_PostLimbDraw, this);
     Matrix_Translate(this->flowerPos.x, this->flowerPos.y, this->flowerPos.z, MTXMODE_NEW);
     Matrix_Scale(0.01f, 0.01f, 0.01f, MTXMODE_APPLY);
-    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_dnt_nomal.c", 1848);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1848);
     gSPDisplayList(POLY_OPA_DISP++, gHintNutsFlowerDL);
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_dnt_nomal.c", 1851);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1851);
 }

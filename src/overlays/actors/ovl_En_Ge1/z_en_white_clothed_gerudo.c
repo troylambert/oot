@@ -1,10 +1,10 @@
 /*
- * File: z_en_ge1.c
+ * File: z_en_white_clothed_gerudo.c
  * Overlay: ovl_En_Ge1
  * Description: White-clothed Gerudo
  */
 
-#include "z_en_ge1.h"
+#include "z_en_white_clothed_gerudo.h"
 
 #include "libu64/debug.h"
 #include "gfx.h"
@@ -57,7 +57,7 @@ void EnGe1_CueUpAnimation(EnGe1* this);
 void EnGe1_StopFidget(EnGe1* this);
 
 ActorProfile En_Ge1_Profile = {
-    /**/ ACTOR_EN_GE1,
+    /**/ ACTOR_WHITE_CLOTHED_GERUDO,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_GE1,
@@ -600,7 +600,7 @@ void EnGe1_BeginGame_Archery(EnGe1* this, PlayState* play) {
                     SET_EVENTINF(EVENTINF_HORSES_08);
                     SET_EVENTCHKINF(EVENTCHKINF_68);
 
-                    if (!(player->stateFlags1 & PLAYER_STATE1_23)) {
+                    if (!(player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE)) {
                         Player_SetCsActionWithHaltedActors(play, &this->actor, PLAYER_CSACTION_1);
                     } else {
                         horse = Actor_FindNearby(play, &player->actor, ACTOR_EN_HORSE, ACTORCAT_BG, 1200.0f);
@@ -640,10 +640,10 @@ void EnGe1_TalkNoPrize_Archery(EnGe1* this, PlayState* play) {
 
 void EnGe1_TalkAfterGame_Archery(EnGe1* this, PlayState* play) {
     CLEAR_EVENTINF(EVENTINF_HORSES_08);
-    LOG_NUM("z_common_data.yabusame_total", gSaveContext.minigameScore, "../z_en_ge1.c", 1110);
+    LOG_NUM("z_common_data.yabusame_total", gSaveContext.minigameScore, "../z_en_white_clothed_gerudo.c", 1110);
     // With the current `SaveContext` struct definition, the expression in the debug string is an out-of-bounds read,
     // see the other occurrence of this for more details.
-    LOG_NUM("z_common_data.memory.information.room_inf[127][ 0 ]", HIGH_SCORE(HS_HBA), "../z_en_ge1.c", 1111);
+    LOG_NUM("z_common_data.memory.information.room_inf[127][ 0 ]", HIGH_SCORE(HS_HBA), "../z_en_white_clothed_gerudo.c", 1111);
     this->actor.flags |= ACTOR_FLAG_TALK_OFFER_AUTO_ACCEPTED;
 
     if (HIGH_SCORE(HS_HBA) < gSaveContext.minigameScore) {
@@ -682,7 +682,7 @@ void EnGe1_Wait_Archery(EnGe1* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     u16 textId;
 
-    if (!(player->stateFlags1 & PLAYER_STATE1_23)) {
+    if (!(player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE)) {
         EnGe1_SetTalkAction(this, play, 0x603F, 100.0f, EnGe1_TalkNoHorse_Archery);
     } else {
         if (GET_EVENTCHKINF(EVENTCHKINF_68)) {
@@ -804,26 +804,26 @@ s32 EnGe1_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
 void EnGe1_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, void* thisx) {
     EnGe1* this = (EnGe1*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_ge1.c", 1419);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_white_clothed_gerudo.c", 1419);
 
     if (limbIndex == GERUDO_WHITE_LIMB_HEAD) {
         gSPDisplayList(POLY_OPA_DISP++, sHairstyleDLists[this->hairstyle]);
         Matrix_MultVec3f(&D_80A327A8, &this->actor.focus.pos);
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_ge1.c", 1427);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_white_clothed_gerudo.c", 1427);
 }
 
 void EnGe1_Draw(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
     EnGe1* this = (EnGe1*)thisx;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_ge1.c", 1442);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_white_clothed_gerudo.c", 1442);
 
     Gfx_SetupDL_37Opa(play->state.gfxCtx);
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(sEyeTextures[this->eyeIndex]));
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                           EnGe1_OverrideLimbDraw, EnGe1_PostLimbDraw, this);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_ge1.c", 1459);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_white_clothed_gerudo.c", 1459);
 }

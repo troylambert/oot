@@ -728,13 +728,13 @@ typedef struct WeaponInfo {
 #define PLAYER_STATE1_20 (1 << 20)
 #define PLAYER_STATE1_21 (1 << 21)
 #define PLAYER_STATE1_SHIELDING (1 << 22) // Shielding in any form (regular, hylian shield as child, "shielding" with a two handed sword, etc.)
-#define PLAYER_STATE1_23 (1 << 23)
+#define PLAYER_STATE1_RIDING_HORSE (1 << 23) // Currently riding a horse
 #define PLAYER_STATE1_USING_BOOMERANG (1 << 24) // Currently using the boomerang. This includes all phases (aiming, throwing, and catching).
 #define PLAYER_STATE1_BOOMERANG_THROWN (1 << 25) // Boomerang has been thrown and is flying in the air
 #define PLAYER_STATE1_26 (1 << 26)
-#define PLAYER_STATE1_27 (1 << 27)
+#define PLAYER_STATE1_SWIMMING (1 << 27) // Currently swimming
 #define PLAYER_STATE1_28 (1 << 28)
-#define PLAYER_STATE1_29 (1 << 29)
+#define PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS (1 << 29) // Prevent enemy and miscellaneous actors from updating
 #define PLAYER_STATE1_LOCK_ON_FORCED_TO_RELEASE (1 << 30) // Lock-on was released automatically, for example by leaving the lock-on leash range
 #define PLAYER_STATE1_31 (1 << 31)
 

@@ -1129,7 +1129,7 @@ f32 Actor_HeightDiff(Actor* actorA, Actor* actorB) {
 }
 
 f32 Player_GetHeight(Player* player) {
-    f32 offset = (player->stateFlags1 & PLAYER_STATE1_23) ? 32.0f : 0.0f;
+    f32 offset = (player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE) ? 32.0f : 0.0f;
 
     if (LINK_IS_ADULT) {
         return offset + 68.0f;
@@ -1141,9 +1141,9 @@ f32 Player_GetHeight(Player* player) {
 f32 func_8002DCE4(Player* player) {
     STACK_PAD(s32);
 
-    if (player->stateFlags1 & PLAYER_STATE1_23) {
+    if (player->stateFlags1 & PLAYER_STATE1_RIDING_HORSE) {
         return 8.0f;
-    } else if (player->stateFlags1 & PLAYER_STATE1_27) {
+    } else if (player->stateFlags1 & PLAYER_STATE1_SWIMMING) {
         return (R_RUN_SPEED_LIMIT / 100.0f) * 0.6f;
     } else {
         return R_RUN_SPEED_LIMIT / 100.0f;
@@ -1202,12 +1202,12 @@ void Actor_RequestHorseCameraSetting(PlayState* play, UNUSED Player* player) {
 
 void Actor_MountHorse(UNUSED PlayState* play, Player* player, Actor* horse) {
     player->rideActor = horse;
-    player->stateFlags1 |= PLAYER_STATE1_23;
+    player->stateFlags1 |= PLAYER_STATE1_RIDING_HORSE;
     horse->child = &player->actor;
 }
 
 int func_8002DEEC(Player* player) {
-    return (player->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_29)) ||
+    return (player->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS)) ||
            (player->csAction != PLAYER_CSACTION_NONE);
 }
 
@@ -1242,7 +1242,7 @@ s32 Player_SetCsAction(PlayState* play, Actor* csActor, u8 csAction) {
  * There are no safety checks to see if Player is already in some form of a cutscene state.
  * This will instantly take effect.
  *
- * `haltActorsDuringCsAction` being set to true in this function means that eventually `PLAYER_STATE1_29` will be set.
+ * `haltActorsDuringCsAction` being set to true in this function means that eventually `PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS` will be set.
  * This makes it so actors belonging to categories `ACTORCAT_ENEMY` and `ACTORCAT_MISC` will not update
  * while Player is performing the cutscene action.
  *
@@ -1872,7 +1872,7 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
         Player_GetExplosiveHeld(player) < 0) {
         if ((((player->heldActor != NULL) || (player->talkActor == actor)) && (getItemId > GI_NONE) &&
              (getItemId < GI_MAX)) ||
-            (!(player->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_29)))) {
+            (!(player->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS)))) {
             if ((actor->xzDistToPlayer < xzRange) && (fabsf(actor->yDistToPlayer) < yRange)) {
                 s16 yawDiff = actor->yawTowardsPlayer - player->actor.shape.rot.y;
                 s32 absYawDiff = ABS(yawDiff);
@@ -2381,13 +2381,13 @@ u32 sCategoryFreezeMasks[ACTORCAT_MAX] = {
     // ACTORCAT_NPC
     PLAYER_STATE1_DEAD,
     // ACTORCAT_ENEMY
-    PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_29,
+    PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS,
     // ACTORCAT_PROP
     PLAYER_STATE1_DEAD | PLAYER_STATE1_28,
     // ACTORCAT_ITEMACTION
     0,
     // ACTORCAT_MISC
-    PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_29,
+    PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS,
     // ACTORCAT_BOSS
     PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_10 | PLAYER_STATE1_28,
     // ACTORCAT_DOOR

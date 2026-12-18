@@ -759,7 +759,7 @@ void EnGoroiwa_Update(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
     s32 bgId;
 
-    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_29))) {
+    if (!(player->stateFlags1 & (PLAYER_STATE1_TALKING | PLAYER_STATE1_DEAD | PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS))) {
         if (this->collisionDisabledTimer > 0) {
             this->collisionDisabledTimer--;
         }

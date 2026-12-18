@@ -1,5 +1,5 @@
-#ifndef Z_OBJ_TSUBO_H
-#define Z_OBJ_TSUBO_H
+#ifndef Z_OBJ_BREAKABLE_POT_H
+#define Z_OBJ_BREAKABLE_POT_H
 
 #include "ultra64.h"
 #include "actor.h"

@@ -6,7 +6,7 @@
 
 #include "z_en_shopnuts.h"
 #include "src/overlays/actors/ovl_En_Dns/z_en_dns.h"
-#include "src/overlays/actors/ovl_En_Nutsball/z_en_nutsball.h"
+#include "src/overlays/actors/ovl_En_Nutsball/z_en_scrub_nut_projectile.h"
 
 #include "gfx.h"
 #include "ichain.h"
@@ -228,7 +228,7 @@ void EnShopnuts_ThrowNut(EnShopnuts* this, PlayState* play) {
         spawnPos.y = this->actor.world.pos.y + 12.0f;
         spawnPos.z = this->actor.world.pos.z + (Math_CosS(this->actor.shape.rot.y) * 23.0f);
 
-        if (Actor_Spawn(&play->actorCtx, play, ACTOR_EN_NUTSBALL, spawnPos.x, spawnPos.y, spawnPos.z,
+        if (Actor_Spawn(&play->actorCtx, play, ACTOR_DEKU_SCRUB_NUT_PROJECTILE, spawnPos.x, spawnPos.y, spawnPos.z,
                         this->actor.shape.rot.x, this->actor.shape.rot.y, this->actor.shape.rot.z,
                         EN_NUTSBALL_TYPE_SHOPNUTS) != NULL) {
             Actor_PlaySfx(&this->actor, NA_SE_EN_NUTS_THROW);

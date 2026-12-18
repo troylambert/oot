@@ -295,7 +295,7 @@ void EnHintnuts_ThrowNut(EnHintnuts* this, PlayState* play) {
         nutPos.x = this->actor.world.pos.x + (Math_SinS(this->actor.shape.rot.y) * 23.0f);
         nutPos.y = this->actor.world.pos.y + 12.0f;
         nutPos.z = this->actor.world.pos.z + (Math_CosS(this->actor.shape.rot.y) * 23.0f);
-        if (Actor_Spawn(&play->actorCtx, play, ACTOR_EN_NUTSBALL, nutPos.x, nutPos.y, nutPos.z, this->actor.shape.rot.x,
+        if (Actor_Spawn(&play->actorCtx, play, ACTOR_DEKU_SCRUB_NUT_PROJECTILE, nutPos.x, nutPos.y, nutPos.z, this->actor.shape.rot.x,
                         this->actor.shape.rot.y, this->actor.shape.rot.z, 1) != NULL) {
             Actor_PlaySfx(&this->actor, NA_SE_EN_NUTS_THROW);
         }
@@ -472,7 +472,7 @@ void EnHintnuts_ColliderCheck(EnHintnuts* this, PlayState* play) {
     if (this->collider.base.acFlags & AC_HIT) {
         this->collider.base.acFlags &= ~AC_HIT;
         Actor_SetDropFlag(&this->actor, &this->collider.elem, true);
-        if (this->collider.base.ac->id != ACTOR_EN_NUTSBALL) {
+        if (this->collider.base.ac->id != ACTOR_DEKU_SCRUB_NUT_PROJECTILE) {
             EnHintnuts_SetupBurrow(this);
         } else {
             EnHintnuts_HitByScrubProjectile1(this, play);

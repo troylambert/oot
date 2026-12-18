@@ -1,10 +1,10 @@
 /*
- * File: z_en_gb.c
+ * File: z_en_poe_seller.c
  * Overlay: ovl_En_Gb
  * Description: Poe Seller
  */
 
-#include "z_en_gb.h"
+#include "z_en_poe_seller.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -44,7 +44,7 @@ void EnGb_DrawCagedSouls(EnGb* this, PlayState* play);
 void EnGb_UpdateCagedSouls(EnGb* this, PlayState* play);
 
 ActorProfile En_Gb_Profile = {
-    /**/ ACTOR_EN_GB,
+    /**/ ACTOR_POE_SELLER,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
     /**/ OBJECT_PS,
@@ -441,7 +441,7 @@ void EnGb_Draw(Actor* thisx, PlayState* play) {
     EnGb* this = (EnGb*)thisx;
     STACK_PAD(s32);
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_gb.c", 763);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_poe_seller.c", 763);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
 
@@ -454,7 +454,7 @@ void EnGb_Draw(Actor* thisx, PlayState* play) {
     SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL,
                           NULL, &this->dyna.actor);
     EnGb_DrawCagedSouls(this, play);
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_gb.c", 796);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_poe_seller.c", 796);
 }
 
 void EnGb_UpdateCagedSouls(EnGb* this, PlayState* play) {
@@ -536,7 +536,7 @@ void EnGb_DrawCagedSouls(EnGb* this, PlayState* play) {
     STACK_PAD(s32);
     s32 i;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_en_gb.c", 914);
+    OPEN_DISPS(play->state.gfxCtx, "../z_en_poe_seller.c", 914);
 
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
@@ -562,11 +562,11 @@ void EnGb_DrawCagedSouls(EnGb* this, PlayState* play) {
         }
         Matrix_Scale(0.007f, 0.007f, 1.0f, MTXMODE_APPLY);
 
-        MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_gb.c", 955);
+        MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_poe_seller.c", 955);
         gSPDisplayList(POLY_XLU_DISP++, gPoeSellerCagedSoulDL);
 
         Matrix_Pop();
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_en_gb.c", 962);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_en_poe_seller.c", 962);
 }
