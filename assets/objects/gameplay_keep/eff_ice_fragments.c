@@ -1,5 +1,5 @@
 #include "eff_ice_fragments.h"
-#include "gameplay_keep_0x32090.h"
+#include "eff_unknown9_12_textures.h"
 #include "gfx.h"
 
 Vtx gEffIceFragmentVtx[] = {

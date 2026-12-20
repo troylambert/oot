@@ -1,5 +1,5 @@
-#ifndef OBJECT_SPOT17_OBJ_H
-#define OBJECT_SPOT17_OBJ_H
+#ifndef OBJECT_DEATH_MOUNTAIN_CRATER_OBJECTS_H
+#define OBJECT_DEATH_MOUNTAIN_CRATER_OBJECTS_H
 
 #include "ultra64.h"
 #include "bgcheck.h"

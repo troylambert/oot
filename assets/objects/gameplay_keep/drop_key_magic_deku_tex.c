@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x3F140.h"
+#include "drop_key_magic_deku_tex.h"
 #include "gfx.h"
 
 u64 gDropKeySmallTex[TEX_LEN(u64, gDropKeySmallTex_WIDTH, gDropKeySmallTex_HEIGHT, 16)] = {

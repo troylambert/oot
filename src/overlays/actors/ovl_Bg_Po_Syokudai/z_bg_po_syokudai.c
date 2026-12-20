@@ -17,7 +17,7 @@
 #include "play_state.h"
 
 #include "assets/objects/gameplay_keep/eff_fire.h"
-#include "assets/objects/object_syokudai/object_syokudai.h"
+#include "assets/objects/object_torch_stands/object_torch_stands.h"
 
 #define FLAGS 0
 
@@ -73,7 +73,7 @@ ActorProfile Bg_Po_Syokudai_Profile = {
     /**/ ACTOR_BG_PO_SYOKUDAI,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
-    /**/ OBJECT_SYOKUDAI,
+    /**/ OBJECT_TORCH_STANDS,
     /**/ sizeof(BgPoSyokudai),
     /**/ BgPoSyokudai_Init,
     /**/ BgPoSyokudai_Destroy,

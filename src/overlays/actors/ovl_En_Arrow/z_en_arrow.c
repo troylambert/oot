@@ -22,8 +22,8 @@
 #include "play_state.h"
 
 #include "assets/objects/gameplay_keep/arrow_skel.h"
-#include "assets/objects/gameplay_keep/gArrow1_Anim.h"
-#include "assets/objects/gameplay_keep/gArrow2_Anim.h"
+#include "assets/objects/gameplay_keep/gArrowHitActorAnim.h"
+#include "assets/objects/gameplay_keep/gArrowHitSurfaceAnim.h"
 #include "assets/objects/gameplay_keep/eff_sparkles.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED)
@@ -111,7 +111,7 @@ void EnArrow_Init(Actor* thisx, PlayState* play) {
     if (this->actor.params <= ARROW_SEED) {
 
         if (this->actor.params <= ARROW_0E) {
-            SkelAnime_Init(play, &this->skelAnime, &gArrowSkel, &gArrow2_Anim, NULL, NULL, 0);
+            SkelAnime_Init(play, &this->skelAnime, &gArrowSkel, &gArrowHitSurfaceAnim, NULL, NULL, 0);
         }
 
         if (this->actor.params <= ARROW_NORMAL) {
@@ -214,7 +214,7 @@ void EnArrow_Shoot(EnArrow* this, PlayState* play) {
 
 void func_809B3CEC(PlayState* play, EnArrow* this) {
     EnArrow_SetupAction(this, func_809B4640);
-    Animation_PlayOnce(&this->skelAnime, &gArrow1_Anim);
+    Animation_PlayOnce(&this->skelAnime, &gArrowHitActorAnim);
     this->actor.world.rot.y += (s32)(24576.0f * (Rand_ZeroOne() - 0.5f)) + 0x8000;
     this->actor.velocity.y += (this->actor.speed * (0.4f + (0.4f * Rand_ZeroOne())));
     this->actor.speed *= (0.04f + 0.3f * Rand_ZeroOne());
@@ -328,7 +328,7 @@ void EnArrow_Fly(EnArrow* this, PlayState* play) {
                 }
             } else if (this->touchedPoly) {
                 EnArrow_SetupAction(this, func_809B45E0);
-                Animation_PlayOnce(&this->skelAnime, &gArrow2_Anim);
+                Animation_PlayOnce(&this->skelAnime, &gArrowHitSurfaceAnim);
 
                 if (this->actor.params >= ARROW_NORMAL_LIT) {
                     this->timer = 60;

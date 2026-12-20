@@ -19,7 +19,7 @@
 #include "play_state.h"
 
 #include "assets/objects/gameplay_keep/eff_fire.h"
-#include "assets/objects/object_syokudai/object_syokudai.h"
+#include "assets/objects/object_torch_stands/object_torch_stands.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_HOOKSHOT_PULLS_PLAYER)
 
@@ -32,7 +32,7 @@ ActorProfile Obj_Syokudai_Profile = {
     /**/ ACTOR_OBJ_SYOKUDAI,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
-    /**/ OBJECT_SYOKUDAI,
+    /**/ OBJECT_TORCH_STANDS,
     /**/ sizeof(ObjSyokudai),
     /**/ ObjSyokudai_Init,
     /**/ ObjSyokudai_Destroy,

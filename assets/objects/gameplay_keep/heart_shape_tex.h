@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x3AC30_H
-#define GAMEPLAY_KEEP_0x3AC30_H
+#ifndef GAMEPLAY_KEEP_HEART_SHAPE_TEX_H
+#define GAMEPLAY_KEEP_HEART_SHAPE_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

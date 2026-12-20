@@ -18,7 +18,7 @@
 #include "effect.h"
 #include "play_state.h"
 
-#include "assets/objects/object_spot17_obj/object_spot17_obj.h"
+#include "assets/objects/object_death_mountain_crater_objects/object_death_mountain_crater_objects.h"
 #include "assets/objects/gameplay_field_keep/gameplay_field_keep.h"
 
 #define FLAGS 0
@@ -32,7 +32,7 @@ ActorProfile Bg_Spot17_Bakudankabe_Profile = {
     /**/ ACTOR_BG_SPOT17_BAKUDANKABE,
     /**/ ACTORCAT_BG,
     /**/ FLAGS,
-    /**/ OBJECT_SPOT17_OBJ,
+    /**/ OBJECT_DEATH_MOUNTAIN_CRATER_OBJECTS,
     /**/ sizeof(BgSpot17Bakudankabe),
     /**/ BgSpot17Bakudankabe_Init,
     /**/ BgSpot17Bakudankabe_Destroy,

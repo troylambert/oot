@@ -27,7 +27,7 @@
 #include "player.h"
 #include "save.h"
 
-#include "assets/objects/object_zo/object_zo.h"
+#include "assets/objects/object_zora/object_zora.h"
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED)
 
@@ -57,7 +57,7 @@ ActorProfile En_Diving_Game_Profile = {
     /**/ ACTOR_EN_DIVING_GAME,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
-    /**/ OBJECT_ZO,
+    /**/ OBJECT_ZORA,
     /**/ sizeof(EnDivingGame),
     /**/ EnDivingGame_Init,
     /**/ EnDivingGame_Destroy,

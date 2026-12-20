@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x13700_H
-#define GAMEPLAY_KEEP_0x13700_H
+#ifndef GAMEPLAY_KEEP_EFF_BEAM_BLADE_H
+#define GAMEPLAY_KEEP_EFF_BEAM_BLADE_H
 
 #include "tex_len.h"
 #include "ultra64.h"

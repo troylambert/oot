@@ -21,7 +21,7 @@
 #include "player.h"
 #include "save.h"
 
-#include "assets/objects/object_spot16_obj/object_spot16_obj.h"
+#include "assets/objects/object_death_mountain_trail_objects/object_death_mountain_trail_objects.h"
 #include "assets/objects/object_bombiwa/object_bombiwa.h"
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
@@ -133,7 +133,7 @@ ActorProfile Bg_Spot16_Bombstone_Profile = {
     /**/ ACTOR_BG_SPOT16_BOMBSTONE,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
-    /**/ OBJECT_SPOT16_OBJ,
+    /**/ OBJECT_DEATH_MOUNTAIN_TRAIL_OBJECTS,
     /**/ sizeof(BgSpot16Bombstone),
     /**/ BgSpot16Bombstone_Init,
     /**/ BgSpot16Bombstone_Destroy,

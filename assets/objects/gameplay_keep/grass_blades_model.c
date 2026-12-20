@@ -1,5 +1,5 @@
 #include "grass_blades_model.h"
-#include "gameplay_keep_0x44530.h"
+#include "grass_blades_tex.h"
 #include "gfx.h"
 
 Vtx gGrassBladesVtx[] = {

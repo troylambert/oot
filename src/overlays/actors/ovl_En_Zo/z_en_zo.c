@@ -21,7 +21,7 @@
 #include "player.h"
 #include "save.h"
 
-#include "assets/objects/object_zo/object_zo.h"
+#include "assets/objects/object_zora/object_zora.h"
 
 #define FLAGS (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY)
 
@@ -316,7 +316,7 @@ ActorProfile En_Zo_Profile = {
     /**/ ACTOR_EN_ZO,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
-    /**/ OBJECT_ZO,
+    /**/ OBJECT_ZORA,
     /**/ sizeof(EnZo),
     /**/ EnZo_Init,
     /**/ EnZo_Destroy,

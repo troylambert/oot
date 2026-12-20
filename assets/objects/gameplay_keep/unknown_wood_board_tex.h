@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x33090_H
-#define GAMEPLAY_KEEP_0x33090_H
+#ifndef GAMEPLAY_KEEP_UNKNOWN_WOOD_BOARD_TEX_H
+#define GAMEPLAY_KEEP_UNKNOWN_WOOD_BOARD_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

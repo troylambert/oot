@@ -1,5 +1,5 @@
-#ifndef OBJECT_SPOT15_OBJ_H
-#define OBJECT_SPOT15_OBJ_H
+#ifndef OBJECT_LON_LON_RANCH_OBJECTS_H
+#define OBJECT_LON_LON_RANCH_OBJECTS_H
 
 #include "ultra64.h"
 #include "bgcheck.h"

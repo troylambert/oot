@@ -7,25 +7,25 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/player_pause_joint_tables.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/player_anim_headers.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/debug_models.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gArrow1_Anim.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gArrow2_Anim.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gArrowHitActorAnim.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gArrowHitSurfaceAnim.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/arrow_skel.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/unk_eff_blure_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/bomb_body.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/bomb_cap.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/bomb_top.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/bombchu_body.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_bomb_explosion.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fragments_1.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/boomerang.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/compass_arrow.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0xC880.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_ntsc_triangle_model.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/lock_on_arrow.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/hilite3_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fragments_2_model.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0xCE60.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_ntsc_triangle_tex.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/shopkeeper_controls_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/rock_fragments_model.o"
@@ -38,22 +38,22 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_dust.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_flash.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/spin_attack.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x13700.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_beam_blade.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/fairy_anim.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/fairy_skel.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x16A50.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_circle3_4_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/hilite4_tex.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x173D0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fire_circle.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gFishInAirAnim.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x18610.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/fish_skel.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gFishInWaterAnim.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_shockwave.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_bubble.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fire_footprint.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_bubbles.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/sibuki2_bubble_assets.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/lens_mask_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_hitmark.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x21810.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fleck_textures.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_magma_bubble.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_water_ripple.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_spark_model.o"
@@ -61,10 +61,10 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_eff_stone.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_lightning.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_enemy_death_flame.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x32090.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x33090.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_unknown9_12_textures.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_wood_board_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_ice_fragments.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x33910.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_ice_fragment_3.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gBugCrawlAnim.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/bug_skel.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/cuttable_shrub.o"
@@ -72,20 +72,20 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_sparkles.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/hover_boots_circle.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/moon.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x38FB0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_circle6_tex.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0x39850.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_bomb_icon_model_ntsc.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_heart_icon_model_ntsc.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_arrow_icon_model_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_ntsc_effect_quad_model.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/bomb_icon_model_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_icon_model_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/arrow_icon_model_ntsc.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gLargerCubeCol.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/liftable_rock_model.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x39710.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/rock_rectangular_prism_1.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gWideTallBlockCol.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/flat_block_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gTallBlockCol.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x39DF0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/rock_rectangular_prism_3.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/small_flat_block_col.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/flat_rot_block_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/gLargerFlatBlockCol.o"
@@ -93,55 +93,55 @@ beginseg
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/small_cube_col.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/tree_stump_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/grass_blades_model.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x3AC30.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_shape_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_piece_interior_model.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x3B1E0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_piece_and_container_model.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0x3C610.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_heart_container_icon_model_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_piece_and_container_model_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_container_icon_model_ntsc.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/rectangular_sign_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/directional_sign_model.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x3C870.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/drop_arrows_bomb_tex.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0x3FD80.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/bombchu_icon_textures_ntsc.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/drop_recovery_heart_tex.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unused_heart_piece_icon_tex_ntsc.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_piece_icon_tex_ntsc.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/item_drop_dl.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x3F140.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/drop_key_magic_deku_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/rupee.o"
 #if OOT_NTSC
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/item_drops_ntsc.o"
 #endif
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/rupee_light_red_tex.o"
 #if OOT_NTSC
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_ntsc_0x46A40.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/heart_container_bark_textures_ntsc.o"
 #endif
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x42530.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x43530.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x44530.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x45530.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x45D30.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_stone1_2_tex.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/tree_stump_textures.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/grass_blades_tex.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/stone_hookshot_target_tex.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unknown_stone3_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/sign_textures.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/raindrop_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/shadow_foot.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/shadow_circle.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/shadow_horse.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x49F20.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x4A090.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/dungeon_door_model.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/door_metal_bars_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/sun_textures.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/sun_evening_textures.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x4D160.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/kokiri_dust_mote_and_sun_model.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/lock_on_reticle.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_fire.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x4E660.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x515B0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/unidentified_shape_models.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/upside_down_zelda_tex.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/dust_textures.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/circle_glow_textures.o"
-    include "$(BUILD_DIR)/assets/objects/gameplay_keep/gameplay_keep_0x55DB0.o"
+    include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_bubble_textures.o"
     include "$(BUILD_DIR)/assets/objects/gameplay_keep/eff_spark_textures.o"
     number 4
 endseg
@@ -1315,13 +1315,13 @@ beginseg
 endseg
 
 beginseg
-    name "object_syokudai"
+    name "object_torch_stands"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_syokudai/gGoldenTorchDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_syokudai/gWoodenTorchDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_syokudai/gTimedTorchDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_syokudai/textures.o"
+    include "$(BUILD_DIR)/assets/objects/object_torch_stands/gGoldenTorchDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_torch_stands/gWoodenTorchDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_torch_stands/gTimedTorchDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_torch_stands/textures.o"
     number 6
 endseg
 
@@ -1422,13 +1422,13 @@ beginseg
 endseg
 
 beginseg
-    name "object_spot17_obj"
+    name "object_death_mountain_crater_objects"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_spot17_obj/bombable_wall_dls.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot17_obj/gCraterBombableWallCol.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot17_obj/gCraterSmokeConeDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot17_obj/gCraterBombableWallCracksTex.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_crater_objects/bombable_wall_dls.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_crater_objects/gCraterBombableWallCol.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_crater_objects/gCraterSmokeConeDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_crater_objects/gCraterBombableWallCracksTex.o"
     number 6
 endseg
 
@@ -1561,11 +1561,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_spot16_obj"
+    name "object_death_mountain_trail_objects"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_spot16_obj/gDodongosCavernRockDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot16_obj/gDeathMountainRingDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_trail_objects/gDodongosCavernRockDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_death_mountain_trail_objects/gDeathMountainRingDL.o"
     number 6
 endseg
 
@@ -1914,14 +1914,14 @@ beginseg
 endseg
 
 beginseg
-    name "object_spot15_obj"
+    name "object_lon_lon_ranch_objects"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_spot15_obj/gLonLonMilkCrateDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot15_obj/gLonLonMilkCrateCol.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot15_obj/gLonLonCorralFenceDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot15_obj/gLonLonCorralFenceCol.o"
-    include "$(BUILD_DIR)/assets/objects/object_spot15_obj/textures.o"
+    include "$(BUILD_DIR)/assets/objects/object_lon_lon_ranch_objects/gLonLonMilkCrateDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_lon_lon_ranch_objects/gLonLonMilkCrateCol.o"
+    include "$(BUILD_DIR)/assets/objects/object_lon_lon_ranch_objects/gLonLonCorralFenceDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_lon_lon_ranch_objects/gLonLonCorralFenceCol.o"
+    include "$(BUILD_DIR)/assets/objects/object_lon_lon_ranch_objects/textures.o"
     number 6
 endseg
 
@@ -2022,18 +2022,18 @@ beginseg
 endseg
 
 beginseg
-    name "object_zo"
+    name "object_zora"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraHandsOnHipsTappingFootAnim.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraOpenArmsAnim.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraThrowRupeesAnim.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/effect_bubbles.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/effect_splashes.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraSurfaceAnim.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraIdleAnim.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/gZoraSkel.o"
-    include "$(BUILD_DIR)/assets/objects/object_zo/effect_ripples.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraHandsOnHipsTappingFootAnim.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraOpenArmsAnim.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraThrowRupeesAnim.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/effect_bubbles.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/effect_splashes.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraSurfaceAnim.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraIdleAnim.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/gZoraSkel.o"
+    include "$(BUILD_DIR)/assets/objects/object_zora/effect_ripples.o"
     number 6
 endseg
 
@@ -2046,11 +2046,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_umajump"
+    name "object_jumpable_horse_fence"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_umajump/gJumpableHorseFenceDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_umajump/gJumpableHorseFenceCol.o"
+    include "$(BUILD_DIR)/assets/objects/object_jumpable_horse_fence/gJumpableHorseFenceDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_jumpable_horse_fence/gJumpableHorseFenceCol.o"
     number 6
 endseg
 
@@ -2719,11 +2719,11 @@ beginseg
 endseg
 
 beginseg
-    name "object_zg"
+    name "object_tower_collapse_bars"
     compress
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/objects/object_zg/gTowerCollapseBarsDL.o"
-    include "$(BUILD_DIR)/assets/objects/object_zg/gTowerCollapseBarsCol.o"
+    include "$(BUILD_DIR)/assets/objects/object_tower_collapse_bars/gTowerCollapseBarsDL.o"
+    include "$(BUILD_DIR)/assets/objects/object_tower_collapse_bars/gTowerCollapseBarsCol.o"
     number 6
 endseg
 

@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x18610_H
-#define GAMEPLAY_KEEP_0x18610_H
+#ifndef GAMEPLAY_KEEP_FISH_SKEL_H
+#define GAMEPLAY_KEEP_FISH_SKEL_H
 
 #include "tex_len.h"
 #include "ultra64.h"

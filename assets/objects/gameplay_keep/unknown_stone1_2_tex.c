@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x42530.h"
+#include "unknown_stone1_2_tex.h"
 
 u64 gUnknownStone1Tex[TEX_LEN(u64, gUnknownStone1Tex_WIDTH, gUnknownStone1Tex_HEIGHT, 16)] = {
 #include "assets/objects/gameplay_keep/gUnknownStone1Tex.rgba16.inc.c"

@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x3B1E0.h"
+#include "heart_piece_and_container_model.h"
 #include "rupee.h"
 #include "rupee_light_red_tex.h"
 #include "hilite_textures.h"

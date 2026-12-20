@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x173D0.h"
+#include "eff_fire_circle.h"
 #include "gfx.h"
 
 u64 gEffUnknown4Tex[TEX_LEN(u64, gEffUnknown4Tex_WIDTH, gEffUnknown4Tex_HEIGHT, 8)] = {

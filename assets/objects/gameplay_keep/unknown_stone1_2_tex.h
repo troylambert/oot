@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x42530_H
-#define GAMEPLAY_KEEP_0x42530_H
+#ifndef GAMEPLAY_KEEP_UNKNOWN_STONE1_2_TEX_H
+#define GAMEPLAY_KEEP_UNKNOWN_STONE1_2_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

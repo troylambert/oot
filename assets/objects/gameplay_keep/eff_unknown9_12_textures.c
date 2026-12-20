@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x32090.h"
+#include "eff_unknown9_12_textures.h"
 
 u64 gEffUnknown9Tex[TEX_LEN(u64, gEffUnknown9Tex_WIDTH, gEffUnknown9Tex_HEIGHT, 8)] = {
 #include "assets/objects/gameplay_keep/gEffUnknown9Tex.i8.inc.c"

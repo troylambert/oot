@@ -329,7 +329,7 @@ DATA = (
              "ACTOR_BG_SPOT01_IDOSOKO",
              "ACTOR_EN_SA",
              "ACTOR_EN_WONDER_TALK",
-             "ACTOR_BG_GJYO_BRIDGE",
+             "ACTOR_RAINBOW_BRIDGE",
              "ACTOR_EN_DS",
              "ACTOR_LAKESIDE_PROFESSOR",
              "ACTOR_EN_BOM_BOWL_MAN",

@@ -17,7 +17,7 @@
 #include "effect.h"
 #include "play_state.h"
 
-#include "assets/objects/gameplay_keep/gameplay_keep_0x33910.h"
+#include "assets/objects/gameplay_keep/eff_ice_fragment_3.h"
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
 

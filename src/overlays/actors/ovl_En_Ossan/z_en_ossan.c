@@ -25,7 +25,7 @@
 #include "assets/objects/object_ossan/object_ossan.h"
 #include "assets/objects/object_oF1d_map/object_oF1d_map.h"
 #include "assets/objects/object_os/object_os.h"
-#include "assets/objects/object_zo/object_zo.h"
+#include "assets/objects/object_zora/object_zora.h"
 #include "assets/objects/object_rs/object_rs.h"
 #include "assets/objects/object_ds2/object_ds2.h"
 #include "assets/objects/object_masterkokiri/object_masterkokiri.h"
@@ -194,7 +194,7 @@ static s16 sShopkeeperObjectIds[][3] = {
     { OBJECT_OSSAN, OBJECT_ID_MAX, OBJECT_ID_MAX },
     { OBJECT_OSSAN, OBJECT_ID_MAX, OBJECT_ID_MAX },
     { OBJECT_OSSAN, OBJECT_ID_MAX, OBJECT_ID_MAX },
-    { OBJECT_ZO, OBJECT_ID_MAX, OBJECT_MASTERZOORA },
+    { OBJECT_ZORA, OBJECT_ID_MAX, OBJECT_MASTERZOORA },
     { OBJECT_OF1D_MAP, OBJECT_ID_MAX, OBJECT_MASTERGOLON },
     { OBJECT_OSSAN, OBJECT_ID_MAX, OBJECT_ID_MAX },
     { OBJECT_OS, OBJECT_ID_MAX, OBJECT_ID_MAX },

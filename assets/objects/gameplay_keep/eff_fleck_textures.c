@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x21810.h"
+#include "eff_fleck_textures.h"
 
 u64 gEffUnknown6Tex[TEX_LEN(u64, gEffUnknown6Tex_WIDTH, gEffUnknown6Tex_HEIGHT, 8)] = {
 #include "assets/objects/gameplay_keep/gEffUnknown6Tex.i8.inc.c"

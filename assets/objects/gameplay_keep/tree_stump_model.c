@@ -1,5 +1,5 @@
 #include "tree_stump_model.h"
-#include "gameplay_keep_0x43530.h"
+#include "tree_stump_textures.h"
 #include "gfx.h"
 
 Vtx gTreeStumpVtx[] = {

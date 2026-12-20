@@ -1,6 +1,6 @@
 #include "heart_piece_interior_model.h"
-#include "gameplay_keep_0x3AC30.h"
-#include "gameplay_keep_0x32090.h"
+#include "heart_shape_tex.h"
+#include "eff_unknown9_12_textures.h"
 #include "gfx.h"
 
 Vtx gHeartPieceInteriorVtx[] = {

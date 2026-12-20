@@ -1,5 +1,5 @@
-#include "gameplay_keep_0x49F20.h"
-#include "gameplay_keep_0x4A090.h"
+#include "dungeon_door_model.h"
+#include "door_metal_bars_model.h"
 #include "gfx.h"
 
 Vtx gDungeonDoorVtx[] = {

@@ -10,7 +10,7 @@
 #include "play_state.h"
 #include "skin_matrix.h"
 
-#include "assets/objects/gameplay_keep/gameplay_keep_0x38FB0.h"
+#include "assets/objects/gameplay_keep/unknown_circle6_tex.h"
 
 // original name: "spark"
 void EffectSpark_Init(void* thisx, void* initParamsx) {

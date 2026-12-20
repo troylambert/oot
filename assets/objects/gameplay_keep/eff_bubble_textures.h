@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x55DB0_H
-#define GAMEPLAY_KEEP_0x55DB0_H
+#ifndef GAMEPLAY_KEEP_EFF_BUBBLE_TEXTURES_H
+#define GAMEPLAY_KEEP_EFF_BUBBLE_TEXTURES_H
 
 #include "tex_len.h"
 #include "ultra64.h"

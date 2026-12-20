@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x18610.h"
+#include "fish_skel.h"
 #include "array_count.h"
 #include "gfx.h"
 

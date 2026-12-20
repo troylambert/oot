@@ -1,10 +1,10 @@
 /*
- * File: z_bg_gjyo_bridge.c
+ * File: z_bg_rainbow_bridge.c
  * Overlay: ovl_Bg_Gjyo_Bridge
  * Description: Rainbow Bridge outside Ganon's Castle
  */
 
-#include "z_bg_gjyo_bridge.h"
+#include "z_bg_rainbow_bridge.h"
 
 #include "gfx.h"
 #include "gfx_setupdl.h"
@@ -31,7 +31,7 @@ void BgGjyoBridge_TriggerCutscene(BgGjyoBridge* this, PlayState* play);
 void BgGjyoBridge_SpawnBridge(BgGjyoBridge* this, PlayState* play);
 
 ActorProfile Bg_Gjyo_Bridge_Profile = {
-    /**/ ACTOR_BG_GJYO_BRIDGE,
+    /**/ ACTOR_RAINBOW_BRIDGE,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
     /**/ OBJECT_GJYO_OBJECTS,
@@ -109,7 +109,7 @@ void BgGjyoBridge_Update(Actor* thisx, PlayState* play) {
 void BgGjyoBridge_Draw(Actor* thisx, PlayState* play) {
     PlayState* play2 = (PlayState*)play;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_bg_gjyo_bridge.c", 260);
+    OPEN_DISPS(play->state.gfxCtx, "../z_bg_rainbow_bridge.c", 260);
 
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
@@ -121,9 +121,9 @@ void BgGjyoBridge_Draw(Actor* thisx, PlayState* play) {
                Gfx_TwoTexScroll(play->state.gfxCtx, G_TX_RENDERTILE, 0, -play2->gameplayFrames & 127, 32, 32, 1, 0,
                                 play2->gameplayFrames & 127, 32, 32));
 
-    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_bg_gjyo_bridge.c", 281);
+    MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_bg_rainbow_bridge.c", 281);
 
     gSPDisplayList(POLY_XLU_DISP++, gRainbowBridgeDL);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_gjyo_bridge.c", 285);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_bg_rainbow_bridge.c", 285);
 }

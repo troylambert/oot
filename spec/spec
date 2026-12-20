@@ -320,7 +320,7 @@ endseg
 beginseg
     name "icon_item_24_static"
     romalign 0x1000
-    include "$(BUILD_DIR)/assets/textures/icon_item_24_static/icon_item_24_static.o"
+    include "$(BUILD_DIR)/assets/textures/quest_item_icons_static/quest_item_icons_static.o"
     number 9
 endseg
 
@@ -649,8 +649,8 @@ beginseg
 #endif
     include "$(BUILD_DIR)/src/code/irqmgr.o"
 #if PLATFORM_N64
-    include "$(BUILD_DIR)/src/code/code_n64dd_800AD410.o"
-    include "$(BUILD_DIR)/src/code/code_n64dd_800AD4C0.o"
+    include "$(BUILD_DIR)/src/code/n64dd_segment_init_800AD410.o"
+    include "$(BUILD_DIR)/src/code/n64dd_client_context_800AD4C0.o"
 #endif
 #if DEBUG_FEATURES
     include "$(BUILD_DIR)/src/code/debug_malloc.o"

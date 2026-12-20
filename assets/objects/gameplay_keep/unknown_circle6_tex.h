@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x38FB0_H
-#define GAMEPLAY_KEEP_0x38FB0_H
+#ifndef GAMEPLAY_KEEP_UNKNOWN_CIRCLE6_TEX_H
+#define GAMEPLAY_KEEP_UNKNOWN_CIRCLE6_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

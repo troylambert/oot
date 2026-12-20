@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x16A50.h"
+#include "unknown_circle3_4_tex.h"
 
 u64 gUnknownCircle3Tex[TEX_LEN(u64, gUnknownCircle3Tex_WIDTH, gUnknownCircle3Tex_HEIGHT, 4)] = {
 #include "assets/objects/gameplay_keep/gUnknownCircle3Tex.i4.inc.c"

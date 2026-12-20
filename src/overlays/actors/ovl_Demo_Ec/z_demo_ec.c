@@ -19,7 +19,7 @@
 #include "play_state.h"
 #include "save.h"
 
-#include "assets/objects/object_zo/object_zo.h"
+#include "assets/objects/object_zora/object_zora.h"
 #include "assets/objects/object_ec/object_ec.h"
 #include "assets/objects/object_ma2/object_ma2.h"
 #include "assets/objects/object_in/object_in.h"
@@ -136,7 +136,7 @@ static s16 sDrawObjects[] = {
     /* 16 */ OBJECT_GE1,
     /* 17 */ OBJECT_GE1,
     /* 18 */ OBJECT_GE1,
-    /* 19 */ OBJECT_ZO,
+    /* 19 */ OBJECT_ZORA,
     /* 20 */ OBJECT_KZ,
     /* 21 */ OBJECT_MD,
     /* 22 */ OBJECT_NIW,

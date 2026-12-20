@@ -20,7 +20,7 @@
 #include "play_state.h"
 #include "player.h"
 
-#include "assets/objects/gameplay_keep/bomb_cap.h"
+#include "assets/objects/gameplay_keep/bomb_top.h"
 #include "assets/objects/gameplay_keep/bomb_body.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED)
@@ -382,7 +382,7 @@ void EnBom_Draw(Actor* thisx, PlayState* play) {
         func_8002EBCC(thisx, play, 0);
 
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_bom.c", 928);
-        gSPDisplayList(POLY_OPA_DISP++, gBombCapDL);
+        gSPDisplayList(POLY_OPA_DISP++, gBombTopDL);
         Matrix_RotateZYX(0x4000, 0, 0, MTXMODE_APPLY);
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_bom.c", 934);
         gDPPipeSync(POLY_OPA_DISP++);

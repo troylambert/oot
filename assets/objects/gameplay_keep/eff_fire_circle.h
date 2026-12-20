@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x173D0_H
-#define GAMEPLAY_KEEP_0x173D0_H
+#ifndef GAMEPLAY_KEEP_EFF_FIRE_CIRCLE_H
+#define GAMEPLAY_KEEP_EFF_FIRE_CIRCLE_H
 
 #include "tex_len.h"
 #include "ultra64.h"

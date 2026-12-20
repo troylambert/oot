@@ -14,7 +14,7 @@
 #include "play_state.h"
 #include "save.h"
 
-#include "assets/textures/icon_item_24_static/icon_item_24_static.h"
+#include "assets/textures/quest_item_icons_static/quest_item_icons_static.h"
 #if OOT_NTSC
 #include "assets/textures/icon_item_jpn_static/icon_item_jpn_static.h"
 #include "assets/textures/icon_item_nes_static/icon_item_nes_static.h"

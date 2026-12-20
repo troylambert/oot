@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x3C870.h"
+#include "drop_arrows_bomb_tex.h"
 
 u64 gDropArrows2Tex[TEX_LEN(u64, gDropArrows2Tex_WIDTH, gDropArrows2Tex_HEIGHT, 16)] = {
 #include "assets/objects/gameplay_keep/gDropArrows2Tex.rgba16.inc.c"

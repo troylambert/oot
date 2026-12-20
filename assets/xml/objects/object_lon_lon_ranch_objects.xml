@@ -1,5 +1,5 @@
 <Root>
-    <File Name="object_spot15_obj" Segment="6">
+    <File Name="object_lon_lon_ranch_objects" Segment="6">
         <!-- Lon Lon Milk Crate -->
         <Array Name="gLonLonMilkCrateVtx" Count="24" Offset="0x0">
             <Vtx/>

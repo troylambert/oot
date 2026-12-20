@@ -1,5 +1,5 @@
-#include "gameplay_keep_ntsc_0x3C610.h"
-#include "gameplay_keep_ntsc_0x46A40.h"
+#include "heart_piece_and_container_model_ntsc.h"
+#include "heart_container_bark_textures_ntsc.h"
 #include "hilite_textures.h"
 #include "gfx.h"
 

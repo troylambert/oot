@@ -1,5 +1,5 @@
-#include "gameplay_keep_ntsc_0xC880.h"
-#include "gameplay_keep_ntsc_0xCE60.h"
+#include "unknown_ntsc_triangle_model.h"
+#include "unknown_ntsc_triangle_tex.h"
 #include "gfx.h"
 #include "region.h"
 

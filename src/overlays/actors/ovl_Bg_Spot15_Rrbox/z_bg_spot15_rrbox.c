@@ -18,7 +18,7 @@
 #include "player.h"
 #include "save.h"
 
-#include "assets/objects/object_spot15_obj/object_spot15_obj.h"
+#include "assets/objects/object_lon_lon_ranch_objects/object_lon_lon_ranch_objects.h"
 
 #define FLAGS 0
 
@@ -42,7 +42,7 @@ ActorProfile Bg_Spot15_Rrbox_Profile = {
     /**/ ACTOR_BG_SPOT15_RRBOX,
     /**/ ACTORCAT_BG,
     /**/ FLAGS,
-    /**/ OBJECT_SPOT15_OBJ,
+    /**/ OBJECT_LON_LON_RANCH_OBJECTS,
     /**/ sizeof(BgSpot15Rrbox),
     /**/ BgSpot15Rrbox_Init,
     /**/ BgSpot15Rrbox_Destroy,

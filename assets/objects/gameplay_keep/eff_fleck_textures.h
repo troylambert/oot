@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x21810_H
-#define GAMEPLAY_KEEP_0x21810_H
+#ifndef GAMEPLAY_KEEP_EFF_FLECK_TEXTURES_H
+#define GAMEPLAY_KEEP_EFF_FLECK_TEXTURES_H
 
 #include "tex_len.h"
 #include "ultra64.h"

@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x13700.h"
+#include "eff_beam_blade.h"
 #include "gfx.h"
 
 u64 gEffUnknown2Tex[TEX_LEN(u64, gEffUnknown2Tex_WIDTH, gEffUnknown2Tex_HEIGHT, 8)] = {

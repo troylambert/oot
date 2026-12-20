@@ -628,8 +628,8 @@
             <Vtx/>
         </Array>
         <DList Name="gDebugSpriteDL" Offset="0x4298"/>
-        <Animation Name="gArrow1_Anim" Offset="0x4310"/>
-        <Animation Name="gArrow2_Anim" Offset="0x436C"/>
+        <Animation Name="gArrowHitActorAnim" Offset="0x4310"/>
+        <Animation Name="gArrowHitSurfaceAnim" Offset="0x436C"/>
         <Texture Name="gArrowShaftTex" Format="rgba16" Width="16" Height="128" Offset="0x4380"/>
         <Texture Name="gArrowFletchingTex" Format="rgba16" Width="32" Height="16" Offset="0x5380"/>
         <Array Name="gArrowNearVtx" Count="50" Offset="0x5780">
@@ -651,11 +651,11 @@
             <Vtx/>
         </Array>
         <DList Name="gBombBodyDL" Offset="0x7860"/>
-        <Texture Name="gBombCapTex" Format="rgba16" Width="8" Height="8" Offset="0x78F0"/>
-        <Array Name="gBombCapVtx" Count="14" Offset="0x7970">
+        <Texture Name="gBombTopTex" Format="rgba16" Width="8" Height="8" Offset="0x78F0"/>
+        <Array Name="gBombTopVtx" Count="14" Offset="0x7970">
             <Vtx/>
         </Array>
-        <DList Name="gBombCapDL" Offset="0x7A50"/>
+        <DList Name="gBombTopDL" Offset="0x7A50"/>
         <Texture Name="gBombchuBodyTex" Format="rgba16" Width="8" Height="8" Offset="0x7B10"/>
         <Array Name="gBombchuVtx" Count="40" Offset="0x7B90">
             <Vtx/>

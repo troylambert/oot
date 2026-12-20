@@ -1,5 +1,5 @@
 #include "flat_block_model.h"
-#include "gameplay_keep_0x42530.h"
+#include "unknown_stone1_2_tex.h"
 #include "gfx.h"
 
 Vtx gFlatBlockVtx[] = {

@@ -25,74 +25,77 @@
 static PlayState* sPlay;
 
 // TODO: cleanup these arrays and UB access
-char* D_8012CEE0[] = { GFXP_KATAKANA "ｷ-ﾌﾚ-ﾑ" GFXP_HIRAGANA "ｶﾞ" };
-char* D_8012CEE4 = GFXP_HIRAGANA "ﾀﾘﾏｾﾝ｡";
-char* D_8012CEE8 = GFXP_HIRAGANA "ｻｲｾｲﾃﾞｷﾏｾﾝ";
-char* D_8012CEEC = GFXP_HIRAGANA "ｻｲｾｲｼｭｳﾘｮｳ";
-char* D_8012CEF0 = GFXP_HIRAGANA "ｻｲｾｲﾁｭｳ!";
+// NOTE: Several arrays here are intentionally indexed past their end to access adjacent
+// string pointers (e.g. sDebugCamTextKeyframe[7], [8], [41] and [32 + actionIdx]).
+// Keep those expressions intact unless the layout/UB access is cleaned up as a whole.
+char* sDebugCamTextKeyframe[] = { GFXP_KATAKANA "ｷ-ﾌﾚ-ﾑ" GFXP_HIRAGANA "ｶﾞ" };
+char* sDebugCamTextNotEnough = GFXP_HIRAGANA "ﾀﾘﾏｾﾝ｡";
+char* sDebugCamTextCannotPlay = GFXP_HIRAGANA "ｻｲｾｲﾃﾞｷﾏｾﾝ";
+char* sDebugCamTextPlaybackEnd = GFXP_HIRAGANA "ｻｲｾｲｼｭｳﾘｮｳ";
+char* sDebugCamTextPlaying = GFXP_HIRAGANA "ｻｲｾｲﾁｭｳ!";
 
-char* D_8012CEF4 = "DEMO CAMERA TOOL";
-char* D_8012CEF8[] = { GFXP_HIRAGANA "ﾓｳﾊｲﾘﾏｾﾝ", GFXP_HIRAGANA "ﾄｳﾛｸ   ﾃﾝﾒ", GFXP_HIRAGANA "ﾍﾝｺｳ   /  " };
-char* D_8012CF04 = ">            >";
-char* D_8012CF08 = "<            <";
-char* D_8012CF0C = "<          >";
-char* D_8012CF10 = GFXP_KATAKANA "*ﾌﾟﾚｲﾔ-*";
-char* D_8012CF14 = GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA " ｿｳﾀｲ";
-char* D_8012CF18[] = { GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA "ｾﾞｯﾀｲ", GFXP_HIRAGANA "ｶﾞﾒﾝ" GFXP_KATAKANA "   ﾃﾞﾓ",
+char* sDebugCamTextDemoCameraTool = "DEMO CAMERA TOOL";
+char* sDebugCamPointCountText[] = { GFXP_HIRAGANA "ﾓｳﾊｲﾘﾏｾﾝ", GFXP_HIRAGANA "ﾄｳﾛｸ   ﾃﾝﾒ", GFXP_HIRAGANA "ﾍﾝｺｳ   /  " };
+char* sDebugCamTextArrowsRight = ">            >";
+char* sDebugCamTextArrowsLeft = "<            <";
+char* sDebugCamTextSelectionArrows = "<          >";
+char* sDebugCamTextPlayer = GFXP_KATAKANA "*ﾌﾟﾚｲﾔ-*";
+char* sDebugCamTextModeRelative = GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA " ｿｳﾀｲ";
+char* sDebugCamTextModes[] = { GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA "ｾﾞｯﾀｲ", GFXP_HIRAGANA "ｶﾞﾒﾝ" GFXP_KATAKANA "   ﾃﾞﾓ",
                        GFXP_HIRAGANA "ｶﾞﾒﾝ   ﾌﾂｳ" };
-char* D_8012CF24[] = { GFXP_HIRAGANA "Pｼﾞｶﾝ  MAX", GFXP_KATAKANA "ﾘﾝｸ" GFXP_HIRAGANA "    ｷｵｸ",
+char* sDebugCamTextMaxTime[] = { GFXP_HIRAGANA "Pｼﾞｶﾝ  MAX", GFXP_KATAKANA "ﾘﾝｸ" GFXP_HIRAGANA "    ｷｵｸ",
                        GFXP_KATAKANA "ﾘﾝｸ" GFXP_HIRAGANA "     ﾑｼ" };
-char* D_8012CF30 = GFXP_HIRAGANA "*ﾐﾃﾙｲﾁ*";
-char* D_8012CF34 = GFXP_KATAKANA "*ｶﾒﾗ" GFXP_HIRAGANA "ｲﾁ*";
-char* D_8012CF38 = "DEBUG CAMERA";
-char* D_8012CF3C = GFXP_KATAKANA "ｾﾝﾀ-/ﾛｯｸ";
-char* D_8012CF40 = GFXP_KATAKANA "ｾﾝﾀ-/ﾌﾘ-";
+char* sDebugCamTextLookAtPos = GFXP_HIRAGANA "*ﾐﾃﾙｲﾁ*";
+char* sDebugCamTextCameraPos = GFXP_KATAKANA "*ｶﾒﾗ" GFXP_HIRAGANA "ｲﾁ*";
+char* sDebugCamTextDebugCamera = "DEBUG CAMERA";
+char* sDebugCamTextCenterLock = GFXP_KATAKANA "ｾﾝﾀ-/ﾛｯｸ";
+char* sDebugCamTextCenterFree = GFXP_KATAKANA "ｾﾝﾀ-/ﾌﾘ-";
 
-char* D_8012CF44 = "DEMO CONTROL";
-char* D_8012CF48 = GFXP_KATAKANA "ﾒﾓﾘ" GFXP_HIRAGANA "ｶﾞﾀﾘﾏｾﾝ";
-char* D_8012CF4C = "p";
-char* D_8012CF50[] = { "e", "s", "l", "c" };
+char* sDebugCamTextDemoControl = "DEMO CONTROL";
+char* sDebugCamTextOutOfMemory = GFXP_KATAKANA "ﾒﾓﾘ" GFXP_HIRAGANA "ｶﾞﾀﾘﾏｾﾝ";
+char* sDebugCamTextPlayIndicator = "p";
+char* sDebugCamActionKeyText[] = { "e", "s", "l", "c" };
 
-char* D_8012CF60[] = { GFXP_KATAKANA "ﾒﾓﾘﾊﾟｯｸ" }; // "Mempak"
-char* D_8012CF64 = GFXP_KATAKANA "ｾｰﾌﾞ";          // "Save"
-char* D_8012CF68 = GFXP_KATAKANA "ﾛｰﾄﾞ";          // "Load"
-char* D_8012CF6C = GFXP_KATAKANA "ｸﾘｱ-";          // "Clear"
-char* D_8012CF70 = GFXP_HIRAGANA "ｦﾇｶﾅｲﾃﾞﾈ";
+char* sDebugCamTextMempak[] = { GFXP_KATAKANA "ﾒﾓﾘﾊﾟｯｸ" }; // "Mempak"
+char* sDebugCamTextSave = GFXP_KATAKANA "ｾｰﾌﾞ";          // "Save"
+char* sDebugCamTextLoad = GFXP_KATAKANA "ﾛｰﾄﾞ";          // "Load"
+char* sDebugCamTextClear = GFXP_KATAKANA "ｸﾘｱ-";          // "Clear"
+char* sDebugCamTextDontRemove = GFXP_HIRAGANA "ｦﾇｶﾅｲﾃﾞﾈ";
 
-char* D_8012CF74 = "FREE      BYTE";
-char* D_8012CF78 = "NEED      BYTE";
-char* D_8012CF7C = GFXP_KATAKANA "*ﾒﾓﾘ-ﾊﾟｯｸ*";
-char* D_8012CF80 = GFXP_HIRAGANA "ｦﾐﾂｹﾗﾚﾏｾﾝ";
-char* D_8012CF84 = GFXP_KATAKANA "ﾌｧｲﾙ " GFXP_HIRAGANA "ｦ";
-char* D_8012CF88[] = { GFXP_HIRAGANA "ｼﾃﾓｲｲﾃﾞｽｶ?", GFXP_HIRAGANA "ｹﾞﾝｻﾞｲﾍﾝｼｭｳﾁｭｳﾉ",
+char* sDebugCamTextFreeBytes = "FREE      BYTE";
+char* sDebugCamTextNeedBytes = "NEED      BYTE";
+char* sDebugCamTextMemoryPack = GFXP_KATAKANA "*ﾒﾓﾘ-ﾊﾟｯｸ*";
+char* sDebugCamTextCannotFind = GFXP_HIRAGANA "ｦﾐﾂｹﾗﾚﾏｾﾝ";
+char* sDebugCamTextFile = GFXP_KATAKANA "ﾌｧｲﾙ " GFXP_HIRAGANA "ｦ";
+char* sDebugCamTextConfirm[] = { GFXP_HIRAGANA "ｼﾃﾓｲｲﾃﾞｽｶ?", GFXP_HIRAGANA "ｹﾞﾝｻﾞｲﾍﾝｼｭｳﾁｭｳﾉ",
                        GFXP_KATAKANA "ﾌｧｲﾙ" GFXP_HIRAGANA "ﾊﾊｷｻﾚﾏｽ" };
-char* D_8012CF94 = GFXP_HIRAGANA "ﾊｲ";
-char* D_8012CF98 = GFXP_HIRAGANA "ｲｲｴ";
-char* D_8012CF9C[] = { GFXP_HIRAGANA "ｼﾃｲﾏｽ", GFXP_HIRAGANA "ｳﾜｶﾞｷ" };
-char* D_8012CFA4 = GFXP_HIRAGANA "ｼﾏｼﾀ";
-char* D_8012CFA8 = "USE       BYTE";
-char* D_8012CFAC = GFXP_HIRAGANA "ﾆｼｯﾊﾟｲ";
+char* sDebugCamTextYes = GFXP_HIRAGANA "ﾊｲ";
+char* sDebugCamTextNo = GFXP_HIRAGANA "ｲｲｴ";
+char* sDebugCamTextInProgress[] = { GFXP_HIRAGANA "ｼﾃｲﾏｽ", GFXP_HIRAGANA "ｳﾜｶﾞｷ" };
+char* sDebugCamTextDone = GFXP_HIRAGANA "ｼﾏｼﾀ";
+char* sDebugCamTextUsedBytes = "USE       BYTE";
+char* sDebugCamTextFailed = GFXP_HIRAGANA "ﾆｼｯﾊﾟｲ";
 
-char* D_8012CFB0 = GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA "  ｺﾃｲ";
-char D_8012CFB4[] = GFXP_KATAKANA "ﾌﾚ-ﾑ       ";
-char D_8012CFC4[] = GFXP_KATAKANA "ｷ-   /   ";
-char D_8012CFD0[] = GFXP_HIRAGANA "(ｾﾝﾀ-ﾃﾝ)\0\0\0\0\0";
-char D_8012CFE4[] = GFXP_HIRAGANA "(ｹﾞﾝﾃﾝ)\0\0\0\0\0\0";
-char D_8012CFF8[] = GFXP_KATAKANA "(ﾌﾟﾚｲﾔ-)\0\0\0\0\0";
-char D_8012D00C[] = GFXP_HIRAGANA "(ｲﾁｱﾜｾ)\0\0\0\0\0\0";
-char D_8012D020[] = GFXP_HIRAGANA "(ｾｯﾃｲ)\0\0\0\0\0\0\0\0";
-char D_8012D034[] = GFXP_HIRAGANA "(ｷｬｯｶﾝ)\0\0\0\0\0\0";
-char D_8012D048[] = GFXP_KATAKANA "ﾎﾟｲﾝﾄNo.  \0\0\0";
-char D_8012D05C[] = GFXP_HIRAGANA "ｶﾞｶｸ    \0\0\0";
-char D_8012D070[] = GFXP_KATAKANA "Nﾌﾚ-ﾑ   \0\0\0\0";
-char D_8012D084[] = GFXP_HIRAGANA "Zｶｲﾃﾝ   \0\0\0";
-char D_8012D098[] = GFXP_KATAKANA "ﾓ-ﾄﾞ    \0\0\0\0";
-char D_8012D0AC[] = "  R" GFXP_HIRAGANA "ﾁｭｳｼﾝ  \0\0\0";
+char* sDebugCamTextModeFixed = GFXP_KATAKANA "Eﾓ-ﾄﾞ" GFXP_HIRAGANA "  ｺﾃｲ";
+char sDebugCamTextFrame[] = GFXP_KATAKANA "ﾌﾚ-ﾑ       ";
+char sDebugCamTextKey[] = GFXP_KATAKANA "ｷ-   /   ";
+char sDebugCamTextCenterPoint[] = GFXP_HIRAGANA "(ｾﾝﾀ-ﾃﾝ)\0\0\0\0\0";
+char sDebugCamTextOrigin[] = GFXP_HIRAGANA "(ｹﾞﾝﾃﾝ)\0\0\0\0\0\0";
+char sDebugCamTextPlayerPos[] = GFXP_KATAKANA "(ﾌﾟﾚｲﾔ-)\0\0\0\0\0";
+char sDebugCamTextAlignment[] = GFXP_HIRAGANA "(ｲﾁｱﾜｾ)\0\0\0\0\0\0";
+char sDebugCamTextSettings[] = GFXP_HIRAGANA "(ｾｯﾃｲ)\0\0\0\0\0\0\0\0";
+char sDebugCamTextSwitch[] = GFXP_HIRAGANA "(ｷｬｯｶﾝ)\0\0\0\0\0\0";
+char sDebugCamTextPointNumber[] = GFXP_KATAKANA "ﾎﾟｲﾝﾄNo.  \0\0\0";
+char sDebugCamTextViewAngle[] = GFXP_HIRAGANA "ｶﾞｶｸ    \0\0\0";
+char sDebugCamTextFrameCount[] = GFXP_KATAKANA "Nﾌﾚ-ﾑ   \0\0\0\0";
+char sDebugCamTextRoll[] = GFXP_HIRAGANA "Zｶｲﾃﾝ   \0\0\0";
+char sDebugCamTextMode[] = GFXP_KATAKANA "ﾓ-ﾄﾞ    \0\0\0\0";
+char sDebugCamTextCenter[] = "  R" GFXP_HIRAGANA "ﾁｭｳｼﾝ  \0\0\0";
 
-char D_8012D0C0[] = GFXP_HIRAGANA "Pｼﾞｶﾝ       \0\0";
-char D_8012D0D4[] = GFXP_HIRAGANA "ｷｮﾘ       \0";
-char D_8012D0E4[] = GFXP_HIRAGANA "Xｶｲﾃﾝ       \0\0";
-char D_8012D0F8[] = GFXP_HIRAGANA "Yｶｲﾃﾝ       \0\0";
+char sDebugCamTextPlayTime[] = GFXP_HIRAGANA "Pｼﾞｶﾝ       \0\0";
+char sDebugCamTextDistance[] = GFXP_HIRAGANA "ｷｮﾘ       \0";
+char sDebugCamTextXRotation[] = GFXP_HIRAGANA "Xｶｲﾃﾝ       \0\0";
+char sDebugCamTextYRotation[] = GFXP_HIRAGANA "Yｶｲﾃﾝ       \0\0";
 
 #define ACTION_E 0
 #define ACTION_SAVE 1
@@ -112,7 +115,7 @@ s32 DebugCamera_ClearCallback(char* c);
 s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam);
 
 static DebugCam* sDebugCamPtr;
-static s16 D_8016110C;
+static s16 sCurrentCutIdx;
 static DebugCamAnim sDebugCamAnim;
 
 Vec3f DebugCamera_AddVecGeoToVec3f(Vec3f* a, VecGeo* geo) {
@@ -225,13 +228,13 @@ void DebugCamera_CopyVec3f(Vec3f* in, Vec3f* out) {
     out->z = in->z;
 }
 
-void DebugCamera_Vec3SToF2(Vec3s* in, Vec3f* out) {
+void DebugCamera_CutscenePointPosToVec3f(Vec3s* in, Vec3f* out) {
     out->x = in->x;
     out->y = in->y;
     out->z = in->z;
 }
 
-void func_800B3F94(PosRot* posRot, Vec3f* vec, Vec3s* out) {
+void DebugCamera_WorldToPlayerLocalVec3s(PosRot* posRot, Vec3f* vec, Vec3s* out) {
     VecGeo geo;
     Vec3f tempVec;
 
@@ -241,7 +244,7 @@ void func_800B3F94(PosRot* posRot, Vec3f* vec, Vec3s* out) {
     DebugCamera_Vec3FToS(&tempVec, out);
 }
 
-void func_800B3FF4(PosRot* posRot, Vec3f* vec, Vec3f* out) {
+void DebugCamera_PlayerLocalToWorldVec3f(PosRot* posRot, Vec3f* vec, Vec3f* out) {
     VecGeo geo;
     Vec3f tempVec;
 
@@ -251,14 +254,14 @@ void func_800B3FF4(PosRot* posRot, Vec3f* vec, Vec3f* out) {
     *out = DebugCamera_AddVecGeoToVec3f(&posRot->pos, &geo);
 }
 
-void func_800B404C(PosRot* posRot, Vec3s* vec, Vec3f* out) {
+void DebugCamera_PlayerLocalVec3sToWorldVec3f(PosRot* posRot, Vec3s* vec, Vec3f* out) {
     Vec3f tempVec;
 
     DebugCamera_Vec3SToF(vec, &tempVec);
-    func_800B3FF4(posRot, &tempVec, out);
+    DebugCamera_PlayerLocalToWorldVec3f(posRot, &tempVec, out);
 }
 
-s32 func_800B4088(DebugCam* debugCam, Camera* cam) {
+s32 DebugCamera_SetCutEndPoint(DebugCam* debugCam, Camera* cam) {
     CutsceneCameraPoint* position;
     CutsceneCameraPoint* lookAt;
     s32 i;
@@ -277,8 +280,8 @@ s32 func_800B4088(DebugCam* debugCam, Camera* cam) {
         DebugCamera_Vec3FToS(&debugCam->eye, &position->pos);
         DebugCamera_Vec3FToS(&debugCam->at, &lookAt->pos);
     } else {
-        func_800B3F94(&cam->playerPosRot, &debugCam->at, &lookAt->pos);
-        func_800B3F94(&cam->playerPosRot, &debugCam->eye, &position->pos);
+        DebugCamera_WorldToPlayerLocalVec3s(&cam->playerPosRot, &debugCam->at, &lookAt->pos);
+        DebugCamera_WorldToPlayerLocalVec3s(&cam->playerPosRot, &debugCam->eye, &position->pos);
     }
 
     for (i = 0; i < (debugCam->sub.nPoints - 2); i++) {
@@ -290,16 +293,16 @@ s32 func_800B4088(DebugCam* debugCam, Camera* cam) {
     return debugCam->sub.unkIdx;
 }
 
-s16 func_800B41DC(DebugCam* debugCam, s16 idx, Camera* cameraPtr) {
+s16 DebugCamera_LoadCutPointToView(DebugCam* debugCam, s16 idx, Camera* cameraPtr) {
     CutsceneCameraPoint* position = &debugCam->sub.position[idx];
     CutsceneCameraPoint* lookAt = &debugCam->sub.lookAt[idx];
 
     if (debugCam->sub.mode != 1) {
-        DebugCamera_Vec3SToF2(&position->pos, &debugCam->eye);
-        DebugCamera_Vec3SToF2(&lookAt->pos, &debugCam->at);
+        DebugCamera_CutscenePointPosToVec3f(&position->pos, &debugCam->eye);
+        DebugCamera_CutscenePointPosToVec3f(&lookAt->pos, &debugCam->at);
     } else {
-        func_800B404C(&cameraPtr->playerPosRot, &lookAt->pos, &debugCam->at);
-        func_800B404C(&cameraPtr->playerPosRot, &position->pos, &debugCam->eye);
+        DebugCamera_PlayerLocalVec3sToWorldVec3f(&cameraPtr->playerPosRot, &lookAt->pos, &debugCam->at);
+        DebugCamera_PlayerLocalVec3sToWorldVec3f(&cameraPtr->playerPosRot, &position->pos, &debugCam->eye);
     }
 
     debugCam->roll = lookAt->cameraRoll;
@@ -308,7 +311,7 @@ s16 func_800B41DC(DebugCam* debugCam, s16 idx, Camera* cameraPtr) {
     return idx;
 }
 
-s32 func_800B42C0(DebugCam* debugCam, Camera* cameraPtr) {
+s32 DebugCamera_SaveCurrentCutPoint(DebugCam* debugCam, Camera* cameraPtr) {
 
     CutsceneCameraPoint* position = &debugCam->sub.position[debugCam->sub.unkIdx];
     CutsceneCameraPoint* lookAt = &debugCam->sub.lookAt[debugCam->sub.unkIdx];
@@ -319,14 +322,14 @@ s32 func_800B42C0(DebugCam* debugCam, Camera* cameraPtr) {
         DebugCamera_Vec3FToS(&debugCam->eye, &position->pos);
         DebugCamera_Vec3FToS(&debugCam->at, &lookAt->pos);
     } else {
-        func_800B3F94(&cameraPtr->playerPosRot, &debugCam->at, &lookAt->pos);
-        func_800B3F94(&cameraPtr->playerPosRot, &debugCam->eye, &position->pos);
+        DebugCamera_WorldToPlayerLocalVec3s(&cameraPtr->playerPosRot, &debugCam->at, &lookAt->pos);
+        DebugCamera_WorldToPlayerLocalVec3s(&cameraPtr->playerPosRot, &debugCam->eye, &position->pos);
     }
 
     return debugCam->sub.unkIdx;
 }
 
-s32 func_800B4370(DebugCam* debugCam, s16 idx, Camera* cam) {
+s32 DebugCamera_SetViewFromCutPoint(DebugCam* debugCam, s16 idx, Camera* cam) {
     CutsceneCameraPoint* lookAt = &debugCam->sub.lookAt[idx];
     CutsceneCameraPoint* position = &debugCam->sub.position[idx];
     VecGeo geo;
@@ -334,15 +337,15 @@ s32 func_800B4370(DebugCam* debugCam, s16 idx, Camera* cam) {
 
     if (debugCam->sub.mode != 1) {
         if (debugCam->sub.unk_0C) {
-            DebugCamera_Vec3SToF2(&position->pos, &debugCam->at);
+            DebugCamera_CutscenePointPosToVec3f(&position->pos, &debugCam->at);
         } else {
-            DebugCamera_Vec3SToF2(&lookAt->pos, &debugCam->at);
+            DebugCamera_CutscenePointPosToVec3f(&lookAt->pos, &debugCam->at);
         }
     } else {
         if (debugCam->sub.unk_0C) {
-            func_800B404C(&cam->playerPosRot, &position->pos, &at);
+            DebugCamera_PlayerLocalVec3sToWorldVec3f(&cam->playerPosRot, &position->pos, &at);
         } else {
-            func_800B404C(&cam->playerPosRot, &lookAt->pos, &at);
+            DebugCamera_PlayerLocalVec3sToWorldVec3f(&cam->playerPosRot, &lookAt->pos, &at);
         }
         debugCam->at = at;
     }
@@ -356,7 +359,7 @@ s32 func_800B4370(DebugCam* debugCam, s16 idx, Camera* cam) {
     return idx;
 }
 
-void func_800B44E0(DebugCam* debugCam, Camera* cam) {
+void DebugCamera_UpdateCutPreview(DebugCam* debugCam, Camera* cam) {
     s32 i;
 
     if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_CRIGHT)) {
@@ -377,9 +380,9 @@ void func_800B44E0(DebugCam* debugCam, Camera* cam) {
             SFX_PLAY_CENTERED(NA_SE_SY_ERROR);
             sDebugCamAnim.unk_0A = 0;
         }
-        DebugCamera_ScreenTextColored(17, 23, DEBUG_CAM_TEXT_ORANGE, D_8012CEE0[0]);
-        DebugCamera_ScreenTextColored(18, 24, DEBUG_CAM_TEXT_ORANGE, D_8012CEE4);
-        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEE8);
+        DebugCamera_ScreenTextColored(17, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextKeyframe[0]);
+        DebugCamera_ScreenTextColored(18, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextNotEnough);
+        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextCannotPlay);
         return;
     }
 
@@ -393,34 +396,34 @@ void func_800B44E0(DebugCam* debugCam, Camera* cam) {
 
         if (debugCam->sub.nFrames > 0 && debugCam->sub.nFrames < sDebugCamAnim.unk_04) {
             sDebugCamAnim.unk_0A = 0;
-            DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEEC);
+            DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextPlaybackEnd);
         }
 
         if (debugCam->sub.mode != 1) {
             DebugCamera_CopyVec3f(&sDebugCamAnim.positionPos, &debugCam->eye);
             DebugCamera_CopyVec3f(&sDebugCamAnim.lookAtPos, &debugCam->at);
         } else {
-            func_800B3FF4(&cam->playerPosRot, &sDebugCamAnim.lookAtPos, &debugCam->at);
-            func_800B3FF4(&cam->playerPosRot, &sDebugCamAnim.positionPos, &debugCam->eye);
+            DebugCamera_PlayerLocalToWorldVec3f(&cam->playerPosRot, &sDebugCamAnim.lookAtPos, &debugCam->at);
+            DebugCamera_PlayerLocalToWorldVec3f(&cam->playerPosRot, &sDebugCamAnim.positionPos, &debugCam->eye);
         }
 
         debugCam->fov = sDebugCamAnim.fov;
         debugCam->roll = sDebugCamAnim.roll;
         debugCam->rollDegrees = sDebugCamAnim.roll * (360.0f / 256.0f);
 
-        DebugCamera_SetTextValue(sDebugCamAnim.unk_04, &D_8012CFB4[8], 4);
-        DebugCamera_ScreenTextColored(16, 23, DEBUG_CAM_TEXT_ORANGE, D_8012CFB4);
-        D_8012CFC4[5] = ((sDebugCamAnim.keyframe + 1) / 10) + '0';
-        D_8012CFC4[6] = ((sDebugCamAnim.keyframe + 1) % 10) + '0';
-        D_8012CFC4[8] = ((debugCam->sub.nPoints - 5) / 10) + '0';
-        D_8012CFC4[9] = ((debugCam->sub.nPoints - 5) % 10) + '0';
-        DebugCamera_ScreenTextColored(16, 24, DEBUG_CAM_TEXT_ORANGE, D_8012CFC4);
-        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEF0);
+        DebugCamera_SetTextValue(sDebugCamAnim.unk_04, &sDebugCamTextFrame[8], 4);
+        DebugCamera_ScreenTextColored(16, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextFrame);
+        sDebugCamTextKey[5] = ((sDebugCamAnim.keyframe + 1) / 10) + '0';
+        sDebugCamTextKey[6] = ((sDebugCamAnim.keyframe + 1) % 10) + '0';
+        sDebugCamTextKey[8] = ((debugCam->sub.nPoints - 5) / 10) + '0';
+        sDebugCamTextKey[9] = ((debugCam->sub.nPoints - 5) % 10) + '0';
+        DebugCamera_ScreenTextColored(16, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextKey);
+        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextPlaying);
         return;
     }
 
     sDebugCamAnim.unk_0A = 0;
-    DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEEC);
+    DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextPlaybackEnd);
 }
 
 void DebugCamera_PrintPoints(const char* name, s16 count, CutsceneCameraPoint* points) {
@@ -564,14 +567,14 @@ void DebugCamera_Enable(DebugCam* debugCam, Camera* cam) {
     debugCam->unk_78 = 0;
     debugCam->unk_7A = 0;
     debugCam->rollDegrees = 0.0f;
-    func_800B4088(debugCam, cam);
+    DebugCamera_SetCutEndPoint(debugCam, cam);
 }
 
 void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
-    static s32 D_8012D10C = 100;
-    static s32 D_8012D110 = 0;
-    static s32 D_80161140; // bool
-    static s32 D_80161144; // bool
+    static s32 sDebugCamRepeatSfxTimer = 100;
+    static s32 sDebugCamUnusedTimer = 0;
+    static s32 sDebugCamCenterLocked; // bool
+    static s32 sDebugCamLookAtSelected; // bool
     Vec3f* sp124;
     f32 temp_f0_5;
     s16 yaw;
@@ -628,44 +631,44 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
             switch (debugCam->unk_78) {
                 case 0:
                     sp124 = &debugCam->unk_60;
-                    D_80161144 = false;
-                    D_80161140 = false;
+                    sDebugCamLookAtSelected = false;
+                    sDebugCamCenterLocked = false;
                     break;
                 case 1:
                     sp124 = &debugCam->unk_6C;
-                    D_80161144 = false;
-                    D_80161140 = false;
+                    sDebugCamLookAtSelected = false;
+                    sDebugCamCenterLocked = false;
                     break;
                 case 2:
                     sp124 = &debugCam->unk_54;
-                    D_80161144 = false;
-                    D_80161140 = true;
+                    sDebugCamLookAtSelected = false;
+                    sDebugCamCenterLocked = true;
                     break;
             }
             break;
         case 1:
             switch (debugCam->sub.unk_08) {
                 case 0:
-                    D_80161144 = debugCam->sub.unk_0C;
-                    if (D_80161144) {
+                    sDebugCamLookAtSelected = debugCam->sub.unk_0C;
+                    if (sDebugCamLookAtSelected) {
                         sp124 = sp80;
                     } else {
                         sp124 = sp7C;
                     }
-                    D_80161140 = false;
+                    sDebugCamCenterLocked = false;
                     break;
                 case 1:
-                    D_80161144 = debugCam->sub.unk_0C;
-                    if (D_80161144) {
+                    sDebugCamLookAtSelected = debugCam->sub.unk_0C;
+                    if (sDebugCamLookAtSelected) {
                         sp124 = sp80;
                     } else {
                         sp124 = sp7C;
                     }
-                    D_80161140 = false;
+                    sDebugCamCenterLocked = false;
                     break;
                 case 2:
-                    D_80161144 = false;
-                    D_80161140 = true;
+                    sDebugCamLookAtSelected = false;
+                    sDebugCamCenterLocked = true;
                     sp124 = sp7C;
                     break;
             }
@@ -678,7 +681,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
     }
     phi_s0 = sp124;
 
-    if (!D_80161144) {
+    if (!sDebugCamLookAtSelected) {
         sp104 = OLib_Vec3fDiffToVecGeo(sp7C, sp80);
     } else {
         sp104 = OLib_Vec3fDiffToVecGeo(sp80, sp7C);
@@ -691,13 +694,13 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
     new_var2 = ((debugCam->unk_44 * 0.15f) + 0.2f);
     temp_f2 = new_var2 * (sp104.r / 100.0f);
     if ((debugCam->unk_38 != 0) || debugCam->unk_3C) {
-        if (D_80161144) {
+        if (sDebugCamLookAtSelected) {
             *sp80 = *phi_s0;
         } else {
             *sp7C = *phi_s0;
         }
 
-        debugCam->unk_3C = D_80161140;
+        debugCam->unk_3C = sDebugCamCenterLocked;
         if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_B | BTN_L)) {
             sp104.r += temp_f2;
 
@@ -715,7 +718,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_B)) {
             spFC = sp104;
             spFC.r = temp_f2;
-            if (!D_80161144) {
+            if (!sDebugCamLookAtSelected) {
                 spFC.yaw = sp104.yaw;
                 *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
             } else {
@@ -743,7 +746,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_A)) {
             spFC = sp104;
             spFC.r = -temp_f2;
-            if (!D_80161144) {
+            if (!sDebugCamLookAtSelected) {
                 spFC.yaw = sp104.yaw;
                 *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
             } else {
@@ -766,7 +769,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC = sp104;
         spFC.r = temp_f2;
         spFC.pitch = 0;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -784,7 +787,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC = sp104;
         spFC.r = -temp_f2;
         spFC.pitch = 0;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -802,7 +805,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC.r = temp_f2;
         spFC.pitch = 0x3FFF;
         spFC.yaw = sp104.yaw;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
             *sp80 = DebugCamera_AddVecGeoToVec3f(sp80, &spFC);
@@ -818,7 +821,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC.r = temp_f2;
         spFC.pitch = -0x3FFF;
         spFC.yaw = sp104.yaw;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
             *sp80 = DebugCamera_AddVecGeoToVec3f(sp80, &spFC);
@@ -834,7 +837,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC = sp104;
         spFC.r = temp_f2;
         spFC.pitch = 0;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw + 0x3FFF;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -852,7 +855,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         spFC = sp104;
         spFC.r = temp_f2;
         spFC.pitch = 0;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw - 0x3FFF;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -879,7 +882,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
     } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_B)) {
         spFC = sp104;
         spFC.r = temp_f2;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -908,7 +911,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
     } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_A)) {
         spFC = sp104;
         spFC.r = -temp_f2;
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             spFC.yaw = sp104.yaw;
             *sp7C = DebugCamera_AddVecGeoToVec3f(sp7C, &spFC);
         } else {
@@ -938,24 +941,24 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         } else if (debugCam->sub.unk_08 == 2) {
             SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
             debugCam->sub.unk_08 = 0;
-            func_800B41DC(debugCam, debugCam->sub.unkIdx, cam);
+            DebugCamera_LoadCutPointToView(debugCam, debugCam->sub.unkIdx, cam);
         } else {
 
             if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_R) &&
                 CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_L)) {
                 SFX_PLAY_CENTERED(NA_SE_SY_CANCEL);
                 debugCam->sub.nPoints = debugCam->sub.unkIdx + 1;
-                func_800B4088(debugCam, cam);
+                DebugCamera_SetCutEndPoint(debugCam, cam);
             } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_R)) {
                 if (debugCam->sub.unkIdx == 0x80) {
                     SFX_PLAY_CENTERED(NA_SE_SY_ERROR);
                 } else {
                     SFX_PLAY_CENTERED(NA_SE_IT_SWORD_PUTAWAY);
-                    func_800B42C0(debugCam, cam);
+                    DebugCamera_SaveCurrentCutPoint(debugCam, cam);
                     if (debugCam->sub.unkIdx == (debugCam->sub.nPoints - 1)) {
                         debugCam->sub.unkIdx++;
                         debugCam->sub.nPoints++;
-                        func_800B4088(debugCam, cam);
+                        DebugCamera_SetCutEndPoint(debugCam, cam);
                     }
                 }
             }
@@ -965,7 +968,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         temp_f2_2 = sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].rel.stick_x;
         pitch = CAM_DEG_TO_BINANG((SQ(temp_f0_5) / 600.0f) * 0.8f);
         yaw = CAM_DEG_TO_BINANG((SQ(temp_f2_2) / 600.0f) * 0.8f);
-        if (!D_80161144) {
+        if (!sDebugCamLookAtSelected) {
             sp104.pitch += (s16)((temp_f0_5 >= 0.0f) ? pitch : -pitch);
             sp104.yaw += (s16)((temp_f2_2 >= 0.0f) ? yaw : -yaw);
             *sp80 = DebugCamera_AddVecGeoToVec3f(sp7C, &sp104);
@@ -996,10 +999,10 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
 
     if (debugCam->unk_00 == 1) {
         OREG(0) = 8;
-        DebugCamera_ScreenTextColored(12, 5, DEBUG_CAM_TEXT_YELLOW, D_8012CEF4);
+        DebugCamera_ScreenTextColored(12, 5, DEBUG_CAM_TEXT_YELLOW, sDebugCamTextDemoCameraTool);
         if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_CRIGHT) &&
             !CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_L)) {
-            func_800B44E0(debugCam, cam);
+            DebugCamera_UpdateCutPreview(debugCam, cam);
         } else {
             if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_CRIGHT) &&
                 CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_L)) {
@@ -1033,12 +1036,12 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                         debugCam->sub.unkIdx = debugCam->sub.nPoints - 1;
                     }
                     if ((debugCam->sub.unk_08 == 2) && (debugCam->sub.unkIdx != (debugCam->sub.nPoints - 1))) {
-                        func_800B4370(debugCam, debugCam->sub.unkIdx, cam);
+                        DebugCamera_SetViewFromCutPoint(debugCam, debugCam->sub.unkIdx, cam);
                         debugCam->roll = 0;
                         debugCam->fov = 60.0f;
                         debugCam->rollDegrees = 0;
                     } else {
-                        func_800B41DC(debugCam, debugCam->sub.unkIdx, cam);
+                        DebugCamera_LoadCutPointToView(debugCam, debugCam->sub.unkIdx, cam);
                         debugCam->fov = debugCam->sub.lookAt[debugCam->sub.unkIdx].viewAngle;
                         debugCam->roll = debugCam->sub.lookAt[debugCam->sub.unkIdx].cameraRoll;
                         debugCam->rollDegrees = debugCam->roll * 1.40625f;
@@ -1063,12 +1066,12 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                     }
 
                     if ((debugCam->sub.unk_08 == 2) && (debugCam->sub.unkIdx != (debugCam->sub.nPoints - 1))) {
-                        func_800B4370(debugCam, debugCam->sub.unkIdx, cam);
+                        DebugCamera_SetViewFromCutPoint(debugCam, debugCam->sub.unkIdx, cam);
                         debugCam->roll = 0;
                         debugCam->fov = 60.0f;
                         debugCam->rollDegrees = 0;
                     } else {
-                        func_800B41DC(debugCam, debugCam->sub.unkIdx, cam);
+                        DebugCamera_LoadCutPointToView(debugCam, debugCam->sub.unkIdx, cam);
                         debugCam->fov = debugCam->sub.lookAt[debugCam->sub.unkIdx].viewAngle;
                         debugCam->roll = debugCam->sub.lookAt[debugCam->sub.unkIdx].cameraRoll;
                         debugCam->rollDegrees = debugCam->roll * 1.40625f;
@@ -1077,23 +1080,23 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
             }
 
             DebugCamera_ScreenTextColored(
-                10, 6, (debugCam->sub.unk_08 == 0) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D00C);
+                10, 6, (debugCam->sub.unk_08 == 0) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextAlignment);
             DebugCamera_ScreenTextColored(
-                17, 6, (debugCam->sub.unk_08 == 1) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D020);
+                17, 6, (debugCam->sub.unk_08 == 1) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextSettings);
             DebugCamera_ScreenTextColored(
-                23, 6, (debugCam->sub.unk_08 == 2) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D034);
+                23, 6, (debugCam->sub.unk_08 == 2) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextSwitch);
             if (debugCam->sub.unkIdx == 0x80) {
-                DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEF8[0]);
+                DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamPointCountText[0]);
             } else if (debugCam->sub.unkIdx == (debugCam->sub.nPoints - 1)) {
-                D_8012CEE0[7][10] = (debugCam->sub.nPoints / 10) + '0';
-                D_8012CEE0[7][11] = (debugCam->sub.nPoints % 10) + '0';
-                DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEE0[7]);
+                sDebugCamTextKeyframe[7][10] = (debugCam->sub.nPoints / 10) + '0';
+                sDebugCamTextKeyframe[7][11] = (debugCam->sub.nPoints % 10) + '0';
+                DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextKeyframe[7]);
             } else {
-                D_8012CEE0[8][10] = ((debugCam->sub.unkIdx + 1) / 10) + '0';
-                D_8012CEE0[8][11] = ((debugCam->sub.unkIdx + 1) % 10) + '0';
-                D_8012CEE0[8][13] = ((debugCam->sub.nPoints - 1) / 10) + '0';
-                D_8012CEE0[8][14] = ((debugCam->sub.nPoints - 1) % 10) + '0';
-                DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEE0[8]);
+                sDebugCamTextKeyframe[8][10] = ((debugCam->sub.unkIdx + 1) / 10) + '0';
+                sDebugCamTextKeyframe[8][11] = ((debugCam->sub.unkIdx + 1) % 10) + '0';
+                sDebugCamTextKeyframe[8][13] = ((debugCam->sub.nPoints - 1) / 10) + '0';
+                sDebugCamTextKeyframe[8][14] = ((debugCam->sub.nPoints - 1) % 10) + '0';
+                DebugCamera_ScreenTextColored(15, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextKeyframe[8]);
             }
 
             switch (debugCam->sub.unk_08) {
@@ -1104,16 +1107,16 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                     debugCam->unk_3C = false;
                     if (debugCam->sub.mode != 1) {
                         DebugCamera_ScreenTextColored(13, 24, DEBUG_CAM_TEXT_ORANGE,
-                                                      !D_80161144 ? D_8012CF04 : D_8012CF08);
-                        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.pitch), &D_8012D0E4[11], 4);
-                        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, D_8012D0E4);
-                        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.yaw), &D_8012D0F8[11], 4);
-                        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, D_8012D0F8);
-                        DebugCamera_SetTextValue(sp104.r, &D_8012D0D4[8], 6);
-                        DebugCamera_ScreenTextColored(15, 25, DEBUG_CAM_TEXT_ORANGE, D_8012D0D4);
+                                                      !sDebugCamLookAtSelected ? sDebugCamTextArrowsRight : sDebugCamTextArrowsLeft);
+                        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.pitch), &sDebugCamTextXRotation[11], 4);
+                        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextXRotation);
+                        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.yaw), &sDebugCamTextYRotation[11], 4);
+                        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextYRotation);
+                        DebugCamera_SetTextValue(sp104.r, &sDebugCamTextDistance[8], 6);
+                        DebugCamera_ScreenTextColored(15, 25, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextDistance);
                     } else {
-                        DebugCamera_ScreenTextColored(14, 24, DEBUG_CAM_TEXT_ORANGE, D_8012CF0C);
-                        DebugCamera_ScreenTextColored(16, 22, DEBUG_CAM_TEXT_ORANGE, D_8012CF10);
+                        DebugCamera_ScreenTextColored(14, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextSelectionArrows);
+                        DebugCamera_ScreenTextColored(16, 22, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextPlayer);
                         sp110 = 'X';
                         DebugCamera_SetTextValue(temp_s6->pos.x, &sp111, 7);
                         DebugCamera_ScreenTextColored(16, 23, DEBUG_CAM_TEXT_ORANGE, &sp110);
@@ -1161,16 +1164,16 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                                 if (debugCam->sub.mode == 1) {
                                     debugCam->unk_78 = 2;
                                     for (i = 0; i < debugCam->sub.nPoints; i++) {
-                                        DebugCamera_Vec3SToF2(&debugCam->sub.lookAt[i].pos, &spD8);
-                                        func_800B3F94(temp_s6, &spD8, &debugCam->sub.lookAt[i].pos);
-                                        DebugCamera_Vec3SToF2(&debugCam->sub.position[i].pos, &spD8);
-                                        func_800B3F94(temp_s6, &spD8, &debugCam->sub.position[i].pos);
+                                        DebugCamera_CutscenePointPosToVec3f(&debugCam->sub.lookAt[i].pos, &spD8);
+                                        DebugCamera_WorldToPlayerLocalVec3s(temp_s6, &spD8, &debugCam->sub.lookAt[i].pos);
+                                        DebugCamera_CutscenePointPosToVec3f(&debugCam->sub.position[i].pos, &spD8);
+                                        DebugCamera_WorldToPlayerLocalVec3s(temp_s6, &spD8, &debugCam->sub.position[i].pos);
                                     }
                                 } else {
                                     for (i = 0; i < debugCam->sub.nPoints; i++) {
-                                        func_800B404C(temp_s6, &debugCam->sub.lookAt[i].pos, &spD8);
+                                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &debugCam->sub.lookAt[i].pos, &spD8);
                                         DebugCamera_Vec3FToS(&spD8, &debugCam->sub.lookAt[i].pos);
-                                        func_800B404C(temp_s6, &debugCam->sub.position[i].pos, &spD8);
+                                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &debugCam->sub.position[i].pos, &spD8);
                                         DebugCamera_Vec3FToS(&spD8, &debugCam->sub.position[i].pos);
                                     }
                                 }
@@ -1192,7 +1195,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                     }
 
                     if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_DLEFT)) {
-                        if ((D_8012D10C++ % 5) == 0) {
+                        if ((sDebugCamRepeatSfxTimer++ % 5) == 0) {
                             SFX_PLAY_CENTERED(NA_SE_SY_ATTENTION_ON);
                         }
 
@@ -1248,16 +1251,16 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                                 if (debugCam->sub.mode == 1) {
                                     debugCam->unk_78 = 2;
                                     for (i = 0; i < debugCam->sub.nPoints; i++) {
-                                        DebugCamera_Vec3SToF2(&debugCam->sub.lookAt[i].pos, &spD8);
-                                        func_800B3F94(temp_s6, &spD8, &debugCam->sub.lookAt[i].pos);
-                                        DebugCamera_Vec3SToF2(&debugCam->sub.position[i].pos, &spD8);
-                                        func_800B3F94(temp_s6, &spD8, &debugCam->sub.position[i].pos);
+                                        DebugCamera_CutscenePointPosToVec3f(&debugCam->sub.lookAt[i].pos, &spD8);
+                                        DebugCamera_WorldToPlayerLocalVec3s(temp_s6, &spD8, &debugCam->sub.lookAt[i].pos);
+                                        DebugCamera_CutscenePointPosToVec3f(&debugCam->sub.position[i].pos, &spD8);
+                                        DebugCamera_WorldToPlayerLocalVec3s(temp_s6, &spD8, &debugCam->sub.position[i].pos);
                                     }
                                 } else {
                                     for (i = 0; i < debugCam->sub.nPoints; i++) {
-                                        func_800B404C(temp_s6, &debugCam->sub.lookAt[i].pos, &spD8);
+                                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &debugCam->sub.lookAt[i].pos, &spD8);
                                         DebugCamera_Vec3FToS(&spD8, &debugCam->sub.lookAt[i].pos);
-                                        func_800B404C(temp_s6, &debugCam->sub.position[i].pos, &spD8);
+                                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &debugCam->sub.position[i].pos, &spD8);
                                         DebugCamera_Vec3FToS(&spD8, &debugCam->sub.position[i].pos);
                                     }
                                 }
@@ -1278,7 +1281,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                         }
                     }
                     if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_DRIGHT)) {
-                        if ((D_8012D10C++ % 5) == 0) {
+                        if ((sDebugCamRepeatSfxTimer++ % 5) == 0) {
                             SFX_PLAY_CENTERED(NA_SE_SY_ATTENTION_ON);
                         }
 
@@ -1303,52 +1306,52 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                         }
                     }
 
-                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].viewAngle, &D_8012D05C[10], 3);
+                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].viewAngle, &sDebugCamTextViewAngle[10], 3);
                     DebugCamera_ScreenTextColored(
-                        16, 20, (debugCam->sub.unk_0A == 0) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D05C);
-                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].nextPointFrame, &D_8012D070[9],
+                        16, 20, (debugCam->sub.unk_0A == 0) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextViewAngle);
+                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].nextPointFrame, &sDebugCamTextFrameCount[9],
                                              3);
                     DebugCamera_ScreenTextColored(
-                        16, 21, (debugCam->sub.unk_0A == 1) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D070);
-                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].cameraRoll, &D_8012D084[10], 3);
+                        16, 21, (debugCam->sub.unk_0A == 1) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextFrameCount);
+                    DebugCamera_SetTextValue(debugCam->sub.lookAt[debugCam->sub.unkIdx].cameraRoll, &sDebugCamTextRoll[10], 3);
                     DebugCamera_ScreenTextColored(
-                        16, 22, (debugCam->sub.unk_0A == 2) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D084);
+                        16, 22, (debugCam->sub.unk_0A == 2) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextRoll);
                     DebugCamera_ScreenTextColored(
                         15, 23, (debugCam->sub.unk_0A == 3) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                        (debugCam->sub.mode == 1)   ? D_8012CF14
-                        : (debugCam->sub.mode == 0) ? *D_8012CF18
-                                                    : D_8012CFB0);
+                        (debugCam->sub.mode == 1)   ? sDebugCamTextModeRelative
+                        : (debugCam->sub.mode == 0) ? *sDebugCamTextModes
+                                                    : sDebugCamTextModeFixed);
                     if (debugCam->sub.unk_0C) {
-                        D_8012D05C[80] = '>';
+                        sDebugCamTextViewAngle[80] = '>';
                     } else {
-                        D_8012D05C[80] = '<';
+                        sDebugCamTextViewAngle[80] = '<';
                     }
 
-                    D_8012D05C[81] = ' ';
-                    D_8012D05C[94] = ' ';
+                    sDebugCamTextViewAngle[81] = ' ';
+                    sDebugCamTextViewAngle[94] = ' ';
 
                     if (debugCam->sub.unk_0C) {
-                        D_8012D05C[95] = '>';
+                        sDebugCamTextViewAngle[95] = '>';
                     } else {
-                        D_8012D05C[95] = '<';
+                        sDebugCamTextViewAngle[95] = '<';
                     }
-                    D_8012D05C[96] = '\0';
+                    sDebugCamTextViewAngle[96] = '\0';
                     DebugCamera_ScreenTextColored(
-                        15, 24, (debugCam->sub.unk_0A == 4) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, D_8012D0AC);
-                    DebugCamera_SetTextValue(debugCam->sub.nFrames, &D_8012D0C0[10], 5);
+                        15, 24, (debugCam->sub.unk_0A == 4) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD, sDebugCamTextCenter);
+                    DebugCamera_SetTextValue(debugCam->sub.nFrames, &sDebugCamTextPlayTime[10], 5);
                     DebugCamera_ScreenTextColored(
                         15, 25, (debugCam->sub.unk_0A == 5) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                        (debugCam->sub.nFrames == -1) ? *D_8012CF24 : D_8012D0C0);
+                        (debugCam->sub.nFrames == -1) ? *sDebugCamTextMaxTime : sDebugCamTextPlayTime);
                     break;
             }
 
             if (debugCam->sub.mode != 1) {
                 DebugCamera_ScreenTextColored(
                     3, 22,
-                    ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && !D_80161144) ? DEBUG_CAM_TEXT_GREEN
-                    : !D_80161144                                                               ? DEBUG_CAM_TEXT_GOLD
+                    ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && !sDebugCamLookAtSelected) ? DEBUG_CAM_TEXT_GREEN
+                    : !sDebugCamLookAtSelected                                                               ? DEBUG_CAM_TEXT_GOLD
                                                                                                 : DEBUG_CAM_TEXT_ORANGE,
-                    D_8012CF30);
+                    sDebugCamTextLookAtPos);
                 sp110 = 'X';
                 DebugCamera_SetTextValue(debugCam->at.x, &sp111, 6);
                 DebugCamera_ScreenTextColored(3, 23, DEBUG_CAM_TEXT_BROWN, &sp110);
@@ -1359,11 +1362,11 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                 DebugCamera_SetTextValue(debugCam->at.z, &sp111, 6);
                 DebugCamera_ScreenTextColored(3, 25, DEBUG_CAM_TEXT_BROWN, &sp110);
                 DebugCamera_ScreenTextColored(30, 22,
-                                              ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && D_80161144)
+                                              ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && sDebugCamLookAtSelected)
                                                   ? DEBUG_CAM_TEXT_GREEN
-                                              : D_80161144 ? DEBUG_CAM_TEXT_GOLD
+                                              : sDebugCamLookAtSelected ? DEBUG_CAM_TEXT_GOLD
                                                            : DEBUG_CAM_TEXT_ORANGE,
-                                              D_8012CF34);
+                                              sDebugCamTextCameraPos);
                 sp110 = 'X';
                 DebugCamera_SetTextValue(debugCam->eye.x, &sp111, 6);
                 DebugCamera_ScreenTextColored(30, 23, DEBUG_CAM_TEXT_BROWN, &sp110);
@@ -1374,35 +1377,35 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
                 DebugCamera_SetTextValue(debugCam->eye.z, &sp111, 6);
                 DebugCamera_ScreenTextColored(30, 25, DEBUG_CAM_TEXT_BROWN, &sp110);
             } else {
-                if (D_8012CEE0[0]) {}
+                if (sDebugCamTextKeyframe[0]) {}
                 spFC = OLib_Vec3fDiffToVecGeo(sp90, sp7C);
                 spFC.yaw -= cam->playerPosRot.rot.y;
                 DebugCamera_ScreenTextColored(
                     3, 22,
-                    ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && !D_80161144) ? DEBUG_CAM_TEXT_GREEN
-                    : !D_80161144                                                               ? DEBUG_CAM_TEXT_GOLD
+                    ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && !sDebugCamLookAtSelected) ? DEBUG_CAM_TEXT_GREEN
+                    : !sDebugCamLookAtSelected                                                               ? DEBUG_CAM_TEXT_GOLD
                                                                                                 : DEBUG_CAM_TEXT_ORANGE,
-                    D_8012CF30);
-                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.pitch), &D_8012D0E4[10], 4);
-                DebugCamera_ScreenTextColored(3, 23, DEBUG_CAM_TEXT_ORANGE, D_8012D0E4);
-                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.yaw), &D_8012D0F8[10], 4);
-                DebugCamera_ScreenTextColored(3, 24, DEBUG_CAM_TEXT_ORANGE, D_8012D0F8);
-                DebugCamera_SetTextValue(spFC.r, &D_8012D0D4[7], 6);
-                DebugCamera_ScreenTextColored(3, 25, DEBUG_CAM_TEXT_ORANGE, D_8012D0D4);
+                    sDebugCamTextLookAtPos);
+                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.pitch), &sDebugCamTextXRotation[10], 4);
+                DebugCamera_ScreenTextColored(3, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextXRotation);
+                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.yaw), &sDebugCamTextYRotation[10], 4);
+                DebugCamera_ScreenTextColored(3, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextYRotation);
+                DebugCamera_SetTextValue(spFC.r, &sDebugCamTextDistance[7], 6);
+                DebugCamera_ScreenTextColored(3, 25, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextDistance);
                 spFC = OLib_Vec3fDiffToVecGeo(sp90, sp80);
                 spFC.yaw -= cam->playerPosRot.rot.y;
                 DebugCamera_ScreenTextColored(30, 22,
-                                              ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && D_80161144)
+                                              ((debugCam->sub.unk_08 == 1) && (debugCam->sub.unk_0A == 4) && sDebugCamLookAtSelected)
                                                   ? DEBUG_CAM_TEXT_GREEN
-                                              : D_80161144 ? DEBUG_CAM_TEXT_GOLD
+                                              : sDebugCamLookAtSelected ? DEBUG_CAM_TEXT_GOLD
                                                            : DEBUG_CAM_TEXT_ORANGE,
-                                              D_8012CF34);
-                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.pitch), &D_8012D0E4[10], 4);
-                DebugCamera_ScreenTextColored(28, 23, DEBUG_CAM_TEXT_ORANGE, D_8012D0E4);
-                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.yaw), &D_8012D0F8[10], 4);
-                DebugCamera_ScreenTextColored(28, 24, DEBUG_CAM_TEXT_ORANGE, D_8012D0F8);
-                DebugCamera_SetTextValue(spFC.r, &D_8012D0D4[7], 6);
-                DebugCamera_ScreenTextColored(28, 25, DEBUG_CAM_TEXT_ORANGE, D_8012D0D4);
+                                              sDebugCamTextCameraPos);
+                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.pitch), &sDebugCamTextXRotation[10], 4);
+                DebugCamera_ScreenTextColored(28, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextXRotation);
+                DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(spFC.yaw), &sDebugCamTextYRotation[10], 4);
+                DebugCamera_ScreenTextColored(28, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextYRotation);
+                DebugCamera_SetTextValue(spFC.r, &sDebugCamTextDistance[7], 6);
+                DebugCamera_ScreenTextColored(28, 25, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextDistance);
             }
 
             DebugDisplay_AddObject(debugCam->at.x, debugCam->at.y + 1.0f, debugCam->at.z, 0, 0, 0, 0.02f, 2.0f, 0.02f,
@@ -1414,11 +1417,11 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
             if (debugCam->sub.unk_08 == 2) {
                 for (i = 0; i < (debugCam->sub.nPoints - 1); i++) {
                     if (debugCam->sub.mode != 1) {
-                        DebugCamera_Vec3SToF2(&(debugCam->sub.position + i)->pos, &spAC);
-                        DebugCamera_Vec3SToF2(&(debugCam->sub.lookAt + i)->pos, &spB8);
+                        DebugCamera_CutscenePointPosToVec3f(&(debugCam->sub.position + i)->pos, &spAC);
+                        DebugCamera_CutscenePointPosToVec3f(&(debugCam->sub.lookAt + i)->pos, &spB8);
                     } else {
-                        func_800B404C(temp_s6, &(debugCam->sub.lookAt + i)->pos, &spB8);
-                        func_800B404C(temp_s6, &(debugCam->sub.position + i)->pos, &spAC);
+                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &(debugCam->sub.lookAt + i)->pos, &spB8);
+                        DebugCamera_PlayerLocalVec3sToWorldVec3f(temp_s6, &(debugCam->sub.position + i)->pos, &spAC);
                     }
                     spFC = OLib_Vec3fDiffToVecGeo(&spAC, &spB8);
                     spAA = debugCam->sub.lookAt[i].cameraRoll * 0xB6;
@@ -1447,14 +1450,14 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
             debugCam->unk_38 = -1;
         }
 
-        DebugCamera_ScreenTextColored(14, 5, DEBUG_CAM_TEXT_YELLOW, D_8012CF38);
+        DebugCamera_ScreenTextColored(14, 5, DEBUG_CAM_TEXT_YELLOW, sDebugCamTextDebugCamera);
         DebugCamera_ScreenTextColored(9, 6, (debugCam->unk_78 == 0) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                                      D_8012CFD0);
+                                      sDebugCamTextCenterPoint);
         DebugCamera_ScreenTextColored(17, 6, (debugCam->unk_78 == 1) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                                      D_8012CFE4);
+                                      sDebugCamTextOrigin);
         DebugCamera_ScreenTextColored(24, 6, (debugCam->unk_78 == 2) ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                                      D_8012CFF8);
-        DebugCamera_ScreenTextColored(3, 22, D_80161144 ? DEBUG_CAM_TEXT_ORANGE : DEBUG_CAM_TEXT_GOLD, D_8012CF30);
+                                      sDebugCamTextPlayerPos);
+        DebugCamera_ScreenTextColored(3, 22, sDebugCamLookAtSelected ? DEBUG_CAM_TEXT_ORANGE : DEBUG_CAM_TEXT_GOLD, sDebugCamTextLookAtPos);
         sp110 = 'X';
         DebugCamera_SetTextValue(debugCam->at.x, &sp111, 6);
         DebugCamera_ScreenTextColored(3, 23, DEBUG_CAM_TEXT_BROWN, &sp110);
@@ -1464,7 +1467,7 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         sp110 = 'Z';
         DebugCamera_SetTextValue(debugCam->at.z, &sp111, 6);
         DebugCamera_ScreenTextColored(3, 25, DEBUG_CAM_TEXT_BROWN, &sp110);
-        DebugCamera_ScreenTextColored(30, 22, D_80161144 ? DEBUG_CAM_TEXT_GOLD : DEBUG_CAM_TEXT_ORANGE, D_8012CF34);
+        DebugCamera_ScreenTextColored(30, 22, sDebugCamLookAtSelected ? DEBUG_CAM_TEXT_GOLD : DEBUG_CAM_TEXT_ORANGE, sDebugCamTextCameraPos);
         sp110 = 'X';
         DebugCamera_SetTextValue(debugCam->eye.x, &sp111, 6);
         DebugCamera_ScreenTextColored(30, 23, DEBUG_CAM_TEXT_BROWN, &sp110);
@@ -1474,21 +1477,21 @@ void DebugCamera_Update(DebugCam* debugCam, Camera* cam) {
         sp110 = 'Z';
         DebugCamera_SetTextValue(debugCam->eye.z, &sp111, 6);
         DebugCamera_ScreenTextColored(30, 25, DEBUG_CAM_TEXT_BROWN, &sp110);
-        DebugCamera_ScreenTextColored(13, 24, DEBUG_CAM_TEXT_ORANGE, !D_80161144 ? D_8012CF04 : D_8012CF08);
-        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.pitch), &D_8012D0E4[11], 4);
-        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, D_8012D0E4);
-        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.yaw), &D_8012D0F8[11], 4);
-        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, D_8012D0F8);
-        DebugCamera_SetTextValue(sp104.r, &D_8012D0D4[8], 6);
-        DebugCamera_ScreenTextColored(15, 25, DEBUG_CAM_TEXT_ORANGE, D_8012D0D4);
+        DebugCamera_ScreenTextColored(13, 24, DEBUG_CAM_TEXT_ORANGE, !sDebugCamLookAtSelected ? sDebugCamTextArrowsRight : sDebugCamTextArrowsLeft);
+        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.pitch), &sDebugCamTextXRotation[11], 4);
+        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextXRotation);
+        DebugCamera_SetTextValue(CAM_BINANG_TO_DEG(sp104.yaw), &sDebugCamTextYRotation[11], 4);
+        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextYRotation);
+        DebugCamera_SetTextValue(sp104.r, &sDebugCamTextDistance[8], 6);
+        DebugCamera_ScreenTextColored(15, 25, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextDistance);
         if (debugCam->unk_3C) {
-            DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CF3C);
+            DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextCenterLock);
         } else {
-            DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CF40);
+            DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextCenterFree);
         }
 
-        D_8012D110++;
-        D_8012D110 %= 50;
+        sDebugCamUnusedTimer++;
+        sDebugCamUnusedTimer %= 50;
 
         spA0 = OLib_Vec3fDiffToVecGeo(&cam->eye, &cam->at);
         DebugDisplay_AddObject(debugCam->at.x, debugCam->at.y + 1.0f, debugCam->at.z, 0, 0, 0, 0.02f, 2.0f, 0.02f, 0xFF,
@@ -1511,9 +1514,9 @@ static s16 sCurFileIdx;
 static s16 sLastFileIdx; // holds the file index of the slot to move
 // is the size correct? todo: add ALIGN32 for sizeof in Mempak functions, replace 0xF with sizeof()
 static DebugCamCut sDebugCamCuts[16];
-static char D_80161250[0x80];
+static char sDebugCamLetterStatus[0x80];
 static char sLetters[26];
-static char D_801612EA;
+static char sDraggedCutLetter;
 static s32 sAllocSize;
 
 s32 DebugCamera_GetFirstAvailableLetter(void) {
@@ -1535,7 +1538,7 @@ char DebugCamera_InitCut(s32 idx, DebugCamSub* sub) {
 
     sDebugCamCuts[idx].unk_01 = 0x61;
     sDebugCamCuts[idx].letter = DebugCamera_GetFirstAvailableLetter();
-    D_80161250[0x3F + sDebugCamCuts[idx].letter] = 'O';
+    sDebugCamLetterStatus[0x3F + sDebugCamCuts[idx].letter] = 'O';
 
     i = sub->nPoints * sizeof(CutsceneCameraPoint);
     sDebugCamCuts[idx].lookAt = DEBUG_ARENA_MALLOC(i, "../db_camera.c", 2748);
@@ -1568,7 +1571,7 @@ char DebugCamera_InitCut(s32 idx, DebugCamSub* sub) {
 
 void DebugCamera_ResetCut(s32 idx, s32 shouldFree) {
     if (sDebugCamCuts[idx].letter != '?') {
-        D_80161250[0x3F + sDebugCamCuts[idx].letter] = 'X';
+        sDebugCamLetterStatus[0x3F + sDebugCamCuts[idx].letter] = 'X';
     }
 
     if (shouldFree) {
@@ -1645,7 +1648,7 @@ s32 DebugCamera_LoadCallback(char* c) {
             }
             off += ALIGN32(size);
 
-            D_80161250[0x3F + sDebugCamCuts[i].letter] = 'O';
+            sDebugCamLetterStatus[0x3F + sDebugCamCuts[i].letter] = 'O';
         }
     }
 
@@ -1747,58 +1750,58 @@ void DebugCamera_PrintAllCuts(UNUSED Camera* cam) {
     PRINTF("@@@\n@@@\n@@@/* ****** spline point data ** finish! ***** */\n@@@\n");
 }
 
-char D_8012D114[] = GFXP_KATAKANA "ﾌﾚ-ﾑ         ";
-char D_8012D128[] = GFXP_KATAKANA "ﾄ-ﾀﾙ         ";
-char D_8012D13C[] = GFXP_KATAKANA "ｷ-     /   ";
+char sDebugCamTextPlaybackFrame[] = GFXP_KATAKANA "ﾌﾚ-ﾑ         ";
+char sDebugCamTextTotal[] = GFXP_KATAKANA "ﾄ-ﾀﾙ         ";
+char sDebugCamTextKeyFrame[] = GFXP_KATAKANA "ｷ-     /   ";
 
-s32 func_800B91B0(Camera* cam, DebugCam* debugCam) {
+s32 DebugCamera_AdvanceStoredCutPlayback(Camera* cam, DebugCam* debugCam) {
     STACK_PADS(s32, 2);
 
-    while (sDebugCamCuts[D_8016110C].letter == '?') {
-        D_8016110C++;
-        if (D_8016110C >= ARRAY_COUNT(sDebugCamCuts) - 1) {
+    while (sDebugCamCuts[sCurrentCutIdx].letter == '?') {
+        sCurrentCutIdx++;
+        if (sCurrentCutIdx >= ARRAY_COUNT(sDebugCamCuts) - 1) {
             sDebugCamAnim.curFrame = 0.0f;
             sDebugCamAnim.unk_04 = 0;
             sDebugCamAnim.keyframe = 0;
             sDebugCamAnim.unk_0A = 0;
-            D_8016110C = 0;
+            sCurrentCutIdx = 0;
             return 0;
         }
     }
 
     if (!func_800BB2B4(&sDebugCamAnim.positionPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
-                       sDebugCamCuts[D_8016110C].position, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame) &&
+                       sDebugCamCuts[sCurrentCutIdx].position, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame) &&
         !func_800BB2B4(&sDebugCamAnim.lookAtPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
-                       sDebugCamCuts[D_8016110C].lookAt, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame)) {
+                       sDebugCamCuts[sCurrentCutIdx].lookAt, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame)) {
 
-        D_8012D13C[7] = ((sDebugCamAnim.keyframe + 1) / 10) + '0';
-        D_8012D13C[8] = ((sDebugCamAnim.keyframe + 1) % 10) + '0';
-        D_8012D13C[10] = ((sDebugCamCuts[D_8016110C].nPoints - 5) / 10) + '0';
-        D_8012D13C[11] = ((sDebugCamCuts[D_8016110C].nPoints - 5) % 10) + '0';
-        DebugCamera_SetTextValue(sDebugCamAnim.unk_04, &D_8012D114[10], 4);
-        DebugCamera_ScreenTextColored(15, 22, DEBUG_CAM_TEXT_ORANGE, D_8012D114);
-        DebugCamera_SetTextValue(sDebugCamAnim.unk_0C, &D_8012D128[10], 4);
-        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, D_8012D128);
-        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, D_8012D13C);
-        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, D_8012CEF0);
+        sDebugCamTextKeyFrame[7] = ((sDebugCamAnim.keyframe + 1) / 10) + '0';
+        sDebugCamTextKeyFrame[8] = ((sDebugCamAnim.keyframe + 1) % 10) + '0';
+        sDebugCamTextKeyFrame[10] = ((sDebugCamCuts[sCurrentCutIdx].nPoints - 5) / 10) + '0';
+        sDebugCamTextKeyFrame[11] = ((sDebugCamCuts[sCurrentCutIdx].nPoints - 5) % 10) + '0';
+        DebugCamera_SetTextValue(sDebugCamAnim.unk_04, &sDebugCamTextPlaybackFrame[10], 4);
+        DebugCamera_ScreenTextColored(15, 22, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextPlaybackFrame);
+        DebugCamera_SetTextValue(sDebugCamAnim.unk_0C, &sDebugCamTextTotal[10], 4);
+        DebugCamera_ScreenTextColored(15, 23, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextTotal);
+        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_ORANGE, sDebugCamTextKeyFrame);
+        DebugCamera_ScreenTextColored(16, 26, DEBUG_CAM_TEXT_PEACH, sDebugCamTextPlaying);
 
         sDebugCamAnim.unk_04++;
         sDebugCamAnim.unk_0C++;
 
-        if (sDebugCamCuts[D_8016110C].nFrames > 0 && sDebugCamCuts[D_8016110C].nFrames < sDebugCamAnim.unk_04) {
-            D_8016110C++;
+        if (sDebugCamCuts[sCurrentCutIdx].nFrames > 0 && sDebugCamCuts[sCurrentCutIdx].nFrames < sDebugCamAnim.unk_04) {
+            sCurrentCutIdx++;
             sDebugCamAnim.curFrame = 0.0f;
             sDebugCamAnim.unk_04 = 0;
             sDebugCamAnim.keyframe = 0;
-            return D_8016110C | 0x8000;
+            return sCurrentCutIdx | 0x8000;
         }
 
-        if (sDebugCamCuts[D_8016110C].mode != 1) {
+        if (sDebugCamCuts[sCurrentCutIdx].mode != 1) {
             DebugCamera_CopyVec3f(&sDebugCamAnim.positionPos, &debugCam->eye);
             DebugCamera_CopyVec3f(&sDebugCamAnim.lookAtPos, &debugCam->at);
         } else {
-            func_800B3FF4(&cam->playerPosRot, &sDebugCamAnim.lookAtPos, &debugCam->at);
-            func_800B3FF4(&cam->playerPosRot, &sDebugCamAnim.positionPos, &debugCam->eye);
+            DebugCamera_PlayerLocalToWorldVec3f(&cam->playerPosRot, &sDebugCamAnim.lookAtPos, &debugCam->at);
+            DebugCamera_PlayerLocalToWorldVec3f(&cam->playerPosRot, &sDebugCamAnim.positionPos, &debugCam->eye);
         }
 
         debugCam->fov = sDebugCamAnim.fov;
@@ -1806,12 +1809,12 @@ s32 func_800B91B0(Camera* cam, DebugCam* debugCam) {
         debugCam->rollDegrees = sDebugCamAnim.roll * (360.0f / 256.0f);
 
     } else {
-        D_8016110C++;
+        sCurrentCutIdx++;
         sDebugCamAnim.keyframe = 0;
         sDebugCamAnim.curFrame = 0.0f;
         sDebugCamAnim.unk_04 = 0;
-        if (D_8016110C == ARRAY_COUNT(sDebugCamCuts) - 1) {
-            D_8016110C = 0;
+        if (sCurrentCutIdx == ARRAY_COUNT(sDebugCamCuts) - 1) {
+            sCurrentCutIdx = 0;
             sDebugCamAnim.curFrame = 0.0f;
             sDebugCamAnim.keyframe = 0;
             sDebugCamAnim.unk_0A = 0;
@@ -1819,13 +1822,13 @@ s32 func_800B91B0(Camera* cam, DebugCam* debugCam) {
         }
     }
 
-    return D_8016110C | 0x8000;
+    return sCurrentCutIdx | 0x8000;
 }
 
 void DebugCamera_Reset(UNUSED Camera* cam, DebugCam* debugCam) {
     s32 i;
 
-    D_801612EA = '*';
+    sDraggedCutLetter = '*';
     for (i = 0; i < ARRAY_COUNT(sLetters); i++) {
         sLetters[i] = 'X';
     }
@@ -1834,7 +1837,7 @@ void DebugCamera_Reset(UNUSED Camera* cam, DebugCam* debugCam) {
         DebugCamera_ResetCut(i, false);
     }
     sDebugCamPtr = debugCam;
-    D_8016110C = 0;
+    sCurrentCutIdx = 0;
     sCurFileIdx = 0;
     sLastFileIdx = -1;
     sDebugCamAnim.unk_0A = 0;
@@ -1856,7 +1859,7 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
     VecGeo sp5C;
     s32 (*callbacks[])(char*) = { DebugCamera_SaveCallback, DebugCamera_LoadCallback, DebugCamera_ClearCallback };
 
-    DebugCamera_ScreenTextColored(14, 5, DEBUG_CAM_TEXT_YELLOW, D_8012CF44); // DEMO CONTROL
+    DebugCamera_ScreenTextColored(14, 5, DEBUG_CAM_TEXT_YELLOW, sDebugCamTextDemoControl); // DEMO CONTROL
 
     idx1 = sCurFileIdx >> 1;
     idx2 = sLastFileIdx >> 1;
@@ -1876,18 +1879,18 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                             SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
                             debugCam->sub.demoCtrlToggleSwitch ^= 1;
                         }
-                        D_8012CEE0[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
-                        DebugCamera_ScreenTextColored(10, 7, DEBUG_CAM_TEXT_WHITE, D_8012CEE0[41]);
+                        sDebugCamTextKeyframe[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
+                        DebugCamera_ScreenTextColored(10, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextKeyframe[41]);
                         DebugCamera_ScreenTextColored(16, 7, DEBUG_CAM_TEXT_WHITE,
-                                                      D_8012CF60[debugCam->sub.demoCtrlActionIdx]);
-                        DebugCamera_ScreenTextColored(20, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF88[0]);
+                                                      sDebugCamTextMempak[debugCam->sub.demoCtrlActionIdx]);
+                        DebugCamera_ScreenTextColored(20, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextConfirm[0]);
 
                         DebugCamera_ScreenTextColored(
                             17, 8, debugCam->sub.demoCtrlToggleSwitch ? DEBUG_CAM_TEXT_GOLD : DEBUG_CAM_TEXT_GREEN,
-                            D_8012CF94);
+                            sDebugCamTextYes);
                         DebugCamera_ScreenTextColored(
                             21, 8, debugCam->sub.demoCtrlToggleSwitch ? DEBUG_CAM_TEXT_GREEN : DEBUG_CAM_TEXT_GOLD,
-                            D_8012CF98);
+                            sDebugCamTextNo);
 
                         if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_A)) {
                             if (debugCam->sub.demoCtrlToggleSwitch == 0) {
@@ -1903,10 +1906,10 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                             debugCam->sub.demoCtrlMenu++;
                         } else {
                             debugCam->sub.demoCtrlToggleSwitch ^= 1;
-                            D_8012CF84[9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
+                            sDebugCamTextFile[9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
                             DebugCamera_ScreenTextColored(13, 7, DEBUG_CAM_TEXT_WHITE,
-                                                          D_8012CF88[-1]); // todo: find something better
-                            DebugCamera_ScreenTextColored(18, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF80);
+                                                          sDebugCamTextConfirm[-1]); // todo: find something better
+                            DebugCamera_ScreenTextColored(18, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextCannotFind);
                             DebugCamera_ScreenTextColored(
                                 13, 9, debugCam->sub.demoCtrlToggleSwitch ? DEBUG_CAM_TEXT_PEACH : DEBUG_CAM_TEXT_BLUE,
                                 "PRESS B BUTTON");
@@ -1923,13 +1926,13 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                 case DEMO_CTRL_MENU(ACTION_SAVE, MENU_CALLBACK):
                 case DEMO_CTRL_MENU(ACTION_LOAD, MENU_CALLBACK):
                 case DEMO_CTRL_MENU(ACTION_CLEAR, MENU_CALLBACK): {
-                    D_8012CEE0[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
-                    DebugCamera_ScreenTextColored(12, 7, DEBUG_CAM_TEXT_WHITE, D_8012CEE0[41]);
+                    sDebugCamTextKeyframe[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
+                    DebugCamera_ScreenTextColored(12, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextKeyframe[41]);
                     DebugCamera_ScreenTextColored(18, 7, DEBUG_CAM_TEXT_WHITE,
-                                                  D_8012CF60[debugCam->sub.demoCtrlActionIdx]);
-                    DebugCamera_ScreenTextColored(22, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF9C[0]);
+                                                  sDebugCamTextMempak[debugCam->sub.demoCtrlActionIdx]);
+                    DebugCamera_ScreenTextColored(22, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextInProgress[0]);
 
-                    if (callbacks[debugCam->sub.demoCtrlActionIdx - 1](&D_8012CF84[9])) {
+                    if (callbacks[debugCam->sub.demoCtrlActionIdx - 1](&sDebugCamTextFile[9])) {
                         debugCam->sub.demoCtrlMenu++;
                         return 1;
                     } else {
@@ -1942,11 +1945,11 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                 case DEMO_CTRL_MENU(ACTION_LOAD, MENU_SUCCESS):
                 case DEMO_CTRL_MENU(ACTION_CLEAR, MENU_SUCCESS): {
                     debugCam->sub.demoCtrlToggleSwitch ^= 1;
-                    D_8012CEE0[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
-                    DebugCamera_ScreenTextColored(13, 7, DEBUG_CAM_TEXT_WHITE, D_8012CEE0[41]);
+                    sDebugCamTextKeyframe[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
+                    DebugCamera_ScreenTextColored(13, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextKeyframe[41]);
                     DebugCamera_ScreenTextColored(19, 7, DEBUG_CAM_TEXT_WHITE,
-                                                  D_8012CF60[debugCam->sub.demoCtrlMenu / 100]);
-                    DebugCamera_ScreenTextColored(23, 7, DEBUG_CAM_TEXT_WHITE, D_8012CFA4);
+                                                  sDebugCamTextMempak[debugCam->sub.demoCtrlMenu / 100]);
+                    DebugCamera_ScreenTextColored(23, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextDone);
                     DebugCamera_ScreenTextColored(
                         13, 9, (debugCam->sub.demoCtrlToggleSwitch != 0) ? DEBUG_CAM_TEXT_PEACH : DEBUG_CAM_TEXT_BLUE,
                         "PRESS B BUTTON");
@@ -1967,11 +1970,11 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                 case DEMO_CTRL_MENU(ACTION_LOAD, MENU_ERROR):
                 case DEMO_CTRL_MENU(ACTION_CLEAR, MENU_ERROR): {
                     debugCam->sub.demoCtrlToggleSwitch ^= 1;
-                    D_8012CEE0[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
+                    sDebugCamTextKeyframe[41][9] = MEMPAK_INDEX_TO_LETTER(sCurFileIdx);
                     DebugCamera_ScreenTextColored(13, 7, DEBUG_CAM_TEXT_WHITE,
-                                                  D_8012CEE0[(debugCam->sub.demoCtrlMenu / 100) + 32]);
-                    DebugCamera_ScreenTextColored(17, 7, DEBUG_CAM_TEXT_WHITE, D_8012CFAC);
-                    DebugCamera_ScreenTextColored(23, 7, DEBUG_CAM_TEXT_WHITE, D_8012CFA4);
+                                                  sDebugCamTextKeyframe[(debugCam->sub.demoCtrlMenu / 100) + 32]);
+                    DebugCamera_ScreenTextColored(17, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextFailed);
+                    DebugCamera_ScreenTextColored(23, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextDone);
                     DebugCamera_ScreenTextColored(
                         13, 9, (debugCam->sub.demoCtrlToggleSwitch != 0) ? DEBUG_CAM_TEXT_PEACH : DEBUG_CAM_TEXT_BLUE,
                         "PRESS B BUTTON");
@@ -2047,31 +2050,31 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                             }
                         }
                         idx3 = debugCam->sub.demoCtrlActionIdx;
-                        DebugCamera_ScreenTextColored(14, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF50[idx3]);
+                        DebugCamera_ScreenTextColored(14, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamActionKeyText[idx3]);
                         DebugCamera_ScreenTextColored(15, 7, DEBUG_CAM_TEXT_GOLD, sp74);
 
                         DebugCamera_ScreenTextColored(16 + (sCurFileIdx * 2), 7, DEBUG_CAM_TEXT_GREEN, "_"); // cursor
                         DebugCamera_SetTextValue(DebugCamera_GetMempakAllocSize(), sp74, 6);
-                        DebugCamera_ScreenTextColored(13, 9, DEBUG_CAM_TEXT_BLUE, D_8012CF78); // NEED      BYTE
+                        DebugCamera_ScreenTextColored(13, 9, DEBUG_CAM_TEXT_BLUE, sDebugCamTextNeedBytes); // NEED      BYTE
                         DebugCamera_ScreenTextColored(17, 9, DEBUG_CAM_TEXT_GOLD, sp74);
                         DebugCamera_SetTextValue(Mempak_GetFreeBytes(DEBUG_CAM_CONTROLLER_PORT), sp74, 6);
-                        DebugCamera_ScreenTextColored(13, 10, DEBUG_CAM_TEXT_BLUE, D_8012CF74); // FREE      BYTE
+                        DebugCamera_ScreenTextColored(13, 10, DEBUG_CAM_TEXT_BLUE, sDebugCamTextFreeBytes); // FREE      BYTE
                         DebugCamera_ScreenTextColored(17, 10, DEBUG_CAM_TEXT_GOLD, sp74);
                         if (sMempakFilesize != 0) {
                             DebugCamera_SetTextValue(sMempakFilesize, sp74, 6);
-                            DebugCamera_ScreenTextColored(13, 11, DEBUG_CAM_TEXT_GREEN, D_8012CFA8);
+                            DebugCamera_ScreenTextColored(13, 11, DEBUG_CAM_TEXT_GREEN, sDebugCamTextUsedBytes);
                             DebugCamera_ScreenTextColored(17, 11, DEBUG_CAM_TEXT_GOLD, sp74);
                         }
 
                         idx1 = (debugCam->sub.demoCtrlActionIdx + 2);
-                        DebugCamera_ScreenTextColored(15, 22, DEBUG_CAM_TEXT_PEACH, D_8012CF7C);
-                        DebugCamera_ScreenTextColored(18, 23, sDebugCamColors[idx1], D_8012CF64);
-                        DebugCamera_ScreenTextColored(18, 24, sDebugCamColors[idx1 - 1], D_8012CF68);
-                        DebugCamera_ScreenTextColored(18, 25, sDebugCamColors[idx1 - 2], D_8012CF6C);
+                        DebugCamera_ScreenTextColored(15, 22, DEBUG_CAM_TEXT_PEACH, sDebugCamTextMemoryPack);
+                        DebugCamera_ScreenTextColored(18, 23, sDebugCamColors[idx1], sDebugCamTextSave);
+                        DebugCamera_ScreenTextColored(18, 24, sDebugCamColors[idx1 - 1], sDebugCamTextLoad);
+                        DebugCamera_ScreenTextColored(18, 25, sDebugCamColors[idx1 - 2], sDebugCamTextClear);
                         DebugCamera_ScreenTextColored(14, 22 + debugCam->sub.demoCtrlActionIdx, DEBUG_CAM_TEXT_GREEN,
-                                                      D_8012CF0C); // current selection
-                        DebugCamera_ScreenTextColored(13, 26, DEBUG_CAM_TEXT_WHITE, D_8012CF60[0]);
-                        DebugCamera_ScreenTextColored(20, 26, DEBUG_CAM_TEXT_WHITE, D_8012CF70);
+                                                      sDebugCamTextSelectionArrows); // current selection
+                        DebugCamera_ScreenTextColored(13, 26, DEBUG_CAM_TEXT_WHITE, sDebugCamTextMempak[0]);
+                        DebugCamera_ScreenTextColored(20, 26, DEBUG_CAM_TEXT_WHITE, sDebugCamTextDontRemove);
 
                         if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_DUP)) {
                             SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
@@ -2094,8 +2097,8 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                         }
                         goto block_2;
                     } else {
-                        DebugCamera_ScreenTextColored(12, 26, DEBUG_CAM_TEXT_GOLD, D_8012CF60[0]);
-                        DebugCamera_ScreenTextColored(19, 26, DEBUG_CAM_TEXT_GOLD, D_8012CF80);
+                        DebugCamera_ScreenTextColored(12, 26, DEBUG_CAM_TEXT_GOLD, sDebugCamTextMempak[0]);
+                        DebugCamera_ScreenTextColored(19, 26, DEBUG_CAM_TEXT_GOLD, sDebugCamTextCannotFind);
                         if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_B) ||
                             CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_DUP) ||
                             CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_DDOWN)) {
@@ -2127,20 +2130,20 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
             DebugCamera_DrawSlotLetters(sp74, 7, 5, DEBUG_CAM_TEXT_GOLD);
 
             if (sDebugCamAnim.unk_0A != 0) {
-                DebugCamera_ScreenTextColored(4, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF4C);
-                DebugCamera_ScreenTextColored(6 + (D_8016110C * 2), 7, DEBUG_CAM_TEXT_GREEN, ">");
+                DebugCamera_ScreenTextColored(4, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamTextPlayIndicator);
+                DebugCamera_ScreenTextColored(6 + (sCurrentCutIdx * 2), 7, DEBUG_CAM_TEXT_GREEN, ">");
 
                 if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_CUP)) {
-                    if (D_8016110C > 0) {
-                        D_8016110C--;
+                    if (sCurrentCutIdx > 0) {
+                        sCurrentCutIdx--;
                     }
 
                     sDebugCamAnim.curFrame = 0.0f;
                     sDebugCamAnim.keyframe = 0;
                     sDebugCamAnim.unk_04 = 0;
                 } else if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_CDOWN)) {
-                    if (D_8016110C < 14) {
-                        D_8016110C++;
+                    if (sCurrentCutIdx < 14) {
+                        sCurrentCutIdx++;
                     }
 
                     sDebugCamAnim.curFrame = 0.0f;
@@ -2150,11 +2153,11 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                     sDebugCamAnim.unk_0A = 0;
                     Interface_ChangeHudVisibilityMode(HUD_VISIBILITY_NOTHING_ALT);
                     Letterbox_SetSizeTarget(0);
-                    D_8016110C = 0;
+                    sCurrentCutIdx = 0;
                     return 2;
                 }
 
-                if (func_800B91B0(cam, debugCam) == 0) {
+                if (DebugCamera_AdvanceStoredCutPlayback(cam, debugCam) == 0) {
                     Interface_ChangeHudVisibilityMode(HUD_VISIBILITY_NOTHING_ALT);
                     Letterbox_SetSizeTarget(0);
                     SFX_PLAY_CENTERED(NA_SE_SY_GET_RUPY);
@@ -2174,17 +2177,17 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                 sDebugCamAnim.unk_04 = 0;
                 sDebugCamAnim.unk_0A = 1;
                 sDebugCamAnim.unk_0C = 0;
-                D_8016110C = 0;
+                sCurrentCutIdx = 0;
                 SFX_PLAY_CENTERED(NA_SE_SY_HP_RECOVER);
             }
 
             if (CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].press.button, BTN_L)) {
                 if (sp74[sCurFileIdx] == '?') {
                     sLastFileIdx = -1;
-                    D_801612EA = '*';
+                    sDraggedCutLetter = '*';
                 } else {
                     sLastFileIdx = sCurFileIdx;
-                    D_801612EA = sDebugCamCuts[idx1].letter;
+                    sDraggedCutLetter = sDebugCamCuts[idx1].letter;
                 }
                 if (1) {}
             } else if (!CHECK_BTN_ALL(sPlay->state.input[DEBUG_CAM_CONTROLLER_PORT].cur.button, BTN_L)) {
@@ -2231,7 +2234,7 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                     SFX_PLAY_CENTERED(NA_SE_SY_DECIDE);
                     sp74[sCurFileIdx] = DebugCamera_InitCut(idx1, &debugCam->sub);
                     if (sp74[sCurFileIdx] == '?') {
-                        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_GREEN, D_8012CF48);
+                        DebugCamera_ScreenTextColored(15, 24, DEBUG_CAM_TEXT_GREEN, sDebugCamTextOutOfMemory);
                     }
                 }
             }
@@ -2260,7 +2263,7 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                     debugCam->sub.nFrames = sDebugCamCuts[idx1].nFrames;
                     debugCam->sub.nPoints = sDebugCamCuts[idx1].nPoints;
                     debugCam->sub.unkIdx = 0;
-                    func_800B41DC(debugCam, debugCam->sub.unkIdx, cam);
+                    DebugCamera_LoadCutPointToView(debugCam, debugCam->sub.unkIdx, cam);
                     sp74[sCurFileIdx] = '?';
                     DebugCamera_ResetCut(idx1, true);
                     debugCam->unk_00 = 1;
@@ -2305,14 +2308,14 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
                 sDebugCamAnim.unk_0C = 0;
                 Interface_ChangeHudVisibilityMode(HUD_VISIBILITY_ALL);
                 Letterbox_SetSizeTarget(32);
-                D_8016110C = 0;
+                sCurrentCutIdx = 0;
                 SFX_PLAY_CENTERED(NA_SE_SY_HP_RECOVER);
             }
 
-            DebugCamera_ScreenTextColored(4, 7, DEBUG_CAM_TEXT_WHITE, D_8012CF50[0]);
+            DebugCamera_ScreenTextColored(4, 7, DEBUG_CAM_TEXT_WHITE, sDebugCamActionKeyText[0]);
             sp74[1] = 0;
             if (sLastFileIdx != -1) {
-                sp74[0] = D_801612EA;
+                sp74[0] = sDraggedCutLetter;
                 DebugCamera_ScreenTextColored(5 + sLastFileIdx, 7, DEBUG_CAM_TEXT_BROWN, sp74);
             } else {
                 sp74[0] = '_';
@@ -2326,14 +2329,14 @@ s32 DebugCamera_UpdateDemoControl(DebugCam* debugCam, Camera* cam) {
     return 1;
 }
 
-void func_800BB03C(Camera* cam) {
-    func_800B91B0(cam, sDebugCamPtr);
+void DebugCamera_UpdatePlayback(Camera* cam) {
+    DebugCamera_AdvanceStoredCutPlayback(cam, sDebugCamPtr);
 }
 
-void func_800BB060(void) {
+void DebugCamera_StopPlayback(void) {
     sDebugCamAnim.unk_0A = 0;
 }
 
-int func_800BB06C(void) {
+int DebugCamera_IsPlaybackActive(void) {
     return sDebugCamPtr->unk_00 == 2 && sDebugCamAnim.unk_0A != 0;
 }

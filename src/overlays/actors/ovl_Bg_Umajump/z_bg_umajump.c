@@ -12,7 +12,7 @@
 #include "save.h"
 #include "stack_pad.h"
 
-#include "assets/objects/object_umajump/object_umajump.h"
+#include "assets/objects/object_jumpable_horse_fence/object_jumpable_horse_fence.h"
 
 #define FLAGS 0
 
@@ -25,7 +25,7 @@ ActorProfile Bg_Umajump_Profile = {
     /**/ ACTOR_BG_UMAJUMP,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
-    /**/ OBJECT_UMAJUMP,
+    /**/ OBJECT_JUMPABLE_HORSE_FENCE,
     /**/ sizeof(BgUmaJump),
     /**/ BgUmaJump_Init,
     /**/ BgUmaJump_Destroy,

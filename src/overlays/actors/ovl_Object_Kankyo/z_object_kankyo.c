@@ -27,7 +27,7 @@
 #include "assets/objects/object_demo_kekkai/object_demo_kekkai.h"
 #include "assets/objects/gameplay_keep/eff_lightning.h"
 #include "assets/objects/gameplay_keep/sun_textures.h"
-#include "assets/objects/gameplay_keep/gameplay_keep_0x4D160.h"
+#include "assets/objects/gameplay_keep/kokiri_dust_mote_and_sun_model.h"
 #include "assets/objects/gameplay_keep/dust_textures.h"
 #include "assets/objects/gameplay_keep/eff_dust.h"
 #include "assets/objects/object_spot02_objects/object_spot02_objects.h"

@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x4D160.h"
+#include "kokiri_dust_mote_and_sun_model.h"
 #include "sun_textures.h"
 #include "sun_evening_textures.h"
 #include "gfx.h"

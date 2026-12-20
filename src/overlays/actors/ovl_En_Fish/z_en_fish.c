@@ -14,7 +14,7 @@
 
 #include "assets/objects/gameplay_keep/gFishInAirAnim.h"
 #include "assets/objects/gameplay_keep/gFishInWaterAnim.h"
-#include "assets/objects/gameplay_keep/gameplay_keep_0x18610.h"
+#include "assets/objects/gameplay_keep/fish_skel.h"
 
 #define FLAGS 0
 

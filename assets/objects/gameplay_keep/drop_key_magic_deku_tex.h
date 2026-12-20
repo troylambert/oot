@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x3F140_H
-#define GAMEPLAY_KEEP_0x3F140_H
+#ifndef GAMEPLAY_KEEP_DROP_KEY_MAGIC_DEKU_TEX_H
+#define GAMEPLAY_KEEP_DROP_KEY_MAGIC_DEKU_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

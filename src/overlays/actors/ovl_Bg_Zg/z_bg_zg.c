@@ -18,7 +18,7 @@
 #include "translation.h"
 #include "play_state.h"
 
-#include "assets/objects/object_zg/object_zg.h"
+#include "assets/objects/object_tower_collapse_bars/object_tower_collapse_bars.h"
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
 
@@ -51,7 +51,7 @@ ActorProfile Bg_Zg_Profile = {
     /**/ ACTOR_BG_ZG,
     /**/ ACTORCAT_NPC,
     /**/ FLAGS,
-    /**/ OBJECT_ZG,
+    /**/ OBJECT_TOWER_COLLAPSE_BARS,
     /**/ sizeof(BgZg),
     /**/ BgZg_Init,
     /**/ BgZg_Destroy,

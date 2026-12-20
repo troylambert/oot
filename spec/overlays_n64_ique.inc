@@ -2018,7 +2018,7 @@ beginseg
     name "ovl_Bg_Gjyo_Bridge"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Gjyo_Bridge/z_bg_gjyo_bridge.o"
+    include "$(BUILD_DIR)/src/overlays/actors/ovl_Bg_Gjyo_Bridge/z_bg_rainbow_bridge.o"
 endseg
 
 beginseg

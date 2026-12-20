@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x3C870_H
-#define GAMEPLAY_KEEP_0x3C870_H
+#ifndef GAMEPLAY_KEEP_DROP_ARROWS_BOMB_TEX_H
+#define GAMEPLAY_KEEP_DROP_ARROWS_BOMB_TEX_H
 
 #include "tex_len.h"
 #include "ultra64.h"

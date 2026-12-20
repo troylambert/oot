@@ -1,6 +1,6 @@
-#include "gameplay_keep_ntsc_0x39850.h"
-#include "gameplay_keep_0x32090.h"
-#include "gameplay_keep_0x38FB0.h"
+#include "unknown_ntsc_effect_quad_model.h"
+#include "eff_unknown9_12_textures.h"
+#include "unknown_circle6_tex.h"
 #include "gfx.h"
 
 Vtx gameplay_keep_Vtx_039850[] = {

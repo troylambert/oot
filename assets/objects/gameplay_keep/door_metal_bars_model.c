@@ -1,4 +1,4 @@
-#include "gameplay_keep_0x4A090.h"
+#include "door_metal_bars_model.h"
 #include "gfx.h"
 
 u64 gDoorMetalBarsTex[TEX_LEN(u64, gDoorMetalBarsTex_WIDTH, gDoorMetalBarsTex_HEIGHT, 8)] = {

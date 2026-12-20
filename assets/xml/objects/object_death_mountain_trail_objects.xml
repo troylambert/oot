@@ -1,5 +1,5 @@
 <Root>
-    <File Name="object_spot16_obj" Segment="6">
+    <File Name="object_death_mountain_trail_objects" Segment="6">
         <Array Name="gDodongosCavernRockVtx" Count="47" Offset="0x800">
             <Vtx/>
         </Array>

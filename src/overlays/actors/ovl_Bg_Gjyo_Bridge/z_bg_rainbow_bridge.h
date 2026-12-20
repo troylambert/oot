@@ -1,5 +1,5 @@
-#ifndef Z_BG_GJYO_BRIDGE_H
-#define Z_BG_GJYO_BRIDGE_H
+#ifndef Z_BG_RAINBOW_BRIDGE_H
+#define Z_BG_RAINBOW_BRIDGE_H
 
 #include "ultra64.h"
 #include "actor.h"

@@ -1,5 +1,5 @@
-#ifndef GAMEPLAY_KEEP_0x4A090_H
-#define GAMEPLAY_KEEP_0x4A090_H
+#ifndef GAMEPLAY_KEEP_DOOR_METAL_BARS_MODEL_H
+#define GAMEPLAY_KEEP_DOOR_METAL_BARS_MODEL_H
 
 #include "tex_len.h"
 #include "ultra64.h"

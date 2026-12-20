@@ -15,7 +15,7 @@
 #include "translation.h"
 #include "play_state.h"
 
-#include "assets/objects/object_spot17_obj/object_spot17_obj.h"
+#include "assets/objects/object_death_mountain_crater_objects/object_death_mountain_crater_objects.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_DRAW_CULLING_DISABLED)
 
@@ -29,7 +29,7 @@ ActorProfile Bg_Spot17_Funen_Profile = {
     /**/ ACTOR_BG_SPOT17_FUNEN,
     /**/ ACTORCAT_SWITCH,
     /**/ FLAGS,
-    /**/ OBJECT_SPOT17_OBJ,
+    /**/ OBJECT_DEATH_MOUNTAIN_CRATER_OBJECTS,
     /**/ sizeof(BgSpot17Funen),
     /**/ BgSpot17Funen_Init,
     /**/ BgSpot17Funen_Destroy,

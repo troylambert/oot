@@ -76,23 +76,23 @@ assets:
 - name: objects/gameplay_keep
   xml_path: assets/xml/objects/gameplay_keep.xml
 - name: objects/object_ahg
-  xml_path: assets/xml/objects/object_ahg.xml
+  xml_path: assets/xml/objects/object_hylian_man_1.xml
 - name: objects/object_am
-  xml_path: assets/xml/objects/object_am.xml
+  xml_path: assets/xml/objects/object_armos.xml
 - name: objects/object_ane
-  xml_path: assets/xml/objects/object_ane.xml
+  xml_path: assets/xml/objects/object_cucco_lady.xml
 - name: objects/object_ani
-  xml_path: assets/xml/objects/object_ani.xml
+  xml_path: assets/xml/objects/object_kakariko_roof_man.xml
 - name: objects/object_anubice
   xml_path: assets/xml/objects/object_anubice.xml
 - name: objects/object_aob
-  xml_path: assets/xml/objects/object_aob.xml
+  xml_path: assets/xml/objects/object_dog_lady.xml
 - name: objects/object_b_heart
   xml_path: assets/xml/objects/object_b_heart.xml
 - name: objects/object_Bb
   xml_path: assets/xml/objects/object_Bb.xml
 - name: objects/object_bba
-  xml_path: assets/xml/objects/object_bba.xml
+  xml_path: assets/xml/objects/object_hylian_old_woman.xml
 - name: objects/object_bdan_objects
   xml_path: assets/xml/objects/object_bdan_objects.xml
 - name: objects/object_bdoor
@@ -104,15 +104,15 @@ assets:
 - name: objects/object_bird
   xml_path: assets/xml/objects/object_bird.xml
 - name: objects/object_bji
-  xml_path: assets/xml/objects/object_bji.xml
+  xml_path: assets/xml/objects/object_hylian_old_man.xml
 - name: objects/object_bl
-  xml_path: assets/xml/objects/object_bl.xml
+  xml_path: assets/xml/objects/object_electric_jellyfish.xml
 - name: objects/object_blkobj
   xml_path: assets/xml/objects/object_blkobj.xml
 - name: objects/object_bob
-  xml_path: assets/xml/objects/object_bob.xml
+  xml_path: assets/xml/objects/object_hylian_woman_2.xml
 - name: objects/object_boj
-  xml_path: assets/xml/objects/object_boj.xml
+  xml_path: assets/xml/objects/object_hylian_man_2.xml
 - name: objects/object_bombf
   xml_path: assets/xml/objects/object_bombf.xml
 - name: objects/object_bombiwa
@@ -128,21 +128,21 @@ assets:
 - name: objects/object_bv
   xml_path: assets/xml/objects/object_bv_pal.xml
 - name: objects/object_bw
-  xml_path: assets/xml/objects/object_bw.xml
+  xml_path: assets/xml/objects/object_torch_slug.xml
 - name: objects/object_bwall
   xml_path: assets/xml/objects/object_bwall.xml
 - name: objects/object_bxa
   xml_path: assets/xml/objects/object_bxa.xml
 - name: objects/object_cne
-  xml_path: assets/xml/objects/object_cne.xml
+  xml_path: assets/xml/objects/object_hylian_young_woman.xml
 - name: objects/object_cob
-  xml_path: assets/xml/objects/object_cob.xml
+  xml_path: assets/xml/objects/object_hylian_woman_3.xml
 - name: objects/object_cow
   xml_path: assets/xml/objects/object_cow.xml
 - name: objects/object_crow
   xml_path: assets/xml/objects/object_crow.xml
 - name: objects/object_cs
-  xml_path: assets/xml/objects/object_cs.xml
+  xml_path: assets/xml/objects/object_graveyard_kid.xml
 - name: objects/object_d_elevator
   xml_path: assets/xml/objects/object_d_elevator.xml
 - name: objects/object_d_hsblock
@@ -168,9 +168,9 @@ assets:
 - name: objects/object_dh
   xml_path: assets/xml/objects/object_dh.xml
 - name: objects/object_dnk
-  xml_path: assets/xml/objects/object_dnk.xml
+  xml_path: assets/xml/objects/object_forest_stage_scrub.xml
 - name: objects/object_dns
-  xml_path: assets/xml/objects/object_dns.xml
+  xml_path: assets/xml/objects/object_forest_stage_scrub_leader.xml
 - name: objects/object_dodojr
   xml_path: assets/xml/objects/object_dodojr.xml
 - name: objects/object_dodongo
@@ -182,13 +182,13 @@ assets:
 - name: objects/object_door_killer
   xml_path: assets/xml/objects/object_door_killer.xml
 - name: objects/object_ds
-  xml_path: assets/xml/objects/object_ds.xml
+  xml_path: assets/xml/objects/object_potion_shop_lady.xml
 - name: objects/object_ds2
   xml_path: assets/xml/objects/object_ds2.xml
 - name: objects/object_du
   xml_path: assets/xml/objects/object_du_pal.xml
 - name: objects/object_dy_obj
-  xml_path: assets/xml/objects/object_dy_obj.xml
+  xml_path: assets/xml/objects/object_great_fairy.xml
 - name: objects/object_ec
   xml_path: assets/xml/objects/object_ec.xml
 - name: objects/object_efc_crystal_light
@@ -208,7 +208,7 @@ assets:
 - name: objects/object_efc_tw
   xml_path: assets/xml/objects/object_efc_tw.xml
 - name: objects/object_ei
-  xml_path: assets/xml/objects/object_ei.xml
+  xml_path: assets/xml/objects/object_stinger.xml
 - name: objects/object_fa
   xml_path: assets/xml/objects/object_fa.xml
 - name: objects/object_fd
@@ -228,7 +228,7 @@ assets:
 - name: objects/object_fu
   xml_path: assets/xml/objects/object_fu.xml
 - name: objects/object_fw
-  xml_path: assets/xml/objects/object_fw.xml
+  xml_path: assets/xml/objects/object_flare_dancer.xml
 - name: objects/object_fz
   xml_path: assets/xml/objects/object_fz.xml
 - name: objects/object_ganon
@@ -404,19 +404,19 @@ assets:
 - name: objects/object_gi_zoramask
   xml_path: assets/xml/objects/object_gi_zoramask.xml
 - name: objects/object_gj
-  xml_path: assets/xml/objects/object_gj.xml
+  xml_path: assets/xml/objects/object_ganons_castle_arena_rubble.xml
 - name: objects/object_gjyo_objects
   xml_path: assets/xml/objects/object_gjyo_objects.xml
 - name: objects/object_gla
-  xml_path: assets/xml/objects/object_gla.xml
+  xml_path: assets/xml/objects/object_gerudo_purple_guard.xml
 - name: objects/object_gm
   xml_path: assets/xml/objects/object_gm.xml
 - name: objects/object_gnd
-  xml_path: assets/xml/objects/object_gnd.xml
+  xml_path: assets/xml/objects/object_phantom_ganon.xml
 - name: objects/object_gnd_magic
   xml_path: assets/xml/objects/object_gnd_magic.xml
 - name: objects/object_gndd
-  xml_path: assets/xml/objects/object_gndd.xml
+  xml_path: assets/xml/objects/object_young_ganondorf_horseback.xml
 - name: objects/object_god_lgt
   xml_path: assets/xml/objects/object_god_lgt.xml
 - name: objects/object_gol
@@ -428,9 +428,9 @@ assets:
 - name: objects/object_gr
   xml_path: assets/xml/objects/object_gr.xml
 - name: objects/object_gs
-  xml_path: assets/xml/objects/object_gs.xml
+  xml_path: assets/xml/objects/object_gossip_stone.xml
 - name: objects/object_gt
-  xml_path: assets/xml/objects/object_gt.xml
+  xml_path: assets/xml/objects/object_ganons_tower_collapse.xml
 - name: objects/object_haka
   xml_path: assets/xml/objects/object_haka.xml
 - name: objects/object_haka_door
@@ -448,7 +448,7 @@ assets:
 - name: objects/object_hintnuts
   xml_path: assets/xml/objects/object_hintnuts.xml
 - name: objects/object_hni
-  xml_path: assets/xml/objects/object_hni.xml
+  xml_path: assets/xml/objects/object_ingo_horse.xml
 - name: objects/object_horse
   xml_path: assets/xml/objects/object_horse.xml
 - name: objects/object_horse_ganon
@@ -460,7 +460,7 @@ assets:
 - name: objects/object_horse_zelda
   xml_path: assets/xml/objects/object_horse_zelda.xml
 - name: objects/object_hs
-  xml_path: assets/xml/objects/object_hs.xml
+  xml_path: assets/xml/objects/object_carpenter_son.xml
 - name: objects/object_human
   xml_path: assets/xml/objects/object_human.xml
 - name: objects/object_ice_objects
@@ -468,15 +468,15 @@ assets:
 - name: objects/object_ik
   xml_path: assets/xml/objects/object_ik.xml
 - name: objects/object_im
-  xml_path: assets/xml/objects/object_im.xml
+  xml_path: assets/xml/objects/object_impa.xml
 - name: objects/object_in
-  xml_path: assets/xml/objects/object_in.xml
+  xml_path: assets/xml/objects/object_ingo.xml
 - name: objects/object_ingate
   xml_path: assets/xml/objects/object_ingate.xml
 - name: objects/object_jj
-  xml_path: assets/xml/objects/object_jj.xml
+  xml_path: assets/xml/objects/object_jabu_jabu.xml
 - name: objects/object_js
-  xml_path: assets/xml/objects/object_js.xml
+  xml_path: assets/xml/objects/object_carpet_merchant.xml
 - name: objects/object_jya_door
   xml_path: assets/xml/objects/object_jya_door.xml
 - name: objects/object_jya_iron
@@ -510,9 +510,9 @@ assets:
 - name: objects/object_link_child
   xml_path: assets/xml/objects/object_link_child.xml
 - name: objects/object_ma1
-  xml_path: assets/xml/objects/object_ma1.xml
+  xml_path: assets/xml/objects/object_child_malon.xml
 - name: objects/object_ma2
-  xml_path: assets/xml/objects/object_ma2.xml
+  xml_path: assets/xml/objects/object_adult_malon.xml
 - name: objects/object_mag
   xml_path: assets/xml/objects/object_mag.xml
 - name: objects/object_mamenoki
@@ -526,9 +526,9 @@ assets:
 - name: objects/object_masterzoora
   xml_path: assets/xml/objects/object_masterzoora.xml
 - name: objects/object_mb
-  xml_path: assets/xml/objects/object_mb.xml
+  xml_path: assets/xml/objects/object_moblin.xml
 - name: objects/object_md
-  xml_path: assets/xml/objects/object_md.xml
+  xml_path: assets/xml/objects/object_mido.xml
 - name: objects/object_medal
   xml_path: assets/xml/objects/object_medal.xml
 - name: objects/object_menkuri_objects
@@ -556,7 +556,7 @@ assets:
 - name: objects/object_mk
   xml_path: assets/xml/objects/object_mk.xml
 - name: objects/object_mm
-  xml_path: assets/xml/objects/object_mm.xml
+  xml_path: assets/xml/objects/object_running_man.xml
 - name: objects/object_mo
   xml_path: assets/xml/objects/object_mo.xml
 - name: objects/object_mori_hineri1
@@ -572,15 +572,15 @@ assets:
 - name: objects/object_mori_tex
   xml_path: assets/xml/objects/object_mori_tex.xml
 - name: objects/object_ms
-  xml_path: assets/xml/objects/object_ms.xml
+  xml_path: assets/xml/objects/object_bean_salesman.xml
 - name: objects/object_mu
   xml_path: assets/xml/objects/object_mu.xml
 - name: objects/object_nb
-  xml_path: assets/xml/objects/object_nb.xml
+  xml_path: assets/xml/objects/object_nabooru.xml
 - name: objects/object_niw
   xml_path: assets/xml/objects/object_niw.xml
 - name: objects/object_nwc
-  xml_path: assets/xml/objects/object_nwc.xml
+  xml_path: assets/xml/objects/object_cucco_chick.xml
 - name: objects/object_ny
   xml_path: assets/xml/objects/object_ny.xml
 - name: objects/object_o_anime
@@ -743,12 +743,12 @@ assets:
   xml_path: assets/xml/objects/object_spot11_obj.xml
 - name: objects/object_spot12_obj
   xml_path: assets/xml/objects/object_spot12_obj.xml
-- name: objects/object_spot15_obj
-  xml_path: assets/xml/objects/object_spot15_obj.xml
-- name: objects/object_spot16_obj
-  xml_path: assets/xml/objects/object_spot16_obj.xml
-- name: objects/object_spot17_obj
-  xml_path: assets/xml/objects/object_spot17_obj.xml
+- name: objects/object_lon_lon_ranch_objects
+  xml_path: assets/xml/objects/object_lon_lon_ranch_objects.xml
+- name: objects/object_death_mountain_trail_objects
+  xml_path: assets/xml/objects/object_death_mountain_trail_objects.xml
+- name: objects/object_death_mountain_crater_objects
+  xml_path: assets/xml/objects/object_death_mountain_crater_objects.xml
 - name: objects/object_spot18_obj
   xml_path: assets/xml/objects/object_spot18_obj.xml
 - name: objects/object_ssh
@@ -990,7 +990,7 @@ assets:
 - name: scenes/dungeons/ganontikasonogo
   xml_path: assets/xml/scenes/dungeons/ganontikasonogo.xml
 - name: scenes/dungeons/gerudoway
-  xml_path: assets/xml/scenes/dungeons/gerudoway.xml
+  xml_path: assets/xml/scenes/dungeons/thieves_hideout.xml
 - name: scenes/dungeons/HAKAdan
   xml_path: assets/xml/scenes/dungeons/HAKAdan_mq.xml
 - name: scenes/dungeons/HAKAdan_bs
@@ -1170,7 +1170,7 @@ assets:
 - name: textures/do_action_static
   xml_path: assets/xml/textures/do_action_static_pal.xml
 - name: textures/icon_item_24_static
-  xml_path: assets/xml/textures/icon_item_24_static.xml
+  xml_path: assets/xml/textures/quest_item_icons_static.xml
 - name: textures/icon_item_dungeon_static
   xml_path: assets/xml/textures/icon_item_dungeon_static.xml
 - name: textures/icon_item_field_static

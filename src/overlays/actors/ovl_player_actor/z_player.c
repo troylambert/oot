@@ -55,7 +55,7 @@
 
 #include "assets/objects/gameplay_keep/player_anim_headers.h"
 #include "assets/objects/gameplay_keep/hover_boots_circle.h"
-#include "assets/objects/gameplay_keep/gameplay_keep_0x33910.h"
+#include "assets/objects/gameplay_keep/eff_ice_fragment_3.h"
 #include "assets/objects/object_link_child/object_link_child.h"
 
 // Some player animations are played at this reduced speed, for reasons yet unclear.
