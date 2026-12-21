@@ -6,7 +6,9 @@
 
 union CutsceneCameraPoint;
 
-void func_800BB0A0(f32 u, Vec3f* pos, f32* roll, f32* viewAngle, f32* point0, f32* point1, f32* point2, f32* point3);
-s32 func_800BB2B4(Vec3f* pos, f32* roll, f32* fov, union CutsceneCameraPoint* point, s16* keyFrame, f32* curFrame);
+void CutsceneSpline_Interpolate(f32 progress, Vec3f* position, f32* roll, f32* viewAngle, f32* controlPoint0,
+                                f32* controlPoint1, f32* controlPoint2, f32* controlPoint3);
+s32 CutsceneSpline_Update(Vec3f* position, f32* roll, f32* fov, union CutsceneCameraPoint* points, s16* keyFrame,
+                          f32* curFrame);
 
 #endif

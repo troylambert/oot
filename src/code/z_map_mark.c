@@ -56,7 +56,7 @@ void MapMark_Init(PlayState* play) {
     u32 overlaySize = (uintptr_t)overlay->vramEnd - (uintptr_t)overlay->vramStart;
 
     overlay->loadedRamAddr = GAME_STATE_ALLOC(&play->state, overlaySize, "../z_map_mark.c", 235);
-    LOG_UTILS_CHECK_NULL_POINTER("dlftbl->allocp", overlay->loadedRamAddr, "../z_map_mark.c", 236);
+    LOG_UTILS_CHECK_NULL_POINTER("dynamic_link_file_table->allocp", overlay->loadedRamAddr, "../z_map_mark.c", 236);
 
     Overlay_Load(overlay->file.vromStart, overlay->file.vromEnd, overlay->vramStart, overlay->vramEnd,
                  overlay->loadedRamAddr);
@@ -69,16 +69,16 @@ void MapMark_Init(PlayState* play) {
                                : NULL);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_2C != NULL)) {
-        B_80121220->unk_2C(&sLoadedMarkDataTable);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_2C != NULL)) {
+        gN64DDClient->unk_2C(&sLoadedMarkDataTable);
     }
 #endif
 }
 
 void MapMark_ClearPointers(UNUSED PlayState* play) {
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_30 != NULL)) {
-        B_80121220->unk_30(&sLoadedMarkDataTable);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_30 != NULL)) {
+        gN64DDClient->unk_30(&sLoadedMarkDataTable);
     }
 #endif
 

@@ -3,7 +3,7 @@
 #include "z_lib.h"
 #include "play_state.h"
 
-void func_80026230(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
+void EffectFog_SetOpaPulse(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     f32 cos;
     Gfx* displayListHead;
     f32 absCos;
@@ -29,7 +29,7 @@ void func_80026230(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 129);
 }
 
-void func_80026400(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
+void EffectFog_SetOpaFade(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     Gfx* displayListHead;
     f32 cos;
 
@@ -53,7 +53,7 @@ void func_80026400(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 153);
 }
 
-void func_80026608(PlayState* play) {
+void EffectFog_ResetOpa(PlayState* play) {
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 159);
@@ -64,7 +64,7 @@ void func_80026608(PlayState* play) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 164);
 }
 
-void func_80026690(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
+void EffectFog_SetXluPulse(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     f32 cos;
     Gfx* displayListHead;
     f32 absCos;
@@ -90,7 +90,7 @@ void func_80026690(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 194);
 }
 
-void func_80026860(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
+void EffectFog_SetXluFade(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     f32 cos;
     Gfx* displayListHead;
 
@@ -108,7 +108,7 @@ void func_80026860(PlayState* play, Color_RGBA8* color, s16 arg2, s16 arg3) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 212);
 }
 
-void func_80026A6C(PlayState* play) {
+void EffectFog_ResetXlu(PlayState* play) {
     STACK_PAD(s32);
 
     OPEN_DISPS(play->state.gfxCtx, "../z_eff_ss_dead.c", 217);

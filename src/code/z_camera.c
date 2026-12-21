@@ -323,7 +323,7 @@ void Camera_LERPCeilVec3f(Vec3f* target, Vec3f* cur, f32 yStepScale, f32 xzStepS
     cur->z = Camera_LERPCeilF(target->z, cur->z, xzStepScale, minDiff);
 }
 
-void func_80043ABC(Camera* camera) {
+void Camera_SetDefaultUpdateRates(Camera* camera) {
     camera->yawUpdateRateInv = 100.0f;
     camera->pitchUpdateRateInv = CAM_PITCH_UPDATE_RATE_INV;
     camera->rUpdateRateInv = CAM_R_UPDATE_RATE_INV;
@@ -332,7 +332,7 @@ void func_80043ABC(Camera* camera) {
     camera->fovUpdateRate = CAM_FOV_UPDATE_RATE;
 }
 
-void func_80043B60(Camera* camera) {
+void Camera_SetSlowUpdateRates(Camera* camera) {
     camera->rUpdateRateInv = CAM_GLOBAL_27;
     camera->yawUpdateRateInv = CAM_GLOBAL_27;
     camera->pitchUpdateRateInv = CAM_GLOBAL_27;
@@ -439,7 +439,7 @@ s32 Camera_BGCheck(Camera* camera, Vec3f* from, Vec3f* to) {
     return bgId;
 }
 
-s32 func_80043F94(Camera* camera, Vec3f* from, CamColChk* to) {
+s32 Camera_BGCheckInfoWithPlayerFloor(Camera* camera, Vec3f* from, CamColChk* to) {
     CollisionContext* colCtx = &camera->play->colCtx;
     Vec3f toNewPos;
     Vec3f toPos;
@@ -507,12 +507,12 @@ s32 func_80043F94(Camera* camera, Vec3f* from, CamColChk* to) {
     return 1;
 }
 
-void func_80044340(Camera* camera, Vec3f* arg1, Vec3f* arg2) {
+void Camera_BGCheckWithPlayerFloor(Camera* camera, Vec3f* arg1, Vec3f* arg2) {
     CamColChk sp20;
     STACK_PADS(s32, 2);
 
     sp20.pos = *arg2;
-    func_80043F94(camera, arg1, &sp20);
+    Camera_BGCheckInfoWithPlayerFloor(camera, arg1, &sp20);
     *arg2 = sp20.pos;
 }
 
@@ -973,7 +973,8 @@ Vec3f Camera_BGCheckCorner(Vec3f* linePointA, Vec3f* linePointB, CamColChk* poin
     Vec3f closestPoint;
     UNUSED_NDEBUG s32 result;
 
-    result = func_800427B4(pointAColChk->poly, pointBColChk->poly, linePointA, linePointB, &closestPoint);
+    result = CollisionPoly_GetClosestPointOnIntersectionLineToSegment(pointAColChk->poly, pointBColChk->poly,
+                                                                      linePointA, linePointB, &closestPoint);
 #if DEBUG_FEATURES
     if (!result) {
         PRINTF(VT_COL(YELLOW, BLACK) "camera: corner check no cross point %x %x\n" VT_RST, pointAColChk, pointBColChk);
@@ -993,7 +994,7 @@ Vec3f Camera_BGCheckCorner(Vec3f* linePointA, Vec3f* linePointB, CamColChk* poin
  * 3 ?
  * 6 if the angle between the polys is greater than 120 degrees
  */
-s32 func_80045508(Camera* camera, VecGeo* diffGeo, CamColChk* eyeChk, CamColChk* atChk, s16 checkEye) {
+s32 Camera_CheckAtEyeCollision(Camera* camera, VecGeo* diffGeo, CamColChk* eyeChk, CamColChk* atChk, s16 checkEye) {
     Vec3f* at = &camera->at;
     Vec3f* eye = &camera->eye;
     Vec3f* eyeNext = &camera->eyeNext;
@@ -1111,7 +1112,7 @@ s32 Camera_CalcAtDefault(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, s16 calc
     return true;
 }
 
-s32 func_800458D4(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, f32* arg3, s16 calcSlopeYAdj) {
+s32 Camera_CalcAtWithEyeAngleAdjustment(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, f32* arg3, s16 calcSlopeYAdj) {
     f32 phi_f2;
     Vec3f playerToAtOffsetTarget;
     Vec3f atTarget;
@@ -1156,7 +1157,7 @@ s32 func_800458D4(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, f32* arg3, s16 
     return 1;
 }
 
-s32 func_80045B08(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, s16 arg3) {
+s32 Camera_CalcAtWithSlopePitchAdjustment(Camera* camera, VecGeo* eyeAtDir, f32 yOffset, s16 arg3) {
     f32 phi_f2;
     Vec3f playerToAtOffsetTarget;
     Vec3f atTarget;
@@ -1499,7 +1500,7 @@ s16 Camera_CalcDefaultYaw(Camera* camera, s16 cur, s16 target, f32 arg3, f32 acc
     return cur + (s16)(angDelta * velocity * velFactor * yawUpdRate);
 }
 
-void func_80046E20(Camera* camera, VecGeo* eyeAdjustment, f32 minDist, f32 arg3, f32* arg4, SwingAnimation* anim) {
+void Camera_HandleCollisionSwing(Camera* camera, VecGeo* eyeAdjustment, f32 minDist, f32 arg3, f32* arg4, SwingAnimation* anim) {
     static CamColChk atEyeColChk;
     static CamColChk eyeAtColChk;
     static CamColChk newEyeColChk;
@@ -1512,7 +1513,7 @@ void func_80046E20(Camera* camera, VecGeo* eyeAdjustment, f32 minDist, f32 arg3,
     VecGeo newEyeAdjustment;
     VecGeo sp40;
 
-    temp_v0 = func_80045508(camera, eyeAdjustment, &atEyeColChk, &eyeAtColChk, !anim->unk_18);
+    temp_v0 = Camera_CheckAtEyeCollision(camera, eyeAdjustment, &atEyeColChk, &eyeAtColChk, !anim->unk_18);
 
     switch (temp_v0) {
         case 1:
@@ -1740,9 +1741,9 @@ s32 Camera_Normal1(Camera* camera) {
                : roData->yOffset;
 
     if (roData->interfaceField & NORMAL1_FLAG_7) {
-        func_800458D4(camera, &atEyeNextGeo, spA0, &rwData->yOffset, roData->interfaceField & NORMAL1_FLAG_0);
+        Camera_CalcAtWithEyeAngleAdjustment(camera, &atEyeNextGeo, spA0, &rwData->yOffset, roData->interfaceField & NORMAL1_FLAG_0);
     } else if (roData->interfaceField & NORMAL1_FLAG_5) {
-        func_80045B08(camera, &atEyeNextGeo, spA0, rwData->slopePitchAdj);
+        Camera_CalcAtWithSlopePitchAdjustment(camera, &atEyeNextGeo, spA0, rwData->slopePitchAdj);
     } else {
         Camera_CalcAtDefault(camera, &atEyeNextGeo, spA0, roData->interfaceField & NORMAL1_FLAG_0);
     }
@@ -1781,7 +1782,7 @@ s32 Camera_Normal1(Camera* camera) {
     if ((camera->status == CAM_STAT_ACTIVE) && !(roData->interfaceField & NORMAL1_FLAG_4)) {
         rwData->swingYawTarget = camera->playerPosRot.rot.y - 0x7FFF;
         if (rwData->startSwingTimer > 0) {
-            func_80046E20(camera, &eyeAdjustment, roData->distMin, roData->unk_0C, &sp98, &rwData->swing);
+            Camera_HandleCollisionSwing(camera, &eyeAdjustment, roData->distMin, roData->unk_0C, &sp98, &rwData->swing);
         } else {
             sp88 = *eyeNext;
             rwData->swing.swingUpdateRate = camera->yawUpdateRateInv = roData->unk_0C * 2.0f;
@@ -1928,7 +1929,7 @@ s32 Camera_Normal2(Camera* camera) {
     if (!(roData->interfaceField & NORMAL2_FLAG_7)) {
         Camera_CalcAtDefault(camera, &atToEyeNextDir, roData->unk_00, roData->interfaceField & NORMAL2_FLAG_0);
     } else {
-        func_800458D4(camera, &atToEyeNextDir, roData->unk_00, &rwData->unk_24,
+        Camera_CalcAtWithEyeAngleAdjustment(camera, &atToEyeNextDir, roData->unk_00, &rwData->unk_24,
                       roData->interfaceField & NORMAL2_FLAG_0);
     }
 
@@ -1979,7 +1980,7 @@ s32 Camera_Normal2(Camera* camera) {
             Camera_BGCheckInfo(camera, at, &bgChk);
             *eye = bgChk.pos;
         } else {
-            func_80043F94(camera, at, &bgChk);
+            Camera_BGCheckInfoWithPlayerFloor(camera, at, &bgChk);
             *eye = bgChk.pos;
             adjGeo = OLib_Vec3fDiffToVecGeo(eye, at);
             camera->inputDir.x = adjGeo.pitch;
@@ -2128,7 +2129,7 @@ s32 Camera_Normal3(Camera* camera) {
     *eyeNext = Camera_AddVecGeoToVec3f(at, &sp84);
 
     if (camera->status == CAM_STAT_ACTIVE) {
-        func_80046E20(camera, &sp84, roData->distMin, roData->yawUpdateSpeed, &sp8C, &rwData->swing);
+        Camera_HandleCollisionSwing(camera, &sp84, roData->distMin, roData->yawUpdateSpeed, &sp8C, &rwData->swing);
     } else {
         *eye = *eyeNext;
     }
@@ -2268,7 +2269,7 @@ s32 Camera_Parallel1(Camera* camera) {
         Camera_CalcAtForParallel(camera, &atToEyeNextDir, roData->yOffset, &rwData->yTarget,
                                  roData->interfaceField & PARALLEL1_FLAG_0);
     } else {
-        func_800458D4(camera, &atToEyeNextDir, roData->unk_18, &rwData->yTarget,
+        Camera_CalcAtWithEyeAngleAdjustment(camera, &atToEyeNextDir, roData->unk_18, &rwData->yTarget,
                       roData->interfaceField & PARALLEL1_FLAG_0);
     }
 
@@ -2314,7 +2315,7 @@ s32 Camera_Parallel1(Camera* camera) {
             Camera_BGCheckInfo(camera, at, &sp6C);
             *eye = sp6C.pos;
         } else {
-            func_80043F94(camera, at, &sp6C);
+            Camera_BGCheckInfoWithPlayerFloor(camera, at, &sp6C);
             *eye = sp6C.pos;
             spA8 = OLib_Vec3fDiffToVecGeo(eye, at);
             camera->inputDir.x = spA8.pitch;
@@ -2435,7 +2436,7 @@ s32 Camera_Jump1(Camera* camera) {
         Camera_LERPCeilF(CAM_Y_OFFSET_UPDATE_RATE, camera->yOffsetUpdateRate, CAM_UPDATE_RATE_STEP_SCALE_Y, 0.1f);
     camera->fovUpdateRate = Camera_LERPCeilF(CAM_FOV_UPDATE_RATE, camera->yOffsetUpdateRate, 0.05f, 0.1f);
 
-    func_800458D4(camera, &eyeNextAtOffset, roData->atYOffset, &rwData->unk_1C, false);
+    Camera_CalcAtWithEyeAngleAdjustment(camera, &eyeNextAtOffset, roData->atYOffset, &rwData->unk_1C, false);
 
     eyeDiffGeo = eyeAtOffset;
 
@@ -2473,7 +2474,7 @@ s32 Camera_Jump1(Camera* camera) {
     eyeNext->z = newEye.z;
     eyeNext->y += (newEye.y - eyeNext->y) * CAM_JUMP1_EYE_Y_STEP_SCALE;
     if ((camera->status == CAM_STAT_ACTIVE) && !(roData->interfaceField & JUMP1_FLAG_4)) {
-        func_80046E20(camera, &eyeDiffGeo, roData->distMin, roData->yawUpateRateTarget, &spA4, &rwData->swing);
+        Camera_HandleCollisionSwing(camera, &eyeDiffGeo, roData->distMin, roData->yawUpateRateTarget, &spA4, &rwData->swing);
         if (roData->interfaceField & JUMP1_FLAG_2) {
             camera->inputDir.x = -eyeAtOffset.pitch;
             camera->inputDir.y = eyeAtOffset.yaw - 0x7FFF;
@@ -2843,7 +2844,7 @@ s32 Camera_Jump3(Camera* camera) {
 
     *eyeNext = Camera_AddVecGeoToVec3f(at, &eyeDiffGeo);
     if ((camera->status == CAM_STAT_ACTIVE) && !(roData->interfaceField & JUMP3_FLAG_4)) {
-        func_80046E20(camera, &eyeDiffGeo, roData->distMin, roData->swingUpdateRate, &spBC, &rwData->swing);
+        Camera_HandleCollisionSwing(camera, &eyeDiffGeo, roData->distMin, roData->swingUpdateRate, &spBC, &rwData->swing);
         if (roData->interfaceField & JUMP3_FLAG_2) {
             camera->inputDir.x = -eyeAtOffset.pitch;
             camera->inputDir.y = eyeAtOffset.yaw - 0x7FFF;
@@ -3122,7 +3123,7 @@ s32 Camera_Battle1(Camera* camera) {
             if (!camera->play->envCtx.skyboxDisabled || roData->interfaceField & BATTLE1_FLAG_0) {
                 Camera_BGCheckInfo(camera, at, &spBC);
             } else if (roData->interfaceField & BATTLE1_FLAG_1) {
-                func_80043F94(camera, at, &spBC);
+                Camera_BGCheckInfoWithPlayerFloor(camera, at, &spBC);
             } else {
                 sp128 = OLib_Vec3fDistNormalize(at, &spBC.pos);
                 spBC.pos.x -= sp128.x;
@@ -3449,7 +3450,7 @@ s32 Camera_KeepOn1(Camera* camera) {
             if (!camera->play->envCtx.skyboxDisabled || roData->interfaceField & KEEPON1_FLAG_0) {
                 Camera_BGCheckInfo(camera, at, &sp8C);
             } else if (roData->interfaceField & KEEPON1_FLAG_1) {
-                func_80043F94(camera, at, &sp8C);
+                Camera_BGCheckInfoWithPlayerFloor(camera, at, &sp8C);
             } else {
                 sp120 = OLib_Vec3fDistNormalize(at, &sp8C.pos);
                 sp8C.pos.x -= sp120.x;
@@ -3642,7 +3643,7 @@ s32 Camera_KeepOn3(Camera* camera) {
 
     if (camera->stateFlags & CAM_STATE_EXTERNAL_FINISHED) {
         sCameraInterfaceField = CAM_INTERFACE_FIELD(CAM_LETTERBOX_NONE, CAM_HUD_VISIBILITY_ALL, 0);
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
         camera->atLERPStepScale = 0.0f;
 
         if (camera->xzSpeed > 0.001f || CAMERA_CHECK_BTN(&D_8015BD7C->state.input[0], BTN_A) ||
@@ -3856,7 +3857,7 @@ s32 Camera_KeepOn4(Camera* camera) {
         case 20:
             lineOCCheckExclusions[lineOCCheckNumExclusions] = &camera->player->actor;
             lineOCCheckNumExclusions++;
-            func_80043ABC(camera);
+            Camera_SetDefaultUpdateRates(camera);
             camera->stateFlags &= ~(CAM_STATE_CHECK_WATER | CAM_STATE_CHECK_BG);
             rwData->animTimer = roData->initTimer;
             rwData->unk_08 = playerPosRot->pos.y - camera->playerPosDelta.y;
@@ -4093,7 +4094,7 @@ s32 Camera_Fixed1(Camera* camera) {
 
     if (camera->animState == 0) {
         camera->animState++;
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
         if (rwData->fov != -1) {
             roData->fov = CAM_DATA_SCALED(rwData->fov);
         }
@@ -4180,7 +4181,7 @@ s32 Camera_Fixed2(Camera* camera) {
     atTarget.z = playerPosRot->pos.z + camera->playerToAtOffset.z;
     if (camera->animState == 0) {
         camera->animState++;
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
         if (!(roData->interfaceField & FIXED2_FLAG_0)) {
             *eye = *eyeNext = rwData->eye;
             camera->at = atTarget;
@@ -4315,7 +4316,7 @@ s32 Camera_Fixed4(Camera* camera) {
     if (camera->animState == 0) {
         camera->animState++;
         if (!(roData->interfaceField & FIXED4_FLAG_2)) {
-            func_80043B60(camera);
+            Camera_SetSlowUpdateRates(camera);
         }
         rwData->followSpeed = roData->followSpeed;
     }
@@ -4393,7 +4394,7 @@ s32 Camera_Subj3(Camera* camera) {
         return true;
     }
 
-    func_80043ABC(camera);
+    Camera_SetDefaultUpdateRates(camera);
 
 #if DEBUG_FEATURES
     Camera_CopyPREGToModeValues(camera);
@@ -4455,7 +4456,7 @@ s32 Camera_Subj3(Camera* camera) {
         if (!camera->play->envCtx.skyboxDisabled) {
             Camera_BGCheck(camera, at, eye);
         } else {
-            func_80044340(camera, at, eye);
+            Camera_BGCheckWithPlayerFloor(camera, at, eye);
         }
     } else {
         sp58 = Math_SinS(-sp60.rot.x);
@@ -4724,7 +4725,7 @@ s32 Camera_Data4(Camera* camera) {
 
     if (camera->animState == 0) {
         camera->animState++;
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
     }
 
     eyeNextAtOffset = OLib_Vec3fDiffToVecGeo(at, eyeNext);
@@ -4884,7 +4885,7 @@ s32 Camera_Unique2(Camera* camera) {
 
     if (camera->animState == 0) {
         camera->animState = 1;
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
         rwData->unk_00 = 200.0f;
         if (roData->interfaceField & UNIQUE2_FLAG_4) {
             camera->stateFlags &= ~CAM_STATE_CHECK_BG;
@@ -4953,7 +4954,7 @@ s32 Camera_Unique3(Camera* camera) {
 
     switch (camera->animState) {
         case 0:
-            func_80043B60(camera);
+            Camera_SetSlowUpdateRates(camera);
             camera->stateFlags &= ~(CAM_STATE_CHECK_BG | CAM_STATE_EXTERNAL_FINISHED);
             rwData->initialFov = camera->fov;
             rwData->initialDist = OLib_Vec3fDist(at, &camera->eye);
@@ -5076,7 +5077,7 @@ s32 Camera_Unique0(Camera* camera) {
     sCameraInterfaceField = roData->interfaceField;
 
     if (camera->animState == 0) {
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
         camera->stateFlags &= ~CAM_STATE_CHECK_BG;
 
         bgCamFuncData = (BgCamFuncData*)Camera_GetBgCamFuncData(camera);
@@ -5191,7 +5192,7 @@ s32 Camera_Unique6(Camera* camera) {
 
     if (camera->animState == 0) {
         camera->animState++;
-        func_80043ABC(camera);
+        Camera_SetDefaultUpdateRates(camera);
     }
 
     if (camera->player != NULL) {
@@ -5329,7 +5330,7 @@ s32 Camera_Unique9(Camera* camera) {
         rwData->playerPos.y = playerPosRot.pos.y;
         rwData->playerPos.z = playerPosRot.pos.z;
         camera->atLERPStepScale = 0.0f;
-        func_80043B60(camera);
+        Camera_SetSlowUpdateRates(camera);
     }
 
     if (rwData->unk_38 == 0 && rwData->keyFrameTimer > 0) {
@@ -5856,8 +5857,10 @@ s32 Camera_Demo1(Camera* camera) {
             FALLTHROUGH;
         case 1:
             // follow CutsceneCameraPoints.  function returns 1 if at the end.
-            if (func_800BB2B4(&csEyeUpdate, &newRoll, cameraFOV, csEyePoints, &rwData->keyframe, &rwData->curFrame) ||
-                func_800BB2B4(&csAtUpdate, &newRoll, cameraFOV, csAtPoints, &rwData->keyframe, &rwData->curFrame)) {
+            if (CutsceneSpline_Update(&csEyeUpdate, &newRoll, cameraFOV, csEyePoints, &rwData->keyframe,
+                                      &rwData->curFrame) ||
+                CutsceneSpline_Update(&csAtUpdate, &newRoll, cameraFOV, csAtPoints, &rwData->keyframe,
+                                      &rwData->curFrame)) {
                 camera->animState++;
             }
             if (*relativeToPlayer) {
@@ -5934,7 +5937,7 @@ s32 Camera_Demo3(Camera* camera) {
     switch (camera->animState) {
         case 0:
             camera->stateFlags &= ~(CAM_STATE_CHECK_BG | CAM_STATE_EXTERNAL_FINISHED);
-            func_80043B60(camera);
+            Camera_SetSlowUpdateRates(camera);
             camera->fov = roData->fov;
             camera->roll = rwData->animFrame = 0;
             rwData->initialAt = camPlayerPosRot->pos;
@@ -6811,9 +6814,9 @@ s32 Camera_Demo9(Camera* camera) {
 
                 // Run the at and eye cs interpolation functions, if either of them returns 1 (that no more points
                 // exist) change the animation state to 2 (standby)
-                if (func_800BB2B4(&csEyeUpdate, &newRoll, camFOV, onePointCamData->eyePoints, &rwData->keyframe,
+                if (CutsceneSpline_Update(&csEyeUpdate, &newRoll, camFOV, onePointCamData->eyePoints, &rwData->keyframe,
                                   &rwData->curFrame) != 0 ||
-                    func_800BB2B4(&csAtUpdate, &newRoll, camFOV, onePointCamData->atPoints, &rwData->keyframe,
+                    CutsceneSpline_Update(&csAtUpdate, &newRoll, camFOV, onePointCamData->atPoints, &rwData->keyframe,
                                   &rwData->curFrame) != 0) {
                     camera->animState = 2;
                 }
@@ -7557,7 +7560,7 @@ void Camera_Init(Camera* camera, UNUSED View* view, UNUSED CollisionContext* col
     PRINTF(VT_FGCOL(BLUE) "camera: initialize --- " VT_RST " UID %d\n", camera->uid);
 }
 
-void func_80057FC4(Camera* camera) {
+void Camera_SetDefaultSettingForRoom(Camera* camera) {
     if (camera != &camera->play->mainCamera) {
         camera->prevSetting = camera->setting = CAM_SET_FREE0;
         camera->stateFlags &= ~CAM_STATE_CHECK_BG;
@@ -7646,7 +7649,7 @@ void Camera_InitDataUsingPlayer(Camera* camera, Player* player) {
         sCameraInterfaceField = CAM_INTERFACE_FIELD(CAM_LETTERBOX_NONE, CAM_HUD_VISIBILITY_ALL, 0);
     }
 
-    func_80057FC4(camera);
+    Camera_SetDefaultSettingForRoom(camera);
     camera->behaviorFlags = 0;
     camera->viewFlags = 0;
     camera->nextBgCamIndex = -1;
@@ -7839,7 +7842,7 @@ s32 Camera_UpdateWater(Camera* camera) {
             prevBgId = camera->bgId;
             camera->bgId = BGCHECK_SCENE;
             if (camera->bgCamIndexBeforeUnderwater < 0) {
-                func_80057FC4(camera);
+                Camera_SetDefaultSettingForRoom(camera);
                 camera->bgCamIndex = -1;
             } else {
                 Camera_RequestBgCam(camera, camera->bgCamIndexBeforeUnderwater);
@@ -8847,7 +8850,7 @@ s32 Camera_Copy(Camera* dstCamera, Camera* srcCamera) {
     dstCamera->dist = OLib_Vec3fDist(&dstCamera->at, &dstCamera->eye);
     dstCamera->fov = srcCamera->fov;
     dstCamera->roll = srcCamera->roll;
-    func_80043B60(dstCamera);
+    Camera_SetSlowUpdateRates(dstCamera);
 
     if (dstCamera->player != NULL) {
         dstCamera->playerPosRot = Actor_GetWorld(&dstCamera->player->actor);
@@ -8933,7 +8936,7 @@ s32 Camera_QRegInit(void) {
 }
 #endif
 
-s32 func_8005B198(void) {
+s32 Camera_GetActiveActorCategory(void) {
     return D_8011D3AC;
 }
 

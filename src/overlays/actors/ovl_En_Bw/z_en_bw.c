@@ -687,7 +687,7 @@ void func_809D0424(EnBw* this, PlayState* play) {
                 func_809CFF10(this);
             }
         } else {
-            if (func_800355E4(play, &this->collider2.base)) {
+            if (Actor_IsHitByHammer(play, &this->collider2.base)) {
                 this->unk_230 = 0;
                 this->actor.scale.y -= 0.009f;
                 Actor_SpawnFloorDustRing(play, &this->actor, &this->actor.world.pos, 30.0f, 11, 4.0f, 0, 0, false);
@@ -730,7 +730,7 @@ void func_809D0584(EnBw* this, PlayState* play) {
             if (((this->unk_221 == 1) || (this->unk_221 == 4)) && (this->actor.colChkInfo.health == 0)) {
                 if (this->unk_220 != 0) {
                     Actor_SetColorFilter(&this->actor, COLORFILTER_COLORFLAG_RED, 255, COLORFILTER_BUFFLAG_OPA, 8);
-                    if (func_800355E4(play, &this->collider2.base)) {
+                    if (Actor_IsHitByHammer(play, &this->collider2.base)) {
                         this->unk_230 = 0;
                         this->actor.scale.y -= 0.009f;
                         Actor_SpawnFloorDustRing(play, &this->actor, &this->actor.world.pos, 30.0f, 11, 4.0f, 0, 0,

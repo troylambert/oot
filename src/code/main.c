@@ -1,4 +1,4 @@
-#include "sys_cfb.h"
+#include "sys_color_framebuffer.h"
 #include "ultra64.h"
 #include "versions.h"
 
@@ -101,20 +101,20 @@ void Main(void* arg) {
     PreNmiBuff_Init(gAppNmiBufferPtr);
     Fault_Init();
 #if PLATFORM_N64
-    func_800AD410();
-    if (D_80121211 != 0) {
+    N64DD_InitSegment();
+    if (sN64DDDrivePresent != 0) {
         systemHeapStart = (uintptr_t)_n64ddSegmentEnd;
-        SysCfb_Init(1);
+        SysColorFrameBuffer_Init(1);
     } else {
-        func_800AD488();
+        N64DD_DeinitSegment();
         systemHeapStart = (uintptr_t)_buffersSegmentEnd;
-        SysCfb_Init(0);
+        SysColorFrameBuffer_Init(0);
     }
 #else
-    SysCfb_Init(0);
+    SysColorFrameBuffer_Init(0);
     systemHeapStart = (uintptr_t)_buffersSegmentEnd;
 #endif
-    fb = (uintptr_t)SysCfb_GetFbPtr(0);
+    fb = (uintptr_t)SysColorFrameBuffer_GetPtr(0);
     gSystemHeapSize = fb - systemHeapStart;
     PRINTF(T("システムヒープ初期化 %08x-%08x %08x\n", "System heap initialization %08x-%08x %08x\n"), systemHeapStart,
            fb, gSystemHeapSize);
@@ -126,7 +126,7 @@ void Main(void* arg) {
         u32 debugHeapSize;
 
         if (osMemSize >= 0x800000) {
-            debugHeapStart = SysCfb_GetFbEnd();
+            debugHeapStart = SysColorFrameBuffer_GetEnd();
             debugHeapSize = PHYS_TO_K0(0x600000) - (uintptr_t)debugHeapStart;
         } else {
             debugHeapSize = 0x400;

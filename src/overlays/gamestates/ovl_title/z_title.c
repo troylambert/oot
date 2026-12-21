@@ -222,7 +222,7 @@ void ConsoleLogo_Init(GameState* thisx) {
     ConsoleLogoState* this = (ConsoleLogoState*)thisx;
 
 #if PLATFORM_N64
-    if ((D_80121210 != 0) && (D_80121211 != 0) && (D_80121212 == 0)) {
+    if ((sN64DDSegmentLoaded != 0) && (sN64DDDrivePresent != 0) && (sN64DDInitialized == 0)) {
         if (func_801C7658() != 0) {
             Freeze_CurrentThread();
         }

@@ -30,19 +30,18 @@ void Interface_Init(PlayState* play) {
 
     View_Init(&interfaceCtx->view, play->state.gfxCtx);
 
-    interfaceCtx->unk_1EC = interfaceCtx->unk_1EE = interfaceCtx->unk_1F0 = 0;
-    interfaceCtx->unk_1F4 = 0.0f;
-    interfaceCtx->unk_1FA = interfaceCtx->unk_261 = interfaceCtx->unk_1FC = 0;
+    interfaceCtx->doActionAnimState = interfaceCtx->currentDoAction = interfaceCtx->requestedDoAction = 0;
+    interfaceCtx->doActionRotation = 0.0f;
+    interfaceCtx->bActionLabelActive = interfaceCtx->bActionLabelId = 0;
     interfaceCtx->stoneOfAgonySignalTimer = 0;
 
-    interfaceCtx->unk_22E = 0;
     interfaceCtx->lensMagicConsumptionTimer = 16;
-    interfaceCtx->unk_228 = XREG(95);
-    interfaceCtx->unk_244 = interfaceCtx->aAlpha = interfaceCtx->bAlpha = interfaceCtx->cLeftAlpha =
+    interfaceCtx->healthMeterTimer = XREG(95);
+    interfaceCtx->screenFillAlpha = interfaceCtx->aAlpha = interfaceCtx->bAlpha = interfaceCtx->cLeftAlpha =
         interfaceCtx->cDownAlpha = interfaceCtx->cRightAlpha = interfaceCtx->healthAlpha = interfaceCtx->startAlpha =
             interfaceCtx->magicAlpha = 0;
     interfaceCtx->minimapAlpha = 0;
-    interfaceCtx->unk_260 = 0;
+    interfaceCtx->fishingMinigameActive = 0;
 
     parameterSize = (uintptr_t)_parameter_staticSegmentRomEnd - (uintptr_t)_parameter_staticSegmentRomStart;
 
@@ -193,7 +192,7 @@ void Interface_Init(PlayState* play) {
     Health_InitMeter(play);
     Map_Init(play);
 
-    interfaceCtx->unk_23C = interfaceCtx->unk_242 = 0;
+    interfaceCtx->hbaPendingScore = 0;
 
     R_ITEM_BTN_X(0) = B_BUTTON_X;
 

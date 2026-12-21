@@ -69,7 +69,7 @@
 #include "translation.h"
 #include "view.h"
 #include "vis.h"
-#include "z_actor_dlftbls.h"
+#include "z_actor_dynamic_link_file_tables.h"
 #include "z_math.h"
 #include "zelda_arena.h"
 
@@ -322,15 +322,15 @@ void Play_Destroy(GameState* thisx) {
         Player_SetEquipmentData(this, player);
     }
 
-    func_80031C3C(&this->actorCtx, this);
+    Actor_CleanupContext(&this->actorCtx, this);
     Interface_Destroy(this);
     KaleidoScopeCall_Destroy(this);
     KaleidoManager_Destroy();
     ZeldaArena_Cleanup();
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_14 != NULL)) {
-        B_80121220->unk_14(this);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_14 != NULL)) {
+        gN64DDClient->unk_14(this);
     }
 #endif
 
@@ -365,8 +365,8 @@ void Play_Init(GameState* thisx) {
     GameState_Realloc(&this->state, 0x1D4790);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_10 != NULL)) {
-        B_80121220->unk_10(this);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_10 != NULL)) {
+        gN64DDClient->unk_10(this);
     }
 #endif
 
@@ -483,7 +483,7 @@ void Play_Init(GameState* thisx) {
 #endif
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL && B_80121220->unk_54 != NULL && B_80121220->unk_54(this))) {
+    if ((gN64DDClient != NULL && gN64DDClient->unk_54 != NULL && gN64DDClient->unk_54(this))) {
     } else {
         Cutscene_HandleEntranceTriggers(this);
     }
@@ -1725,8 +1725,8 @@ void Play_SpawnScene(PlayState* this, s32 sceneId, s32 spawn) {
     UNUSED_NDEBUG u32 size;
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_48 != NULL)) {
-        scene = B_80121220->unk_48(sceneId, gSceneTable);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_48 != NULL)) {
+        scene = gN64DDClient->unk_48(sceneId, gSceneTable);
     } else {
         scene = &gSceneTable[sceneId];
         scene->unk_13 = 0;
@@ -1743,7 +1743,7 @@ void Play_SpawnScene(PlayState* this, s32 sceneId, s32 spawn) {
     PRINTF("\nSCENE SIZE %fK\n", (scene->sceneFile.vromEnd - scene->sceneFile.vromStart) / 1024.0f);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (scene->unk_12 > 0)) {
+    if ((gN64DDClient != NULL) && (scene->unk_12 > 0)) {
         this->sceneSegment = Play_LoadFileFromDiskDrive(this, &scene->sceneFile);
         scene->unk_13 = 1;
     } else {
@@ -1762,8 +1762,8 @@ void Play_SpawnScene(PlayState* this, s32 sceneId, s32 spawn) {
     Play_InitScene(this, spawn);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_0C != NULL)) {
-        B_80121220->unk_0C(this);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_0C != NULL)) {
+        gN64DDClient->unk_0C(this);
     }
 #endif
 

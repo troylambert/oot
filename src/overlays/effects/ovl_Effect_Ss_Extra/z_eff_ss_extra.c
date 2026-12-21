@@ -93,6 +93,6 @@ void EffectSsExtra_Update(PlayState* play, u32 index, EffectSs* this) {
     }
 
     if (this->rTimer == 1) {
-        play->interfaceCtx.unk_23C = sScores[this->rScoreIdx];
+        play->interfaceCtx.hbaPendingScore = sScores[this->rScoreIdx];
     }
 }

@@ -19,7 +19,7 @@
 #include "setup_state.h"
 #include "speed_meter.h"
 #include "stack_pad.h"
-#include "sys_cfb.h"
+#include "sys_color_framebuffer.h"
 #include "sys_debug_controller.h"
 #include "sys_ucode.h"
 #include "terminal.h"
@@ -28,7 +28,7 @@
 #include "ucode_disas.h"
 #include "versions.h"
 #include "vi_mode.h"
-#include "z_game_dlftbls.h"
+#include "z_game_dynamic_link_file_tables.h"
 #include "audio.h"
 #include "save.h"
 #include "play_state.h"
@@ -91,7 +91,7 @@ UCodeInfo D_8012D248[3] = {
 
 void Graph_FaultClient(void) {
     void* nextFb = osViGetNextFramebuffer();
-    void* newFb = (SysCfb_GetFbPtr(0) != nextFb) ? SysCfb_GetFbPtr(0) : SysCfb_GetFbPtr(1);
+    void* newFb = (SysColorFrameBuffer_GetPtr(0) != nextFb) ? SysColorFrameBuffer_GetPtr(0) : SysColorFrameBuffer_GetPtr(1);
 
     osViSwapBuffer(newFb);
     Fault_WaitForInput();
@@ -179,12 +179,12 @@ void Graph_InitTHGA(GraphicsContext* gfxCtx) {
 
     //! @bug fbIdx is a signed integer that can overflow into the negatives. When compiled with a C99+ compiler or IDO,
     //! the remainder operator will yield -1 for odd negative values of fbIdx.
-    //! This causes SysCfb_GetFbPtr to read beyond the bounds of an array when retrieving the framebuffer pointer, which
+    //! This causes SysColorFrameBuffer_GetPtr to read beyond the bounds of an array when retrieving the framebuffer pointer, which
     //! will likely crash the game.
     //!
     //! This isn't an issue in practice. In the worst case scenario with the game operating at a consistent 60 FPS,
     //! it would take approximately 414.25 days of continuous operation for fbIdx to overflow.
-    gfxCtx->curFrameBuffer = SysCfb_GetFbPtr(gfxCtx->fbIdx % 2);
+    gfxCtx->curFrameBuffer = SysColorFrameBuffer_GetPtr(gfxCtx->fbIdx % 2);
     gfxCtx->unk_014 = 0;
 }
 
@@ -222,14 +222,14 @@ void Graph_Init(GraphicsContext* gfxCtx) {
     osCreateMesgQueue(&gfxCtx->queue, gfxCtx->msgBuff, ARRAY_COUNT(gfxCtx->msgBuff));
 
 #if DEBUG_FEATURES
-    func_800D31F0();
+    SysDebugController_UpdateController2Validity();
     Fault_AddClient(&sGraphFaultClient, Graph_FaultClient, NULL, NULL);
 #endif
 }
 
 void Graph_Destroy(UNUSED GraphicsContext* gfxCtx) {
 #if DEBUG_FEATURES
-    func_800D3210();
+    SysDebugController_ClearController2Validity();
     Fault_RemoveClient(&sGraphFaultClient);
 #endif
 }

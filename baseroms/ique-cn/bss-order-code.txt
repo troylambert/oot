@@ -1,9 +1,7 @@
 // Specification for linker plugin COMMON symbol order for the ique-cn version code segment
 
 build/ique-cn/code_bss_1.o {
-    D_8015FA8C;
     __osMaxControllers;
-    D_8015FA88;
     __osContLastCmd;
     __osEepromTimerMsg;
 }

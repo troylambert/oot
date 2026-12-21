@@ -222,8 +222,8 @@ s32 DmaMgr_AudioDmaHandler(OSPiHandle* pihandle, OSIoMesg* mb, s32 direction) {
     ASSERT(mb != NULL, "mb != NULL", "../z_std_dma.c", 532);
 
 #if PLATFORM_N64
-    if (D_80121212) {
-        while (D_80121214) {
+    if (sN64DDInitialized) {
+        while (sN64DDAudioDisabled) {
             Sleep_Msec(1000);
         }
     }
@@ -571,8 +571,8 @@ s32 DmaMgr_RequestAsync(DmaRequest* req, void* ram, uintptr_t vrom, size_t size,
 #endif
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_70 != NULL)) {
-        if (B_80121220->unk_70(req, ram, vrom, size, unk, queue, msg) != 0) {
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_70 != NULL)) {
+        if (gN64DDClient->unk_70(req, ram, vrom, size, unk, queue, msg) != 0) {
             return 0;
         }
     }

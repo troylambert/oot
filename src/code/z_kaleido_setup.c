@@ -185,16 +185,16 @@ void KaleidoSetup_Init(PlayState* play) {
     View_Init(&pauseCtx->view, play->state.gfxCtx);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_3C != NULL)) {
-        B_80121220->unk_3C();
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_3C != NULL)) {
+        gN64DDClient->unk_3C();
     }
 #endif
 }
 
 void KaleidoSetup_Destroy(UNUSED PlayState* play) {
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_40 != NULL)) {
-        B_80121220->unk_40();
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_40 != NULL)) {
+        gN64DDClient->unk_40();
     }
 #endif
 }

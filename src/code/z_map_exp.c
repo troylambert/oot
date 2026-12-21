@@ -153,7 +153,7 @@ void Map_InitData(PlayState* play, s16 room) {
                              (uintptr_t)_map_grand_staticSegmentRomStart +
                                  gMapData->owMinimapTexOffset[extendedMapIndex],
                              gMapData->owMinimapTexSize[mapIndex], "../z_map_exp.c", 309);
-            interfaceCtx->unk_258 = mapIndex;
+            interfaceCtx->overworldMapIndex = mapIndex;
             break;
         case SCENE_DEKU_TREE:
         case SCENE_DODONGOS_CAVERN:
@@ -180,7 +180,7 @@ void Map_InitData(PlayState* play, s16 room) {
             PRINTF_RST();
 
 #if PLATFORM_N64
-            if ((B_80121220 != NULL) && (B_80121220->unk_28 != NULL) && B_80121220->unk_28(play)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_28 != NULL) && gN64DDClient->unk_28(play)) {
             } else {
                 DMA_REQUEST_SYNC(play->interfaceCtx.mapSegment,
                                  (uintptr_t)_map_i_staticSegmentRomStart +
@@ -232,7 +232,7 @@ void Map_InitRoomData(PlayState* play, s16 room) {
                 gSaveContext.save.info.sceneFlags[mapIndex].rooms |= gBitFlags[room];
                 PRINTF("ＲＯＯＭ＿ＩＮＦ＝%d\n", gSaveContext.save.info.sceneFlags[mapIndex].rooms);
                 interfaceCtx->mapRoomNum = room;
-                interfaceCtx->unk_25A = mapIndex;
+                interfaceCtx->dungeonMapIndex = mapIndex;
                 Map_SetPaletteData(play, room);
                 PRINTF_COLOR_YELLOW();
                 PRINTF(T("部屋部屋＝%d\n", "Room Room = %d\n"), room);
@@ -253,11 +253,11 @@ void Map_Destroy(PlayState* play) {
     MapMark_ClearPointers(play);
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_24 != NULL)) {
-        B_80121220->unk_24();
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_24 != NULL)) {
+        gN64DDClient->unk_24();
     }
-    if ((B_80121220 != NULL) && (B_80121220->unk_1C != NULL)) {
-        B_80121220->unk_1C(&gMapData);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_1C != NULL)) {
+        gN64DDClient->unk_1C(&gMapData);
     }
 #endif
 
@@ -271,13 +271,13 @@ void Map_Init(PlayState* play) {
     gMapData = &gMapDataTable;
 
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_18 != NULL)) {
-        B_80121220->unk_18(&gMapData);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_18 != NULL)) {
+        gN64DDClient->unk_18(&gMapData);
     }
 #endif
 
-    interfaceCtx->unk_258 = -1;
-    interfaceCtx->unk_25A = -1;
+    interfaceCtx->overworldMapIndex = -1;
+    interfaceCtx->dungeonMapIndex = -1;
 
     interfaceCtx->mapSegment = GAME_STATE_ALLOC(&play->state, 0x1000, "../z_map_exp.c", 457);
     PRINTF(T("\n\n\nＭＡＰ テクスチャ初期化   scene_data_ID=%d\nmapSegment=%x\n\n",
@@ -350,8 +350,8 @@ void Map_Init(PlayState* play) {
                 R_COMPASS_OFFSET_Y = gMapData->dgnCompassInfo[mapIndex][3];
                 R_MAP_TEX_INDEX = R_MAP_TEX_INDEX_BASE = gMapData->dgnTexIndexBase[mapIndex];
 #if PLATFORM_N64
-                if ((B_80121220 != NULL) && (B_80121220->unk_20 != NULL)) {
-                    B_80121220->unk_20(gMapData);
+                if ((gN64DDClient != NULL) && (gN64DDClient->unk_20 != NULL)) {
+                    gN64DDClient->unk_20(gMapData);
                 }
 #endif
                 Map_InitRoomData(play, play->roomCtx.curRoom.num);

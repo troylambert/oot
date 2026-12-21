@@ -1,5 +1,5 @@
-#ifndef Z_ACTOR_DLFTBLS_H
-#define Z_ACTOR_DLFTBLS_H
+#ifndef Z_ACTOR_DYNAMIC_LINK_FILE_TABLES_H
+#define Z_ACTOR_DYNAMIC_LINK_FILE_TABLES_H
 
 #include "romfile.h"
 #include "actor_profile.h"
@@ -57,15 +57,15 @@ typedef struct ActorOverlay {
     /* 0x00 */ RomFile file;
     /* 0x08 */ void* vramStart;
     /* 0x0C */ void* vramEnd;
-    /* 0x10 */ void* loadedRamAddr; // original name: "allocp"
+    /* 0x10 */ void* loadedRamAddr;
     /* 0x14 */ ActorProfile* profile;
     /* 0x18 */ char* name;
     /* 0x1C */ u16 allocType; // See `ACTOROVL_ALLOC_` defines
-    /* 0x1E */ s8 numLoaded; // original name: "clients"
+    /* 0x1E */ s8 numLoaded;
 } ActorOverlay; // size = 0x20
 
-extern ActorOverlay gActorOverlayTable[ACTOR_ID_MAX]; // original name: "actor_dlftbls" 801162A0
-extern s32 gMaxActorId; // original name: "MaxProfile"
+extern ActorOverlay gActorOverlayTable[ACTOR_ID_MAX];
+extern s32 gMaxActorId; 
 
 void ActorOverlayTable_LogPrint(void);
 void ActorOverlayTable_Init(void);

@@ -6,8 +6,8 @@
 #if DEBUG_FEATURES
 extern u32 gIsCtrlr2Valid;
 
-void func_800D31F0(void);
-void func_800D3210(void);
+void SysDebugController_UpdateController2Validity(void);
+void SysDebugController_ClearController2Validity(void);
 #endif
 
 #endif

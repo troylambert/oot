@@ -82,14 +82,14 @@ void Room_DrawNormal(PlayState* play, Room* room, u32 flags) {
     OPEN_DISPS(play->state.gfxCtx, "../z_room.c", 193);
 
     if (flags & ROOM_DRAW_OPA) {
-        func_800342EC(&D_801270A0, play);
+        Actor_SetupHiliteOpa(&D_801270A0, play);
         gSPSegment(POLY_OPA_DISP++, 0x03, room->segment);
         func_80093C80(play);
         gSPMatrix(POLY_OPA_DISP++, &gIdentityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     }
 
     if (flags & ROOM_DRAW_XLU) {
-        func_8003435C(&D_801270A0, play);
+        Actor_SetupHiliteXlu(&D_801270A0, play);
         gSPSegment(POLY_XLU_DISP++, 0x03, room->segment);
         Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         gSPMatrix(POLY_XLU_DISP++, &gIdentityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
@@ -156,7 +156,7 @@ void Room_DrawCullable(PlayState* play, Room* room, u32 flags) {
     OPEN_DISPS(play->state.gfxCtx, "../z_room.c", 287);
 
     if (flags & ROOM_DRAW_OPA) {
-        func_800342EC(&D_801270A0, play);
+        Actor_SetupHiliteOpa(&D_801270A0, play);
         gSPSegment(POLY_OPA_DISP++, 0x03, room->segment);
         func_80093C80(play);
         gSPMatrix(POLY_OPA_DISP++, &gIdentityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
@@ -165,7 +165,7 @@ void Room_DrawCullable(PlayState* play, Room* room, u32 flags) {
     if (1) {}
 
     if (flags & ROOM_DRAW_XLU) {
-        func_8003435C(&D_801270A0, play);
+        Actor_SetupHiliteXlu(&D_801270A0, play);
         gSPSegment(POLY_XLU_DISP++, 0x03, room->segment);
         Gfx_SetupDL_25Xlu(play->state.gfxCtx);
         gSPMatrix(POLY_XLU_DISP++, &gIdentityMtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
@@ -717,8 +717,8 @@ s32 Room_RequestNewRoom(PlayState* play, RoomContext* roomCtx, s32 roomNum) {
         osCreateMesgQueue(&roomCtx->loadQueue, &roomCtx->loadMsg, 1);
 
 #if PLATFORM_N64
-        if ((B_80121220 != NULL) && (B_80121220->unk_08 != NULL)) {
-            B_80121220->unk_08(play, roomCtx, roomNum);
+        if ((gN64DDClient != NULL) && (gN64DDClient->unk_08 != NULL)) {
+            gN64DDClient->unk_08(play, roomCtx, roomNum);
         } else {
             DMA_REQUEST_ASYNC(&roomCtx->dmaRequest, roomCtx->roomRequestAddr,
                               play->roomList.romFiles[roomNum].vromStart, size, 0, &roomCtx->loadQueue, NULL,
@@ -780,7 +780,7 @@ void Room_FinishRoomChange(PlayState* play, RoomContext* roomCtx) {
     roomCtx->prevRoom.num = -1;
     roomCtx->prevRoom.segment = NULL;
 
-    func_80031B14(play, &play->actorCtx);
+    Actor_HandleRoomChange(play, &play->actorCtx);
     Actor_SpawnTransitionActors(play, &play->actorCtx);
     Map_InitRoomData(play, roomCtx->curRoom.num);
     if (!((play->sceneId >= SCENE_HYRULE_FIELD) && (play->sceneId <= SCENE_LON_LON_RANCH))) {

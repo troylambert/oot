@@ -377,7 +377,7 @@ void BgPoEvent_BlockIdle(BgPoEvent* this, PlayState* play) {
             }
         } else if (this->dyna.unk_150 != 0.0f) {
             if (this->direction == 0) {
-                if (func_800435D8(play, &this->dyna, 0x1E, 0x32, -0x14) != 0) {
+                if (DynaPolyActor_IsMovementPathClear(play, &this->dyna, 0x1E, 0x32, -0x14) != 0) {
                     sBlocksAtRest--;
                     this->direction = (this->dyna.unk_150 >= 0.0f) ? 1.0f : -1.0f;
                     this->actionFunc = BgPoEvent_BlockPush;
@@ -410,7 +410,8 @@ void BgPoEvent_BlockPush(BgPoEvent* this, PlayState* play) {
     this->dyna.actor.world.pos.z = (Math_CosS(this->dyna.unk_158) * displacement) + this->dyna.actor.home.pos.z;
     if (blockStop) {
         player->stateFlags2 &= ~PLAYER_STATE2_4;
-        if ((this->dyna.unk_150 > 0.0f) && (func_800435D8(play, &this->dyna, 0x1E, 0x32, -0x14) == 0)) {
+        if ((this->dyna.unk_150 > 0.0f) &&
+            (DynaPolyActor_IsMovementPathClear(play, &this->dyna, 0x1E, 0x32, -0x14) == 0)) {
             Actor_PlaySfx(&this->dyna.actor, NA_SE_EV_BLOCK_BOUND);
         }
         this->dyna.unk_150 = 0.0f;
@@ -642,7 +643,7 @@ void BgPoEvent_Draw(Actor* thisx, PlayState* play) {
             sp58.z = this->dyna.actor.world.pos.z;
             sp4C.y = 1.0f;
             sp4C.x = sp4C.z = (sp48 * 0.3f) + 0.4f;
-            func_80033C30(&sp58, &sp4C, (u8)(155.0f + sp48 * 100.0f), play);
+            ActorShadow_DrawCircleAt(&sp58, &sp4C, (u8)(155.0f + sp48 * 100.0f), play);
         }
     }
 }

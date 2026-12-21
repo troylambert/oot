@@ -2517,7 +2517,8 @@ void BossVa_BariIntro(BossVa* this, PlayState* play) {
             if (this->timer == 0) {
                 this->timer2 = 0;
             } else {
-                func_80035844(&GET_BODY(this)->actor.world.pos, &this->actor.world.pos, &this->actor.world.rot, false);
+                Actor_GetYawPitchToPoint(&GET_BODY(this)->actor.world.pos, &this->actor.world.pos,
+                                         &this->actor.world.rot, false);
                 this->unk_1A0 = Math_Vec3f_DistXYZ(&GET_BODY(this)->actor.world.pos, &this->actor.world.pos);
                 if (sp50 > 30.0f) {
                     BossVa_Spark(play, this, 1, 80, 15.0f, 0.0f, SPARK_BARI, 1.0f, true);
@@ -3094,7 +3095,7 @@ void BossVa_ZapperPostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3
             Matrix_MultVec3f(&sp70, &this->effectPos[3]);
             sp70.x = 20.0f;
             Matrix_MultVec3f(&sp70, &this->effectPos[9]);
-            func_80035844(&this->effectPos[9], &this->unk_1D8, &this->headRot, false);
+            Actor_GetYawPitchToPoint(&this->effectPos[9], &this->unk_1D8, &this->headRot, false);
             sp3E = this->headRot.x;
             sp3C = this->headRot.y;
             Matrix_Push();
@@ -3276,13 +3277,13 @@ void BossVa_Draw(Actor* thisx, PlayState* play) {
                 spBC = this->actor.world.pos;
                 spBC.y += 9.0f;
                 if (this->actor.colorFilterTimer != 0) {
-                    func_80026A6C(play);
+                    EffectFog_ResetXlu(play);
                 }
-                func_80033C30(&spBC, &spA4, 0xFF, play);
+                ActorShadow_DrawCircleAt(&spBC, &spA4, 0xFF, play);
                 if (this->actor.colorFilterTimer != 0) {
                     Color_RGBA8 blue = { 0, 0, 255, 255 };
 
-                    func_80026860(play, &blue, this->actor.colorFilterTimer, this->actor.colorFilterParams & 0xFF);
+                    EffectFog_SetXluFade(play, &blue, this->actor.colorFilterTimer, this->actor.colorFilterParams & 0xFF);
                 }
             }
             break;

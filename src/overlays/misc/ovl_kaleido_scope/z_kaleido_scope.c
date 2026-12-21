@@ -3639,7 +3639,7 @@ void KaleidoScope_UpdateDungeonMap(PlayState* play) {
     PRINTF("ＭＡＰ ＤＭＡ = %d\n", play->interfaceCtx.mapPaletteIndex);
 
 #if PLATFORM_N64
-    if (B_80121220 != NULL && B_80121220->unk_44 != NULL && B_80121220->unk_44(play)) {
+    if (gN64DDClient != NULL && gN64DDClient->unk_44 != NULL && gN64DDClient->unk_44(play)) {
 
     } else {
         KaleidoScope_LoadDungeonMap(play);
@@ -4639,15 +4639,15 @@ void KaleidoScope_Update(PlayState* play) {
             break;
 
         case PAUSE_STATE_GAME_OVER_FINISH:
-            if (interfaceCtx->unk_244 != 255) {
-                interfaceCtx->unk_244 += 10;
-                if (interfaceCtx->unk_244 >= 255) {
-                    interfaceCtx->unk_244 = 255;
+            if (interfaceCtx->screenFillAlpha != 255) {
+                interfaceCtx->screenFillAlpha += 10;
+                if (interfaceCtx->screenFillAlpha >= 255) {
+                    interfaceCtx->screenFillAlpha = 255;
                     pauseCtx->state = PAUSE_STATE_OFF;
                     R_UPDATE_RATE = 3;
                     R_PAUSE_BG_PRERENDER_STATE = PAUSE_BG_PRERENDER_OFF;
                     Object_ReloadAll(&play->objectCtx);
-                    func_800418D0(&play->colCtx, play);
+                    BgCheck_SegmentedToVirtualActiveBgActors(&play->colCtx, play);
                     if (pauseCtx->promptChoice == 0) {
                         Play_TriggerRespawn(play);
                         gSaveContext.respawnFlag = -2;
@@ -4708,7 +4708,7 @@ void KaleidoScope_Update(PlayState* play) {
             R_PAUSE_BG_PRERENDER_STATE = PAUSE_BG_PRERENDER_OFF;
 
             Object_ReloadAll(&play->objectCtx);
-            func_800418D0(&play->colCtx, play);
+            BgCheck_SegmentedToVirtualActiveBgActors(&play->colCtx, play);
 
             switch (play->sceneId) {
                 case SCENE_DEKU_TREE:
@@ -4738,7 +4738,7 @@ void KaleidoScope_Update(PlayState* play) {
             gSaveContext.buttonStatus[2] = sSavedButtonStatus[2];
             gSaveContext.buttonStatus[3] = sSavedButtonStatus[3];
             gSaveContext.buttonStatus[4] = sSavedButtonStatus[4];
-            interfaceCtx->unk_1FA = interfaceCtx->unk_1FC = 0;
+            interfaceCtx->bActionLabelActive = interfaceCtx->bActionLabelId = 0;
             PRINTF_COLOR_YELLOW();
             PRINTF("i=%d  LAST_TIME_TYPE=%d\n", i, gSaveContext.prevHudVisibilityMode);
             gSaveContext.hudVisibilityMode = HUD_VISIBILITY_NO_CHANGE;

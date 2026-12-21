@@ -112,7 +112,7 @@ void Matrix_Scale(f32 x, f32 y, f32 z, u8 mode) {
 }
 
 void Matrix_RotateX(f32 x, u8 mode) {
-    MtxF* cmf;
+    MtxF* currentMatrix;
     f32 sin;
     f32 cos;
     f32 temp1;
@@ -120,33 +120,33 @@ void Matrix_RotateX(f32 x, u8 mode) {
 
     if (mode == MTXMODE_APPLY) {
         if (x != 0) {
-            cmf = sCurrentMatrix;
+            currentMatrix = sCurrentMatrix;
 
             sin = sinf(x);
             cos = cosf(x);
 
-            temp1 = cmf->xy;
-            temp2 = cmf->xz;
-            cmf->xy = temp1 * cos + temp2 * sin;
-            cmf->xz = temp2 * cos - temp1 * sin;
+            temp1 = currentMatrix->xy;
+            temp2 = currentMatrix->xz;
+            currentMatrix->xy = temp1 * cos + temp2 * sin;
+            currentMatrix->xz = temp2 * cos - temp1 * sin;
 
-            temp1 = cmf->yy;
-            temp2 = cmf->yz;
-            cmf->yy = temp1 * cos + temp2 * sin;
-            cmf->yz = temp2 * cos - temp1 * sin;
+            temp1 = currentMatrix->yy;
+            temp2 = currentMatrix->yz;
+            currentMatrix->yy = temp1 * cos + temp2 * sin;
+            currentMatrix->yz = temp2 * cos - temp1 * sin;
 
-            temp1 = cmf->zy;
-            temp2 = cmf->zz;
-            cmf->zy = temp1 * cos + temp2 * sin;
-            cmf->zz = temp2 * cos - temp1 * sin;
+            temp1 = currentMatrix->zy;
+            temp2 = currentMatrix->zz;
+            currentMatrix->zy = temp1 * cos + temp2 * sin;
+            currentMatrix->zz = temp2 * cos - temp1 * sin;
 
-            temp1 = cmf->wy;
-            temp2 = cmf->wz;
-            cmf->wy = temp1 * cos + temp2 * sin;
-            cmf->wz = temp2 * cos - temp1 * sin;
+            temp1 = currentMatrix->wy;
+            temp2 = currentMatrix->wz;
+            currentMatrix->wy = temp1 * cos + temp2 * sin;
+            currentMatrix->wz = temp2 * cos - temp1 * sin;
         }
     } else {
-        cmf = sCurrentMatrix;
+        currentMatrix = sCurrentMatrix;
 
         if (x != 0) {
             sin = sinf(x);
@@ -156,22 +156,22 @@ void Matrix_RotateX(f32 x, u8 mode) {
             cos = 1.0f;
         }
 
-        cmf->yx = 0.0f;
-        cmf->zx = 0.0f;
-        cmf->wx = 0.0f;
-        cmf->xy = 0.0f;
-        cmf->wy = 0.0f;
-        cmf->xz = 0.0f;
-        cmf->wz = 0.0f;
-        cmf->xw = 0.0f;
-        cmf->yw = 0.0f;
-        cmf->zw = 0.0f;
-        cmf->xx = 1.0f;
-        cmf->ww = 1.0f;
-        cmf->yy = cos;
-        cmf->zz = cos;
-        cmf->zy = sin;
-        cmf->yz = -sin;
+        currentMatrix->yx = 0.0f;
+        currentMatrix->zx = 0.0f;
+        currentMatrix->wx = 0.0f;
+        currentMatrix->xy = 0.0f;
+        currentMatrix->wy = 0.0f;
+        currentMatrix->xz = 0.0f;
+        currentMatrix->wz = 0.0f;
+        currentMatrix->xw = 0.0f;
+        currentMatrix->yw = 0.0f;
+        currentMatrix->zw = 0.0f;
+        currentMatrix->xx = 1.0f;
+        currentMatrix->ww = 1.0f;
+        currentMatrix->yy = cos;
+        currentMatrix->zz = cos;
+        currentMatrix->zy = sin;
+        currentMatrix->yz = -sin;
     }
 }
 

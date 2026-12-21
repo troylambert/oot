@@ -73,18 +73,18 @@ void func_801C6EA0(UNUSED Gfx** gfxP) {
 }
 
 void func_801C6EAC(void) {
-    if (D_80121214 == 0) {
+    if (sN64DDAudioDisabled == 0) {
         func_800F6BDC();
-        D_80121214 = 1;
+        sN64DDAudioDisabled = 1;
     }
 }
 
 s32 func_801C6EF0(void) {
-    return D_80121214 != 0;
+    return sN64DDAudioDisabled != 0;
 }
 
 s32 func_801C6F08(void) {
-    if (D_80121214 != 0) {
+    if (sN64DDAudioDisabled != 0) {
         return 1;
     }
     return 1;
@@ -98,18 +98,18 @@ void func_801C6F30(void) {
 }
 
 void func_801C6F78(void) {
-    if (D_80121214 != 0) {
-        D_80121214 = 0;
+    if (sN64DDAudioDisabled != 0) {
+        sN64DDAudioDisabled = 0;
         func_800F6B3C();
     }
 }
 
 // boolean
 s32 func_801C6FAC(void) {
-    if (D_80121213 == 0) {
+    if (sN64DDCommandComplete == 0) {
         return false;
     } else {
-        D_80121213 = 0;
+        sN64DDCommandComplete = 0;
         return true;
     }
 }
@@ -122,11 +122,11 @@ void func_801C6FD8(void) {
 
 // Adds a HungupAndCrash
 void func_801C7018(void) {
-    if (D_80121213 != 0) {
+    if (sN64DDCommandComplete != 0) {
         Fault_AddHungupAndCrash("../z_n64dd.c", LN2(503, 551, 573));
     }
 
-    D_80121213 = 1;
+    sN64DDCommandComplete = 1;
 }
 
 s32 func_801C7064(void) {
@@ -308,7 +308,7 @@ void func_801C761C(void) {
 }
 
 s32 func_801C7658(void) {
-    if (D_80121212 != 0) {
+    if (sN64DDInitialized != 0) {
         return 0;
     }
 
@@ -332,7 +332,7 @@ s32 func_801C7658(void) {
 
     (&func_801C8000)(&B_801D9D50);
 
-    D_80121213 = 1;
+    sN64DDCommandComplete = 1;
     func_801C6FD8();
 
     B_801D9D50.unk_00 = 2;
@@ -381,7 +381,7 @@ s32 func_801C7818(void) {
     }
 
     func_801C7018();
-    D_80121212 = 1;
+    sN64DDInitialized = 1;
     return 0;
 }
 
@@ -558,7 +558,7 @@ s32 func_801C7E80(void) {
     sp18 = B_801D9D48->unk_008 + sp24;
     func_801C7C1C((void*)B_801D9D48->unk_008, B_801D9D48->unk_000, sp24);
     bzero((void*)sp18, sp20 - sp24);
-    func_800AD4C0(B_801D9D48->unk_010);
+    N64DD_RegisterClient(B_801D9D48->unk_010);
     return 0;
 }
 
@@ -571,7 +571,7 @@ s32 func_801C7F24(void) {
     }
 
     // Function from code
-    func_800AD51C();
+    N64DD_UnregisterClient();
 
     temp_v0 = B_801D9D48;
     temp_a0 = temp_v0->unk_008;

@@ -18,7 +18,7 @@
 #include "terminal.h"
 #include "translation.h"
 #include "versions.h"
-#include "z_actor_dlftbls.h"
+#include "z_actor_dynamic_link_file_tables.h"
 #include "z_lib.h"
 #include "zelda_arena.h"
 #include "actor.h"
@@ -106,7 +106,8 @@ void ActorShadow_Draw(Actor* actor, UNUSED Lights* lights, PlayState* play, Gfx*
             gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 0, 0, 0, (u32)(actor->shape.shadowAlpha * temp2) & 0xFF);
         }
 
-        func_80038A28(actor->floorPoly, actor->world.pos.x, actor->floorHeight, actor->world.pos.z, &sp60);
+        CollisionPoly_GetTransformMatrix(actor->floorPoly, actor->world.pos.x, actor->floorHeight,
+                                         actor->world.pos.z, &sp60);
         Matrix_Put(&sp60);
 
         if (dlist != gCircleShadowDL) {
@@ -1906,7 +1907,7 @@ u32 Actor_HasNoParent(Actor* actor, UNUSED PlayState* play) {
     }
 }
 
-void func_8002F5C4(Actor* actorA, Actor* actorB, UNUSED PlayState* play) {
+void Actor_ReplaceHeldActor(Actor* actorA, Actor* actorB, UNUSED PlayState* play) {
     Actor* parent = actorA->parent;
 
     if (parent->id == ACTOR_PLAYER) {
@@ -2118,7 +2119,7 @@ void Actor_PlaySfx_FlaggedTimer(Actor* actor, s32 timer) {
 }
 
 // Tests if something hit Jabu Jabu surface, displaying hit splash and playing sfx if true
-s32 func_8002F9EC(PlayState* play, Actor* actor, CollisionPoly* poly, s32 bgId, Vec3f* pos) {
+s32 Actor_CheckJabuJabuSurfaceHit(PlayState* play, Actor* actor, CollisionPoly* poly, s32 bgId, Vec3f* pos) {
     if (SurfaceType_GetFloorType(&play->colCtx, poly, bgId) == FLOOR_TYPE_8) {
         play->roomCtx.drawParams[0] = 1;
         CollisionCheck_BlueBlood(play, NULL, pos);
@@ -2138,7 +2139,7 @@ LightNode* D_8015BC10;
 s32 D_8015BC14;
 f32 D_8015BC18;
 
-void func_8002FA60(PlayState* play) {
+void Actor_InitFaroresWind(PlayState* play) {
     f32 lightPosX;
     f32 lightPosY;
     f32 lightPosZ;
@@ -2324,7 +2325,7 @@ void Actor_DrawFaroresWindPointer(PlayState* play) {
     }
 }
 
-void func_80030488(PlayState* play) {
+void Actor_RemoveFaroresWindLight(PlayState* play) {
     LightContext_RemoveLight(play, &play->lightCtx, D_8015BC10);
 }
 
@@ -2366,7 +2367,7 @@ void Actor_InitContext(PlayState* play, ActorContext* actorCtx, ActorEntry* play
 
     Actor_SpawnEntry(actorCtx, playerEntry, play);
     Attention_Init(&actorCtx->attention, actorCtx->actorLists[ACTORCAT_PLAYER].head, play);
-    func_8002FA60(play);
+    Actor_InitFaroresWind(play);
 }
 
 u32 sCategoryFreezeMasks[ACTORCAT_MAX] = {
@@ -2628,9 +2629,9 @@ void Actor_Draw(PlayState* play, Actor* actor) {
         }
 
         if (actor->colorFilterParams & COLORFILTER_BUFFLAG_XLU) {
-            func_80026860(play, &color, actor->colorFilterTimer, COLORFILTER_GET_DURATION(actor->colorFilterParams));
+            EffectFog_SetXluFade(play, &color, actor->colorFilterTimer, COLORFILTER_GET_DURATION(actor->colorFilterParams));
         } else {
-            func_80026400(play, &color, actor->colorFilterTimer, COLORFILTER_GET_DURATION(actor->colorFilterParams));
+            EffectFog_SetOpaFade(play, &color, actor->colorFilterTimer, COLORFILTER_GET_DURATION(actor->colorFilterParams));
         }
     }
 
@@ -2638,9 +2639,9 @@ void Actor_Draw(PlayState* play, Actor* actor) {
 
     if (actor->colorFilterTimer != 0) {
         if (actor->colorFilterParams & COLORFILTER_BUFFLAG_XLU) {
-            func_80026A6C(play);
+            EffectFog_ResetXlu(play);
         } else {
-            func_80026608(play);
+            EffectFog_ResetOpa(play);
         }
     }
 
@@ -3085,7 +3086,7 @@ void Actor_FreezeAllEnemies(UNUSED PlayState* play, ActorContext* actorCtx, s32 
 /**
  * Kill actors on room change and update flags accordingly
  */
-void func_80031B14(PlayState* play, ActorContext* actorCtx) {
+void Actor_HandleRoomChange(PlayState* play, ActorContext* actorCtx) {
     Actor* actor;
     s32 i;
 
@@ -3113,8 +3114,7 @@ void func_80031B14(PlayState* play, ActorContext* actorCtx) {
     play->msgCtx.unk_E3F4 = 0;
 }
 
-// Actor_CleanupContext
-void func_80031C3C(ActorContext* actorCtx, PlayState* play) {
+void Actor_CleanupContext(ActorContext* actorCtx, PlayState* play) {
     Actor* actor;
     s32 i;
 
@@ -3134,7 +3134,7 @@ void func_80031C3C(ActorContext* actorCtx, PlayState* play) {
     }
 
     Play_SaveSceneFlags(play);
-    func_80030488(play);
+    Actor_RemoveFaroresWindLight(play);
     ActorOverlayTable_Cleanup();
 }
 
@@ -3322,7 +3322,7 @@ Actor* Actor_Spawn(ActorContext* actorCtx, PlayState* play, s16 actorId, f32 pos
         return NULL;
     }
 
-    ASSERT(overlayEntry->numLoaded < 255, "actor_dlftbl->clients < 255", "../z_actor.c", 7031);
+    ASSERT(overlayEntry->numLoaded < 255, "actor_dynamic_link_file_tables->clients < 255", "../z_actor.c", 7031);
 
     overlayEntry->numLoaded++;
 
@@ -3465,8 +3465,8 @@ Actor* Actor_Delete(ActorContext* actorCtx, Actor* actor, PlayState* play) {
     if (overlayEntry->vramStart == NULL) {
         ACTOR_DEBUG_PRINTF(T("オーバーレイではありません\n", "Not an overlay\n"));
     } else {
-        ASSERT(overlayEntry->loadedRamAddr != NULL, "actor_dlftbl->allocp != NULL", "../z_actor.c", 7251);
-        ASSERT(overlayEntry->numLoaded > 0, "actor_dlftbl->clients > 0", "../z_actor.c", 7252);
+        ASSERT(overlayEntry->loadedRamAddr != NULL, "actor_dynamic_link_file_table->allocp != NULL", "../z_actor.c", 7251);
+        ASSERT(overlayEntry->numLoaded > 0, "actor_dynamic_link_file_table->clients > 0", "../z_actor.c", 7252);
         overlayEntry->numLoaded--;
         Actor_FreeOverlay(overlayEntry);
     }
@@ -3864,7 +3864,7 @@ Actor* Actor_GetCollidedExplosive(UNUSED PlayState* play, Collider* collider) {
     return NULL;
 }
 
-Actor* func_80033684(PlayState* play, Actor* explosiveActor) {
+Actor* Actor_FindNearbyExplosive(PlayState* play, Actor* explosiveActor) {
     Actor* actor = play->actorCtx.actorLists[ACTORCAT_EXPLOSIVE].head;
 
     while (actor != NULL) {
@@ -3905,39 +3905,39 @@ void Actor_ChangeCategory(PlayState* play, ActorContext* actorCtx, Actor* actor,
  * Returns the actor if there will be collision, NULL otherwise.
  */
 Actor* Actor_GetProjectileActor(PlayState* play, Actor* refActor, f32 radius) {
-    Actor* actor;
-    Vec3f spA8;
+    Actor* projectile;
+    Vec3f projectedPos;
     Vec3f delta;
-    Vec3f sp90;
-    Vec3f sp84;
+    Vec3f intersection1;
+    Vec3f intersection2;
 
-    actor = play->actorCtx.actorLists[ACTORCAT_ITEMACTION].head;
-    while (actor != NULL) {
-        if (((actor->id != ACTOR_ARMS_HOOK) && (actor->id != ACTOR_EN_ARROW)) || (actor == refActor)) {
-            actor = actor->next;
+    projectile = play->actorCtx.actorLists[ACTORCAT_ITEMACTION].head;
+    while (projectile != NULL) {
+        if (((projectile->id != ACTOR_ARMS_HOOK) && (projectile->id != ACTOR_EN_ARROW)) || (projectile == refActor)) {
+            projectile = projectile->next;
         } else {
             //! @bug The projectile actor gets unsafely casted to a hookshot to check its timer, even though
             //! it can also be an arrow.
             //  Luckily, the field at the same offset in the arrow actor is the x component of a vector
             //  which will rarely ever be 0. So it's very unlikely for this bug to cause an issue.
-            if ((Math_Vec3f_DistXYZ(&refActor->world.pos, &actor->world.pos) > radius) ||
-                (((ArmsHook*)actor)->timer == 0)) {
-                actor = actor->next;
+            if ((Math_Vec3f_DistXYZ(&refActor->world.pos, &projectile->world.pos) > radius) ||
+                (((ArmsHook*)projectile)->timer == 0)) {
+                projectile = projectile->next;
             } else {
-                delta.x = (actor->speed * 10.0f) * Math_SinS(actor->world.rot.y);
-                delta.y = actor->velocity.y + (actor->gravity * 10.0f);
-                delta.z = (actor->speed * 10.0f) * Math_CosS(actor->world.rot.y);
+                delta.x = (projectile->speed * 10.0f) * Math_SinS(projectile->world.rot.y);
+                delta.y = projectile->velocity.y + (projectile->gravity * 10.0f);
+                delta.z = (projectile->speed * 10.0f) * Math_CosS(projectile->world.rot.y);
 
-                spA8.x = actor->world.pos.x + delta.x;
-                spA8.y = actor->world.pos.y + delta.y;
-                spA8.z = actor->world.pos.z + delta.z;
+                projectedPos.x = projectile->world.pos.x + delta.x;
+                projectedPos.y = projectile->world.pos.y + delta.y;
+                projectedPos.z = projectile->world.pos.z + delta.z;
 
                 if (CollisionCheck_CylSideVsLineSeg(refActor->colChkInfo.cylRadius, refActor->colChkInfo.cylHeight,
-                                                    0.0f, &refActor->world.pos, &actor->world.pos, &spA8, &sp90,
-                                                    &sp84)) {
-                    return actor;
+                                                    0.0f, &refActor->world.pos, &projectile->world.pos,
+                                                    &projectedPos, &intersection1, &intersection2)) {
+                    return projectile;
                 } else {
-                    actor = actor->next;
+                    projectile = projectile->next;
                 }
             }
         }
@@ -4083,7 +4083,7 @@ s32 Actor_OtherIsLockedOn(PlayState* play, Actor* actor) {
     }
 }
 
-f32 func_80033AEC(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+f32 Actor_SmoothStepToPoint(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 ret = 0.0f;
 
     if (arg4 <= Math_Vec3f_DistXYZ(arg0, arg1)) {
@@ -4099,7 +4099,7 @@ f32 func_80033AEC(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4, f32 ar
     return ret;
 }
 
-void func_80033C30(Vec3f* arg0, Vec3f* arg1, u8 alpha, PlayState* play) {
+void ActorShadow_DrawCircleAt(Vec3f* arg0, Vec3f* arg1, u8 alpha, PlayState* play) {
     MtxF sp60;
     f32 yIntersect;
     Vec3f checkPos;
@@ -4118,7 +4118,7 @@ void func_80033C30(Vec3f* arg0, Vec3f* arg1, u8 alpha, PlayState* play) {
     yIntersect = BgCheck_EntityRaycastDown2(play, &play->colCtx, &groundPoly, &checkPos);
 
     if (groundPoly != NULL) {
-        func_80038A28(groundPoly, arg0->x, yIntersect, arg0->z, &sp60);
+        CollisionPoly_GetTransformMatrix(groundPoly, arg0->x, yIntersect, arg0->z, &sp60);
         Matrix_Put(&sp60);
     } else {
         Matrix_Translate(arg0->x, arg0->y, arg0->z, MTXMODE_NEW);
@@ -4241,7 +4241,7 @@ void Actor_DrawDoorLock(PlayState* play, s32 frame, s32 type) {
     CLOSE_DISPS(play->state.gfxCtx, "../z_actor.c", 8319);
 }
 
-void func_8003424C(PlayState* play, Vec3f* arg1) {
+void Actor_SpawnShieldParticlesMetal(PlayState* play, Vec3f* arg1) {
     CollisionCheck_SpawnShieldParticlesMetal(play, arg1);
 }
 
@@ -4255,7 +4255,7 @@ void Actor_SetColorFilter(Actor* actor, s16 colorFlag, s16 colorIntensityMax, s1
     actor->colorFilterTimer = duration;
 }
 
-void func_800342EC(Vec3f* object, PlayState* play) {
+void Actor_SetupHiliteOpa(Vec3f* object, PlayState* play) {
     Vec3f lightDir;
 
     lightDir.x = play->envCtx.dirLight1.params.dir.x;
@@ -4265,7 +4265,7 @@ void func_800342EC(Vec3f* object, PlayState* play) {
     func_8002EABC(object, &play->view.eye, &lightDir, play->state.gfxCtx);
 }
 
-void func_8003435C(Vec3f* object, PlayState* play) {
+void Actor_SetupHiliteXlu(Vec3f* object, PlayState* play) {
     Vec3f lightDir;
 
     lightDir.x = play->envCtx.dirLight1.params.dir.x;
@@ -4554,7 +4554,7 @@ void Npc_TrackPoint(Actor* actor, NpcInteractInfo* interactInfo, s16 presetIndex
                              rotLimits.rotateYaw);
 }
 
-Gfx* func_80034B28(GraphicsContext* gfxCtx) {
+Gfx* Actor_CreateEmptyDisplayList(GraphicsContext* gfxCtx) {
     Gfx* displayList;
 
     displayList = GRAPH_ALLOC(gfxCtx, sizeof(Gfx));
@@ -4563,7 +4563,7 @@ Gfx* func_80034B28(GraphicsContext* gfxCtx) {
     return displayList;
 }
 
-Gfx* func_80034B54(GraphicsContext* gfxCtx) {
+Gfx* Actor_CreateXluDisplayList(GraphicsContext* gfxCtx) {
     Gfx* displayListHead;
     Gfx* displayList;
 
@@ -4576,8 +4576,8 @@ Gfx* func_80034B54(GraphicsContext* gfxCtx) {
     return displayList;
 }
 
-void func_80034BA0(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw, PostLimbDraw postLimbDraw,
-                   Actor* actor, s16 alpha) {
+void Actor_DrawSkelAnimeOpa(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
+                            PostLimbDraw postLimbDraw, Actor* actor, s16 alpha) {
     OPEN_DISPS(play->state.gfxCtx, "../z_actor.c", 8831);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
@@ -4585,7 +4585,7 @@ void func_80034BA0(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overr
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, alpha);
     gDPPipeSync(POLY_OPA_DISP++);
-    gSPSegment(POLY_OPA_DISP++, 0x0C, func_80034B28(play->state.gfxCtx));
+    gSPSegment(POLY_OPA_DISP++, 0x0C, Actor_CreateEmptyDisplayList(play->state.gfxCtx));
 
     POLY_OPA_DISP = SkelAnime_DrawFlex(play, skelAnime->skeleton, skelAnime->jointTable, skelAnime->dListCount,
                                        overrideLimbDraw, postLimbDraw, actor, POLY_OPA_DISP);
@@ -4593,15 +4593,15 @@ void func_80034BA0(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overr
     CLOSE_DISPS(play->state.gfxCtx, "../z_actor.c", 8860);
 }
 
-void func_80034CC4(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw, PostLimbDraw postLimbDraw,
-                   Actor* actor, s16 alpha) {
+void Actor_DrawSkelAnimeXlu(PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
+                            PostLimbDraw postLimbDraw, Actor* actor, s16 alpha) {
     OPEN_DISPS(play->state.gfxCtx, "../z_actor.c", 8876);
 
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
 
     gDPPipeSync(POLY_XLU_DISP++);
     gDPSetEnvColor(POLY_XLU_DISP++, 0, 0, 0, alpha);
-    gSPSegment(POLY_XLU_DISP++, 0x0C, func_80034B54(play->state.gfxCtx));
+    gSPSegment(POLY_XLU_DISP++, 0x0C, Actor_CreateXluDisplayList(play->state.gfxCtx));
 
     POLY_XLU_DISP = SkelAnime_DrawFlex(play, skelAnime->skeleton, skelAnime->jointTable, skelAnime->dListCount,
                                        overrideLimbDraw, postLimbDraw, actor, POLY_XLU_DISP);
@@ -4669,7 +4669,7 @@ void Actor_UpdateFidgetTables(PlayState* play, s16* fidgetTableY, s16* fidgetTab
 void Actor_Noop(UNUSED Actor* actor, UNUSED PlayState* play) {
 }
 
-s32 func_80035124(Actor* actor, PlayState* play) {
+s32 Actor_UpdateCarryState(Actor* actor, PlayState* play) {
     s32 ret = 0;
 
     switch (actor->params) {
@@ -4731,7 +4731,7 @@ Actor* Actor_FindNearby(PlayState* play, Actor* refActor, s16 actorId, u8 actorC
     return NULL;
 }
 
-s32 func_800354B4(PlayState* play, Actor* actor, f32 range, s16 arg3, s16 arg4, s16 arg5) {
+s32 Actor_IsPlayerMeleeAttacking(PlayState* play, Actor* actor, f32 range, s16 arg3, s16 arg4, s16 arg5) {
     Player* player = GET_PLAYER(play);
     s16 var1;
     s16 var2;
@@ -4747,7 +4747,7 @@ s32 func_800354B4(PlayState* play, Actor* actor, f32 range, s16 arg3, s16 arg4, 
     }
 }
 
-void func_8003555C(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel) {
+void Actor_SpawnDustParticles(PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel) {
     Color_RGBA8 color1;
     Color_RGBA8 color2;
 
@@ -4772,11 +4772,11 @@ Gfx gActorSetupXluDL[] = {
     gsSPEndDisplayList(),
 };
 
-void func_800355B8(PlayState* play, Vec3f* pos) {
-    func_8003555C(play, pos, &D_80116268, &D_80116274);
+void Actor_SpawnFootstepDust(PlayState* play, Vec3f* pos) {
+    Actor_SpawnDustParticles(play, pos, &D_80116268, &D_80116274);
 }
 
-u8 func_800355E4(PlayState* play, Collider* collider) {
+u8 Actor_IsHitByHammer(PlayState* play, Collider* collider) {
     Player* player = GET_PLAYER(play);
 
     if ((collider->acFlags & AC_TYPE_PLAYER) && (player->meleeWeaponState != 0) &&
@@ -4867,7 +4867,7 @@ void Actor_SetDropFlagJntSph(Actor* actor, ColliderJntSph* jntSph, s32 freezeFla
     }
 }
 
-void func_80035844(Vec3f* arg0, Vec3f* arg1, Vec3s* arg2, s32 arg3) {
+void Actor_GetYawPitchToPoint(Vec3f* arg0, Vec3f* arg1, Vec3s* arg2, s32 arg3) {
     f32 dx = arg1->x - arg0->x;
     f32 dz = arg1->z - arg0->z;
     f32 dy = arg3 ? (arg1->y - arg0->y) : (arg0->y - arg1->y);
@@ -4879,8 +4879,8 @@ void func_80035844(Vec3f* arg0, Vec3f* arg1, Vec3s* arg2, s32 arg3) {
 /**
  * Spawns En_Part (Dissipating Flames) actor as a child of the given actor.
  */
-Actor* func_800358DC(Actor* actor, Vec3f* spawnPos, Vec3s* spawnRot, f32* arg3, s32 timer, UNUSED s16* arg5,
-                     PlayState* play, s16 params, Gfx* dList) {
+Actor* Actor_SpawnDissipatingFlames(Actor* actor, Vec3f* spawnPos, Vec3s* spawnRot, f32* arg3, s32 timer,
+                                    UNUSED s16* arg5, PlayState* play, s16 params, Gfx* dList) {
     EnPart* spawnedEnPart;
 
     spawnedEnPart = (EnPart*)Actor_SpawnAsChild(&play->actorCtx, actor, play, ACTOR_EN_PART, spawnPos->x, spawnPos->y,
@@ -4899,7 +4899,7 @@ Actor* func_800358DC(Actor* actor, Vec3f* spawnPos, Vec3s* spawnRot, f32* arg3, 
     return NULL;
 }
 
-void func_800359B8(Actor* actor, s16 arg1, Vec3s* arg2) {
+void Actor_SetRotFromFloorSlope(Actor* actor, s16 arg1, Vec3s* arg2) {
     if (actor->floorPoly != NULL) {
         f32 floorPolyNormalX;
         f32 floorPolyNormalY;
@@ -4930,7 +4930,7 @@ void func_800359B8(Actor* actor, s16 arg1, Vec3s* arg2) {
     }
 }
 
-void func_80035B18(PlayState* play, Actor* actor, u16 textId) {
+void Actor_ContinueTextbox(PlayState* play, Actor* actor, u16 textId) {
     Message_ContinueTextbox(play, textId);
     actor->textId = textId;
 }
@@ -4975,7 +4975,7 @@ void Flags_SetInfTable(s32 flag) {
     gSaveContext.save.info.infTable[index] |= mask;
 }
 
-u32 func_80035BFC(PlayState* play, s16 arg1) {
+u32 Npc_GetTextIdForIndex(PlayState* play, s16 arg1) {
     u16 retTextId = 0;
 
     switch (arg1) {
@@ -5703,7 +5703,7 @@ u32 func_80035BFC(PlayState* play, s16 arg1) {
     return retTextId;
 }
 
-void func_80036E50(u16 textId, s16 arg1) {
+void Npc_UpdateDialogueFlags(u16 textId, s16 arg1) {
     switch (arg1) {
         case 0:
             switch (textId) {
@@ -5969,7 +5969,7 @@ void func_80036E50(u16 textId, s16 arg1) {
     }
 }
 
-s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
+s32 Npc_AdvanceDialogue(PlayState* play, Actor* actor, u16 textId) {
     MessageContext* msgCtx = &play->msgCtx;
     s32 ret = 1;
 
@@ -5977,16 +5977,16 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
         case 0x1035:
             if (msgCtx->choiceIndex == 0) {
                 if (Flags_GetInfTable(INFTABLE_2A)) {
-                    func_80035B18(play, actor, 0x1036);
+                    Actor_ContinueTextbox(play, actor, 0x1036);
                 } else {
-                    func_80035B18(play, actor, 0x1041);
+                    Actor_ContinueTextbox(play, actor, 0x1041);
                 }
             }
             if (msgCtx->choiceIndex == 1) {
                 if (Flags_GetInfTable(INFTABLE_2B)) {
-                    func_80035B18(play, actor, 0x1037);
+                    Actor_ContinueTextbox(play, actor, 0x1037);
                 } else {
-                    func_80035B18(play, actor, 0x1041);
+                    Actor_ContinueTextbox(play, actor, 0x1041);
                 }
             }
             ret = 0;
@@ -5994,58 +5994,58 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
         case 0x1038:
             if (msgCtx->choiceIndex == 0) {
                 if (Flags_GetInfTable(INFTABLE_2E)) {
-                    func_80035B18(play, actor, 0x1039);
+                    Actor_ContinueTextbox(play, actor, 0x1039);
                 } else {
-                    func_80035B18(play, actor, 0x1041);
+                    Actor_ContinueTextbox(play, actor, 0x1041);
                 }
             }
             if (msgCtx->choiceIndex == 1) {
                 if (Flags_GetInfTable(INFTABLE_2F)) {
-                    func_80035B18(play, actor, 0x103A);
+                    Actor_ContinueTextbox(play, actor, 0x103A);
                 } else {
-                    func_80035B18(play, actor, 0x1041);
+                    Actor_ContinueTextbox(play, actor, 0x1041);
                 }
             }
             if (msgCtx->choiceIndex == 2) {
                 if (Flags_GetInfTable(INFTABLE_30)) {
-                    func_80035B18(play, actor, 0x103B);
+                    Actor_ContinueTextbox(play, actor, 0x103B);
                 } else {
-                    func_80035B18(play, actor, 0x1041);
+                    Actor_ContinueTextbox(play, actor, 0x1041);
                 }
             }
             ret = 0;
             break;
         case 0x103E:
             if (msgCtx->choiceIndex == 0) {
-                func_80035B18(play, actor, 0x103F);
+                Actor_ContinueTextbox(play, actor, 0x103F);
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x1040);
+                Actor_ContinueTextbox(play, actor, 0x1040);
             }
             ret = 0;
             break;
         case 0x1041:
             if (msgCtx->choiceTextId == 0x1035) {
                 if (msgCtx->choiceIndex == 0) {
-                    func_80035B18(play, actor, 0x1036);
+                    Actor_ContinueTextbox(play, actor, 0x1036);
                     Flags_SetInfTable(INFTABLE_2A);
                 }
                 if (msgCtx->choiceIndex == 1) {
-                    func_80035B18(play, actor, 0x1037);
+                    Actor_ContinueTextbox(play, actor, 0x1037);
                     Flags_SetInfTable(INFTABLE_2B);
                 }
             }
             if (msgCtx->choiceTextId == 0x1038) {
                 if (msgCtx->choiceIndex == 0) {
-                    func_80035B18(play, actor, 0x1039);
+                    Actor_ContinueTextbox(play, actor, 0x1039);
                     Flags_SetInfTable(INFTABLE_2E);
                 }
                 if (msgCtx->choiceIndex == 1) {
-                    func_80035B18(play, actor, 0x103A);
+                    Actor_ContinueTextbox(play, actor, 0x103A);
                     Flags_SetInfTable(INFTABLE_2F);
                 }
                 if (msgCtx->choiceIndex == 2) {
-                    func_80035B18(play, actor, 0x103B);
+                    Actor_ContinueTextbox(play, actor, 0x103B);
                     Flags_SetInfTable(INFTABLE_30);
                 }
             }
@@ -6053,10 +6053,10 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
             break;
         case 0x1062:
             if (msgCtx->choiceIndex == 0) {
-                func_80035B18(play, actor, 0x1063);
+                Actor_ContinueTextbox(play, actor, 0x1063);
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x1064);
+                Actor_ContinueTextbox(play, actor, 0x1064);
             }
             ret = 0;
             break;
@@ -6064,14 +6064,14 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
         case 0x2031:
             if (msgCtx->choiceIndex == 0) {
                 if (gSaveContext.save.info.playerData.rupees >= 10) {
-                    func_80035B18(play, actor, 0x2034);
+                    Actor_ContinueTextbox(play, actor, 0x2034);
                     Rupees_ChangeBy(-10);
                 } else {
-                    func_80035B18(play, actor, 0x2032);
+                    Actor_ContinueTextbox(play, actor, 0x2032);
                 }
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x2032);
+                Actor_ContinueTextbox(play, actor, 0x2032);
             }
             Flags_SetInfTable(INFTABLE_INGO_TALKED_TO_ADULT_LINK);
             ret = 0;
@@ -6081,10 +6081,10 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
         case 0x2036:
         case 0x2037:
             if (msgCtx->choiceIndex == 0) {
-                func_80035B18(play, actor, 0x201F);
+                Actor_ContinueTextbox(play, actor, 0x201F);
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x205A);
+                Actor_ContinueTextbox(play, actor, 0x205A);
             }
             ret = 0;
             break;
@@ -6093,7 +6093,7 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
                 break;
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x205A);
+                Actor_ContinueTextbox(play, actor, 0x205A);
             }
             ret = 0;
             break;
@@ -6101,14 +6101,14 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
             if (msgCtx->choiceIndex != 0) {
                 break;
             }
-            func_80035B18(play, actor, 0x2035);
+            Actor_ContinueTextbox(play, actor, 0x2035);
             ret = 0;
             break;
         case 0x2043:
             if (Flags_GetEventChkInf(EVENTCHKINF_RECEIVED_WEIRD_EGG)) {
                 break;
             }
-            func_80035B18(play, actor, 0x2044);
+            Actor_ContinueTextbox(play, actor, 0x2044);
             ret = 0;
             break;
         case 0x205A:
@@ -6116,52 +6116,52 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
         case 0x300A:
             if (msgCtx->choiceIndex == 0) {
                 if (Flags_GetEventChkInf(EVENTCHKINF_22)) {
-                    func_80035B18(play, actor, 0x300B);
+                    Actor_ContinueTextbox(play, actor, 0x300B);
                 } else {
-                    func_80035B18(play, actor, 0x300C);
+                    Actor_ContinueTextbox(play, actor, 0x300C);
                 }
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x300D);
+                Actor_ContinueTextbox(play, actor, 0x300D);
             }
             ret = 0;
             break;
         case 0x301B:
             if (msgCtx->choiceIndex == 0) {
-                func_80035B18(play, actor, 0x301D);
+                Actor_ContinueTextbox(play, actor, 0x301D);
             }
             if (msgCtx->choiceIndex == 1) {
                 if (Flags_GetInfTable(INFTABLE_113)) {
-                    func_80035B18(play, actor, 0x301F);
+                    Actor_ContinueTextbox(play, actor, 0x301F);
                 } else {
-                    func_80035B18(play, actor, 0x301E);
+                    Actor_ContinueTextbox(play, actor, 0x301E);
                 }
             }
             ret = 0;
             break;
         case 0x301E:
-            func_80035B18(play, actor, 0x3020);
+            Actor_ContinueTextbox(play, actor, 0x3020);
             ret = 0;
             break;
         case 0x400C:
             if (msgCtx->choiceIndex == 0) {
-                func_80035B18(play, actor, 0x400D);
+                Actor_ContinueTextbox(play, actor, 0x400D);
             }
             if (msgCtx->choiceIndex == 1) {
-                func_80035B18(play, actor, 0x400E);
+                Actor_ContinueTextbox(play, actor, 0x400E);
             }
             ret = 0;
             break;
         case 0x7007:
-            func_80035B18(play, actor, 0x703E);
+            Actor_ContinueTextbox(play, actor, 0x703E);
             ret = 0;
             break;
         case 0x703E:
-            func_80035B18(play, actor, 0x703F);
+            Actor_ContinueTextbox(play, actor, 0x703F);
             ret = 0;
             break;
         case 0x703F:
-            func_80035B18(play, actor, 0x7042);
+            Actor_ContinueTextbox(play, actor, 0x7042);
             ret = 0;
             break;
     }
@@ -6169,31 +6169,31 @@ s32 func_800374E0(PlayState* play, Actor* actor, u16 textId) {
     return ret;
 }
 
-u16 func_80037C30(PlayState* play, s16 arg1) {
-    return func_80035BFC(play, arg1);
+u16 Npc_GetTextId(PlayState* play, s16 arg1) {
+    return Npc_GetTextIdForIndex(play, arg1);
 }
 
-s32 func_80037C5C(UNUSED PlayState* play, s16 arg1, u16 textId) {
-    func_80036E50(textId, arg1);
+s32 Npc_HandleTextClosed(UNUSED PlayState* play, s16 arg1, u16 textId) {
+    Npc_UpdateDialogueFlags(textId, arg1);
     return false;
 }
 
-s32 func_80037C94(PlayState* play, Actor* actor, UNUSED s32 arg2) {
-    return func_800374E0(play, actor, actor->textId);
+s32 Npc_AdvanceActorDialogue(PlayState* play, Actor* actor, UNUSED s32 arg2) {
+    return Npc_AdvanceDialogue(play, actor, actor->textId);
 }
 
-s32 func_80037CB8(PlayState* play, Actor* actor, s16 arg2) {
+s32 Npc_UpdateDialogue(PlayState* play, Actor* actor, s16 arg2) {
     MessageContext* msgCtx = &play->msgCtx;
     s32 ret = false;
 
     switch (Message_GetState(msgCtx)) {
         case TEXT_STATE_CLOSING:
-            func_80037C5C(play, arg2, actor->textId);
+            Npc_HandleTextClosed(play, arg2, actor->textId);
             ret = true;
             break;
         case TEXT_STATE_CHOICE:
         case TEXT_STATE_EVENT:
-            if (Message_ShouldAdvance(play) && func_80037C94(play, actor, arg2)) {
+            if (Message_ShouldAdvance(play) && Npc_AdvanceActorDialogue(play, actor, arg2)) {
                 SFX_PLAY_CENTERED(NA_SE_SY_CANCEL);
                 msgCtx->msgMode = MSGMODE_TEXT_CLOSING;
                 ret = true;
@@ -6204,7 +6204,7 @@ s32 func_80037CB8(PlayState* play, Actor* actor, s16 arg2) {
     return ret;
 }
 
-s32 func_80037D98(PlayState* play, Actor* actor, s32 arg2, s32* arg3) {
+s32 Npc_UpdateTalkingWithTextIndex(PlayState* play, Actor* actor, s32 arg2, s32* arg3) {
     s16 var;
     s16 sp2C;
     s16 sp2A;
@@ -6216,7 +6216,7 @@ s32 func_80037D98(PlayState* play, Actor* actor, s32 arg2, s32* arg3) {
     }
 
     if (*arg3 == 1) {
-        if (func_80037CB8(play, actor, arg2)) {
+        if (Npc_UpdateDialogue(play, actor, arg2)) {
             *arg3 = 0;
         }
         return false;
@@ -6241,11 +6241,11 @@ s32 func_80037D98(PlayState* play, Actor* actor, s32 arg2, s32* arg3) {
 
     if (actor->xyzDistToPlayerSq <= SQ(80.0f)) {
         if (Actor_OfferTalk(actor, play, 80.0f)) {
-            actor->textId = func_80037C30(play, arg2);
+            actor->textId = Npc_GetTextId(play, arg2);
         }
     } else {
         if (Actor_OfferTalkNearColChkInfoCylinder(actor, play)) {
-            actor->textId = func_80037C30(play, arg2);
+            actor->textId = Npc_GetTextId(play, arg2);
         }
     }
 

@@ -11,83 +11,83 @@ u8 sJpegBitStreamBitIdx;
 u8 sJpegBitStreamDontSkip;
 u32 sJpegBitStreamCurWord;
 
-s32 JpegDecoder_Decode(JpegDecoder* decoder, u16* mcuBuff, s32 count, u8 isFollowing, JpegDecoderState* state) {
+s32 JpegDecoder_Decode(JpegDecoder* decoder, u16* mcuBuff, s32 mcuCount, u8 isFollowing, JpegDecoderState* state) {
     STACK_PAD(s16);
-    s16 unk0;
-    s16 unk1;
-    s16 unk2;
-    u32 idx;
-    s32 inc;
-    u16 unkCount;
+    s16 lumaDcPredictor;
+    s16 cbDcPredictor;
+    s16 crDcPredictor;
+    u32 lumaBlockIdx;
+    s32 extraBlockOffset;
+    u16 lumaBlockCount;
 
-    JpegHuffmanTable* hTable0;
-    JpegHuffmanTable* hTable1;
-    JpegHuffmanTable* hTable2;
-    JpegHuffmanTable* hTable3;
+    JpegHuffmanTable* lumaDcTable;
+    JpegHuffmanTable* lumaAcTable;
+    JpegHuffmanTable* chromaDcTable;
+    JpegHuffmanTable* chromaAcTable;
 
-    inc = 0;
+    extraBlockOffset = 0;
     sJpegBitStreamPtr = decoder->imageData;
     if (decoder->mode == 0) {
-        unkCount = 2;
+        lumaBlockCount = 2;
     } else {
-        unkCount = 4;
+        lumaBlockCount = 4;
         if (decoder->unk_05 == 1) {
-            inc = 8 * 8 * 2;
+            extraBlockOffset = 8 * 8 * 2;
         }
     }
 
-    hTable0 = decoder->hTablePtrs[0];
-    hTable1 = decoder->hTablePtrs[1];
-    hTable2 = decoder->hTablePtrs[2];
-    hTable3 = decoder->hTablePtrs[3];
+    lumaDcTable = decoder->hTablePtrs[0];
+    lumaAcTable = decoder->hTablePtrs[1];
+    chromaDcTable = decoder->hTablePtrs[2];
+    chromaAcTable = decoder->hTablePtrs[3];
 
     if (!isFollowing) {
         sJpegBitStreamByteIdx = 0;
         sJpegBitStreamBitIdx = 32;
         sJpegBitStreamCurWord = 0;
         sJpegBitStreamDontSkip = 0;
-        unk0 = 0;
-        unk1 = 0;
-        unk2 = 0;
+        lumaDcPredictor = 0;
+        cbDcPredictor = 0;
+        crDcPredictor = 0;
     } else {
         sJpegBitStreamByteIdx = state->byteIdx;
         sJpegBitStreamBitIdx = state->bitIdx;
         sJpegBitStreamCurWord = state->curWord;
         sJpegBitStreamDontSkip = state->dontSkip;
-        unk0 = state->unk_0C;
-        unk1 = state->unk_0E;
-        unk2 = state->unk_10;
+        lumaDcPredictor = state->unk_0C;
+        cbDcPredictor = state->unk_0E;
+        crDcPredictor = state->unk_10;
     }
 
-    while (count != 0) {
-        for (idx = 0; idx < unkCount; idx++) {
-            if (JpegDecoder_ProcessMcu(hTable0, hTable1, mcuBuff, &unk0)) {
+    while (mcuCount != 0) {
+        for (lumaBlockIdx = 0; lumaBlockIdx < lumaBlockCount; lumaBlockIdx++) {
+            if (JpegDecoder_ProcessMcu(lumaDcTable, lumaAcTable, mcuBuff, &lumaDcPredictor)) {
                 return 2;
             }
             mcuBuff += 8 * 8;
         }
 
-        if (JpegDecoder_ProcessMcu(hTable2, hTable3, mcuBuff, &unk1)) {
+        if (JpegDecoder_ProcessMcu(chromaDcTable, chromaAcTable, mcuBuff, &cbDcPredictor)) {
             return 2;
         }
         mcuBuff += 8 * 8;
 
-        if (JpegDecoder_ProcessMcu(hTable2, hTable3, mcuBuff, &unk2)) {
+        if (JpegDecoder_ProcessMcu(chromaDcTable, chromaAcTable, mcuBuff, &crDcPredictor)) {
             return 2;
         }
 
-        count--;
+        mcuCount--;
         mcuBuff += 8 * 8;
-        mcuBuff += inc;
+        mcuBuff += extraBlockOffset;
     }
 
     state->byteIdx = sJpegBitStreamByteIdx;
     state->bitIdx = sJpegBitStreamBitIdx;
     state->curWord = sJpegBitStreamCurWord;
     state->dontSkip = sJpegBitStreamDontSkip;
-    state->unk_0C = unk0;
-    state->unk_0E = unk1;
-    state->unk_10 = unk2;
+    state->unk_0C = lumaDcPredictor;
+    state->unk_0E = cbDcPredictor;
+    state->unk_10 = crDcPredictor;
     return 0;
 }
 

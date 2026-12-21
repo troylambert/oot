@@ -4,7 +4,7 @@
 #include "map_select_state.h"
 #include "setup_state.h"
 #include "title_setup_state.h"
-#include "z_game_dlftbls.h"
+#include "z_game_dynamic_link_file_tables.h"
 #include "play_state.h"
 
 // Linker symbol declarations (used in the table below)

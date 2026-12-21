@@ -1,5 +1,5 @@
-#ifndef Z_GAME_DLFTBLS_H
-#define Z_GAME_DLFTBLS_H
+#ifndef Z_GAME_DYNAMIC_LINK_FILE_TABLES_H
+#define Z_GAME_DYNAMIC_LINK_FILE_TABLES_H
 
 #include "ultra64.h"
 #include "romfile.h"
@@ -9,12 +9,12 @@ typedef struct GameStateOverlay {
     /* 0x04 */ RomFile   file;      // if applicable
     /* 0x0C */ void*     vramStart; // if applicable
     /* 0x10 */ void*     vramEnd;   // if applicable
-    /* 0x14 */ void*     unk_14;
-    /* 0x18 */ void*     init;    // initializes and executes the given context
-    /* 0x1C */ void*     destroy; // deconstructs the context, and sets the next context to load
-    /* 0x20 */ void*     unk_20;
-    /* 0x24 */ void*     unk_24;
-    /* 0x28 */ s32       unk_28;
+    /* 0x14 */ void*     unusedRelocatedPtr1; // unused, relocated with init/destroy
+    /* 0x18 */ void*     init;                // initializes and executes the given context
+    /* 0x1C */ void*     destroy;             // deconstructs the context, and sets the next context to load
+    /* 0x20 */ void*     unusedRelocatedPtr2; // unused, relocated with init/destroy
+    /* 0x24 */ void*     unusedRelocatedPtr3; // unused, relocated with init/destroy
+    /* 0x28 */ s32       keepLoaded;          // if nonzero, Overlay_FreeGameState does not unload
     /* 0x2C */ u32       instanceSize;
 } GameStateOverlay; // size = 0x30
 

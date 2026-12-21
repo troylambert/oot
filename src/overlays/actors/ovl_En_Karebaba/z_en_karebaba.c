@@ -460,7 +460,8 @@ void EnKarebaba_DrawCenterShadow(EnKarebaba* this, PlayState* play) {
     Gfx_SetupDL_44Xlu(play->state.gfxCtx);
 
     gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 0, 0, 0, 255);
-    func_80038A28(this->boundFloor, this->actor.home.pos.x, this->actor.home.pos.y, this->actor.home.pos.z, &mf);
+    CollisionPoly_GetTransformMatrix(this->boundFloor, this->actor.home.pos.x, this->actor.home.pos.y,
+                                     this->actor.home.pos.z, &mf);
     Matrix_Mult(&mf, MTXMODE_NEW);
     Matrix_Scale(0.15f, 1.0f, 0.15f, MTXMODE_APPLY);
     MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_en_karebaba.c", 1029);
@@ -489,7 +490,7 @@ void EnKarebaba_Draw(Actor* thisx, PlayState* play) {
             gSPDisplayList(POLY_OPA_DISP++, gDekubabaDekuStickDL);
         }
     } else if (this->actionFunc != EnKarebaba_Dead) {
-        func_80026230(play, &black, 1, 2);
+        EffectFog_SetOpaPulse(play, &black, 1, 2);
         SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, NULL, NULL, NULL);
         Matrix_Translate(this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, MTXMODE_NEW);
 
@@ -518,10 +519,10 @@ void EnKarebaba_Draw(Actor* thisx, PlayState* play) {
             }
         }
 
-        func_80026608(play);
+        EffectFog_ResetOpa(play);
     }
 
-    func_80026230(play, &black, 1, 2);
+    EffectFog_SetOpaPulse(play, &black, 1, 2);
     Matrix_Translate(this->actor.home.pos.x, this->actor.home.pos.y, this->actor.home.pos.z, MTXMODE_NEW);
 
     if (this->actionFunc != EnKarebaba_Grow) {
@@ -539,7 +540,7 @@ void EnKarebaba_Draw(Actor* thisx, PlayState* play) {
         gSPDisplayList(POLY_OPA_DISP++, gDekubabaStem2DL);
     }
 
-    func_80026608(play);
+    EffectFog_ResetOpa(play);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_karebaba.c", 1163);
 

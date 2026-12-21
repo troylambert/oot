@@ -326,7 +326,7 @@ s32 EnWf_PickAction(PlayState* play, EnWf* this, s16 mustPick) {
     absRelYawTowardsPlayer = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
     absRelYawTowardsPlayer = ABS(absRelYawTowardsPlayer);
 
-    if (func_800354B4(play, &this->actor, 100.0f, 0x2710, 0x2EE0, this->actor.shape.rot.y)) {
+    if (Actor_IsPlayerMeleeAttacking(play, &this->actor, 100.0f, 0x2710, 0x2EE0, this->actor.shape.rot.y)) {
         if (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) {
             EnWf_SetupBlock(this);
             return true;
@@ -337,7 +337,7 @@ s32 EnWf_PickAction(PlayState* play, EnWf* this, s16 mustPick) {
         }
     }
 
-    if (func_800354B4(play, &this->actor, 100.0f, 0x5DC0, 0x2AA8, this->actor.shape.rot.y)) {
+    if (Actor_IsPlayerMeleeAttacking(play, &this->actor, 100.0f, 0x5DC0, 0x2AA8, this->actor.shape.rot.y)) {
         this->actor.shape.rot.y = this->actor.world.rot.y = this->actor.yawTowardsPlayer;
         if ((this->actor.bgCheckFlags & BGCHECKFLAG_WALL) && (ABS(absRelWallYaw) < 0x2EE0) &&
             (this->actor.xzDistToPlayer < 120.0f)) {
@@ -964,8 +964,8 @@ void EnWf_BackflipForward(EnWf* this, PlayState* play) {
     Math_SmoothStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 1, 0xFA0, 1);
     if (this->actor.velocity.y >= 5.0f) {
         //! @bug unk_4C8 and unk_4BC are never set, so this spawns effects at 0,0,0
-        func_800355B8(play, &this->unk_4C8);
-        func_800355B8(play, &this->unk_4BC);
+        Actor_SpawnFootstepDust(play, &this->unk_4C8);
+        Actor_SpawnFootstepDust(play, &this->unk_4BC);
     }
     if (SkelAnime_Update(&this->skelAnime) &&
         ((this->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_GROUND_TOUCH)) != 0)) {
@@ -1011,7 +1011,7 @@ void EnWf_Block(EnWf* this, PlayState* play) {
         relYawTowardsPlayer = this->actor.yawTowardsPlayer - this->actor.shape.rot.y;
         if ((ABS(relYawTowardsPlayer) <= 0x4000) && (this->actor.xzDistToPlayer < 60.0f) &&
             (ABS(this->actor.yDistToPlayer) < 50.0f)) {
-            if (func_800354B4(play, &this->actor, 100.0f, 0x2710, 0x4000, this->actor.shape.rot.y)) {
+            if (Actor_IsPlayerMeleeAttacking(play, &this->actor, 100.0f, 0x2710, 0x4000, this->actor.shape.rot.y)) {
                 if (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) {
                     EnWf_SetupBlock(this);
                 } else if ((play->gameplayFrames % 2) != 0) {
@@ -1032,7 +1032,7 @@ void EnWf_Block(EnWf* this, PlayState* play) {
             EnWf_SetupCirclePlayer(this);
         }
     } else if ((this->timer == 0) &&
-               func_800354B4(play, &this->actor, 100.0f, 0x2710, 0x4000, this->actor.shape.rot.y)) {
+               Actor_IsPlayerMeleeAttacking(play, &this->actor, 100.0f, 0x2710, 0x4000, this->actor.shape.rot.y)) {
         if (player->meleeWeaponAnimation == PLAYER_MWA_JUMPSLASH_START) {
             EnWf_SetupBlock(this);
         } else if ((play->gameplayFrames % 2) != 0) {
@@ -1279,7 +1279,7 @@ void EnWf_Update(Actor* thisx, PlayState* play) {
         EnWf_UpdateHeadRot(this, play);
     }
     if (this->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_GROUND_TOUCH)) {
-        func_800359B8(&this->actor, this->actor.shape.rot.y, &this->actor.shape.rot);
+        Actor_SetRotFromFloorSlope(&this->actor, this->actor.shape.rot.y, &this->actor.shape.rot);
     } else {
         Math_SmoothStepToS(&this->actor.shape.rot.x, 0, 1, 0x3E8, 0);
         Math_SmoothStepToS(&this->actor.shape.rot.z, 0, 1, 0x3E8, 0);

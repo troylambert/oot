@@ -143,10 +143,10 @@ void PreRender_CopyImageRegionImpl(PreRender* this, Gfx** gfxP) {
     rowsRemaining = (this->lrySave - this->ulySave) + 1;
     curRow = 0;
     while (rowsRemaining > 0) {
-        s32 ult;
-        s32 lrt;
-        s32 uly;
-        s32 lry;
+        s32 sourceTop;
+        s32 sourceBottom;
+        s32 destTop;
+        s32 destBottom;
 
         // Make sure that we don't load past the end of the source image
         if (nRows > rowsRemaining) {
@@ -154,19 +154,19 @@ void PreRender_CopyImageRegionImpl(PreRender* this, Gfx** gfxP) {
         }
 
         // Determine the upper and lower bounds of the rect to draw
-        ult = this->ulySave + curRow;
-        lrt = ult + nRows - 1;
-        uly = this->uly + curRow;
-        lry = uly + nRows - 1;
+        sourceTop = this->ulySave + curRow;
+        sourceBottom = sourceTop + nRows - 1;
+        destTop = this->uly + curRow;
+        destBottom = destTop + nRows - 1;
 
         // Load a horizontal strip of the source image in RGBA16 format
         gDPLoadTextureTile(gfx++, this->fbufSave, G_IM_FMT_RGBA, G_IM_SIZ_16b, this->widthSave, this->height - 1,
-                           this->ulxSave, ult, this->lrxSave, lrt, 0, G_TX_NOMIRROR | G_TX_WRAP,
+                           this->ulxSave, sourceTop, this->lrxSave, sourceBottom, 0, G_TX_NOMIRROR | G_TX_WRAP,
                            G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
         // Draw that horizontal strip to the destination image, dsdx is 4 << 10 for COPY mode
-        gSPTextureRectangle(gfx++, this->ulx << 2, uly << 2, this->lrx << 2, lry << 2, G_TX_RENDERTILE,
-                            this->ulxSave << 5, ult << 5, 4 << 10, 1 << 10);
+        gSPTextureRectangle(gfx++, this->ulx << 2, destTop << 2, this->lrx << 2, destBottom << 2, G_TX_RENDERTILE,
+                            this->ulxSave << 5, sourceTop << 5, 4 << 10, 1 << 10);
 
         curRow += nRows;
         rowsRemaining -= nRows;
@@ -183,7 +183,7 @@ void PreRender_CopyImageRegionImpl(PreRender* this, Gfx** gfxP) {
  * Copies `buf` to `bufSave`, discarding the alpha channel and modulating the RGB channel by
  * the color ('r', 'g', 'b', 'a')
  */
-void func_800C170C(PreRender* this, Gfx** gfxP, void* buf, void* bufSave, u32 r, u32 g, u32 b, u32 a) {
+void PreRender_CopyImageModulated(PreRender* this, Gfx** gfxP, void* buf, void* bufSave, u32 r, u32 g, u32 b, u32 a) {
     Gfx* gfx;
     s32 rowsRemaining;
     s32 curRow;
@@ -252,8 +252,8 @@ void func_800C170C(PreRender* this, Gfx** gfxP, void* buf, void* bufSave, u32 r,
 /**
  * Copies `fbuf` to `fbufSave`, discarding the alpha channel and leaving the rgb channel unchanged
  */
-void func_800C1AE8(PreRender* this, Gfx** gfxP, void* fbuf, void* fbufSave) {
-    func_800C170C(this, gfxP, fbuf, fbufSave, 255, 255, 255, 255);
+void PreRender_CopyImageOpaque(PreRender* this, Gfx** gfxP, void* fbuf, void* fbufSave) {
+    PreRender_CopyImageModulated(this, gfxP, fbuf, fbufSave, 255, 255, 255, 255);
 }
 
 /**
@@ -365,7 +365,7 @@ void PreRender_SaveFramebuffer(PreRender* this, Gfx** gfxP) {
     LOG_UTILS_CHECK_NULL_POINTER("this->fbuf", this->fbuf, "../PreRender.c", 496);
 
     if ((this->fbufSave != NULL) && (this->fbuf != NULL)) {
-        func_800C1AE8(this, gfxP, this->fbuf, this->fbufSave);
+        PreRender_CopyImageOpaque(this, gfxP, this->fbuf, this->fbufSave);
     }
 }
 
@@ -435,7 +435,7 @@ void PreRender_RestoreZBuffer(PreRender* this, Gfx** gfxP) {
  * the alpha channel from `this->cvgSave` modulated by environment color. The alpha channel becomes the framebuffer's
  * coverage content.
  */
-void func_800C213C(PreRender* this, Gfx** gfxP) {
+void PreRender_DrawFramebufferWithCoverage(PreRender* this, Gfx** gfxP) {
     Gfx* gfx;
     s32 rowsRemaining;
     s32 curRow;

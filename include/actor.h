@@ -719,7 +719,7 @@ s32 Actor_OfferGetItem(Actor* actor, struct PlayState* play, s32 getItemId, f32 
 s32 Actor_OfferGetItemNearby(Actor* actor, struct PlayState* play, s32 getItemId);
 s32 Actor_OfferCarry(Actor* actor, struct PlayState* play);
 u32 Actor_HasNoParent(Actor* actor, struct PlayState* play);
-void func_8002F5C4(Actor* actorA, Actor* actorB, struct PlayState* play);
+void Actor_ReplaceHeldActor(Actor* actorA, Actor* actorB, struct PlayState* play);
 void Actor_SetClosestSecretDistance(Actor* actor, struct PlayState* play);
 s32 Actor_IsMounted(struct PlayState* play, Actor* horse);
 u32 Actor_SetRideActor(struct PlayState* play, Actor* horse, s32 mountSide);
@@ -737,15 +737,16 @@ void Actor_PlaySfx_FlaggedCentered1(Actor* actor, u16 sfxId);
 void Actor_PlaySfx_FlaggedCentered2(Actor* actor, u16 sfxId);
 void Actor_PlaySfx_Flagged(Actor* actor, u16 sfxId);
 void Actor_PlaySfx_FlaggedTimer(Actor* actor, s32 timer);
-s32 func_8002F9EC(struct PlayState* play, Actor* actor, struct CollisionPoly* poly, s32 bgId, Vec3f* pos);
+s32 Actor_CheckJabuJabuSurfaceHit(struct PlayState* play, Actor* actor, struct CollisionPoly* poly, s32 bgId,
+                                  Vec3f* pos);
 void Actor_DisableLens(struct PlayState* play);
 void Actor_InitContext(struct PlayState* play, ActorContext* actorCtx, struct ActorEntry* playerEntry);
 void Actor_UpdateAll(struct PlayState* play, ActorContext* actorCtx);
 s32 Actor_CullingVolumeTest(struct PlayState* play, Actor* actor, Vec3f* projPos, f32 projW);
 void Actor_DrawAll(struct PlayState* play, ActorContext* actorCtx);
 void Actor_KillAllWithMissingObject(struct PlayState* play, ActorContext* actorCtx);
-void func_80031B14(struct PlayState* play, ActorContext* actorCtx);
-void func_80031C3C(ActorContext* actorCtx, struct PlayState* play);
+void Actor_HandleRoomChange(struct PlayState* play, ActorContext* actorCtx);
+void Actor_CleanupContext(ActorContext* actorCtx, struct PlayState* play);
 Actor* Actor_Spawn(ActorContext* actorCtx, struct PlayState* play, s16 actorId, f32 posX, f32 posY, f32 posZ, s16 rotX,
                    s16 rotY, s16 rotZ, s16 params);
 Actor* Actor_SpawnAsChild(ActorContext* actorCtx, Actor* parent, struct PlayState* play, s16 actorId, f32 posX,
@@ -766,31 +767,31 @@ void Actor_SpawnFloorDustRing(struct PlayState* play, Actor* actor, Vec3f* posXZ
 void func_80033480(struct PlayState* play, Vec3f* posBase, f32 randRangeDiameter, s32 amountMinusOne, s16 scaleBase,
                    s16 scaleStep, u8 arg6);
 Actor* Actor_GetCollidedExplosive(struct PlayState* play, Collider* collider);
-Actor* func_80033684(struct PlayState* play, Actor* explosiveActor);
+Actor* Actor_FindNearbyExplosive(struct PlayState* play, Actor* explosiveActor);
 Actor* Actor_GetProjectileActor(struct PlayState* play, Actor* refActor, f32 radius);
 void Actor_ChangeCategory(struct PlayState* play, ActorContext* actorCtx, Actor* actor, u8 actorCategory);
 void Actor_SetTextWithPrefix(struct PlayState* play, Actor* actor, s16 baseTextId);
 s16 Actor_TestFloorInDirection(Actor* actor, struct PlayState* play, f32 distance, s16 angle);
 s32 Actor_IsLockedOn(struct PlayState* play, Actor* actor);
 s32 Actor_OtherIsLockedOn(struct PlayState* play, Actor* actor);
-f32 func_80033AEC(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-void func_80033C30(Vec3f* arg0, Vec3f* arg1, u8 alpha, struct PlayState* play);
+f32 Actor_SmoothStepToPoint(Vec3f* arg0, Vec3f* arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void ActorShadow_DrawCircleAt(Vec3f* arg0, Vec3f* arg1, u8 alpha, struct PlayState* play);
 void Actor_RequestQuake(struct PlayState* play, s16 y, s16 duration);
 void Actor_RequestQuakeWithSpeed(struct PlayState* play, s16 y, s16 duration, s16 speed);
 void Actor_RequestQuakeAndRumble(Actor* actor, struct PlayState* play, s16 quakeY, s16 quakeDuration);
 void Actor_DrawDoorLock(struct PlayState* play, s32 frame, s32 type);
-void func_8003424C(struct PlayState* play, Vec3f* arg1);
+void Actor_SpawnShieldParticlesMetal(struct PlayState* play, Vec3f* arg1);
 void Actor_SetColorFilter(Actor* actor, s16 colorFlag, s16 colorIntensityMax, s16 bufFlag, s16 duration);
-void func_800342EC(Vec3f* object, struct PlayState* play);
-void func_8003435C(Vec3f* object, struct PlayState* play);
+void Actor_SetupHiliteOpa(Vec3f* object, struct PlayState* play);
+void Actor_SetupHiliteXlu(Vec3f* object, struct PlayState* play);
 s32 Npc_UpdateTalking(struct PlayState* play, Actor* actor, s16* talkState, f32 interactRange,
                       NpcGetTextIdFunc getTextId, NpcUpdateTalkStateFunc updateTalkState);
 s16 Npc_GetTrackingPresetMaxPlayerYaw(s16 presetIndex);
 void Npc_TrackPoint(Actor* actor, NpcInteractInfo* interactInfo, s16 presetIndex, s16 trackingMode);
-void func_80034BA0(struct PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
-                   PostLimbDraw postLimbDraw, Actor* actor, s16 alpha);
-void func_80034CC4(struct PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
-                   PostLimbDraw postLimbDraw, Actor* actor, s16 alpha);
+void Actor_DrawSkelAnimeOpa(struct PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
+                            PostLimbDraw postLimbDraw, Actor* actor, s16 alpha);
+void Actor_DrawSkelAnimeXlu(struct PlayState* play, SkelAnime* skelAnime, OverrideLimbDraw overrideLimbDraw,
+                            PostLimbDraw postLimbDraw, Actor* actor, s16 alpha);
 s16 Actor_UpdateAlphaByDistance(Actor* actor, struct PlayState* play, s16 alpha, f32 radius);
 void Actor_UpdateFidgetTables(struct PlayState* play, s16* fidgetTableY, s16* fidgetTableZ, s32 tableLen);
 void Actor_Noop(Actor* actor, struct PlayState* play);
@@ -799,23 +800,23 @@ void Gfx_DrawDListOpa(struct PlayState* play, Gfx* dlist);
 void Gfx_DrawDListXlu(struct PlayState* play, Gfx* dlist);
 
 Actor* Actor_FindNearby(struct PlayState* play, Actor* refActor, s16 actorId, u8 actorCategory, f32 range);
-s32 func_800354B4(struct PlayState* play, Actor* actor, f32 range, s16 arg3, s16 arg4, s16 arg5);
-void func_8003555C(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel);
-void func_800355B8(struct PlayState* play, Vec3f* pos);
-u8 func_800355E4(struct PlayState* play, Collider* collider);
+s32 Actor_IsPlayerMeleeAttacking(struct PlayState* play, Actor* actor, f32 range, s16 arg3, s16 arg4, s16 arg5);
+void Actor_SpawnDustParticles(struct PlayState* play, Vec3f* pos, Vec3f* velocity, Vec3f* accel);
+void Actor_SpawnFootstepDust(struct PlayState* play, Vec3f* pos);
+u8 Actor_IsHitByHammer(struct PlayState* play, Collider* collider);
 u8 Actor_ApplyDamage(Actor* actor);
 void Actor_SetDropFlag(Actor* actor, ColliderElement* elem, s32 freezeFlag);
 void Actor_SetDropFlagJntSph(Actor* actor, ColliderJntSph* jntSph, s32 freezeFlag);
-void func_80035844(Vec3f* arg0, Vec3f* arg1, Vec3s* arg2, s32 arg3);
-Actor* func_800358DC(Actor* actor, Vec3f* spawnPos, Vec3s* spawnRot, f32* arg3, s32 timer, s16* arg5,
-                     struct PlayState* play, s16 params, Gfx* dList);
-void func_800359B8(Actor* actor, s16 arg1, Vec3s* arg2);
+void Actor_GetYawPitchToPoint(Vec3f* arg0, Vec3f* arg1, Vec3s* arg2, s32 arg3);
+Actor* Actor_SpawnDissipatingFlames(Actor* actor, Vec3f* spawnPos, Vec3s* spawnRot, f32* arg3, s32 timer,
+                                    s16* arg5, struct PlayState* play, s16 params, Gfx* dList);
+void Actor_SetRotFromFloorSlope(Actor* actor, s16 arg1, Vec3s* arg2);
 s32 Flags_GetEventChkInf(s32 flag);
 void Flags_SetEventChkInf(s32 flag);
 s32 Flags_GetInfTable(s32 flag);
 void Flags_SetInfTable(s32 flag);
-u16 func_80037C30(struct PlayState* play, s16 arg1);
-s32 func_80037D98(struct PlayState* play, Actor* actor, s32 arg2, s32* arg3);
+u16 Npc_GetTextId(struct PlayState* play, s16 arg1);
+s32 Npc_UpdateTalkingWithTextIndex(struct PlayState* play, Actor* actor, s32 arg2, s32* arg3);
 s32 Actor_TrackPlayer(struct PlayState* play, Actor* actor, Vec3s* headRot, Vec3s* torsoRot, Vec3f focusPos);
 
 #endif

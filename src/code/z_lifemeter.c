@@ -124,8 +124,8 @@ s16 sHeartsDDEnv[2][3];
 void Health_InitMeter(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
 
-    interfaceCtx->unk_228 = 0x140;
-    interfaceCtx->unk_226 = gSaveContext.save.info.playerData.health;
+    interfaceCtx->healthMeterTimer = 0x140;
+    interfaceCtx->healthMeterValue = gSaveContext.save.info.playerData.health;
     interfaceCtx->beatingHeartOscillator = interfaceCtx->heartColorOscillator = 0;
     interfaceCtx->beatingHeartOscillatorDirection = interfaceCtx->heartColorOscillatorDirection = 0;
 
@@ -252,7 +252,7 @@ void Health_UpdateMeter(PlayState* play) {
 
 // Unused
 s32 func_80078E18(PlayState* play) {
-    gSaveContext.save.info.playerData.health = play->interfaceCtx.unk_226;
+    gSaveContext.save.info.playerData.health = play->interfaceCtx.healthMeterValue;
     return 1;
 }
 
@@ -260,11 +260,11 @@ s32 func_80078E18(PlayState* play) {
 s32 func_80078E34(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
 
-    interfaceCtx->unk_228 = 0x140;
-    interfaceCtx->unk_226 += 0x10;
+    interfaceCtx->healthMeterTimer = 0x140;
+    interfaceCtx->healthMeterValue += 0x10;
 
-    if (interfaceCtx->unk_226 >= gSaveContext.save.info.playerData.health) {
-        interfaceCtx->unk_226 = gSaveContext.save.info.playerData.health;
+    if (interfaceCtx->healthMeterValue >= gSaveContext.save.info.playerData.health) {
+        interfaceCtx->healthMeterValue = gSaveContext.save.info.playerData.health;
         return 1;
     }
 
@@ -275,13 +275,13 @@ s32 func_80078E34(PlayState* play) {
 s32 func_80078E84(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
 
-    if (interfaceCtx->unk_228 != 0) {
-        interfaceCtx->unk_228--;
+    if (interfaceCtx->healthMeterTimer != 0) {
+        interfaceCtx->healthMeterTimer--;
     } else {
-        interfaceCtx->unk_228 = 0x140;
-        interfaceCtx->unk_226 -= 0x10;
-        if (interfaceCtx->unk_226 <= 0) {
-            interfaceCtx->unk_226 = 0;
+        interfaceCtx->healthMeterTimer = 0x140;
+        interfaceCtx->healthMeterValue -= 0x10;
+        if (interfaceCtx->healthMeterValue <= 0) {
+            interfaceCtx->healthMeterValue = 0;
             play->damagePlayer(play, -(gSaveContext.save.info.playerData.health + 1));
             return 1;
         }

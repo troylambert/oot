@@ -1160,7 +1160,7 @@ void EnNiw_Draw(Actor* thisx, PlayState* play) {
                           EnNiw_OverrideLimbDraw, NULL, this);
 
     if (this->actionFunc == func_80AB6450) {
-        func_80033C30(&this->actor.world.pos, &scale, 255, play);
+        ActorShadow_DrawCircleAt(&this->actor.world.pos, &scale, 255, play);
     }
 
     EnNiw_DrawEffects(this, play);

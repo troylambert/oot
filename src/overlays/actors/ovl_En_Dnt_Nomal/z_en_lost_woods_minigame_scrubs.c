@@ -914,7 +914,7 @@ void EnDntNomal_DrawStageScrub(Actor* thisx, PlayState* play) {
     gSPDisplayList(POLY_OPA_DISP++, gDntStageFlowerDL);
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_lost_woods_minigame_scrubs.c", 1817);
     if (this->actionFunc == EnDntNomal_StageCelebrate) {
-        func_80033C30(&this->actor.world.pos, &dustScale, 255, play);
+        ActorShadow_DrawCircleAt(&this->actor.world.pos, &dustScale, 255, play);
     }
 }
 

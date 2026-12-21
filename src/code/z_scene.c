@@ -25,7 +25,7 @@
 #include "stack_pad.h"
 #include "terminal.h"
 #include "translation.h"
-#include "z_actor_dlftbls.h"
+#include "z_actor_dynamic_link_file_tables.h"
 #include "z_lib.h"
 #include "z_math.h"
 
@@ -193,7 +193,7 @@ s32 Object_IsLoaded(ObjectContext* objectCtx, s32 slot) {
 /**
  * Run when exiting the pause menu (either to continue play or due to game over).
  * Sync DMA loads all objects for current room.
- * (Collision header data is restored by `func_800418D0`)
+ * (Collision header data is restored by `BgCheck_SegmentedToVirtualActiveBgActors`)
  */
 void Object_ReloadAll(ObjectContext* objectCtx) {
     s32 i;

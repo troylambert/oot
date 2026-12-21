@@ -1012,7 +1012,7 @@ void EnRd_Draw(Actor* thisx, PlayState* play) {
             SkelAnime_DrawFlex(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                                EnRd_OverrideLimbDraw, EnRd_PostLimbDraw, this, POLY_OPA_DISP);
 
-        func_80033C30(&thisPos, &sShadowScale, 255, play);
+        ActorShadow_DrawCircleAt(&thisPos, &sShadowScale, 255, play);
 
         if (this->fireTimer != 0) {
             thisx->colorFilterTimer++;
@@ -1030,7 +1030,7 @@ void EnRd_Draw(Actor* thisx, PlayState* play) {
             SkelAnime_DrawFlex(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
                                EnRd_OverrideLimbDraw, NULL, this, POLY_XLU_DISP);
 
-        func_80033C30(&thisPos, &sShadowScale, this->alpha, play);
+        ActorShadow_DrawCircleAt(&thisPos, &sShadowScale, this->alpha, play);
     }
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_en_rd.c", 1735);

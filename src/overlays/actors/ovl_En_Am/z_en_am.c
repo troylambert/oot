@@ -702,8 +702,9 @@ void EnAm_Statue(EnAm* this, PlayState* play) {
 
         if ((this->dyna.unk_150 == 0.0f) || (this->unk_258 == 0) ||
             !(this->dyna.actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-            !func_800435D8(play, &this->dyna, 0x14, (Math_SinS(this->unk_258) * (this->dyna.unk_150 * 0.5f)) + 40.0f,
-                           0xA) ||
+            !DynaPolyActor_IsMovementPathClear(play, &this->dyna, 0x14,
+                                               (Math_SinS(this->unk_258) * (this->dyna.unk_150 * 0.5f)) + 40.0f,
+                                               0xA) ||
             ((this->hurtCollider.base.ocFlags1 & OC1_HIT) && (ABS(moveDir) <= 0x2000))) {
 
             this->unk_258 = 0;

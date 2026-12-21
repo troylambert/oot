@@ -662,7 +662,7 @@ s32 EnZf_DinolfosPickAction(PlayState* play, EnZf* this) {
 
     absRelWallYaw = this->actor.wallYaw - this->actor.shape.rot.y;
     absRelWallYaw = ABS(absRelWallYaw);
-    if (func_800354B4(play, &this->actor, 100.0f, 0x5DC0, 0x2AA8, this->actor.shape.rot.y) != 0) {
+    if (Actor_IsPlayerMeleeAttacking(play, &this->actor, 100.0f, 0x5DC0, 0x2AA8, this->actor.shape.rot.y) != 0) {
         this->actor.shape.rot.y = this->actor.world.rot.y = this->actor.yawTowardsPlayer;
         if ((this->actor.bgCheckFlags & BGCHECKFLAG_WALL) && (ABS(absRelWallYaw) < 0x2EE0) &&
             (this->actor.xzDistToPlayer < 80.0f)) {
@@ -1698,8 +1698,8 @@ void EnZf_SetupJumpAttack(EnZf* this) {
 void EnZf_JumpAttack(EnZf* this, PlayState* play) {
     Math_SmoothStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 1, 0xFA0, 1);
     if (this->actor.velocity.y >= 5.0f) {
-        func_800355B8(play, &this->leftFootPos);
-        func_800355B8(play, &this->rightFootPos);
+        Actor_SpawnFootstepDust(play, &this->leftFootPos);
+        Actor_SpawnFootstepDust(play, &this->rightFootPos);
     }
     if (SkelAnime_Update(&this->skelAnime)) {
         if (this->timer == 0) {

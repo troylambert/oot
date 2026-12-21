@@ -515,9 +515,9 @@ typedef struct CutsceneContext {
 } CutsceneContext; // size = 0x50
 
 extern u8 gUseCutsceneCam;
-extern u16 D_8015FCCC;
+extern u16 gCutsceneResetFlag;
 extern char D_8015FCD0[20];
-extern u8 D_8015FCE4;
+extern u8 gCutsceneUnusedFlag;
 extern u16 gCamAtSplinePointsAppliedFrame;
 extern u16 gCamEyePointAppliedFrame;
 extern u16 gCamAtPointAppliedFrame;

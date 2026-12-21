@@ -4,7 +4,7 @@
 #include "terminal.h"
 #include "translation.h"
 #include "ultra64.h"
-#include "z_game_dlftbls.h"
+#include "z_game_dynamic_link_file_tables.h"
 
 void Overlay_LoadGameState(GameStateOverlay* overlayEntry) {
     if (overlayEntry->loadedRamAddr != NULL) {
@@ -13,7 +13,7 @@ void Overlay_LoadGameState(GameStateOverlay* overlayEntry) {
     }
 
     if (overlayEntry->vramStart == NULL) {
-        overlayEntry->unk_28 = 0;
+        overlayEntry->keepLoaded = 0;
     } else {
         overlayEntry->loadedRamAddr = Overlay_AllocateAndLoad(overlayEntry->file.vromStart, overlayEntry->file.vromEnd,
                                                               overlayEntry->vramStart, overlayEntry->vramEnd);
@@ -30,11 +30,12 @@ void Overlay_LoadGameState(GameStateOverlay* overlayEntry) {
                (u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr, "");
         PRINTF_RST();
 
-        if (overlayEntry->unk_14 != NULL) {
-            overlayEntry->unk_14 = (void*)((u32)overlayEntry->unk_14 -
-                                           (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+        if (overlayEntry->unusedRelocatedPtr1 != NULL) {
+            overlayEntry->unusedRelocatedPtr1 =
+                (void*)((u32)overlayEntry->unusedRelocatedPtr1 -
+                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
         } else {
-            overlayEntry->unk_14 = NULL;
+            overlayEntry->unusedRelocatedPtr1 = NULL;
         }
 
         if (overlayEntry->init != NULL) {
@@ -51,34 +52,37 @@ void Overlay_LoadGameState(GameStateOverlay* overlayEntry) {
             overlayEntry->destroy = NULL;
         }
 
-        if (overlayEntry->unk_20 != NULL) {
-            overlayEntry->unk_20 = (void*)((u32)overlayEntry->unk_20 -
-                                           (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+        if (overlayEntry->unusedRelocatedPtr2 != NULL) {
+            overlayEntry->unusedRelocatedPtr2 =
+                (void*)((u32)overlayEntry->unusedRelocatedPtr2 -
+                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
         } else {
-            overlayEntry->unk_20 = NULL;
+            overlayEntry->unusedRelocatedPtr2 = NULL;
         }
 
-        if (overlayEntry->unk_24 != NULL) {
-            overlayEntry->unk_24 = (void*)((u32)overlayEntry->unk_24 -
-                                           (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+        if (overlayEntry->unusedRelocatedPtr3 != NULL) {
+            overlayEntry->unusedRelocatedPtr3 =
+                (void*)((u32)overlayEntry->unusedRelocatedPtr3 -
+                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
         } else {
-            overlayEntry->unk_24 = NULL;
+            overlayEntry->unusedRelocatedPtr3 = NULL;
         }
 
-        overlayEntry->unk_28 = 0;
+        overlayEntry->keepLoaded = 0;
     }
 }
 
 void Overlay_FreeGameState(GameStateOverlay* overlayEntry) {
     if (overlayEntry->loadedRamAddr != NULL) {
-        s32 temp = overlayEntry->unk_28 != 0 ? -1 : 0;
+        s32 temp = overlayEntry->keepLoaded != 0 ? -1 : 0;
 
         if (temp == 0) {
-            if (overlayEntry->unk_14 != NULL) {
-                overlayEntry->unk_14 = (void*)((u32)overlayEntry->unk_14 +
-                                               (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+            if (overlayEntry->unusedRelocatedPtr1 != NULL) {
+                overlayEntry->unusedRelocatedPtr1 =
+                    (void*)((u32)overlayEntry->unusedRelocatedPtr1 +
+                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
             } else {
-                overlayEntry->unk_14 = NULL;
+                overlayEntry->unusedRelocatedPtr1 = NULL;
             }
 
             if (overlayEntry->init != NULL) {
@@ -95,18 +99,20 @@ void Overlay_FreeGameState(GameStateOverlay* overlayEntry) {
                 overlayEntry->destroy = NULL;
             }
 
-            if (overlayEntry->unk_20 != NULL) {
-                overlayEntry->unk_20 = (void*)((u32)overlayEntry->unk_20 +
-                                               (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+            if (overlayEntry->unusedRelocatedPtr2 != NULL) {
+                overlayEntry->unusedRelocatedPtr2 =
+                    (void*)((u32)overlayEntry->unusedRelocatedPtr2 +
+                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
             } else {
-                overlayEntry->unk_20 = NULL;
+                overlayEntry->unusedRelocatedPtr2 = NULL;
             }
 
-            if (overlayEntry->unk_24 != NULL) {
-                overlayEntry->unk_24 = (void*)((u32)overlayEntry->unk_24 +
-                                               (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+            if (overlayEntry->unusedRelocatedPtr3 != NULL) {
+                overlayEntry->unusedRelocatedPtr3 =
+                    (void*)((u32)overlayEntry->unusedRelocatedPtr3 +
+                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
             } else {
-                overlayEntry->unk_24 = NULL;
+                overlayEntry->unusedRelocatedPtr3 = NULL;
             }
 
             SYSTEM_ARENA_FREE(overlayEntry->loadedRamAddr, "../z_DLF.c", 149);

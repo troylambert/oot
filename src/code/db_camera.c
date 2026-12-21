@@ -386,9 +386,9 @@ void DebugCamera_UpdateCutPreview(DebugCam* debugCam, Camera* cam) {
         return;
     }
 
-    if (!func_800BB2B4(&sDebugCamAnim.positionPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov, debugCam->sub.position,
+    if (!CutsceneSpline_Update(&sDebugCamAnim.positionPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov, debugCam->sub.position,
                        &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame) &&
-        !func_800BB2B4(&sDebugCamAnim.lookAtPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov, debugCam->sub.lookAt,
+        !CutsceneSpline_Update(&sDebugCamAnim.lookAtPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov, debugCam->sub.lookAt,
                        &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame) &&
         sDebugCamAnim.unk_0A == 1) {
         SFX_PLAY_CENTERED(NA_SE_SY_HP_RECOVER);
@@ -1769,9 +1769,9 @@ s32 DebugCamera_AdvanceStoredCutPlayback(Camera* cam, DebugCam* debugCam) {
         }
     }
 
-    if (!func_800BB2B4(&sDebugCamAnim.positionPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
+    if (!CutsceneSpline_Update(&sDebugCamAnim.positionPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
                        sDebugCamCuts[sCurrentCutIdx].position, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame) &&
-        !func_800BB2B4(&sDebugCamAnim.lookAtPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
+        !CutsceneSpline_Update(&sDebugCamAnim.lookAtPos, &sDebugCamAnim.roll, &sDebugCamAnim.fov,
                        sDebugCamCuts[sCurrentCutIdx].lookAt, &sDebugCamAnim.keyframe, &sDebugCamAnim.curFrame)) {
 
         sDebugCamTextKeyFrame[7] = ((sDebugCamAnim.keyframe + 1) / 10) + '0';

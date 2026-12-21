@@ -4883,7 +4883,7 @@ void Fishing_HandleOwnerDialog(Fishing* this, PlayState* play) {
             if ((Message_GetState(&play->msgCtx) == TEXT_STATE_EVENT) && Message_ShouldAdvance(play)) {
                 Message_CloseTextbox(play);
 
-                play->interfaceCtx.unk_260 = 1;
+                play->interfaceCtx.fishingMinigameActive = 1;
                 play->startPlayerFishing(play);
                 sFishingPlayingState = 1;
                 sOwnerTheftTimer = 20;
@@ -5103,7 +5103,7 @@ void Fishing_HandleOwnerDialog(Fishing* this, PlayState* play) {
                     sIsOwnersHatHooked = false;
                 }
                 sFishingPlayingState = 0;
-                play->interfaceCtx.unk_260 = 0;
+                play->interfaceCtx.fishingMinigameActive = 0;
             }
             break;
 

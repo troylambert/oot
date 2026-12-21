@@ -339,10 +339,10 @@ void EffectSs_DrawAll(PlayState* play) {
                 PRINTF_COLOR_RED();
                 PRINTF(T("EffectSoftSprite2_disp():位置が領域外のため "
                          "削除します。エフェクトラベルNo.%d:プログラムの方で対応をお願いします。ここです ==> "
-                         "pos(%f, %f, %f)で、ラベルはz_effect_soft_sprite_dlftbls.declにあります。\n",
+                         "pos(%f, %f, %f)で、ラベルはz_effect_soft_sprite_dynamic_link_file_tables.declにあります。\n",
                          "EffectSoftSprite2_disp(): Since the position is outside the area, "
                          "delete it. Effect label No. %d: Please respond by the program. Here is ==> "
-                         "pos(%f, %f, %f) and the label is in z_effect_soft_sprite_dlftbls.decl.\n"),
+                         "pos(%f, %f, %f) and the label is in z_effect_soft_sprite_dynamic_link_file_tables.decl.\n"),
                        sEffectSsInfo.table[i].type, sEffectSsInfo.table[i].pos.x, sEffectSsInfo.table[i].pos.y,
                        sEffectSsInfo.table[i].pos.z);
                 PRINTF_COLOR_GREEN();

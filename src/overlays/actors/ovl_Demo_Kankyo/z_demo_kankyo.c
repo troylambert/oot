@@ -814,7 +814,7 @@ void DemoKankyo_DrawWarpSparkles(Actor* thisx, PlayState* play) {
                 FALLTHROUGH;
             case 1:
                 if (this->actor.params == DEMOKANKYO_WARP_OUT) {
-                    if (func_800BB2B4(&camPos, &sWarpRoll, &sWarpFoV, sWarpOutCameraPoints, &this->unk_150[i].unk_20,
+                    if (CutsceneSpline_Update(&camPos, &sWarpRoll, &sWarpFoV, sWarpOutCameraPoints, &this->unk_150[i].unk_20,
                                       &this->unk_150[i].unk_1C) != 0) {
                         this->unk_150[i].unk_22++;
                     }
@@ -825,7 +825,7 @@ void DemoKankyo_DrawWarpSparkles(Actor* thisx, PlayState* play) {
 #if OOT_VERSION >= PAL_1_0
                     SFX_PLAY_CENTERED(NA_SE_EV_LINK_WARP_OUT - SFX_FLAG);
 #endif
-                    if (func_800BB2B4(&camPos, &sWarpRoll, &sWarpFoV, sWarpInCameraPoints, &this->unk_150[i].unk_20,
+                    if (CutsceneSpline_Update(&camPos, &sWarpRoll, &sWarpFoV, sWarpInCameraPoints, &this->unk_150[i].unk_20,
                                       &this->unk_150[i].unk_1C) != 0) {
                         this->unk_150[i].unk_22++;
                     }
@@ -950,7 +950,7 @@ void DemoKankyo_DrawSparkles(Actor* thisx, PlayState* play) {
                 this->unk_150[i].unk_22++;
                 FALLTHROUGH;
             case 1:
-                if (func_800BB2B4(&camPos, &sSparklesRoll, &sSparklesFoV, sSparklesCameraPoints,
+                if (CutsceneSpline_Update(&camPos, &sSparklesRoll, &sSparklesFoV, sSparklesCameraPoints,
                                   &this->unk_150[i].unk_20, &this->unk_150[i].unk_1C) != 0) {
                     this->unk_150[i].unk_22++;
                 }

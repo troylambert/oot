@@ -2631,7 +2631,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
         Message_FindCreditsMessage(play, textId);
         msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
-        if ((B_80121220 != NULL) && (B_80121220->unk_60 != NULL) && B_80121220->unk_60(&play->msgCtx.font)) {
+        if ((gN64DDClient != NULL) && (gN64DDClient->unk_60 != NULL) && gN64DDClient->unk_60(&play->msgCtx.font)) {
 
         } else {
             DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_staff_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2647,7 +2647,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
             Message_FindMessageJPN(play, textId);
             msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
-            if ((B_80121220 != NULL) && (B_80121220->unk_64 != NULL) && B_80121220->unk_64(&play->msgCtx.font)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_64 != NULL) && gN64DDClient->unk_64(&play->msgCtx.font)) {
 
             } else {
                 DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_jpn_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2661,7 +2661,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
             Message_FindMessageNES(play, textId);
             msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
-            if ((B_80121220 != NULL) && (B_80121220->unk_68 != NULL) && B_80121220->unk_68(&play->msgCtx.font)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_68 != NULL) && gN64DDClient->unk_68(&play->msgCtx.font)) {
 
             } else {
                 DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_nes_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2677,7 +2677,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
             Message_FindMessagePAL(play, textId);
             msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
-            if ((B_80121220 != NULL) && (B_80121220->unk_64 != NULL) && B_80121220->unk_64(&play->msgCtx.font)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_64 != NULL) && gN64DDClient->unk_64(&play->msgCtx.font)) {
 
             } else {
                 DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_nes_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2692,7 +2692,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
             msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
             //! @bug checks unk_64 != NULL instead of unk_68 != NULL
-            if ((B_80121220 != NULL) && (B_80121220->unk_64 != NULL) && B_80121220->unk_68(&play->msgCtx.font)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_64 != NULL) && gN64DDClient->unk_68(&play->msgCtx.font)) {
 
             } else {
                 DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_ger_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2707,7 +2707,7 @@ void Message_OpenText(PlayState* play, u16 textId) {
             msgCtx->msgLength = font->msgLength;
 #if PLATFORM_N64
             //! @bug checks unk_64 != NULL instead of unk_6C_PAL != NULL
-            if ((B_80121220 != NULL) && (B_80121220->unk_64 != NULL) && B_80121220->unk_6C_PAL(&play->msgCtx.font)) {
+            if ((gN64DDClient != NULL) && (gN64DDClient->unk_64 != NULL) && gN64DDClient->unk_6C_PAL(&play->msgCtx.font)) {
 
             } else {
                 DMA_REQUEST_SYNC(MSG_BUF, (uintptr_t)_fra_message_data_staticSegmentRomStart + font->msgOffset,
@@ -2796,7 +2796,7 @@ void Message_ContinueTextbox(PlayState* play, u16 textId) {
     msgCtx->textboxEndType = msgCtx->msgBufPos = msgCtx->unk_E3D0 = msgCtx->textDrawPos = msgCtx->textDelayTimer = 0;
     msgCtx->textColorAlpha = 255;
 
-    if (YREG(31) == 0 && interfaceCtx->unk_1FA == 0) {
+    if (YREG(31) == 0 && interfaceCtx->bActionLabelActive == 0) {
         Interface_SetDoAction(play, DO_ACTION_NEXT);
     }
     msgCtx->textboxColorAlphaCurrent = msgCtx->textboxColorAlphaTarget;
@@ -4419,7 +4419,7 @@ void Message_Update(PlayState* play) {
                 PRINTF_RST();
                 msgCtx->msgLength = 0;
                 msgCtx->msgMode = MSGMODE_NONE;
-                interfaceCtx->unk_1FA = interfaceCtx->unk_1FC = 0;
+                interfaceCtx->bActionLabelActive = interfaceCtx->bActionLabelId = 0;
                 msgCtx->textId = msgCtx->stateTimer = 0;
 
                 if (msgCtx->textboxEndType == TEXTBOX_ENDTYPE_PERSISTENT) {
@@ -4475,12 +4475,12 @@ void Message_SetTables(void) {
     sStaffMessageEntryTablePtr = sStaffMessageEntryTable;
 
 #if PLATFORM_N64 && OOT_NTSC
-    if ((B_80121220 != NULL) && (B_80121220->unk_58 != NULL)) {
-        B_80121220->unk_58(&sJpnMessageEntryTablePtr, &sNesMessageEntryTablePtr, &sStaffMessageEntryTablePtr);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_58 != NULL)) {
+        gN64DDClient->unk_58(&sJpnMessageEntryTablePtr, &sNesMessageEntryTablePtr, &sStaffMessageEntryTablePtr);
     }
 #elif PLATFORM_N64 && OOT_PAL
-    if ((B_80121220 != NULL) && (B_80121220->unk_58 != NULL)) {
-        B_80121220->unk_58(&sNesMessageEntryTablePtr, &sGerMessageEntryTablePtr, &sFraMessageEntryTablePtr,
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_58 != NULL)) {
+        gN64DDClient->unk_58(&sNesMessageEntryTablePtr, &sGerMessageEntryTablePtr, &sFraMessageEntryTablePtr,
                            &sStaffMessageEntryTablePtr);
     }
 #endif

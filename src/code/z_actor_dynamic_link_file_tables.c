@@ -2,7 +2,7 @@
 #include "attributes.h"
 #include "printf.h"
 #include "segment_symbols.h"
-#include "z_actor_dlftbls.h"
+#include "z_actor_dynamic_link_file_tables.h"
 
 // Linker symbol declarations (used in the table below)
 #define DEFINE_ACTOR(name, _1, _2, _3) DECLARE_OVERLAY_SEGMENT(name)
@@ -87,7 +87,7 @@ void ActorOverlayTable_LogPrint(void) {
     ActorOverlay* overlayEntry;
     u32 i;
 
-    PRINTF("actor_dlftbls %u\n", gMaxActorId);
+    PRINTF("actor_dynamic_link_file_tables %u\n", gMaxActorId);
     PRINTF("RomStart RomEnd   SegStart SegEnd   allocp   profile  segname\n");
 
     for (i = 0, overlayEntry = &gActorOverlayTable[0]; i < (u32)gMaxActorId; i++, overlayEntry++) {
@@ -115,12 +115,12 @@ void ActorOverlayTable_FaultPrint(UNUSED void* arg0, UNUSED void* arg1) {
 #if PLATFORM_N64
     func_800AE1F8();
 
-    Fault_Printf("actor_dlftbls %u\n", gMaxActorId);
+    Fault_Printf("actor_dynamic_link_file_tables %u\n", gMaxActorId);
     Fault_Printf("No.  RamStart-RamEnd   Offset\n");
 #else
     Fault_SetCharPad(-2, 0);
 
-    Fault_Printf("actor_dlftbls %u\n", gMaxActorId);
+    Fault_Printf("actor_dynamic_link_file_tables %u\n", gMaxActorId);
     Fault_Printf("No. RamStart- RamEnd cn  Name\n");
 #endif
 

@@ -15,13 +15,8 @@ ALIGNED(16) SaveContext gSaveContext;
 // Unknown bss padding, placed here for matching
 char sUnknownBssPadding[0x20];
 #endif
-u32 D_8015FA88;
-u32 D_8015FA8C;
-
 void SaveContext_Init(void) {
     bzero(&gSaveContext, sizeof(gSaveContext));
-    D_8015FA88 = 0;
-    D_8015FA8C = 0;
     gSaveContext.seqId = (u8)NA_BGM_DISABLED;
     gSaveContext.natureAmbienceId = NATURE_ID_DISABLED;
     gSaveContext.forcedSeqId = NA_BGM_GENERAL_SFX;

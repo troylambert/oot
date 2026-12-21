@@ -376,10 +376,10 @@ void EnTite_Attack(EnTite* this, PlayState* play) {
             // Generate sparkles at feet upon landing, set jumping animation and attack collider and check if hit player
             if (this->actor.velocity.y >= 5.0f) {
                 if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
-                    func_800355B8(play, &this->frontLeftFootPos);
-                    func_800355B8(play, &this->frontRightFootPos);
-                    func_800355B8(play, &this->backRightFootPos);
-                    func_800355B8(play, &this->backLeftFootPos);
+                    Actor_SpawnFootstepDust(play, &this->frontLeftFootPos);
+                    Actor_SpawnFootstepDust(play, &this->frontRightFootPos);
+                    Actor_SpawnFootstepDust(play, &this->backRightFootPos);
+                    Actor_SpawnFootstepDust(play, &this->backLeftFootPos);
                 }
             }
             if (!(this->collider.base.atFlags & AT_HIT) && (this->actor.flags & ACTOR_FLAG_INSIDE_CULLING_VOLUME)) {
@@ -615,10 +615,10 @@ void EnTite_MoveTowardPlayer(EnTite* this, PlayState* play) {
         Math_SmoothStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 1, 1000, 0);
         if (this->actor.velocity.y >= 6.0f) {
             if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
-                func_800355B8(play, &this->frontLeftFootPos);
-                func_800355B8(play, &this->frontRightFootPos);
-                func_800355B8(play, &this->backRightFootPos);
-                func_800355B8(play, &this->backLeftFootPos);
+                Actor_SpawnFootstepDust(play, &this->frontLeftFootPos);
+                Actor_SpawnFootstepDust(play, &this->frontRightFootPos);
+                Actor_SpawnFootstepDust(play, &this->backRightFootPos);
+                Actor_SpawnFootstepDust(play, &this->backLeftFootPos);
             }
         }
     }
@@ -960,7 +960,7 @@ void EnTite_Update(Actor* thisx, PlayState* play) {
 
         // If on ground and currently flipped over, set tektite to be fully upside-down
         if (thisx->bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_GROUND_TOUCH)) {
-            func_800359B8(thisx, thisx->shape.rot.y, &thisx->shape.rot);
+            Actor_SetRotFromFloorSlope(thisx, thisx->shape.rot.y, &thisx->shape.rot);
             if (this->flipState >= TEKTITE_FLIPPED) {
                 thisx->shape.rot.z += 0x7FFF;
             }

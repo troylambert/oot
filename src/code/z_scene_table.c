@@ -208,8 +208,8 @@ SceneDrawConfigFunc sSceneDrawConfigs[SDC_MAX] = {
 };
 
 void Scene_Draw(PlayState* play) {
-    if ((B_80121220 != NULL) && (B_80121220->unk_6C != NULL)) {
-        B_80121220->unk_6C(play, sSceneDrawConfigs);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_6C != NULL)) {
+        gN64DDClient->unk_6C(play, sSceneDrawConfigs);
         return;
     }
 

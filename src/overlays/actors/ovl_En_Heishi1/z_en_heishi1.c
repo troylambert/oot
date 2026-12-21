@@ -516,7 +516,7 @@ void CourtyardGuard_Draw(Actor* thisx, PlayState* play) {
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, CourtyardGuard_OverrideLimbDraw, NULL,
                       this);
-    func_80033C30(&this->actor.world.pos, &matrixScale, 0xFF, play);
+    ActorShadow_DrawCircleAt(&this->actor.world.pos, &matrixScale, 0xFF, play);
 
     if (DEBUG_FEATURES && (this->path == BREG(1)) && (BREG(0) != 0)) {
         DebugDisplay_AddObject(this->actor.world.pos.x, this->actor.world.pos.y + 100.0f, this->actor.world.pos.z,

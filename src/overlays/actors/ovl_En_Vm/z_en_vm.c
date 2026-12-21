@@ -541,7 +541,7 @@ void EnVm_Draw(Actor* thisx, PlayState* play2) {
     SkelAnime_DrawOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, EnVm_OverrideLimbDraw,
                       EnVm_PostLimbDraw, this);
     actorPos = this->actor.world.pos;
-    func_80033C30(&actorPos, &D_80B2EB7C, 255, play);
+    ActorShadow_DrawCircleAt(&actorPos, &D_80B2EB7C, 255, play);
 
     if (this->unk_260 >= 3) {
         Matrix_Translate(this->beamPos3.x, this->beamPos3.y + 10.0f, this->beamPos3.z, MTXMODE_NEW);

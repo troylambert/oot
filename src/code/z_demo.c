@@ -2530,23 +2530,23 @@ void Cutscene_SetupScripted(PlayState* play, CutsceneContext* csCtx) {
     }
 }
 
-u16 D_8015FCCC;
-char D_8015FCD0[20]; // unreferenced
-u8 D_8015FCE4;       // only written to, never read
+u16 gCutsceneResetFlag;
+char D_8015FCD0[20];   // unreferenced
+u8 gCutsceneUnusedFlag; // only written to, never read
 
-void func_80069048(UNUSED PlayState* play) {
+void Cutscene_ResetFlags(UNUSED PlayState* play) {
     s16 i;
 
-    D_8015FCCC = 0;
+    gCutsceneResetFlag = 0;
     for (i = 0; i < 20; i++) {
         ; // Empty Loop
     }
-    D_8015FCE4 = 0;
+    gCutsceneUnusedFlag = 0;
 }
 
-void func_8006907C(UNUSED PlayState* play) {
-    if (D_8015FCCC != 0) {
-        D_8015FCCC = 0;
+void Cutscene_ClearResetFlag(UNUSED PlayState* play) {
+    if (gCutsceneResetFlag != 0) {
+        gCutsceneResetFlag = 0;
     }
 }
 
@@ -2614,8 +2614,8 @@ void Cutscene_HandleConditionalTriggers(PlayState* play) {
 
 void Cutscene_SetScript(PlayState* play, void* script) {
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_78 != NULL)) {
-        if (B_80121220->unk_78(play, script, sCutscenesUnknownList)) {
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_78 != NULL)) {
+        if (gN64DDClient->unk_78(play, script, sCutscenesUnknownList)) {
             return;
         }
     }

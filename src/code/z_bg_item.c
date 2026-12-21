@@ -83,7 +83,8 @@ s32 DynaPolyActor_IsSwitchPressed(DynaPolyActor* dynaActor) {
     }
 }
 
-s32 func_800435D8(PlayState* play, DynaPolyActor* dynaActor, s16 arg2, s16 arg3, s16 arg4) {
+s32 DynaPolyActor_IsMovementPathClear(PlayState* play, DynaPolyActor* dynaActor, s16 sideOffset, s16 travelDistance,
+                                     s16 heightOffset) {
     Vec3f posA;
     Vec3f posB;
     Vec3f posResult;
@@ -91,19 +92,19 @@ s32 func_800435D8(PlayState* play, DynaPolyActor* dynaActor, s16 arg2, s16 arg3,
     f32 cos = Math_CosS(dynaActor->unk_158);
     s32 bgId;
     CollisionPoly* poly;
-    f32 a2;
-    f32 a3;
-    f32 sign = (0.0f <= dynaActor->unk_150) ? 1.0f : -1.0f;
+    f32 sideCheckOffset;
+    f32 travelCheckDistance;
+    f32 movementSign = (0.0f <= dynaActor->unk_150) ? 1.0f : -1.0f;
 
-    a2 = (f32)arg2 - 0.1f;
-    posA.x = dynaActor->actor.world.pos.x + (a2 * cos);
-    posA.y = dynaActor->actor.world.pos.y + arg4;
-    posA.z = dynaActor->actor.world.pos.z - (a2 * sin);
+    sideCheckOffset = (f32)sideOffset - 0.1f;
+    posA.x = dynaActor->actor.world.pos.x + (sideCheckOffset * cos);
+    posA.y = dynaActor->actor.world.pos.y + heightOffset;
+    posA.z = dynaActor->actor.world.pos.z - (sideCheckOffset * sin);
 
-    a3 = (f32)arg3 - 0.1f;
-    posB.x = sign * a3 * sin + posA.x;
+    travelCheckDistance = (f32)travelDistance - 0.1f;
+    posB.x = movementSign * travelCheckDistance * sin + posA.x;
     posB.y = posA.y;
-    posB.z = sign * a3 * cos + posA.z;
+    posB.z = movementSign * travelCheckDistance * cos + posA.z;
 
     if (BgCheck_EntityLineTest3(&play->colCtx, &posA, &posB, &posResult, &poly, true, false, false, true, &bgId,
                                 &dynaActor->actor, 0.0f)) {
@@ -111,8 +112,8 @@ s32 func_800435D8(PlayState* play, DynaPolyActor* dynaActor, s16 arg2, s16 arg3,
     }
     posA.x = (dynaActor->actor.world.pos.x * 2) - posA.x;
     posA.z = (dynaActor->actor.world.pos.z * 2) - posA.z;
-    posB.x = sign * a3 * sin + posA.x;
-    posB.z = sign * a3 * cos + posA.z;
+    posB.x = movementSign * travelCheckDistance * sin + posA.x;
+    posB.z = movementSign * travelCheckDistance * cos + posA.z;
     if (BgCheck_EntityLineTest3(&play->colCtx, &posA, &posB, &posResult, &poly, true, false, false, true, &bgId,
                                 &dynaActor->actor, 0.0f)) {
         return false;

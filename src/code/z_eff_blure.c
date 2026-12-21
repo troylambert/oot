@@ -40,44 +40,44 @@ void EffectBlure_AddVertex(EffectBlure* this, Vec3f* p1, Vec3f* p2) {
             elem->p2.y = p2->y;
             elem->p2.z = p2->z;
         } else {
-            Vec3f sp16C;
-            Vec3f sp160;
-            Vec3f sp154;
+            Vec3f prevMidpoint;
+            Vec3f newMidpoint;
+            Vec3f axis;
             f32 scale;
-            MtxF sp110;
-            MtxF spD0;
-            MtxF sp90;
-            MtxF sp50;
-            Vec3f sp44;
-            Vec3f sp38;
+            MtxF translateMtx;
+            MtxF rotateMtx;
+            MtxF translateRotateMtx;
+            MtxF transformMtx;
+            Vec3f transformedP2;
+            Vec3f transformedP1;
 
-            sp16C.x = ((f32)(elem - 1)->p2.x + (f32)(elem - 1)->p1.x) * 0.5f;
-            sp16C.y = ((f32)(elem - 1)->p2.y + (f32)(elem - 1)->p1.y) * 0.5f;
-            sp16C.z = ((f32)(elem - 1)->p2.z + (f32)(elem - 1)->p1.z) * 0.5f;
-            sp160.x = (p1->x + p2->x) * 0.5f;
-            sp160.y = (p1->y + p2->y) * 0.5f;
-            sp160.z = (p1->z + p2->z) * 0.5f;
+            prevMidpoint.x = ((f32)(elem - 1)->p2.x + (f32)(elem - 1)->p1.x) * 0.5f;
+            prevMidpoint.y = ((f32)(elem - 1)->p2.y + (f32)(elem - 1)->p1.y) * 0.5f;
+            prevMidpoint.z = ((f32)(elem - 1)->p2.z + (f32)(elem - 1)->p1.z) * 0.5f;
+            newMidpoint.x = (p1->x + p2->x) * 0.5f;
+            newMidpoint.y = (p1->y + p2->y) * 0.5f;
+            newMidpoint.z = (p1->z + p2->z) * 0.5f;
 
-            Math_Vec3f_Diff(&sp160, &sp16C, &sp154);
-            scale = Math3D_Vec3fMagnitude(&sp154);
+            Math_Vec3f_Diff(&newMidpoint, &prevMidpoint, &axis);
+            scale = Math3D_Vec3fMagnitude(&axis);
             if (!(fabsf(scale) < 0.008f)) {
                 scale = 1.0f / scale;
-                Math_Vec3f_Scale(&sp154, scale);
+                Math_Vec3f_Scale(&axis, scale);
 
-                SkinMatrix_SetTranslate(&sp110, sp160.x, sp160.y, sp160.z);
-                SkinMatrix_SetRotateAxis(&spD0, this->addAngle, sp154.x, sp154.y, sp154.z);
-                SkinMatrix_MtxFMtxFMult(&sp110, &spD0, &sp90);
-                SkinMatrix_SetTranslate(&sp110, -sp160.x, -sp160.y, -sp160.z);
-                SkinMatrix_MtxFMtxFMult(&sp90, &sp110, &sp50);
-                SkinMatrix_Vec3fMtxFMultXYZ(&sp50, p1, &sp38);
-                SkinMatrix_Vec3fMtxFMultXYZ(&sp50, p2, &sp44);
+                SkinMatrix_SetTranslate(&translateMtx, newMidpoint.x, newMidpoint.y, newMidpoint.z);
+                SkinMatrix_SetRotateAxis(&rotateMtx, this->addAngle, axis.x, axis.y, axis.z);
+                SkinMatrix_MtxFMtxFMult(&translateMtx, &rotateMtx, &translateRotateMtx);
+                SkinMatrix_SetTranslate(&translateMtx, -newMidpoint.x, -newMidpoint.y, -newMidpoint.z);
+                SkinMatrix_MtxFMtxFMult(&translateRotateMtx, &translateMtx, &transformMtx);
+                SkinMatrix_Vec3fMtxFMultXYZ(&transformMtx, p1, &transformedP1);
+                SkinMatrix_Vec3fMtxFMultXYZ(&transformMtx, p2, &transformedP2);
 
-                elem->p1.x = sp38.x;
-                elem->p1.y = sp38.y;
-                elem->p1.z = sp38.z;
-                elem->p2.x = sp44.x;
-                elem->p2.y = sp44.y;
-                elem->p2.z = sp44.z;
+                elem->p1.x = transformedP1.x;
+                elem->p1.y = transformedP1.y;
+                elem->p1.z = transformedP1.z;
+                elem->p2.x = transformedP2.x;
+                elem->p2.y = transformedP2.y;
+                elem->p2.z = transformedP2.z;
             }
         }
 
@@ -268,30 +268,31 @@ s32 EffectBlure_Update(void* thisx) {
 }
 
 void EffectBlure_UpdateFlags(EffectBlureElement* elem) {
-    Vec3f sp64;
-    Vec3f sp58;
-    Vec3f sp4C;
-    Vec3f sp40;
+    Vec3f p1DeltaFromPrev;
+    Vec3f p2DeltaFromPrev;
+    Vec3f p1DeltaToNext;
+    Vec3f p2DeltaToNext;
     EffectBlureElement* prev = elem - 1;
     EffectBlureElement* next = elem + 1;
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
+    f32 p1TurnCos;
+    f32 p2TurnCos;
+    f32 nextDeltaCos;
 
     if (((elem - 1)->state == 0) || ((elem + 1)->state == 0)) {
         elem->flags &= ~3;
         elem->flags |= 2;
     } else {
-        Math_Vec3s_DiffToVec3f(&sp64, &elem->p1, &prev->p1);
-        Math_Vec3s_DiffToVec3f(&sp58, &elem->p2, &prev->p2);
-        Math_Vec3s_DiffToVec3f(&sp4C, &next->p1, &elem->p1);
-        Math_Vec3s_DiffToVec3f(&sp40, &next->p2, &elem->p2);
+        Math_Vec3s_DiffToVec3f(&p1DeltaFromPrev, &elem->p1, &prev->p1);
+        Math_Vec3s_DiffToVec3f(&p2DeltaFromPrev, &elem->p2, &prev->p2);
+        Math_Vec3s_DiffToVec3f(&p1DeltaToNext, &next->p1, &elem->p1);
+        Math_Vec3s_DiffToVec3f(&p2DeltaToNext, &next->p2, &elem->p2);
 
-        if (Math3D_CosOut(&sp64, &sp4C, &sp34) || Math3D_CosOut(&sp58, &sp40, &sp30) ||
-            Math3D_CosOut(&sp4C, &sp40, &sp2C)) {
+        if (Math3D_CosOut(&p1DeltaFromPrev, &p1DeltaToNext, &p1TurnCos) ||
+            Math3D_CosOut(&p2DeltaFromPrev, &p2DeltaToNext, &p2TurnCos) ||
+            Math3D_CosOut(&p1DeltaToNext, &p2DeltaToNext, &nextDeltaCos)) {
             elem->flags &= ~3;
             elem->flags |= 0;
-        } else if ((sp34 <= -0.5f) || (sp30 <= -0.5f) || (sp2C <= 0.7071f)) { // cos(45 degrees)
+        } else if ((p1TurnCos <= -0.5f) || (p2TurnCos <= -0.5f) || (nextDeltaCos <= 0.7071f)) { // cos(45 degrees)
             elem->flags &= ~3;
             elem->flags |= 0;
         } else {
@@ -303,7 +304,7 @@ void EffectBlure_UpdateFlags(EffectBlureElement* elem) {
 
 void EffectBlure_GetComputedValues(EffectBlure* this, s32 index, f32 ratio, Vec3s* vec1, Vec3s* vec2,
                                    Color_RGBA8* color1, Color_RGBA8* color2) {
-    Vec3s sp30;
+    Vec3s p1P2Delta;
     f32 mode4Param;
     EffectBlureElement* elem = &this->elements[index];
 
@@ -338,19 +339,19 @@ void EffectBlure_GetComputedValues(EffectBlure* this, s32 index, f32 ratio, Vec3
             break;
 
         case 4:
-            sp30.x = elem->p1.x - elem->p2.x;
-            sp30.y = elem->p1.y - elem->p2.y;
-            sp30.z = elem->p1.z - elem->p2.z;
+            p1P2Delta.x = elem->p1.x - elem->p2.x;
+            p1P2Delta.y = elem->p1.y - elem->p2.y;
+            p1P2Delta.z = elem->p1.z - elem->p2.z;
             mode4Param = this->mode4Param - 1.0f;
 
-            vec1->x = (sp30.x * 0.5f * mode4Param * ratio) + elem->p1.x;
-            vec1->y = (sp30.y * 0.5f * mode4Param * ratio) + elem->p1.y;
+            vec1->x = (p1P2Delta.x * 0.5f * mode4Param * ratio) + elem->p1.x;
+            vec1->y = (p1P2Delta.y * 0.5f * mode4Param * ratio) + elem->p1.y;
             if (1) {} // Necessary to match
-            vec1->z = (sp30.z * 0.5f * mode4Param * ratio) + elem->p1.z;
+            vec1->z = (p1P2Delta.z * 0.5f * mode4Param * ratio) + elem->p1.z;
 
-            vec2->x = -(sp30.x * 0.5f * mode4Param * ratio) + elem->p2.x;
-            vec2->y = -(sp30.y * 0.5f * mode4Param * ratio) + elem->p2.y;
-            vec2->z = -(sp30.z * 0.5f * mode4Param * ratio) + elem->p2.z;
+            vec2->x = -(p1P2Delta.x * 0.5f * mode4Param * ratio) + elem->p2.x;
+            vec2->y = -(p1P2Delta.y * 0.5f * mode4Param * ratio) + elem->p2.y;
+            vec2->z = -(p1P2Delta.z * 0.5f * mode4Param * ratio) + elem->p2.z;
             break;
 
         case 0:
@@ -364,7 +365,7 @@ void EffectBlure_GetComputedValues(EffectBlure* this, s32 index, f32 ratio, Vec3
             break;
     }
 
-    sp30 = sp30; // Optimized out but seems necessary to match stack usage
+    p1P2Delta = p1P2Delta; // Optimized out but seems necessary to match stack usage
 
     if (this->flags & 0x10) {
         color1->r = color1->g = color1->b = color1->a = 255;
@@ -394,18 +395,18 @@ void EffectBlure_DrawElemNoInterpolation(EffectBlure* this, EffectBlureElement* 
                                          GraphicsContext* gfxCtx) {
     static Vtx_t baseVtx = VTX_T(0, 0, 0, 0, 0, 255, 255, 255, 255);
     Vtx* vtx;
-    Vec3s sp8C;
-    Vec3s sp84;
+    Vec3s p1Pos;
+    Vec3s p2Pos;
     f32 ratio;
-    Color_RGBA8 sp7C;
-    Color_RGBA8 sp78;
-    Vec3f sp6C;
-    Vec3f sp60;
-    Vec3f sp54;
+    Color_RGBA8 p1Color;
+    Color_RGBA8 p2Color;
+    Vec3f basePos;
+    Vec3f endpointPos;
+    Vec3f vertexOffset;
 
     OPEN_DISPS(gfxCtx, "../z_eff_blure.c", 838);
 
-    Math_Vec3s_ToVec3f(&sp6C, &this->elements[0].p2);
+    Math_Vec3s_ToVec3f(&basePos, &this->elements[0].p2);
 
     vtx = GRAPH_ALLOC(gfxCtx, sizeof(Vtx[4]));
     if (vtx == NULL) {
@@ -420,62 +421,62 @@ void EffectBlure_DrawElemNoInterpolation(EffectBlure* this, EffectBlureElement* 
     vtx[3].v = baseVtx;
 
     ratio = (f32)elem->timer / (f32)this->elemDuration;
-    EffectBlure_GetComputedValues(this, index, ratio, &sp8C, &sp84, &sp7C, &sp78);
+    EffectBlure_GetComputedValues(this, index, ratio, &p1Pos, &p2Pos, &p1Color, &p2Color);
 
-    sp60.x = sp84.x;
-    sp60.y = sp84.y;
-    sp60.z = sp84.z;
-    Math_Vec3f_Diff(&sp60, &sp6C, &sp54);
-    Math_Vec3f_Scale(&sp54, 10.0f);
-    vtx[0].v.ob[0] = sp54.x;
-    vtx[0].v.ob[1] = sp54.y;
-    vtx[0].v.ob[2] = sp54.z;
-    vtx[0].v.cn[0] = sp78.r;
-    vtx[0].v.cn[1] = sp78.g;
-    vtx[0].v.cn[2] = sp78.b;
-    vtx[0].v.cn[3] = sp78.a;
+    endpointPos.x = p2Pos.x;
+    endpointPos.y = p2Pos.y;
+    endpointPos.z = p2Pos.z;
+    Math_Vec3f_Diff(&endpointPos, &basePos, &vertexOffset);
+    Math_Vec3f_Scale(&vertexOffset, 10.0f);
+    vtx[0].v.ob[0] = vertexOffset.x;
+    vtx[0].v.ob[1] = vertexOffset.y;
+    vtx[0].v.ob[2] = vertexOffset.z;
+    vtx[0].v.cn[0] = p2Color.r;
+    vtx[0].v.cn[1] = p2Color.g;
+    vtx[0].v.cn[2] = p2Color.b;
+    vtx[0].v.cn[3] = p2Color.a;
 
-    sp60.x = sp8C.x;
-    sp60.y = sp8C.y;
-    sp60.z = sp8C.z;
-    Math_Vec3f_Diff(&sp60, &sp6C, &sp54);
-    Math_Vec3f_Scale(&sp54, 10.0f);
-    vtx[1].v.ob[0] = sp54.x;
-    vtx[1].v.ob[1] = sp54.y;
-    vtx[1].v.ob[2] = sp54.z;
-    vtx[1].v.cn[0] = sp7C.r;
-    vtx[1].v.cn[1] = sp7C.g;
-    vtx[1].v.cn[2] = sp7C.b;
-    vtx[1].v.cn[3] = sp7C.a;
+    endpointPos.x = p1Pos.x;
+    endpointPos.y = p1Pos.y;
+    endpointPos.z = p1Pos.z;
+    Math_Vec3f_Diff(&endpointPos, &basePos, &vertexOffset);
+    Math_Vec3f_Scale(&vertexOffset, 10.0f);
+    vtx[1].v.ob[0] = vertexOffset.x;
+    vtx[1].v.ob[1] = vertexOffset.y;
+    vtx[1].v.ob[2] = vertexOffset.z;
+    vtx[1].v.cn[0] = p1Color.r;
+    vtx[1].v.cn[1] = p1Color.g;
+    vtx[1].v.cn[2] = p1Color.b;
+    vtx[1].v.cn[3] = p1Color.a;
 
     ratio = (f32)(elem + 1)->timer / (f32)this->elemDuration;
-    EffectBlure_GetComputedValues(this, index + 1, ratio, &sp8C, &sp84, &sp7C, &sp78);
+    EffectBlure_GetComputedValues(this, index + 1, ratio, &p1Pos, &p2Pos, &p1Color, &p2Color);
 
-    sp60.x = sp8C.x;
-    sp60.y = sp8C.y;
-    sp60.z = sp8C.z;
-    Math_Vec3f_Diff(&sp60, &sp6C, &sp54);
-    Math_Vec3f_Scale(&sp54, 10.0f);
-    vtx[2].v.ob[0] = sp54.x;
-    vtx[2].v.ob[1] = sp54.y;
-    vtx[2].v.ob[2] = sp54.z;
-    vtx[2].v.cn[0] = sp7C.r;
-    vtx[2].v.cn[1] = sp7C.g;
-    vtx[2].v.cn[2] = sp7C.b;
-    vtx[2].v.cn[3] = sp7C.a;
+    endpointPos.x = p1Pos.x;
+    endpointPos.y = p1Pos.y;
+    endpointPos.z = p1Pos.z;
+    Math_Vec3f_Diff(&endpointPos, &basePos, &vertexOffset);
+    Math_Vec3f_Scale(&vertexOffset, 10.0f);
+    vtx[2].v.ob[0] = vertexOffset.x;
+    vtx[2].v.ob[1] = vertexOffset.y;
+    vtx[2].v.ob[2] = vertexOffset.z;
+    vtx[2].v.cn[0] = p1Color.r;
+    vtx[2].v.cn[1] = p1Color.g;
+    vtx[2].v.cn[2] = p1Color.b;
+    vtx[2].v.cn[3] = p1Color.a;
 
-    sp60.x = sp84.x;
-    sp60.y = sp84.y;
-    sp60.z = sp84.z;
-    Math_Vec3f_Diff(&sp60, &sp6C, &sp54);
-    Math_Vec3f_Scale(&sp54, 10.0f);
-    vtx[3].v.ob[0] = sp54.x;
-    vtx[3].v.ob[1] = sp54.y;
-    vtx[3].v.ob[2] = sp54.z;
-    vtx[3].v.cn[0] = sp78.r;
-    vtx[3].v.cn[1] = sp78.g;
-    vtx[3].v.cn[2] = sp78.b;
-    vtx[3].v.cn[3] = sp78.a;
+    endpointPos.x = p2Pos.x;
+    endpointPos.y = p2Pos.y;
+    endpointPos.z = p2Pos.z;
+    Math_Vec3f_Diff(&endpointPos, &basePos, &vertexOffset);
+    Math_Vec3f_Scale(&vertexOffset, 10.0f);
+    vtx[3].v.ob[0] = vertexOffset.x;
+    vtx[3].v.ob[1] = vertexOffset.y;
+    vtx[3].v.ob[2] = vertexOffset.z;
+    vtx[3].v.cn[0] = p2Color.r;
+    vtx[3].v.cn[1] = p2Color.g;
+    vtx[3].v.cn[2] = p2Color.b;
+    vtx[3].v.cn[3] = p2Color.a;
 
     if (1) {}
 
@@ -490,159 +491,159 @@ void EffectBlure_DrawElemHermiteInterpolation(EffectBlure* this, EffectBlureElem
                                               GraphicsContext* gfxCtx) {
     static Vtx_t baseVtx = VTX_T(0, 0, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
     Vtx* vtx;
-    Vec3s sp1EC;
-    Vec3s sp1E4;
+    Vec3s computedP1;
+    Vec3s computedP2;
     f32 ratio;
-    Color_RGBA8 sp1DC;
-    Color_RGBA8 sp1D8;
-    Vec3f sp1CC;
-    Vec3f sp1C0;
-    Vec3f sp1B4;
-    Vec3f sp1A8;
-    Color_RGBA8 sp1A4;
-    Color_RGBA8 sp1A0;
-    Color_RGBA8 sp19C;
-    Color_RGBA8 sp198;
-    Vec3f sp18C;
-    Vec3f sp180;
-    Vec3f sp174;
-    Vec3f sp168;
+    Color_RGBA8 ignoredColor1;
+    Color_RGBA8 ignoredColor2;
+    Vec3f curP1;
+    Vec3f curP2;
+    Vec3f curP1Tangent;
+    Vec3f curP2Tangent;
+    Color_RGBA8 curP1Color;
+    Color_RGBA8 curP2Color;
+    Color_RGBA8 nextP1Color;
+    Color_RGBA8 nextP2Color;
+    Vec3f nextP1;
+    Vec3f nextP2;
+    Vec3f nextP1Tangent;
+    Vec3f nextP2Tangent;
     s32 i;
-    Vec3f sp158;
-    Vec3f sp14C;
-    Color_RGBA8 sp148;
-    Color_RGBA8 sp144;
-    Vec3f sp138;
+    Vec3f p1VertexOffset;
+    Vec3f p2VertexOffset;
+    Color_RGBA8 startP1Color;
+    Color_RGBA8 startP2Color;
+    Vec3f basePos;
 
     OPEN_DISPS(gfxCtx, "../z_eff_blure.c", 971);
 
-    Math_Vec3s_ToVec3f(&sp138, &this->elements[0].p2);
+    Math_Vec3s_ToVec3f(&basePos, &this->elements[0].p2);
 
     ratio = (f32)elem->timer / (f32)this->elemDuration;
-    EffectBlure_GetComputedValues(this, index, ratio, &sp1EC, &sp1E4, &sp1A4, &sp1A0);
-    Math_Vec3s_ToVec3f(&sp1CC, &sp1EC);
-    Math_Vec3s_ToVec3f(&sp1C0, &sp1E4);
+    EffectBlure_GetComputedValues(this, index, ratio, &computedP1, &computedP2, &curP1Color, &curP2Color);
+    Math_Vec3s_ToVec3f(&curP1, &computedP1);
+    Math_Vec3s_ToVec3f(&curP2, &computedP2);
 
     ratio = (f32)(elem + 1)->timer / (f32)this->elemDuration;
-    EffectBlure_GetComputedValues(this, index + 1, ratio, &sp1EC, &sp1E4, &sp19C, &sp198);
-    Math_Vec3s_ToVec3f(&sp18C, &sp1EC);
-    Math_Vec3s_ToVec3f(&sp180, &sp1E4);
+    EffectBlure_GetComputedValues(this, index + 1, ratio, &computedP1, &computedP2, &nextP1Color, &nextP2Color);
+    Math_Vec3s_ToVec3f(&nextP1, &computedP1);
+    Math_Vec3s_ToVec3f(&nextP2, &computedP2);
 
     if ((elem->flags & 3) == 2) {
-        Math_Vec3f_Diff(&sp18C, &sp1CC, &sp1B4);
-        Math_Vec3f_Diff(&sp180, &sp1C0, &sp1A8);
+        Math_Vec3f_Diff(&nextP1, &curP1, &curP1Tangent);
+        Math_Vec3f_Diff(&nextP2, &curP2, &curP2Tangent);
     } else {
-        Vec3f sp118;
-        Vec3f sp10C;
+        Vec3f prevP1;
+        Vec3f prevP2;
 
         ASSERT(index - 1 >= 0, "index - 1 >= 0", "../z_eff_blure.c", 1005);
 
         ratio = (f32)(elem - 1)->timer / (f32)this->elemDuration;
-        EffectBlure_GetComputedValues(this, index - 1, ratio, &sp1EC, &sp1E4, &sp1DC, &sp1D8);
-        Math_Vec3s_ToVec3f(&sp118, &sp1EC);
-        Math_Vec3s_ToVec3f(&sp10C, &sp1E4);
-        Math_Vec3f_Diff(&sp18C, &sp118, &sp1B4);
-        Math_Vec3f_Diff(&sp180, &sp10C, &sp1A8);
+        EffectBlure_GetComputedValues(this, index - 1, ratio, &computedP1, &computedP2, &ignoredColor1, &ignoredColor2);
+        Math_Vec3s_ToVec3f(&prevP1, &computedP1);
+        Math_Vec3s_ToVec3f(&prevP2, &computedP2);
+        Math_Vec3f_Diff(&nextP1, &prevP1, &curP1Tangent);
+        Math_Vec3f_Diff(&nextP2, &prevP2, &curP2Tangent);
     }
 
-    Math_Vec3f_Scale(&sp1B4, 0.5f);
-    Math_Vec3f_Scale(&sp1A8, 0.5f);
+    Math_Vec3f_Scale(&curP1Tangent, 0.5f);
+    Math_Vec3f_Scale(&curP2Tangent, 0.5f);
 
     if (((elem + 1)->flags & 3) == 2) {
-        Math_Vec3f_Diff(&sp18C, &sp1CC, &sp174);
-        Math_Vec3f_Diff(&sp180, &sp1C0, &sp168);
+        Math_Vec3f_Diff(&nextP1, &curP1, &nextP1Tangent);
+        Math_Vec3f_Diff(&nextP2, &curP2, &nextP2Tangent);
     } else {
-        Vec3f sp100;
-        Vec3f spF4;
+        Vec3f next2P1;
+        Vec3f next2P2;
 
         ASSERT(index + 2 < this->numElements, "index + 2 < this2->now_edge_num", "../z_eff_blure.c", 1032);
 
         ratio = (f32)(elem + 2)->timer / (f32)this->elemDuration;
-        EffectBlure_GetComputedValues(this, index + 2, ratio, &sp1EC, &sp1E4, &sp1DC, &sp1D8);
-        Math_Vec3s_ToVec3f(&sp100, &sp1EC);
-        Math_Vec3s_ToVec3f(&spF4, &sp1E4);
-        Math_Vec3f_Diff(&sp100, &sp1CC, &sp174);
-        Math_Vec3f_Diff(&spF4, &sp1C0, &sp168);
+        EffectBlure_GetComputedValues(this, index + 2, ratio, &computedP1, &computedP2, &ignoredColor1, &ignoredColor2);
+        Math_Vec3s_ToVec3f(&next2P1, &computedP1);
+        Math_Vec3s_ToVec3f(&next2P2, &computedP2);
+        Math_Vec3f_Diff(&next2P1, &curP1, &nextP1Tangent);
+        Math_Vec3f_Diff(&next2P2, &curP2, &nextP2Tangent);
     }
 
-    Math_Vec3f_Scale(&sp174, 0.5f);
-    Math_Vec3f_Scale(&sp168, 0.5f);
+    Math_Vec3f_Scale(&nextP1Tangent, 0.5f);
+    Math_Vec3f_Scale(&nextP2Tangent, 0.5f);
 
     vtx = GRAPH_ALLOC(gfxCtx, sizeof(Vtx[16]));
     if (vtx == NULL) {
         PRINTF(T("z_eff_blure.c::SQ_HermiteInterpolate_disp() 頂点確保できず。\n",
                  "z_eff_blure.c::SQ_HermiteInterpolate_disp() Vertices cannot be secured.\n"));
     } else {
-        Math_Vec3f_Diff(&sp1CC, &sp138, &sp158);
-        Math_Vec3f_Scale(&sp158, 10.0f);
-        Math_Vec3f_Diff(&sp1C0, &sp138, &sp14C);
-        Math_Vec3f_Scale(&sp14C, 10.0f);
+        Math_Vec3f_Diff(&curP1, &basePos, &p1VertexOffset);
+        Math_Vec3f_Scale(&p1VertexOffset, 10.0f);
+        Math_Vec3f_Diff(&curP2, &basePos, &p2VertexOffset);
+        Math_Vec3f_Scale(&p2VertexOffset, 10.0f);
 
-        Color_RGBA8_Copy(&sp148, &sp1A4);
-        Color_RGBA8_Copy(&sp144, &sp1A0);
+        Color_RGBA8_Copy(&startP1Color, &curP1Color);
+        Color_RGBA8_Copy(&startP2Color, &curP2Color);
 
         vtx[0].v = baseVtx;
         vtx[1].v = baseVtx;
 
-        vtx[0].v.ob[0] = Math_FNearbyIntF(sp158.x);
-        vtx[0].v.ob[1] = Math_FNearbyIntF(sp158.y);
-        vtx[0].v.ob[2] = Math_FNearbyIntF(sp158.z);
-        vtx[0].v.cn[0] = sp148.r;
-        vtx[0].v.cn[1] = sp148.g;
-        vtx[0].v.cn[2] = sp148.b;
-        vtx[0].v.cn[3] = sp148.a;
-        vtx[1].v.ob[0] = Math_FNearbyIntF(sp14C.x);
-        vtx[1].v.ob[1] = Math_FNearbyIntF(sp14C.y);
-        vtx[1].v.ob[2] = Math_FNearbyIntF(sp14C.z);
-        vtx[1].v.cn[0] = sp144.r;
-        vtx[1].v.cn[1] = sp144.g;
-        vtx[1].v.cn[2] = sp144.b;
-        vtx[1].v.cn[3] = sp144.a;
+        vtx[0].v.ob[0] = Math_FNearbyIntF(p1VertexOffset.x);
+        vtx[0].v.ob[1] = Math_FNearbyIntF(p1VertexOffset.y);
+        vtx[0].v.ob[2] = Math_FNearbyIntF(p1VertexOffset.z);
+        vtx[0].v.cn[0] = startP1Color.r;
+        vtx[0].v.cn[1] = startP1Color.g;
+        vtx[0].v.cn[2] = startP1Color.b;
+        vtx[0].v.cn[3] = startP1Color.a;
+        vtx[1].v.ob[0] = Math_FNearbyIntF(p2VertexOffset.x);
+        vtx[1].v.ob[1] = Math_FNearbyIntF(p2VertexOffset.y);
+        vtx[1].v.ob[2] = Math_FNearbyIntF(p2VertexOffset.z);
+        vtx[1].v.cn[0] = startP2Color.r;
+        vtx[1].v.cn[1] = startP2Color.g;
+        vtx[1].v.cn[2] = startP2Color.b;
+        vtx[1].v.cn[3] = startP2Color.a;
 
         for (i = 1; i < 8; i++) {
             s32 j1 = 2 * i;
             s32 j2 = 2 * i + 1;
-            Vec3f spE0;
-            f32 temp_f28 = i / 7.0f;                               // t
-            f32 temp_f0 = temp_f28 * temp_f28;                     // t^2
-            f32 temp_f2 = temp_f0 * temp_f28;                      // t^3
-            f32 temp_f20 = temp_f2 - temp_f0;                      // t^3 - t^2
-            f32 temp_f22 = temp_f2 - 2.0f * temp_f0 + temp_f28;    // t^3 - 2t^2 + t
-            f32 temp_f24 = 2.0f * temp_f2 - temp_f0 * 3.0f + 1.0f; // 2t^3 - 3t^2 + 1
-            f32 temp_f26 = temp_f0 * 3.0f - 2.0f * temp_f2;        // 3t^2 - 2t^3
+            Vec3f interpPos;
+            f32 t = i / 7.0f;                       // t
+            f32 t2 = t * t;                         // t^2
+            f32 t3 = t2 * t;                        // t^3
+            f32 h11 = t3 - t2;                      // t^3 - t^2
+            f32 h10 = t3 - 2.0f * t2 + t;           // t^3 - 2t^2 + t
+            f32 h00 = 2.0f * t3 - t2 * 3.0f + 1.0f; // 2t^3 - 3t^2 + 1
+            f32 h01 = t2 * 3.0f - 2.0f * t3;        // 3t^2 - 2t^3
             STACK_PADS(s32, 2);
 
             // p = (2t^3 - 3t^2 + 1)p0 + (3t^2 - 2t^3)p1 + (t^3 - 2t^2 + t)m0 + (t^3 - t^2)m1
-            spE0.x = (temp_f24 * sp1CC.x) + (temp_f26 * sp18C.x) + (temp_f22 * sp1B4.x) + (temp_f20 * sp174.x);
-            spE0.y = (temp_f24 * sp1CC.y) + (temp_f26 * sp18C.y) + (temp_f22 * sp1B4.y) + (temp_f20 * sp174.y);
-            spE0.z = (temp_f24 * sp1CC.z) + (temp_f26 * sp18C.z) + (temp_f22 * sp1B4.z) + (temp_f20 * sp174.z);
-            Math_Vec3f_Diff(&spE0, &sp138, &sp158);
-            Math_Vec3f_Scale(&sp158, 10.0f);
+            interpPos.x = (h00 * curP1.x) + (h01 * nextP1.x) + (h10 * curP1Tangent.x) + (h11 * nextP1Tangent.x);
+            interpPos.y = (h00 * curP1.y) + (h01 * nextP1.y) + (h10 * curP1Tangent.y) + (h11 * nextP1Tangent.y);
+            interpPos.z = (h00 * curP1.z) + (h01 * nextP1.z) + (h10 * curP1Tangent.z) + (h11 * nextP1Tangent.z);
+            Math_Vec3f_Diff(&interpPos, &basePos, &p1VertexOffset);
+            Math_Vec3f_Scale(&p1VertexOffset, 10.0f);
 
-            spE0.x = (temp_f24 * sp1C0.x) + (temp_f26 * sp180.x) + (temp_f22 * sp1A8.x) + (temp_f20 * sp168.x);
-            spE0.y = (temp_f24 * sp1C0.y) + (temp_f26 * sp180.y) + (temp_f22 * sp1A8.y) + (temp_f20 * sp168.y);
-            spE0.z = (temp_f24 * sp1C0.z) + (temp_f26 * sp180.z) + (temp_f22 * sp1A8.z) + (temp_f20 * sp168.z);
-            Math_Vec3f_Diff(&spE0, &sp138, &sp14C);
-            Math_Vec3f_Scale(&sp14C, 10.0f);
+            interpPos.x = (h00 * curP2.x) + (h01 * nextP2.x) + (h10 * curP2Tangent.x) + (h11 * nextP2Tangent.x);
+            interpPos.y = (h00 * curP2.y) + (h01 * nextP2.y) + (h10 * curP2Tangent.y) + (h11 * nextP2Tangent.y);
+            interpPos.z = (h00 * curP2.z) + (h01 * nextP2.z) + (h10 * curP2Tangent.z) + (h11 * nextP2Tangent.z);
+            Math_Vec3f_Diff(&interpPos, &basePos, &p2VertexOffset);
+            Math_Vec3f_Scale(&p2VertexOffset, 10.0f);
 
             vtx[j1].v = baseVtx;
             vtx[j2].v = baseVtx;
 
-            vtx[j1].v.ob[0] = Math_FNearbyIntF(sp158.x);
-            vtx[j1].v.ob[1] = Math_FNearbyIntF(sp158.y);
-            vtx[j1].v.ob[2] = Math_FNearbyIntF(sp158.z);
-            vtx[j1].v.cn[0] = EffectSs_LerpU8(sp1A4.r, sp19C.r, temp_f28);
-            vtx[j1].v.cn[1] = EffectSs_LerpU8(sp1A4.g, sp19C.g, temp_f28);
-            vtx[j1].v.cn[2] = EffectSs_LerpU8(sp1A4.b, sp19C.b, temp_f28);
-            vtx[j1].v.cn[3] = EffectSs_LerpU8(sp1A4.a, sp19C.a, temp_f28);
+            vtx[j1].v.ob[0] = Math_FNearbyIntF(p1VertexOffset.x);
+            vtx[j1].v.ob[1] = Math_FNearbyIntF(p1VertexOffset.y);
+            vtx[j1].v.ob[2] = Math_FNearbyIntF(p1VertexOffset.z);
+            vtx[j1].v.cn[0] = EffectSs_LerpU8(curP1Color.r, nextP1Color.r, t);
+            vtx[j1].v.cn[1] = EffectSs_LerpU8(curP1Color.g, nextP1Color.g, t);
+            vtx[j1].v.cn[2] = EffectSs_LerpU8(curP1Color.b, nextP1Color.b, t);
+            vtx[j1].v.cn[3] = EffectSs_LerpU8(curP1Color.a, nextP1Color.a, t);
 
-            vtx[j2].v.ob[0] = Math_FNearbyIntF(sp14C.x);
-            vtx[j2].v.ob[1] = Math_FNearbyIntF(sp14C.y);
-            vtx[j2].v.ob[2] = Math_FNearbyIntF(sp14C.z);
-            vtx[j2].v.cn[0] = EffectSs_LerpU8(sp1A0.r, sp198.r, temp_f28);
-            vtx[j2].v.cn[1] = EffectSs_LerpU8(sp1A0.g, sp198.g, temp_f28);
-            vtx[j2].v.cn[2] = EffectSs_LerpU8(sp1A0.b, sp198.b, temp_f28);
-            vtx[j2].v.cn[3] = EffectSs_LerpU8(sp1A0.a, sp198.a, temp_f28);
+            vtx[j2].v.ob[0] = Math_FNearbyIntF(p2VertexOffset.x);
+            vtx[j2].v.ob[1] = Math_FNearbyIntF(p2VertexOffset.y);
+            vtx[j2].v.ob[2] = Math_FNearbyIntF(p2VertexOffset.z);
+            vtx[j2].v.cn[0] = EffectSs_LerpU8(curP2Color.r, nextP2Color.r, t);
+            vtx[j2].v.cn[1] = EffectSs_LerpU8(curP2Color.g, nextP2Color.g, t);
+            vtx[j2].v.cn[2] = EffectSs_LerpU8(curP2Color.b, nextP2Color.b, t);
+            vtx[j2].v.cn[3] = EffectSs_LerpU8(curP2Color.a, nextP2Color.a, t);
         }
 
         gSPVertex(POLY_XLU_DISP++, vtx, 16, 0);
@@ -662,9 +663,9 @@ void EffectBlure_DrawSmooth(EffectBlure* this2, GraphicsContext* gfxCtx) {
     EffectBlure* this = this2;
     EffectBlureElement* elem;
     s32 i;
-    MtxF spDC;
-    MtxF sp9C;
-    MtxF sp5C;
+    MtxF translateMtx;
+    MtxF scaleMtx;
+    MtxF transformMtx;
     Mtx* mtx;
 
     OPEN_DISPS(gfxCtx, "../z_eff_blure.c", 1201);
@@ -684,11 +685,11 @@ void EffectBlure_DrawSmooth(EffectBlure* this2, GraphicsContext* gfxCtx) {
     this->elements[this->numElements - 1].flags |= 2;
 
     EffectBlure_SetupSmooth(this, gfxCtx);
-    SkinMatrix_SetTranslate(&spDC, this->elements[0].p2.x, this->elements[0].p2.y, this->elements[0].p2.z);
-    SkinMatrix_SetScale(&sp9C, 0.1f, 0.1f, 0.1f);
-    SkinMatrix_MtxFMtxFMult(&spDC, &sp9C, &sp5C);
+    SkinMatrix_SetTranslate(&translateMtx, this->elements[0].p2.x, this->elements[0].p2.y, this->elements[0].p2.z);
+    SkinMatrix_SetScale(&scaleMtx, 0.1f, 0.1f, 0.1f);
+    SkinMatrix_MtxFMtxFMult(&translateMtx, &scaleMtx, &transformMtx);
 
-    mtx = SkinMatrix_MtxFToNewMtx(gfxCtx, &sp5C);
+    mtx = SkinMatrix_MtxFToNewMtx(gfxCtx, &transformMtx);
     if (mtx == NULL) {
         return;
     }
@@ -762,14 +763,14 @@ void EffectBlure_DrawSimpleVertices(GraphicsContext* gfxCtx, EffectBlure* this, 
     gDPPipeSync(POLY_XLU_DISP++);
 
     {
-        Vec3f sp1B0;
-        Vec3f sp1A4;
-        Vec3f sp198;
+        Vec3f curMidpoint;
+        Vec3f nextMidpoint;
+        Vec3f axis;
         f32 alphaRatio;
-        MtxF sp154;
-        MtxF sp114;
-        MtxF spD4;
-        MtxF sp94;
+        MtxF translateMtx;
+        MtxF rotateMtx;
+        MtxF translateRotateMtx;
+        MtxF transformMtx;
         f32 scale;
         s32 i;
 
@@ -785,27 +786,27 @@ void EffectBlure_DrawSimpleVertices(GraphicsContext* gfxCtx, EffectBlure* this, 
             gSP2Triangles(POLY_XLU_DISP++, 0, 1, 3, 0, 0, 3, 2, 0);
 
             if (this->flags & 4) {
-                sp1B0.x = ((f32)vtx[4 * i + 0].v.ob[0] + (f32)vtx[4 * i + 1].v.ob[0]) * 0.5f;
-                sp1B0.y = ((f32)vtx[4 * i + 0].v.ob[1] + (f32)vtx[4 * i + 1].v.ob[1]) * 0.5f;
-                sp1B0.z = ((f32)vtx[4 * i + 0].v.ob[2] + (f32)vtx[4 * i + 1].v.ob[2]) * 0.5f;
-                sp1A4.x = ((f32)vtx[4 * i + 2].v.ob[0] + (f32)vtx[4 * i + 3].v.ob[0]) * 0.5f;
-                sp1A4.y = ((f32)vtx[4 * i + 2].v.ob[1] + (f32)vtx[4 * i + 3].v.ob[1]) * 0.5f;
-                sp1A4.z = ((f32)vtx[4 * i + 2].v.ob[2] + (f32)vtx[4 * i + 3].v.ob[2]) * 0.5f;
+                curMidpoint.x = ((f32)vtx[4 * i + 0].v.ob[0] + (f32)vtx[4 * i + 1].v.ob[0]) * 0.5f;
+                curMidpoint.y = ((f32)vtx[4 * i + 0].v.ob[1] + (f32)vtx[4 * i + 1].v.ob[1]) * 0.5f;
+                curMidpoint.z = ((f32)vtx[4 * i + 0].v.ob[2] + (f32)vtx[4 * i + 1].v.ob[2]) * 0.5f;
+                nextMidpoint.x = ((f32)vtx[4 * i + 2].v.ob[0] + (f32)vtx[4 * i + 3].v.ob[0]) * 0.5f;
+                nextMidpoint.y = ((f32)vtx[4 * i + 2].v.ob[1] + (f32)vtx[4 * i + 3].v.ob[1]) * 0.5f;
+                nextMidpoint.z = ((f32)vtx[4 * i + 2].v.ob[2] + (f32)vtx[4 * i + 3].v.ob[2]) * 0.5f;
 
-                Math_Vec3f_Diff(&sp1A4, &sp1B0, &sp198);
-                scale = sqrtf(SQ(sp198.x) + SQ(sp198.y) + SQ(sp198.z));
+                Math_Vec3f_Diff(&nextMidpoint, &curMidpoint, &axis);
+                scale = sqrtf(SQ(axis.x) + SQ(axis.y) + SQ(axis.z));
 
                 if (fabsf(scale) > 0.0005f) {
                     scale = 1.0f / scale;
-                    Math_Vec3f_Scale(&sp198, scale);
+                    Math_Vec3f_Scale(&axis, scale);
 
-                    SkinMatrix_SetTranslate(&sp154, sp1B0.x, sp1B0.y, sp1B0.z);
-                    SkinMatrix_SetRotateAxis(&sp114, 0x3FFF, sp198.x, sp198.y, sp198.z);
-                    SkinMatrix_MtxFMtxFMult(&sp154, &sp114, &spD4);
-                    SkinMatrix_SetTranslate(&sp154, -sp1B0.x, -sp1B0.y, -sp1B0.z);
-                    SkinMatrix_MtxFMtxFMult(&spD4, &sp154, &sp94);
+                    SkinMatrix_SetTranslate(&translateMtx, curMidpoint.x, curMidpoint.y, curMidpoint.z);
+                    SkinMatrix_SetRotateAxis(&rotateMtx, 0x3FFF, axis.x, axis.y, axis.z);
+                    SkinMatrix_MtxFMtxFMult(&translateMtx, &rotateMtx, &translateRotateMtx);
+                    SkinMatrix_SetTranslate(&translateMtx, -curMidpoint.x, -curMidpoint.y, -curMidpoint.z);
+                    SkinMatrix_MtxFMtxFMult(&translateRotateMtx, &translateMtx, &transformMtx);
 
-                    mtx = SkinMatrix_MtxFToNewMtx(gfxCtx, &sp94);
+                    mtx = SkinMatrix_MtxFToNewMtx(gfxCtx, &transformMtx);
                     if (mtx == NULL) {
                         PRINTF(T("EffectBlureInfo2_disp_makeDisplayList()マトリックス取れないので,強制終了\n",
                                  "EffectBlureInfo2_disp_makeDisplayList() Forced termination because a matrix cannot "
@@ -847,11 +848,11 @@ void EffectBlure_DrawSimple(EffectBlure* this2, GraphicsContext* gfxCtx) {
     s32 vtxCount;
     s32 i;
     s32 j;
-    Vec3s sp74;
-    Vec3s sp6C;
+    Vec3s p1Pos;
+    Vec3s p2Pos;
     f32 ratio;
-    Color_RGBA8 sp64;
-    Color_RGBA8 sp60;
+    Color_RGBA8 p1Color;
+    Color_RGBA8 p2Color;
 
     if (this->numElements >= 2) {
         vtxCount = this->numElements * 4;
@@ -882,50 +883,50 @@ void EffectBlure_DrawSimple(EffectBlure* this2, GraphicsContext* gfxCtx) {
             elem = &this->elements[i];
 
             ratio = (f32)elem->timer / (f32)this->elemDuration;
-            EffectBlure_GetComputedValues(this, i, ratio, &sp74, &sp6C, &sp64, &sp60);
+            EffectBlure_GetComputedValues(this, i, ratio, &p1Pos, &p2Pos, &p1Color, &p2Color);
 
             j = i * 4 - 2;
             if (j >= 0) {
-                vtx[j].v.ob[0] = sp74.x;
-                vtx[j].v.ob[1] = sp74.y;
-                vtx[j].v.ob[2] = sp74.z;
-                vtx[j].v.cn[0] = sp64.r;
-                vtx[j].v.cn[1] = sp64.g;
-                vtx[j].v.cn[2] = sp64.b;
-                vtx[j].v.cn[3] = sp64.a;
+                vtx[j].v.ob[0] = p1Pos.x;
+                vtx[j].v.ob[1] = p1Pos.y;
+                vtx[j].v.ob[2] = p1Pos.z;
+                vtx[j].v.cn[0] = p1Color.r;
+                vtx[j].v.cn[1] = p1Color.g;
+                vtx[j].v.cn[2] = p1Color.b;
+                vtx[j].v.cn[3] = p1Color.a;
             }
 
             j++;
             if (j >= 0) {
-                vtx[j].v.ob[0] = sp6C.x;
-                vtx[j].v.ob[1] = sp6C.y;
-                vtx[j].v.ob[2] = sp6C.z;
-                vtx[j].v.cn[0] = sp60.r;
-                vtx[j].v.cn[1] = sp60.g;
-                vtx[j].v.cn[2] = sp60.b;
-                vtx[j].v.cn[3] = sp60.a;
+                vtx[j].v.ob[0] = p2Pos.x;
+                vtx[j].v.ob[1] = p2Pos.y;
+                vtx[j].v.ob[2] = p2Pos.z;
+                vtx[j].v.cn[0] = p2Color.r;
+                vtx[j].v.cn[1] = p2Color.g;
+                vtx[j].v.cn[2] = p2Color.b;
+                vtx[j].v.cn[3] = p2Color.a;
             }
 
             j++;
             if (vtxCount >= j) {
-                vtx[j].v.ob[0] = sp74.x;
-                vtx[j].v.ob[1] = sp74.y;
-                vtx[j].v.ob[2] = sp74.z;
-                vtx[j].v.cn[0] = sp64.r;
-                vtx[j].v.cn[1] = sp64.g;
-                vtx[j].v.cn[2] = sp64.b;
-                vtx[j].v.cn[3] = sp64.a;
+                vtx[j].v.ob[0] = p1Pos.x;
+                vtx[j].v.ob[1] = p1Pos.y;
+                vtx[j].v.ob[2] = p1Pos.z;
+                vtx[j].v.cn[0] = p1Color.r;
+                vtx[j].v.cn[1] = p1Color.g;
+                vtx[j].v.cn[2] = p1Color.b;
+                vtx[j].v.cn[3] = p1Color.a;
             }
 
             j++;
             if (vtxCount >= j) {
-                vtx[j].v.ob[0] = sp6C.x;
-                vtx[j].v.ob[1] = sp6C.y;
-                vtx[j].v.ob[2] = sp6C.z;
-                vtx[j].v.cn[0] = sp60.r;
-                vtx[j].v.cn[1] = sp60.g;
-                vtx[j].v.cn[2] = sp60.b;
-                vtx[j].v.cn[3] = sp60.a;
+                vtx[j].v.ob[0] = p2Pos.x;
+                vtx[j].v.ob[1] = p2Pos.y;
+                vtx[j].v.ob[2] = p2Pos.z;
+                vtx[j].v.cn[0] = p2Color.r;
+                vtx[j].v.cn[1] = p2Color.g;
+                vtx[j].v.cn[2] = p2Color.b;
+                vtx[j].v.cn[3] = p2Color.a;
             }
         }
 

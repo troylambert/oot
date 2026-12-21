@@ -1132,7 +1132,8 @@ void EnDekubaba_DrawShadow(EnDekubaba* this, PlayState* play) {
     OPEN_DISPS(play->state.gfxCtx, "../z_en_dekubaba.c", 2692);
     Gfx_SetupDL_44Xlu(play->state.gfxCtx);
     gDPSetPrimColor(POLY_XLU_DISP++, 0x00, 0x00, 0, 0, 0, 255);
-    func_80038A28(this->floorPoly, this->actor.home.pos.x, this->actor.home.pos.y, this->actor.home.pos.z, &mf);
+    CollisionPoly_GetTransformMatrix(this->floorPoly, this->actor.home.pos.x, this->actor.home.pos.y,
+                                     this->actor.home.pos.z, &mf);
     Matrix_Mult(&mf, MTXMODE_NEW);
     scale = this->scaleFac * 0.15f;
     Matrix_Scale(scale, 1.0f, scale, MTXMODE_APPLY);

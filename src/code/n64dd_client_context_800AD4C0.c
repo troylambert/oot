@@ -6,7 +6,8 @@
 #include "cutscene.h"
 #include "save.h"
 
-n64ddStruct_800FEE70_pointers D_800FEE70 = {
+// Context table and game/libultra entry points exposed to the N64DD client.
+N64DDClientContext gN64DDClientContext = {
     func_801C7C1C,
     NULL,
     NULL,
@@ -16,7 +17,7 @@ n64ddStruct_800FEE70_pointers D_800FEE70 = {
     Fault_WaitForInput,
     Fault_AddHungupAndCrashImpl,
     Fault_AddHungupAndCrash,
-    func_800AD598,
+    N64DD_UnusedCallback,
     _Printf,
     osCreateThread,
     osDestroyThread,
@@ -53,34 +54,35 @@ n64ddStruct_800FEE70_pointers D_800FEE70 = {
     NULL,
 };
 
-n64ddStruct_80121220* B_80121220;
+// Currently registered N64DD client callbacks.
+N64DDClient* gN64DDClient;
 
-n64ddStruct_80121220* func_800AD4C0(n64ddStruct_80121220* arg0) {
-    n64ddStruct_800FEE70_pointers* temp_a0 = func_800AD560();
+N64DDClient* N64DD_RegisterClient(N64DDClient* client) {
+    N64DDClientContext* clientContext = N64DD_PrepareClientContext();
 
-    if (arg0 != NULL && arg0->unk_00 != NULL) {
-        arg0->unk_00(temp_a0, arg0);
+    if (client != NULL && client->init != NULL) {
+        client->init(clientContext, client);
     }
-    B_80121220 = arg0;
-    return B_80121220;
+    gN64DDClient = client;
+    return gN64DDClient;
 }
 
-void func_800AD51C(void) {
-    if ((B_80121220 != NULL) && (B_80121220->unk_04 != NULL)) {
-        B_80121220->unk_04();
+void N64DD_UnregisterClient(void) {
+    if ((gN64DDClient != NULL) && (gN64DDClient->shutdown != NULL)) {
+        gN64DDClient->shutdown();
     }
-    B_80121220 = NULL;
+    gN64DDClient = NULL;
 }
 
-n64ddStruct_800FEE70_pointers* func_800AD560(void) {
-    D_800FEE70.unk_04 = 0;
-    D_800FEE70.unk_08 = gRegEditor;
-    D_800FEE70.unk_88 = &gSaveContext;
-    return &D_800FEE70;
+N64DDClientContext* N64DD_PrepareClientContext(void) {
+    gN64DDClientContext.unk_04 = 0;
+    gN64DDClientContext.regEditor = gRegEditor;
+    gN64DDClientContext.saveContext = &gSaveContext;
+    return &gN64DDClientContext;
 }
 
-void func_800AD590(void) {
+void N64DD_UnusedStub(void) {
 }
 
-void func_800AD598(UNUSED s32 arg0, UNUSED s32 arg1, UNUSED s32 arg2) {
+void N64DD_UnusedCallback(UNUSED s32 arg0, UNUSED s32 arg1, UNUSED s32 arg2) {
 }

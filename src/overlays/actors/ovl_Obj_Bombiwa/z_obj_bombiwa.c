@@ -135,7 +135,7 @@ void ObjBombiwa_Update(Actor* thisx, PlayState* play) {
     ObjBombiwa* this = (ObjBombiwa*)thisx;
     STACK_PAD(s32);
 
-    if ((func_80033684(play, &this->actor) != NULL) ||
+    if ((Actor_FindNearbyExplosive(play, &this->actor) != NULL) ||
         ((this->collider.base.acFlags & AC_HIT) && (this->collider.elem.acHitElem->atDmgInfo.dmgFlags & DMG_HAMMER))) {
         ObjBombiwa_Break(this, play);
         Flags_SetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6));

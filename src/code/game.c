@@ -155,7 +155,7 @@ void func_800C4344(UNUSED_NDEBUG GameState* gameState) {
 #endif
 
 #if PLATFORM_N64
-    if (D_80121212 != 0) {
+    if (sN64DDInitialized != 0) {
         func_801C7E78();
     }
 #endif
@@ -281,7 +281,7 @@ void func_800C49F4(GraphicsContext* gfxCtx) {
     gSPDisplayList(OVERLAY_DISP++, newDlist);
 
 #if PLATFORM_N64
-    if (D_80121212 != 0) {
+    if (sN64DDInitialized != 0) {
         func_801C6EA0(&newDlist);
     }
 #endif
@@ -307,11 +307,11 @@ void GameState_Update(GameState* gameState) {
     gameState->main(gameState);
 
 #if PLATFORM_N64
-    if (D_80121212 != 0) {
+    if (sN64DDInitialized != 0) {
         func_801C7E78();
     }
-    if ((B_80121220 != NULL) && (B_80121220->unk_74 != NULL)) {
-        B_80121220->unk_74(gameState);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_74 != NULL)) {
+        gN64DDClient->unk_74(gameState);
     }
 #endif
 

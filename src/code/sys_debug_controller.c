@@ -5,10 +5,10 @@
 
 u32 gIsCtrlr2Valid = false;
 
-void func_800D31F0(void) {
+void SysDebugController_UpdateController2Validity(void) {
     gIsCtrlr2Valid = (gPadMgr.validCtrlrsMask & 2) != 0;
 }
 
-void func_800D3210(void) {
+void SysDebugController_ClearController2Validity(void) {
     gIsCtrlr2Valid = false;
 }

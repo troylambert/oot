@@ -37,16 +37,16 @@ void PauseMapMark_Init(UNUSED PlayState* play) {
     gBossMarkScale = 1.0f;
     gLoadedPauseMarkDataTable = gPauseMapMarkDataTable;
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_34 != NULL)) {
-        B_80121220->unk_34(&gLoadedPauseMarkDataTable);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_34 != NULL)) {
+        gN64DDClient->unk_34(&gLoadedPauseMarkDataTable);
     }
 #endif
 }
 
 void PauseMapMark_Clear(UNUSED PlayState* play) {
 #if PLATFORM_N64
-    if ((B_80121220 != NULL) && (B_80121220->unk_38 != NULL)) {
-        B_80121220->unk_38(&gLoadedPauseMarkDataTable);
+    if ((gN64DDClient != NULL) && (gN64DDClient->unk_38 != NULL)) {
+        gN64DDClient->unk_38(&gLoadedPauseMarkDataTable);
     }
 #endif
     gLoadedPauseMarkDataTable = NULL;

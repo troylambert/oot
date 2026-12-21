@@ -592,7 +592,7 @@ void BgHakaTrap_Draw(Actor* thisx, PlayState* play) {
     STACK_PAD(s32);
 
     if (this->actionFunc == BgHakaTrap_SpikedWall_Burn) {
-        func_80026230(play, &sFogBlack, this->timer + 20, 40);
+        EffectFog_SetOpaPulse(play, &sFogBlack, this->timer + 20, 40);
     }
 
     Gfx_DrawDListOpa(play, sDLists[this->dyna.actor.params]);
@@ -602,7 +602,7 @@ void BgHakaTrap_Draw(Actor* thisx, PlayState* play) {
     }
 
     if (this->actionFunc == BgHakaTrap_SpikedWall_Burn) {
-        func_80026608(play);
+        EffectFog_ResetOpa(play);
     }
 
     if ((this->actionFunc == BgHakaTrap_SpikedCrusher_Lift) && !this->isSpikedCrusherStationary) {

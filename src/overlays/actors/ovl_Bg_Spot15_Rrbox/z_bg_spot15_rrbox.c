@@ -236,7 +236,7 @@ s32 BgSpot15Rrbox_TrySnapToFloor(BgSpot15Rrbox* this, PlayState* play) {
 }
 
 s32 func_808B4010(BgSpot15Rrbox* this, PlayState* play) {
-    return !func_800435D8(play, &this->dyna, this->dyna.actor.scale.x * 290.0f,
+    return !DynaPolyActor_IsMovementPathClear(play, &this->dyna, this->dyna.actor.scale.x * 290.0f,
                           this->dyna.actor.scale.x * 290.0f + 20.0f, 1.0f);
 }
 

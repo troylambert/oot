@@ -739,7 +739,7 @@ void func_80083108(PlayState* play) {
         } else if (play->sceneId == SCENE_FISHING_POND) {
             // should likely be set to true
             gSaveContext.forceRisingButtonAlphas = 2;
-            if (play->interfaceCtx.unk_260 != 0) {
+            if (play->interfaceCtx.fishingMinigameActive != 0) {
                 if (gSaveContext.save.info.equips.buttonItems[0] != ITEM_FISHING_POLE) {
                     gSaveContext.buttonStatus[0] = gSaveContext.save.info.equips.buttonItems[0];
                     gSaveContext.save.info.equips.buttonItems[0] = ITEM_FISHING_POLE;
@@ -1321,7 +1321,7 @@ void Interface_InitHorsebackArchery(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
 
     gSaveContext.minigameState = 1;
-    interfaceCtx->unk_23C = interfaceCtx->unk_240 = interfaceCtx->unk_242 = 0;
+    interfaceCtx->hbaPendingScore = 0;
     gSaveContext.minigameScore = sHBAScoreTier = 0;
     interfaceCtx->hbaAmmo = 20;
 }
@@ -2180,13 +2180,13 @@ void Interface_SetDoAction(PlayState* play, u16 action) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     PauseContext* pauseCtx = &play->pauseCtx;
 
-    if (interfaceCtx->unk_1F0 != action) {
-        interfaceCtx->unk_1F0 = action;
-        interfaceCtx->unk_1EC = 1;
-        interfaceCtx->unk_1F4 = 0.0f;
+    if (interfaceCtx->requestedDoAction != action) {
+        interfaceCtx->requestedDoAction = action;
+        interfaceCtx->doActionAnimState = 1;
+        interfaceCtx->doActionRotation = 0.0f;
         Interface_LoadActionLabel(interfaceCtx, action, 1);
         if (pauseCtx->state != PAUSE_STATE_OFF) {
-            interfaceCtx->unk_1EC = 3;
+            interfaceCtx->doActionAnimState = 3;
         }
     }
 }
@@ -2226,7 +2226,7 @@ void Interface_LoadActionLabelB(PlayState* play, u16 action) {
     }
 #endif
 
-    interfaceCtx->unk_1FC = action;
+    interfaceCtx->bActionLabelId = action;
 
     osCreateMesgQueue(&interfaceCtx->loadQueue, &interfaceCtx->loadMsg, 1);
     DMA_REQUEST_ASYNC(&interfaceCtx->dmaRequest_160, interfaceCtx->doActionSegment + DO_ACTION_TEX_SIZE,
@@ -2234,7 +2234,7 @@ void Interface_LoadActionLabelB(PlayState* play, u16 action) {
                       0, &interfaceCtx->loadQueue, NULL, "../z_parameter.c", 2228);
     osRecvMesg(&interfaceCtx->loadQueue, NULL, OS_MESG_BLOCK);
 
-    interfaceCtx->unk_1FA = true;
+    interfaceCtx->bActionLabelActive = true;
 }
 
 /**
@@ -3088,7 +3088,7 @@ void Interface_DrawActionButton(PlayState* play) {
 
     Matrix_Translate(0.0f, 0.0f, XREG(18) / 10.0f, MTXMODE_NEW);
     Matrix_Scale(1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
-    Matrix_RotateX(interfaceCtx->unk_1F4 / 10000.0f, MTXMODE_APPLY);
+    Matrix_RotateX(interfaceCtx->doActionRotation / 10000.0f, MTXMODE_APPLY);
 
     MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, "../z_parameter.c", 3177);
     gSPVertex(OVERLAY_DISP++, &interfaceCtx->actionVtx[0], 4, 0);
@@ -3369,7 +3369,7 @@ void Interface_Draw(PlayState* play) {
         gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 255, 255, 255, interfaceCtx->bAlpha);
         gDPSetCombineMode(OVERLAY_DISP++, G_CC_MODULATERGBA_PRIM, G_CC_MODULATERGBA_PRIM);
 
-        if (!(interfaceCtx->unk_1FA)) {
+        if (!(interfaceCtx->bActionLabelActive)) {
             // B Button Icon & Ammo Count
             if (gSaveContext.save.info.equips.buttonItems[0] != ITEM_NONE) {
                 Interface_DrawItemIconTexture(play, interfaceCtx->iconItemSegment, 0);
@@ -3457,11 +3457,11 @@ void Interface_Draw(PlayState* play) {
         gDPSetEnvColor(OVERLAY_DISP++, 0, 0, 0, 0);
         Matrix_Translate(0.0f, 0.0f, R_A_LABEL_Z(gSaveContext.language) / 10.0f, MTXMODE_NEW);
         Matrix_Scale(1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
-        Matrix_RotateX(interfaceCtx->unk_1F4 / 10000.0f, MTXMODE_APPLY);
+        Matrix_RotateX(interfaceCtx->doActionRotation / 10000.0f, MTXMODE_APPLY);
         MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, "../z_parameter.c", 3701);
         gSPVertex(OVERLAY_DISP++, &interfaceCtx->actionVtx[4], 4, 0);
 
-        if ((interfaceCtx->unk_1EC < 2) || (interfaceCtx->unk_1EC == 3)) {
+        if ((interfaceCtx->doActionAnimState < 2) || (interfaceCtx->doActionAnimState == 3)) {
             Interface_DrawActionLabel(play->state.gfxCtx, interfaceCtx->doActionSegment);
         } else {
             Interface_DrawActionLabel(play->state.gfxCtx, interfaceCtx->doActionSegment + DO_ACTION_TEX_SIZE);
@@ -3528,7 +3528,7 @@ void Interface_Draw(PlayState* play) {
         if (!IS_PAUSED(&play->pauseCtx)) {
             if (gSaveContext.minigameState != 1) {
                 // Carrots rendering if the action corresponds to riding a horse
-                if (interfaceCtx->unk_1EE == 8) {
+                if (interfaceCtx->currentDoAction == 8) {
                     // Load Carrot Icon
                     gDPLoadTextureBlock(OVERLAY_DISP++, gCarrotIconTex, G_IM_FMT_RGBA, G_IM_SIZ_32b, 16, 16, 0,
                                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK,
@@ -4039,10 +4039,10 @@ void Interface_Draw(PlayState* play) {
     }
 #endif
 
-    if (interfaceCtx->unk_244 != 0) {
+    if (interfaceCtx->screenFillAlpha != 0) {
         gDPPipeSync(OVERLAY_DISP++);
         gSPDisplayList(OVERLAY_DISP++, sSetupDL_80125A60);
-        gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 0, 0, 0, interfaceCtx->unk_244);
+        gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 0, 0, 0, interfaceCtx->screenFillAlpha);
         gDPFillRectangle(OVERLAY_DISP++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
     }
 
@@ -4268,21 +4268,21 @@ void Interface_Update(PlayState* play) {
         }
     }
 
-    switch (interfaceCtx->unk_1EC) {
+    switch (interfaceCtx->doActionAnimState) {
         case 1:
-            interfaceCtx->unk_1F4 += 31400.0f / WREG(5);
-            if (interfaceCtx->unk_1F4 >= 15700.0f) {
-                interfaceCtx->unk_1F4 = -15700.0f;
-                interfaceCtx->unk_1EC = 2;
+            interfaceCtx->doActionRotation += 31400.0f / WREG(5);
+            if (interfaceCtx->doActionRotation >= 15700.0f) {
+                interfaceCtx->doActionRotation = -15700.0f;
+                interfaceCtx->doActionAnimState = 2;
             }
             break;
         case 2:
-            interfaceCtx->unk_1F4 += 31400.0f / WREG(5);
-            if (interfaceCtx->unk_1F4 >= 0.0f) {
-                interfaceCtx->unk_1F4 = 0.0f;
-                interfaceCtx->unk_1EC = 0;
-                interfaceCtx->unk_1EE = interfaceCtx->unk_1F0;
-                action = interfaceCtx->unk_1EE;
+            interfaceCtx->doActionRotation += 31400.0f / WREG(5);
+            if (interfaceCtx->doActionRotation >= 0.0f) {
+                interfaceCtx->doActionRotation = 0.0f;
+                interfaceCtx->doActionAnimState = 0;
+                interfaceCtx->currentDoAction = interfaceCtx->requestedDoAction;
+                action = interfaceCtx->currentDoAction;
                 if ((action == DO_ACTION_MAX) || (action == DO_ACTION_MAX + 1)) {
                     action = DO_ACTION_NONE;
                 }
@@ -4290,19 +4290,19 @@ void Interface_Update(PlayState* play) {
             }
             break;
         case 3:
-            interfaceCtx->unk_1F4 += 31400.0f / WREG(5);
-            if (interfaceCtx->unk_1F4 >= 15700.0f) {
-                interfaceCtx->unk_1F4 = -15700.0f;
-                interfaceCtx->unk_1EC = 2;
+            interfaceCtx->doActionRotation += 31400.0f / WREG(5);
+            if (interfaceCtx->doActionRotation >= 15700.0f) {
+                interfaceCtx->doActionRotation = -15700.0f;
+                interfaceCtx->doActionAnimState = 2;
             }
             break;
         case 4:
-            interfaceCtx->unk_1F4 += 31400.0f / WREG(5);
-            if (interfaceCtx->unk_1F4 >= 0.0f) {
-                interfaceCtx->unk_1F4 = 0.0f;
-                interfaceCtx->unk_1EC = 0;
-                interfaceCtx->unk_1EE = interfaceCtx->unk_1F0;
-                action = interfaceCtx->unk_1EE;
+            interfaceCtx->doActionRotation += 31400.0f / WREG(5);
+            if (interfaceCtx->doActionRotation >= 0.0f) {
+                interfaceCtx->doActionRotation = 0.0f;
+                interfaceCtx->doActionAnimState = 0;
+                interfaceCtx->currentDoAction = interfaceCtx->requestedDoAction;
+                action = interfaceCtx->currentDoAction;
                 if ((action == DO_ACTION_MAX) || (action == DO_ACTION_MAX + 1)) {
                     action = DO_ACTION_NONE;
                 }
@@ -4311,7 +4311,7 @@ void Interface_Update(PlayState* play) {
             break;
     }
 
-    WREG(7) = interfaceCtx->unk_1F4;
+    WREG(7) = interfaceCtx->doActionRotation;
 
     // Update Magic
     if (!IS_PAUSED(&play->pauseCtx) && (msgCtx->msgMode == MSGMODE_NONE) &&
@@ -4351,8 +4351,8 @@ void Interface_Update(PlayState* play) {
     }
 
     if (gSaveContext.minigameState == 1) {
-        gSaveContext.minigameScore += interfaceCtx->unk_23C;
-        interfaceCtx->unk_23C = 0;
+        gSaveContext.minigameScore += interfaceCtx->hbaPendingScore;
+        interfaceCtx->hbaPendingScore = 0;
 
         if (sHBAScoreTier == 0) {
             if (gSaveContext.minigameScore >= 1000) {

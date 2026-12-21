@@ -167,7 +167,7 @@ void EnBombf_GrowBomb(EnBombf* this, PlayState* play) {
             bombFlower = (EnBombf*)Actor_Spawn(&play->actorCtx, play, ACTOR_BOMB_FLOWER, this->actor.world.pos.x,
                                                this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0);
             if (bombFlower != NULL) {
-                func_8002F5C4(&this->actor, &bombFlower->actor, play);
+                Actor_ReplaceHeldActor(&this->actor, &bombFlower->actor, play);
                 this->timer = 180;
                 this->flowerBombScale = 0.0f;
                 Actor_PlaySfx(&this->actor, NA_SE_PL_PULL_UP_ROCK);

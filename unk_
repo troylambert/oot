@@ -1,0 +1,119 @@
+src/code/z_dynamic_link_file.c:10:    if (overlayEntry->loadedRamAddr != NULL) {
+src/code/z_dynamic_link_file.c:15:    if (overlayEntry->vramStart == NULL) {
+src/code/z_dynamic_link_file.c:16:        overlayEntry->keepLoaded = 0;
+src/code/z_dynamic_link_file.c:18:        overlayEntry->loadedRamAddr = Overlay_AllocateAndLoad(overlayEntry->file.vromStart, overlayEntry->file.vromEnd,
+src/code/z_dynamic_link_file.c:19:                                                              overlayEntry->vramStart, overlayEntry->vramEnd);
+src/code/z_dynamic_link_file.c:21:        if (overlayEntry->loadedRamAddr == NULL) {
+src/code/z_dynamic_link_file.c:27:        PRINTF("OVL(d):Seg:%08x-%08x Ram:%08x-%08x Off:%08x %s\n", overlayEntry->vramStart, overlayEntry->vramEnd,
+src/code/z_dynamic_link_file.c:28:               overlayEntry->loadedRamAddr,
+src/code/z_dynamic_link_file.c:29:               (u32)overlayEntry->loadedRamAddr + (u32)overlayEntry->vramEnd - (u32)overlayEntry->vramStart,
+src/code/z_dynamic_link_file.c:30:               (u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr, "");
+src/code/z_dynamic_link_file.c:33:        if (overlayEntry->unusedRelocatedPtr1 != NULL) {
+src/code/z_dynamic_link_file.c:34:            overlayEntry->unusedRelocatedPtr1 =
+src/code/z_dynamic_link_file.c:35:                (void*)((u32)overlayEntry->unusedRelocatedPtr1 -
+src/code/z_dynamic_link_file.c:36:                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:38:            overlayEntry->unusedRelocatedPtr1 = NULL;
+src/code/z_dynamic_link_file.c:41:        if (overlayEntry->init != NULL) {
+src/code/z_dynamic_link_file.c:42:            overlayEntry->init = (void*)((u32)overlayEntry->init -
+src/code/z_dynamic_link_file.c:43:                                         (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:45:            overlayEntry->init = NULL;
+src/code/z_dynamic_link_file.c:48:        if (overlayEntry->destroy != NULL) {
+src/code/z_dynamic_link_file.c:49:            overlayEntry->destroy = (void*)((u32)overlayEntry->destroy -
+src/code/z_dynamic_link_file.c:50:                                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:52:            overlayEntry->destroy = NULL;
+src/code/z_dynamic_link_file.c:55:        if (overlayEntry->unusedRelocatedPtr2 != NULL) {
+src/code/z_dynamic_link_file.c:56:            overlayEntry->unusedRelocatedPtr2 =
+src/code/z_dynamic_link_file.c:57:                (void*)((u32)overlayEntry->unusedRelocatedPtr2 -
+src/code/z_dynamic_link_file.c:58:                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:60:            overlayEntry->unusedRelocatedPtr2 = NULL;
+src/code/z_dynamic_link_file.c:63:        if (overlayEntry->unusedRelocatedPtr3 != NULL) {
+src/code/z_dynamic_link_file.c:64:            overlayEntry->unusedRelocatedPtr3 =
+src/code/z_dynamic_link_file.c:65:                (void*)((u32)overlayEntry->unusedRelocatedPtr3 -
+src/code/z_dynamic_link_file.c:66:                        (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:68:            overlayEntry->unusedRelocatedPtr3 = NULL;
+src/code/z_dynamic_link_file.c:71:        overlayEntry->keepLoaded = 0;
+src/code/z_dynamic_link_file.c:76:    if (overlayEntry->loadedRamAddr != NULL) {
+src/code/z_dynamic_link_file.c:77:        s32 temp = overlayEntry->keepLoaded != 0 ? -1 : 0;
+src/code/z_dynamic_link_file.c:80:            if (overlayEntry->unusedRelocatedPtr1 != NULL) {
+src/code/z_dynamic_link_file.c:81:                overlayEntry->unusedRelocatedPtr1 =
+src/code/z_dynamic_link_file.c:82:                    (void*)((u32)overlayEntry->unusedRelocatedPtr1 +
+src/code/z_dynamic_link_file.c:83:                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:85:                overlayEntry->unusedRelocatedPtr1 = NULL;
+src/code/z_dynamic_link_file.c:88:            if (overlayEntry->init != NULL) {
+src/code/z_dynamic_link_file.c:89:                overlayEntry->init = (void*)((u32)overlayEntry->init +
+src/code/z_dynamic_link_file.c:90:                                             (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:92:                overlayEntry->init = NULL;
+src/code/z_dynamic_link_file.c:95:            if (overlayEntry->destroy != NULL) {
+src/code/z_dynamic_link_file.c:96:                overlayEntry->destroy = (void*)((u32)overlayEntry->destroy +
+src/code/z_dynamic_link_file.c:97:                                                (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:99:                overlayEntry->destroy = NULL;
+src/code/z_dynamic_link_file.c:102:            if (overlayEntry->unusedRelocatedPtr2 != NULL) {
+src/code/z_dynamic_link_file.c:103:                overlayEntry->unusedRelocatedPtr2 =
+src/code/z_dynamic_link_file.c:104:                    (void*)((u32)overlayEntry->unusedRelocatedPtr2 +
+src/code/z_dynamic_link_file.c:105:                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:107:                overlayEntry->unusedRelocatedPtr2 = NULL;
+src/code/z_dynamic_link_file.c:110:            if (overlayEntry->unusedRelocatedPtr3 != NULL) {
+src/code/z_dynamic_link_file.c:111:                overlayEntry->unusedRelocatedPtr3 =
+src/code/z_dynamic_link_file.c:112:                    (void*)((u32)overlayEntry->unusedRelocatedPtr3 +
+src/code/z_dynamic_link_file.c:113:                            (s32)((u32)overlayEntry->vramStart - (u32)overlayEntry->loadedRamAddr));
+src/code/z_dynamic_link_file.c:115:                overlayEntry->unusedRelocatedPtr3 = NULL;
+src/code/z_dynamic_link_file.c:118:            SYSTEM_ARENA_FREE(overlayEntry->loadedRamAddr, "../z_DLF.c", 149);
+src/code/z_dynamic_link_file.c:119:            overlayEntry->loadedRamAddr = NULL;
+src/code/z_actor.c:978:        name = overlayEntry->name != NULL ? overlayEntry->name : "";
+src/code/z_actor.c:2354:        overlayEntry->loadedRamAddr = NULL;
+src/code/z_actor.c:2355:        overlayEntry->numLoaded = 0;
+src/code/z_actor.c:2559:    name = overlayEntry->name != NULL ? overlayEntry->name : "";
+src/code/z_actor.c:2925:            actorName = overlayEntry->name != NULL ? overlayEntry->name : "";
+src/code/z_actor.c:3237:    name = overlayEntry->name != NULL ? overlayEntry->name : "";
+src/code/z_actor.c:3240:    overlaySize = (uintptr_t)overlayEntry->vramEnd - (uintptr_t)overlayEntry->vramStart;
+src/code/z_actor.c:3249:    if (overlayEntry->vramStart == NULL) {
+src/code/z_actor.c:3252:        profile = overlayEntry->profile;
+src/code/z_actor.c:3254:        if (overlayEntry->loadedRamAddr != NULL) {
+src/code/z_actor.c:3257:            if (overlayEntry->allocType & ACTOROVL_ALLOC_ABSOLUTE) {
+src/code/z_actor.c:3269:                overlayEntry->loadedRamAddr = actorCtx->absoluteSpace;
+src/code/z_actor.c:3270:            } else if (overlayEntry->allocType & ACTOROVL_ALLOC_PERSISTENT) {
+src/code/z_actor.c:3271:                overlayEntry->loadedRamAddr = ZELDA_ARENA_MALLOC_R(overlaySize, name, 0);
+src/code/z_actor.c:3273:                overlayEntry->loadedRamAddr = ZELDA_ARENA_MALLOC(overlaySize, name, 0);
+src/code/z_actor.c:3276:            if (overlayEntry->loadedRamAddr == NULL) {
+src/code/z_actor.c:3282:            Overlay_Load(overlayEntry->file.vromStart, overlayEntry->file.vromEnd, overlayEntry->vramStart,
+src/code/z_actor.c:3283:                         overlayEntry->vramEnd, overlayEntry->loadedRamAddr);
+src/code/z_actor.c:3286:            PRINTF("OVL(a):Seg:%08x-%08x Ram:%08x-%08x Off:%08x %s\n", overlayEntry->vramStart, overlayEntry->vramEnd,
+src/code/z_actor.c:3287:                   overlayEntry->loadedRamAddr,
+src/code/z_actor.c:3288:                   (uintptr_t)overlayEntry->loadedRamAddr + (uintptr_t)overlayEntry->vramEnd -
+src/code/z_actor.c:3289:                       (uintptr_t)overlayEntry->vramStart,
+src/code/z_actor.c:3290:                   (uintptr_t)overlayEntry->vramStart - (uintptr_t)overlayEntry->loadedRamAddr, name);
+src/code/z_actor.c:3293:            overlayEntry->numLoaded = 0;
+src/code/z_actor.c:3296:        profile = (void*)(uintptr_t)((overlayEntry->profile != NULL)
+src/code/z_actor.c:3297:                                         ? (void*)((uintptr_t)overlayEntry->profile -
+src/code/z_actor.c:3298:                                                   (intptr_t)((uintptr_t)overlayEntry->vramStart -
+src/code/z_actor.c:3299:                                                              (uintptr_t)overlayEntry->loadedRamAddr))
+src/code/z_actor.c:3325:    ASSERT(overlayEntry->numLoaded < 255, "actor_dynamic_link_file_tables->clients < 255", "../z_actor.c", 7031);
+src/code/z_actor.c:3327:    overlayEntry->numLoaded++;
+src/code/z_actor.c:3331:    ACTOR_DEBUG_PRINTF(T("アクタークライアントは %d 個目です\n", "Actor client No. %d\n"), overlayEntry->numLoaded);
+src/code/z_actor.c:3434:    name = overlayEntry->name != NULL ? overlayEntry->name : "";
+src/code/z_actor.c:3465:    if (overlayEntry->vramStart == NULL) {
+src/code/z_actor.c:3468:        ASSERT(overlayEntry->loadedRamAddr != NULL, "actor_dynamic_link_file_table->allocp != NULL", "../z_actor.c", 7251);
+src/code/z_actor.c:3469:        ASSERT(overlayEntry->numLoaded > 0, "actor_dynamic_link_file_table->clients > 0", "../z_actor.c", 7252);
+src/code/z_actor.c:3470:        overlayEntry->numLoaded--;
+src/code/z_actor_dynamic_link_file_tables.c:94:        PRINTF("%08x %08x %08x %08x %08x %08x %s\n", overlayEntry->file.vromStart, overlayEntry->file.vromEnd,
+src/code/z_actor_dynamic_link_file_tables.c:95:               overlayEntry->vramStart, overlayEntry->vramEnd, overlayEntry->loadedRamAddr, &overlayEntry->profile->id,
+src/code/z_actor_dynamic_link_file_tables.c:96:               overlayEntry->name != NULL ? overlayEntry->name : "?");
+src/code/z_actor_dynamic_link_file_tables.c:128:        overlaySize = (uintptr_t)overlayEntry->vramEnd - (uintptr_t)overlayEntry->vramStart;
+src/code/z_actor_dynamic_link_file_tables.c:129:        ramStart = (uintptr_t)overlayEntry->loadedRamAddr;
+src/code/z_actor_dynamic_link_file_tables.c:132:        offset = (uintptr_t)overlayEntry->vramStart - ramStart;
+src/code/z_actor_dynamic_link_file_tables.c:144:            Fault_Printf("%3d %08x-%08x %3d %s\n", i, ramStart, ramEnd, overlayEntry->numLoaded,
+src/code/z_actor_dynamic_link_file_tables.c:145:                         (DEBUG_FEATURES && overlayEntry->name != NULL) ? overlayEntry->name : "");
+src/code/z_effect_soft_sprite.c:197:    overlaySize = (uintptr_t)overlayEntry->vramEnd - (uintptr_t)overlayEntry->vramStart;
+src/code/z_effect_soft_sprite.c:199:    if (overlayEntry->vramStart == NULL) {
+src/code/z_effect_soft_sprite.c:202:        profile = overlayEntry->profile;
+src/code/z_effect_soft_sprite.c:204:        if (overlayEntry->loadedRamAddr == NULL) {
+src/code/z_effect_soft_sprite.c:205:            overlayEntry->loadedRamAddr = ZELDA_ARENA_MALLOC_R(overlaySize, "../z_effect_soft_sprite.c", 585);
+src/code/z_effect_soft_sprite.c:207:            if (overlayEntry->loadedRamAddr == NULL) {
+src/code/z_effect_soft_sprite.c:222:            Overlay_Load(overlayEntry->file.vromStart, overlayEntry->file.vromEnd, overlayEntry->vramStart,
+src/code/z_effect_soft_sprite.c:223:                         overlayEntry->vramEnd, overlayEntry->loadedRamAddr);
+src/code/z_effect_soft_sprite.c:227:                   overlayEntry->file.vromStart, overlayEntry->file.vromEnd, overlayEntry->vramStart,
+src/code/z_effect_soft_sprite.c:228:                   overlayEntry->vramEnd, overlayEntry->loadedRamAddr, type);
+src/code/z_effect_soft_sprite.c:232:        profile = (void*)(uintptr_t)((overlayEntry->profile != NULL)
+src/code/z_effect_soft_sprite.c:233:                                         ? (void*)((uintptr_t)overlayEntry->profile -
+src/code/z_effect_soft_sprite.c:234:                                                   (intptr_t)((uintptr_t)overlayEntry->vramStart -
+src/code/z_effect_soft_sprite.c:235:                                                              (uintptr_t)overlayEntry->loadedRamAddr))
