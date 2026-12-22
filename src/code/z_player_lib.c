@@ -311,7 +311,7 @@ Gfx* sPlayerRightHandShieldDLs[PLAYER_SHIELD_MAX * 4] = {
     gLinkChildRightHandClosedFarDL,
 };
 
-Gfx* D_80125D28[(PLAYER_SHIELD_MAX + 2) * 4] = {
+Gfx* sPlayerSheathWithShieldAndSwordDLs[(PLAYER_SHIELD_MAX + 2) * 4] = {
     // PLAYER_SHIELD_NONE
     gLinkAdultMasterSwordAndSheathNearDL,
     gLinkChildSwordAndSheathNearDL,
@@ -344,7 +344,7 @@ Gfx* D_80125D28[(PLAYER_SHIELD_MAX + 2) * 4] = {
     gLinkChildDekuShieldWithMatrixDL,
 };
 
-Gfx* D_80125D88[(PLAYER_SHIELD_MAX + 2) * 4] = {
+Gfx* sPlayerSheathWithShieldDLs[(PLAYER_SHIELD_MAX + 2) * 4] = {
     // PLAYER_SHIELD_NONE
     gLinkAdultSheathNearDL,
     gLinkChildSheathNearDL,
@@ -440,14 +440,14 @@ Gfx* sPlayerRightHandBowSlingshotDLs[] = {
     gLinkChildRightHandHoldingSlingshotFarDL,
 };
 
-Gfx* D_80125E78[] = {
+Gfx* sPlayerSheathWithSwordDLs[] = {
     gLinkAdultMasterSwordAndSheathNearDL,
     gLinkChildSwordAndSheathNearDL,
     gLinkAdultMasterSwordAndSheathFarDL,
     gLinkChildSwordAndSheathFarDL,
 };
 
-Gfx* D_80125E88[] = {
+Gfx* sPlayerSheathDLs[] = {
     gLinkAdultSheathNearDL,
     gLinkChildSheathNearDL,
     gLinkAdultSheathFarDL,
@@ -554,10 +554,10 @@ Gfx** sPlayerDListGroups[PLAYER_MODELTYPE_MAX] = {
     sPlayerRightHandOcarinaDLs,       // PLAYER_MODELTYPE_RH_OCARINA
     sPlayerRightHandOotDLs,           // PLAYER_MODELTYPE_RH_OOT
     sPlayerRightHandHookshotDLs,      // PLAYER_MODELTYPE_RH_HOOKSHOT
-    D_80125E78,                       // PLAYER_MODELTYPE_SHEATH_16
-    D_80125E88,                       // PLAYER_MODELTYPE_SHEATH_17
-    D_80125D28,                       // PLAYER_MODELTYPE_SHEATH_18
-    D_80125D88,                       // PLAYER_MODELTYPE_SHEATH_19
+    sPlayerSheathWithSwordDLs,                       // PLAYER_MODELTYPE_SHEATH_16
+    sPlayerSheathDLs,                       // PLAYER_MODELTYPE_SHEATH_17
+    sPlayerSheathWithShieldAndSwordDLs,                       // PLAYER_MODELTYPE_SHEATH_18
+    sPlayerSheathWithShieldDLs,                       // PLAYER_MODELTYPE_SHEATH_19
     sPlayerWaistDLs,                  // PLAYER_MODELTYPE_WAIST
 };
 
@@ -1400,7 +1400,7 @@ s32 Player_OverrideLimbDrawGameplayDefault(PlayState* play, s32 limbIndex, Gfx**
                        ((this->sheathType == PLAYER_MODELTYPE_SHEATH_16) ||
                         (this->sheathType == PLAYER_MODELTYPE_SHEATH_17)) &&
                        (gSaveContext.save.info.equips.buttonItems[0] != ITEM_SWORD_KOKIRI)) {
-                dLists = D_80125D28 + PLAYER_SHIELD_MAX * 4;
+                dLists = sPlayerSheathWithShieldAndSwordDLs + PLAYER_SHIELD_MAX * 4;
             }
 
             *dList = *(dLists + sDListsLodOffset);

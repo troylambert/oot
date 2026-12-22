@@ -1,4 +1,4 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 #include "libu64/pad.h"
 #include "controller.h"
@@ -56,11 +56,11 @@ static s16 sAmmoVtxOffset[] = {
     ITEM_QUAD_AMMO_BEAN_TENS - ITEM_QUAD_AMMO_FIRST,      // ITEM_MAGIC_BEAN
 };
 
-void KaleidoScope_DrawAmmoCount(PauseContext* pauseCtx, GraphicsContext* gfxCtx, s16 item) {
+void PauseScreen_DrawAmmoCount(PauseContext* pauseCtx, GraphicsContext* gfxCtx, s16 item) {
     s16 ammo;
     s16 ammoTens;
 
-    OPEN_DISPS(gfxCtx, "../z_kaleido_item.c", 69);
+    OPEN_DISPS(gfxCtx, "../z_pause_item.c", 69);
 
     ammo = AMMO(item);
 
@@ -107,26 +107,26 @@ void KaleidoScope_DrawAmmoCount(PauseContext* pauseCtx, GraphicsContext* gfxCtx,
 
     gSP1Quadrangle(POLY_OPA_DISP++, 0, 2, 3, 1, 0);
 
-    CLOSE_DISPS(gfxCtx, "../z_kaleido_item.c", 116);
+    CLOSE_DISPS(gfxCtx, "../z_pause_item.c", 116);
 }
 
 /**
  * Set the cursor to the position of `vtx[index]`.
  * The position indicates the cursor's top-left.
  *
- * @see KaleidoScope_UpdateCursorVtx where this position is used to update all cursor quads.
+ * @see PauseScreen_UpdateCursorVtx where this position is used to update all cursor quads.
  */
-void KaleidoScope_SetCursorPos(PauseContext* pauseCtx, u16 index, Vtx* vtx) {
+void PauseScreen_SetCursorPos(PauseContext* pauseCtx, u16 index, Vtx* vtx) {
     // PAUSE_QUAD_CURSOR_TL
     pauseCtx->cursorVtx[0].v.ob[0] = vtx[index].v.ob[0];
     pauseCtx->cursorVtx[0].v.ob[1] = vtx[index].v.ob[1];
 }
 
-void KaleidoScope_SetItemCursorPos(PauseContext* pauseCtx) {
-    KaleidoScope_SetCursorPos(pauseCtx, pauseCtx->cursorSlot[PAUSE_ITEM] * 4, pauseCtx->itemVtx);
+void PauseScreen_SetItemCursorPos(PauseContext* pauseCtx) {
+    PauseScreen_SetCursorPos(pauseCtx, pauseCtx->cursorSlot[PAUSE_ITEM] * 4, pauseCtx->itemVtx);
 }
 
-void KaleidoScope_DrawItemSelect(PlayState* play) {
+void PauseScreen_DrawItemSelect(PlayState* play) {
     static s16 magicArrowEffectsR[] = { 255, 100, 255 };
     static s16 magicArrowEffectsG[] = { 0, 100, 255 };
     static s16 magicArrowEffectsB[] = { 0, 255, 100 };
@@ -143,7 +143,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
     s16 oldCursorPoint;
     s16 cursorMoveResult;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kaleido_item.c", 234);
+    OPEN_DISPS(play->state.gfxCtx, "../z_pause_item.c", 234);
 
     Gfx_SetupDL_42Opa(play->state.gfxCtx);
 
@@ -210,7 +210,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                                 pauseCtx->cursorX[PAUSE_ITEM] = cursorX;
                                 pauseCtx->cursorPoint[PAUSE_ITEM] = cursorPoint;
 
-                                KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
+                                PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
 
                                 cursorMoveResult = 2;
                             }
@@ -243,7 +243,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                                 pauseCtx->cursorX[PAUSE_ITEM] = cursorX;
                                 pauseCtx->cursorPoint[PAUSE_ITEM] = cursorPoint;
 
-                                KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
+                                PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
 
                                 cursorMoveResult = 2;
                             }
@@ -283,7 +283,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                         cursorPoint = cursorX + 1;
                         cursorX = cursorPoint;
                         if (cursorX >= ITEM_GRID_COLS) {
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
                             break;
                         }
                     }
@@ -314,7 +314,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                         cursorPoint = cursorX - 1;
                         cursorX = cursorPoint;
                         if (cursorX < 0) {
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
                             break;
                         }
                     }
@@ -388,7 +388,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
 
             if (cursorItem != PAUSE_ITEM_NONE) {
                 index = cursorSlot * 4; // required to match?
-                KaleidoScope_SetCursorPos(pauseCtx, index, pauseCtx->itemVtx);
+                PauseScreen_SetCursorPos(pauseCtx, index, pauseCtx->itemVtx);
 
                 if ((pauseCtx->debugState == PAUSE_DEBUG_STATE_CLOSED) && (pauseCtx->state == PAUSE_STATE_MAIN) &&
                     (pauseCtx->mainState == PAUSE_MAIN_STATE_IDLE)) {
@@ -450,7 +450,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
         }
     } else if ((pauseCtx->mainState == PAUSE_MAIN_STATE_3) && (pauseCtx->pageIndex == PAUSE_ITEM)) {
         //! @bug cursorSlot is uninitialized
-        KaleidoScope_SetCursorPos(pauseCtx, cursorSlot * 4, pauseCtx->itemVtx);
+        PauseScreen_SetCursorPos(pauseCtx, cursorSlot * 4, pauseCtx->itemVtx);
         pauseCtx->cursorColorSet = 4;
     }
 
@@ -462,7 +462,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
     for (i = 0, j = ITEM_QUAD_GRID_SELECTED_C_LEFT * 4; i < 3; i++, j += 4) {
         if (gSaveContext.save.info.equips.buttonItems[i + 1] != ITEM_NONE) {
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->itemVtx[j], 4, 0);
-            POLY_OPA_DISP = KaleidoScope_QuadTextureIA8(POLY_OPA_DISP, gEquippedItemOutlineTex, 32, 32, 0);
+            POLY_OPA_DISP = PauseScreen_QuadTextureIA8(POLY_OPA_DISP, gEquippedItemOutlineTex, 32, 32, 0);
         }
     }
 
@@ -515,14 +515,14 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
             }
 
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->itemVtx[j + 0], 4, 0);
-            KaleidoScope_DrawQuadTextureRGBA32(play->state.gfxCtx,
+            PauseScreen_DrawQuadTextureRGBA32(play->state.gfxCtx,
                                                gItemIcons[gSaveContext.save.info.inventory.items[i]], ITEM_ICON_WIDTH,
                                                ITEM_ICON_HEIGHT, 0);
         }
     }
 
     if (pauseCtx->cursorSpecialPos == 0) {
-        KaleidoScope_DrawCursor(play, PAUSE_ITEM);
+        PauseScreen_DrawCursor(play, PAUSE_ITEM);
     }
 
     gDPPipeSync(POLY_OPA_DISP++);
@@ -531,17 +531,17 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
 
     for (i = 0; i < 15; i++) {
         if ((gAmmoItems[i] != ITEM_NONE) && (gSaveContext.save.info.inventory.items[i] != ITEM_NONE)) {
-            KaleidoScope_DrawAmmoCount(pauseCtx, play->state.gfxCtx, gSaveContext.save.info.inventory.items[i]);
+            PauseScreen_DrawAmmoCount(pauseCtx, play->state.gfxCtx, gSaveContext.save.info.inventory.items[i]);
         }
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_item.c", 516);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_pause_item.c", 516);
 }
 
 static s16 sCButtonPosX[] = { 660, 900, 1140 };
 static s16 sCButtonPosY[] = { 1100, 920, 1100 };
 
-void KaleidoScope_UpdateItemEquip(PlayState* play) {
+void PauseScreen_UpdateItemEquip(PlayState* play) {
     static s16 D_8082A488 = 0;
     PauseContext* pauseCtx = &play->pauseCtx;
     Vtx* bowItemVtx;

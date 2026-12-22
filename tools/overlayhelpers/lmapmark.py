@@ -3,7 +3,7 @@ import os
 import struct
 
 SIMPLIFY_OUTPUT = True
-OVL_KALEIDO_SCOPE_RAM = 0x80813820
+OVL_PAUSE_SCREEN_RAM = 0x80813820
 gPauseMapMarkDataTable = 0x8082B2C0
 
 SCENES = [
@@ -20,7 +20,7 @@ SCENES = [
 ]
 
 def RamToOff(vram):
-    return vram - OVL_KALEIDO_SCOPE_RAM
+    return vram - OVL_PAUSE_SCREEN_RAM
 
 def GetPoints(data, ptr):
     points = []
@@ -71,9 +71,9 @@ scriptDir = os.path.dirname(os.path.realpath(__file__))
 repo = scriptDir + os.sep +  ".." + os.sep + ".."
 
 
-kaleido_scope_data = []
-with open(repo + "/extracted/gc-eu-mq-dbg/baserom/ovl_kaleido_scope", "rb") as file:
-    kaleido_scope_data = bytearray(file.read())
+pause_screen_data = []
+with open(repo + "/extracted/gc-eu-mq-dbg/baserom/ovl_pause_screen", "rb") as file:
+    pause_screen_data = bytearray(file.read())
 
 scenemaps = []
 i = 0
@@ -81,7 +81,7 @@ i = 0
 for name, numMaps in SCENES:
     maps = []
     for k in range(numMaps):
-        maps.append(GetSceneMap(kaleido_scope_data, gPauseMapMarkDataTable + (i * 0x1EC)))
+        maps.append(GetSceneMap(pause_screen_data, gPauseMapMarkDataTable + (i * 0x1EC)))
         i += 1
     scenemaps.append((name, maps))
 

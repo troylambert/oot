@@ -1,4 +1,4 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 #include "controller.h"
 #include "gfx.h"
@@ -71,7 +71,7 @@ static u8 sEquipmentItemOffsets[] = {
     ITEM_BOOTS_HOVER - ITEM_SWORD_KOKIRI,  // EQUIP_VALUE_BOOTS_HOVER
 };
 
-void KaleidoScope_DrawEquipmentImage(PlayState* play, void* texture, u32 width, u32 height) {
+void PauseScreen_DrawEquipmentImage(PlayState* play, void* texture, u32 width, u32 height) {
     PauseContext* pauseCtx = &play->pauseCtx;
     u8* curTexture;
     s32 vtxIndex;
@@ -82,7 +82,7 @@ void KaleidoScope_DrawEquipmentImage(PlayState* play, void* texture, u32 width, 
     STACK_PAD(s32);
     s32 i;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kaleido_equipment.c", 68);
+    OPEN_DISPS(play->state.gfxCtx, "../z_pause_equipment.c", 68);
 
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetCombineMode(POLY_OPA_DISP++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
@@ -134,10 +134,10 @@ void KaleidoScope_DrawEquipmentImage(PlayState* play, void* texture, u32 width, 
         vtxIndex += 4;
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_equipment.c", 122);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_pause_equipment.c", 122);
 }
 
-void KaleidoScope_DrawPlayerWork(PlayState* play) {
+void PauseScreen_DrawPlayerWork(PlayState* play) {
     PauseContext* pauseCtx = &play->pauseCtx;
     Vec3f pos;
     Vec3s rot;
@@ -171,10 +171,10 @@ void KaleidoScope_DrawPlayerWork(PlayState* play) {
 
 #ifndef AVOID_UB
 // Wrong prototype; this function is called with `play` even though it has no arguments
-void KaleidoScope_ProcessPlayerPreRender(PlayState* play);
+void PauseScreen_ProcessPlayerPreRender(PlayState* play);
 #endif
 
-void KaleidoScope_DrawEquipment(PlayState* play) {
+void PauseScreen_DrawEquipment(PlayState* play) {
     static s16 sEquipTimer = 0;
     PauseContext* pauseCtx = &play->pauseCtx;
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
@@ -194,7 +194,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
     s16 oldCursorPoint;
     s16 cursorPoint;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kaleido_equipment.c", 219);
+    OPEN_DISPS(play->state.gfxCtx, "../z_pause_equipment.c", 219);
 
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, ZREG(39), ZREG(40), ZREG(41), pauseCtx->alpha);
@@ -207,7 +207,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
             gDPPipeSync(POLY_OPA_DISP++);
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->equipVtx[j], 4, 0);
 
-            POLY_OPA_DISP = KaleidoScope_QuadTextureIA8(POLY_OPA_DISP, gEquippedItemOutlineTex, 32, 32, 0);
+            POLY_OPA_DISP = PauseScreen_QuadTextureIA8(POLY_OPA_DISP, gEquippedItemOutlineTex, 32, 32, 0);
         }
     }
 
@@ -272,7 +272,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
                         if (cursorY == pauseCtx->cursorY[PAUSE_EQUIP]) {
                             pauseCtx->cursorX[PAUSE_EQUIP] = cursorX;
                             pauseCtx->cursorPoint[PAUSE_EQUIP] = cursorPoint;
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
                             cursorMoveResult = 3;
                         }
                     }
@@ -309,7 +309,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
                         if (cursorY == pauseCtx->cursorY[PAUSE_EQUIP]) {
                             pauseCtx->cursorX[PAUSE_EQUIP] = cursorX;
                             pauseCtx->cursorPoint[PAUSE_EQUIP] = cursorPoint;
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
                             cursorMoveResult = 3;
                         }
                     }
@@ -414,7 +414,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
                         cursorPoint = cursorX + 1;
                         cursorX = cursorPoint;
                         if (cursorX >= 4) {
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
                             break;
                         }
                     }
@@ -452,7 +452,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
                         cursorPoint = cursorX - 1;
                         cursorX = cursorPoint;
                         if (cursorX < 0) {
-                            KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
+                            PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
                             break;
                         }
                     }
@@ -540,7 +540,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
 
         // Set cursor position
 
-        KaleidoScope_SetCursorPos(pauseCtx, cursorSlot * 4, pauseCtx->equipVtx);
+        PauseScreen_SetCursorPos(pauseCtx, cursorSlot * 4, pauseCtx->equipVtx);
 
         // Handle input for changing equipment
 
@@ -587,7 +587,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
             SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
         }
     } else if ((pauseCtx->mainState == PAUSE_MAIN_STATE_EQUIP_CHANGED) && (pauseCtx->pageIndex == PAUSE_EQUIP)) {
-        KaleidoScope_SetCursorPos(pauseCtx, pauseCtx->cursorSlot[PAUSE_EQUIP] * 4, pauseCtx->equipVtx);
+        PauseScreen_SetCursorPos(pauseCtx, pauseCtx->cursorSlot[PAUSE_EQUIP] * 4, pauseCtx->equipVtx);
         pauseCtx->cursorColorSet = 8;
 
         sEquipTimer--;
@@ -640,7 +640,7 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
         if (LINK_AGE_IN_YEARS == YEARS_CHILD) {
             point = CUR_UPG_VALUE(sChildUpgrades[i]);
             if (((u32)point != 0) && (CUR_UPG_VALUE(sChildUpgrades[i]) != 0)) {
-                KaleidoScope_DrawQuadTextureRGBA32(play->state.gfxCtx,
+                PauseScreen_DrawQuadTextureRGBA32(play->state.gfxCtx,
                                                    gItemIcons[sChildUpgradeItemBases[i] + point - 1], ITEM_ICON_WIDTH,
                                                    ITEM_ICON_HEIGHT, 0);
             }
@@ -648,11 +648,11 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
             if ((i == 0) && (CUR_UPG_VALUE(sAdultUpgrades[i]) == 0)) {
                 // Show bullet bag instead of quiver if player has no quiver
                 //! @bug This assumes adult always has bullet bag
-                KaleidoScope_DrawQuadTextureRGBA32(
+                PauseScreen_DrawQuadTextureRGBA32(
                     play->state.gfxCtx, gItemIcons[sChildUpgradeItemBases[i] + CUR_UPG_VALUE(sChildUpgrades[i]) - 1],
                     ITEM_ICON_WIDTH, ITEM_ICON_HEIGHT, 0);
             } else if (CUR_UPG_VALUE(sAdultUpgrades[i]) != 0) {
-                KaleidoScope_DrawQuadTextureRGBA32(
+                PauseScreen_DrawQuadTextureRGBA32(
                     play->state.gfxCtx, gItemIcons[sAdultUpgradeItemBases[i] + CUR_UPG_VALUE(sAdultUpgrades[i]) - 1],
                     ITEM_ICON_WIDTH, ITEM_ICON_HEIGHT, 0);
             }
@@ -668,14 +668,14 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
 
             if (((u32)i == EQUIP_TYPE_SWORD) && (k == EQUIP_INV_SWORD_BIGGORON) &&
                 gSaveContext.save.info.playerData.bgsFlag) {
-                KaleidoScope_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIconSwordBiggoronTex, ITEM_ICON_WIDTH,
+                PauseScreen_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIconSwordBiggoronTex, ITEM_ICON_WIDTH,
                                                    ITEM_ICON_HEIGHT, point);
             } else if ((i == EQUIP_TYPE_SWORD) && (k == EQUIP_INV_SWORD_BIGGORON) &&
                        (gBitFlags[bit + 1] & gSaveContext.save.info.inventory.equipment)) {
-                KaleidoScope_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIconBrokenGiantsKnifeTex, ITEM_ICON_WIDTH,
+                PauseScreen_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIconBrokenGiantsKnifeTex, ITEM_ICON_WIDTH,
                                                    ITEM_ICON_HEIGHT, point);
             } else if (gBitFlags[bit] & gSaveContext.save.info.inventory.equipment) {
-                KaleidoScope_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIcons[ITEM_SWORD_KOKIRI + temp],
+                PauseScreen_DrawQuadTextureRGBA32(play->state.gfxCtx, gItemIcons[ITEM_SWORD_KOKIRI + temp],
                                                    ITEM_ICON_WIDTH, ITEM_ICON_HEIGHT, point);
             }
         }
@@ -683,18 +683,18 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
 
     // Draw player to the player prerender buffer
 
-    KaleidoScope_DrawPlayerWork(play);
+    PauseScreen_DrawPlayerWork(play);
 
     if ((pauseCtx->mainState == PAUSE_MAIN_STATE_EQUIP_CHANGED) && (sEquipTimer == 10)) {
-        KaleidoScope_SetupPlayerPreRender(play);
+        PauseScreen_SetupPlayerPreRender(play);
     }
 
     if ((pauseCtx->mainState == PAUSE_MAIN_STATE_EQUIP_CHANGED) && (sEquipTimer == 9)) {
 #ifndef AVOID_UB
         //! @bug This function shouldn't take any arguments
-        KaleidoScope_ProcessPlayerPreRender(play);
+        PauseScreen_ProcessPlayerPreRender(play);
 #else
-        KaleidoScope_ProcessPlayerPreRender();
+        PauseScreen_ProcessPlayerPreRender();
 #endif
     }
 
@@ -708,8 +708,8 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
     // Draw player prerender onto the equip page
 
     Gfx_SetupDL_42Opa(play->state.gfxCtx);
-    KaleidoScope_DrawEquipmentImage(play, PAUSE_PLAYER_SEGMENT_RENDER_TEXTURE(pauseCtx->playerSegment),
+    PauseScreen_DrawEquipmentImage(play, PAUSE_PLAYER_SEGMENT_RENDER_TEXTURE(pauseCtx->playerSegment),
                                     PAUSE_EQUIP_PLAYER_WIDTH, PAUSE_EQUIP_PLAYER_HEIGHT);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_equipment.c", 609);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_pause_equipment.c", 609);
 }

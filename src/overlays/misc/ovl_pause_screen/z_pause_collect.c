@@ -1,4 +1,4 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 #include "array_count.h"
 #include "attributes.h"
@@ -27,7 +27,7 @@
 #define QUEST_OCARINA_BTN_A_COLOR_B 150
 #endif
 
-void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
+void PauseScreen_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
     static s16 sHpPrimColors[][4] = {
         { 255, 0, 0, 255 },
         { 255, 70, 0, 150 },
@@ -182,7 +182,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
     s16 cursorItem;
     s16 gsTokenDigits[3];
 
-    OPEN_DISPS(gfxCtx, "../z_kaleido_collect.c", 248);
+    OPEN_DISPS(gfxCtx, "../z_pause_collect.c", 248);
 
     if ((((u32)pauseCtx->mainState == PAUSE_MAIN_STATE_IDLE) || (pauseCtx->mainState == PAUSE_MAIN_STATE_SONG_PROMPT) ||
          (pauseCtx->mainState == PAUSE_MAIN_STATE_IDLE_CURSOR_ON_SONG)) &&
@@ -205,11 +205,11 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                     // Move cursor left
                     nextCursorPoint = sCursorPointLinks[prevCursorPoint][2];
                     if (nextCursorPoint == CURSOR_TO_LEFT) {
-                        KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
+                        PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_LEFT);
                         pauseCtx->mainState = PAUSE_MAIN_STATE_IDLE;
                     } else {
                         while (nextCursorPoint >= 0) {
-                            if ((s16)KaleidoScope_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
+                            if ((s16)PauseScreen_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
                                 break;
                             }
                             nextCursorPoint = sCursorPointLinks[nextCursorPoint][2];
@@ -219,11 +219,11 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                     // Move cursor right
                     nextCursorPoint = sCursorPointLinks[prevCursorPoint][3];
                     if (nextCursorPoint == CURSOR_TO_RIGHT) {
-                        KaleidoScope_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
+                        PauseScreen_MoveCursorToSpecialPos(play, PAUSE_CURSOR_PAGE_RIGHT);
                         pauseCtx->mainState = PAUSE_MAIN_STATE_IDLE;
                     } else {
                         while (nextCursorPoint >= 0) {
-                            if ((s16)KaleidoScope_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
+                            if ((s16)PauseScreen_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
                                 break;
                             }
                             nextCursorPoint = sCursorPointLinks[nextCursorPoint][3];
@@ -235,7 +235,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                     // Move cursor down
                     nextCursorPoint = sCursorPointLinks[prevCursorPoint][1];
                     while (nextCursorPoint >= 0) {
-                        if ((s16)KaleidoScope_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
+                        if ((s16)PauseScreen_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
                             break;
                         }
                         nextCursorPoint = sCursorPointLinks[nextCursorPoint][1];
@@ -244,7 +244,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                     // Move cursor up
                     nextCursorPoint = sCursorPointLinks[prevCursorPoint][0];
                     while (nextCursorPoint >= 0) {
-                        if ((s16)KaleidoScope_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
+                        if ((s16)PauseScreen_UpdateQuestStatusPoint(pauseCtx, nextCursorPoint)) {
                             break;
                         }
                         nextCursorPoint = sCursorPointLinks[nextCursorPoint][0];
@@ -293,7 +293,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                 pauseCtx->cursorSlot[pauseCtx->pageIndex] = cursor;
             }
 
-            KaleidoScope_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
+            PauseScreen_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
 
             if ((pauseCtx->state == PAUSE_STATE_MAIN) && (pauseCtx->mainState == PAUSE_MAIN_STATE_IDLE) &&
                 (pauseCtx->cursorSpecialPos == 0)) {
@@ -351,7 +351,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                 pauseCtx->cursorSpecialPos = 0;
 
                 cursor = pauseCtx->cursorPoint[PAUSE_QUEST];
-                KaleidoScope_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
+                PauseScreen_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
                 SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
 
                 if (CHECK_QUEST_ITEM(pauseCtx->cursorPoint[PAUSE_QUEST])) {
@@ -372,7 +372,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
                 pauseCtx->cursorSpecialPos = 0;
 
                 cursor = pauseCtx->cursorPoint[PAUSE_QUEST];
-                KaleidoScope_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
+                PauseScreen_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
                 SFX_PLAY_CENTERED(NA_SE_SY_CURSOR);
 
                 if (CHECK_QUEST_ITEM(pauseCtx->cursorPoint[PAUSE_QUEST])) {
@@ -426,11 +426,11 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
             pauseCtx->ocarinaStaff->pos = 0;
 
             cursor = pauseCtx->cursorSlot[PAUSE_QUEST];
-            KaleidoScope_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
+            PauseScreen_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
         }
     } else {
         cursor = pauseCtx->cursorSlot[PAUSE_QUEST];
-        KaleidoScope_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
+        PauseScreen_SetCursorPos(pauseCtx, cursor * 4, pauseCtx->questVtx);
     }
 
     // Draw medallions
@@ -480,7 +480,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
             gDPSetEnvColor(POLY_OPA_DISP++, sMedallionsEnvRed[j], sMedallionsEnvGreen[j], sMedallionsEnvBlue[j], 0);
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->questVtx[bufI], 4, 0);
 
-            KaleidoScope_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_MEDALLION_FOREST + j], QUEST_ICON_WIDTH,
+            PauseScreen_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_MEDALLION_FOREST + j], QUEST_ICON_WIDTH,
                                                QUEST_ICON_HEIGHT, 0);
         }
     }
@@ -536,7 +536,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
     for (j = 0; j < QUEST_STONE_OF_AGONY - QUEST_KOKIRI_EMERALD; j++, bufI += 4) {
         if (CHECK_QUEST_ITEM(QUEST_KOKIRI_EMERALD + j)) {
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->questVtx[bufI], 4, 0);
-            KaleidoScope_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_KOKIRI_EMERALD + j], QUEST_ICON_WIDTH,
+            PauseScreen_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_KOKIRI_EMERALD + j], QUEST_ICON_WIDTH,
                                                QUEST_ICON_HEIGHT, 0);
         }
     }
@@ -550,7 +550,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
         if (CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY + j)) {
             gSPVertex(POLY_OPA_DISP++, &pauseCtx->questVtx[bufI], 4, 0);
             gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 255, 255, pauseCtx->alpha);
-            KaleidoScope_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_STONE_OF_AGONY + j], QUEST_ICON_WIDTH,
+            PauseScreen_DrawQuadTextureRGBA32(gfxCtx, gItemIcons[ITEM_STONE_OF_AGONY + j], QUEST_ICON_WIDTH,
                                                QUEST_ICON_HEIGHT, 0);
         }
     }
@@ -609,7 +609,7 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
         gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 255);
         gSPVertex(POLY_OPA_DISP++, &pauseCtx->questVtx[bufI], 4, 0);
 
-        POLY_OPA_DISP = KaleidoScope_QuadTextureIA8(
+        POLY_OPA_DISP = PauseScreen_QuadTextureIA8(
             POLY_OPA_DISP,
             gItemIcons[ITEM_HEART_PIECE_2 - 1 +
                        (((gSaveContext.save.info.inventory.questItems & 0xF0000000) & 0xF0000000) >>
@@ -863,10 +863,10 @@ void KaleidoScope_DrawQuestStatus(PlayState* play, GraphicsContext* gfxCtx) {
         }
     }
 
-    CLOSE_DISPS(gfxCtx, "../z_kaleido_collect.c", 863);
+    CLOSE_DISPS(gfxCtx, "../z_pause_collect.c", 863);
 }
 
-s32 KaleidoScope_UpdateQuestStatusPoint(PauseContext* pauseCtx, s32 point) {
+s32 PauseScreen_UpdateQuestStatusPoint(PauseContext* pauseCtx, s32 point) {
     pauseCtx->cursorPoint[PAUSE_QUEST] = point;
 
     return true;

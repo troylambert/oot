@@ -46,7 +46,7 @@ def process_file(file_path):
 
 def main():
     i = 0
-    skip_list = ["z_file_choose.rodata.s", "z_kaleido_scope.rodata.s"]
+    skip_list = ["z_file_choose.rodata.s", "z_pause_screen.rodata.s"]
     for root, dirs, files in os.walk(root_dir):
         for file in files:
             if i == 100:

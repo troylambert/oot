@@ -161,7 +161,7 @@ typedef struct RoomList {
 #define ROOM_DRAW_OPA (1 << 0)
 #define ROOM_DRAW_XLU (1 << 1)
 
-void func_80095AA0(struct PlayState* play, Room* room, struct Input* input, s32 arg3);
+void Room_Update(struct PlayState* play, Room* room, struct Input* input, s32 isPrevRoom);
 void Room_DrawBackground2D(Gfx** gfxP, void* tex, void* tlut, u16 width, u16 height, u8 fmt, u8 siz, u16 tlutMode,
                            u16 tlutCount, f32 offsetX, f32 offsetY);
 void Room_Init(struct PlayState* play, Room* room);

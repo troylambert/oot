@@ -33,21 +33,21 @@ beginseg
 endseg
 
 beginseg
-    name "ovl_kaleido_scope"
+    name "ovl_pause_screen"
     compress
     flags OVERLAY
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_collect.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_debug.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_equipment.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_item.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_map.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_prompt.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_scope.o"
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_lmap_mark.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_collect.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_debug.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_equipment.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_item.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_map.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_prompt.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_screen.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_lmap_mark.o"
 #if !OOT_MQ
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_lmap_mark_data.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_lmap_mark_data.o"
 #else
-    include "$(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_lmap_mark_data_mq.o"
+    include "$(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_lmap_mark_data_mq.o"
 #endif
 endseg
 

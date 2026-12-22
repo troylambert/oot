@@ -2,7 +2,7 @@
 #define ICON_ITEM_STATIC_H
 
 #include "ultra64.h"
-#include "src/overlays/misc/ovl_kaleido_scope/z_kaleido_scope.h"
+#include "src/overlays/misc/ovl_pause_screen/z_pause_screen.h"
 #include "tex_len.h"
 #include "versions.h"
 #include "interface.h"

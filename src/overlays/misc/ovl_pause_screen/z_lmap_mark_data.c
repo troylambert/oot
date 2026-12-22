@@ -1,4 +1,4 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 static const Vtx sMarkBossVtx[] = {
     VTX(-4, 4, 0, 0, 0, 255, 255, 255, 255),

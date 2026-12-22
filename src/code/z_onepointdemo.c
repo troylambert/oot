@@ -20,7 +20,7 @@ static s16 sDisableAttention = false;
 static s16 sUnused = -1;
 static s32 sPrevFrameCs1100 = -4096;
 
-static CutsceneCameraPoint D_8012013C[14] = {
+static CutsceneCameraPoint sDodongoCavernFallingStairsAtPoints[14] = {
     { CS_CAM_CONTINUE, 25, 40, 70.79991f, { -1814, 533, -1297 } },
     { CS_CAM_CONTINUE, 20, 40, 70.99991f, { -1805, 434, -1293 } },
     { CS_CAM_CONTINUE, 10, 30, 60.0f, { -1794, 323, -1280 } },
@@ -36,7 +36,7 @@ static CutsceneCameraPoint D_8012013C[14] = {
     { CS_CAM_STOP, 0, 50, 60.0f, { -1974, 12, -1179 } },
     { CS_CAM_STOP, 0, 30, 60.0f, { -1974, 12, -1179 } },
 };
-static CutsceneCameraPoint D_8012021C[14] = {
+static CutsceneCameraPoint sDodongoCavernFallingStairsEyePoints[14] = {
     { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1751, 604, -1233 } }, { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1752, 516, -1233 } },
     { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1751, 417, -1233 } }, { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1767, 306, -1219 } },
     { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1776, 257, -1205 } }, { CS_CAM_CONTINUE, 0, 0, 60.0f, { -1881, 147, -1149 } },
@@ -45,9 +45,9 @@ static CutsceneCameraPoint D_8012021C[14] = {
     { CS_CAM_CONTINUE, 0, 0, 60.0f, { -2007, 10, -1004 } },  { CS_CAM_CONTINUE, 0, 0, 60.0f, { -2007, 10, -1004 } },
     { CS_CAM_STOP, 0, 0, 60.0f, { -2007, 10, -1004 } },      { CS_CAM_STOP, 0, 0, 60.0f, { -2007, 10, -1004 } },
 };
-static s16 D_801202FC = 13;
-static s16 D_80120300 = 210;
-static s16 D_80120304 = 0;
+static s16 sDodongoCavernFallingStairsLastKeyFrameIndex = 13;
+static s16 sDodongoCavernFallingStairsTimer = 210;
+static s16 sDodongoCavernFallingStairsActionParam = 0;
 
 static CutsceneCameraPoint sCrawlspaceAtPoints[9] = {
     { CS_CAM_CONTINUE, 0, 10, 40.0f, { 0, 4, 0 } },  { CS_CAM_CONTINUE, 0, 10, 40.000004f, { 0, 4, 0 } },
@@ -74,7 +74,7 @@ static CutsceneCameraPoint sCrawlspaceBackwardsEyePoints[10] = {
     { CS_CAM_STOP, 0, 0, 60.0f, { 0, 62, -119 } },     { CS_CAM_STOP, 0, 0, 60.0f, { 0, 62, -119 } },
 };
 
-static CutsceneCameraPoint D_801204D4[14] = {
+static CutsceneCameraPoint sGiantBirdStatueAtPoints[14] = {
     { CS_CAM_CONTINUE, -15, 40, 80.600006f, { -60, 332, 183 } },
     { CS_CAM_CONTINUE, -22, 30, 80.600006f, { -60, 332, 183 } },
     { CS_CAM_CONTINUE, -20, 38, 80.600006f, { -118, 344, 41 } },
@@ -90,7 +90,7 @@ static CutsceneCameraPoint D_801204D4[14] = {
     { CS_CAM_STOP, 6, 30, 85.199936f, { 25, 127, -950 } },
     { CS_CAM_STOP, 0, 30, 85.199936f, { 25, 127, -950 } },
 };
-static CutsceneCameraPoint D_801205B4[14] = {
+static CutsceneCameraPoint sGiantBirdStatueEyePoints[14] = {
     { CS_CAM_CONTINUE, 0, 0, 60.0f, { -225, 785, -242 } },
     { CS_CAM_CONTINUE, -21, 0, 80.600006f, { -245, 784, -242 } },
     { CS_CAM_CONTINUE, -21, 0, 80.600006f, { -288, 485, -379 } },
@@ -106,11 +106,11 @@ static CutsceneCameraPoint D_801205B4[14] = {
     { CS_CAM_STOP, 0, 0, 85.199936f, { 48, 124, -1502 } },
     { CS_CAM_STOP, 0, 0, 85.199936f, { 48, 124, -1262 } },
 };
-static s16 D_80120694 = 14;
-static s16 D_80120698 = 190;
-static s16 D_8012069C = 8;
+static s16 sGiantBirdStatueKeyFrameCount = 14;
+static s16 sGiantBirdStatueTimer = 190;
+static s16 sGiantBirdStatueActionParam = 8;
 
-static CutsceneCameraPoint D_801206A0[12] = {
+static CutsceneCameraPoint sCoffinLidAtPoints[12] = {
     { CS_CAM_CONTINUE, 6, 20, 80.0f, { -96, 40, 170 } }, { CS_CAM_CONTINUE, 6, 20, 80.0f, { -96, 40, 170 } },
     { CS_CAM_CONTINUE, 6, 20, 70.0f, { -70, 35, 150 } }, { CS_CAM_CONTINUE, 5, 10, 60.0f, { -57, 34, 133 } },
     { CS_CAM_CONTINUE, 4, 25, 65.0f, { -22, 32, 110 } }, { CS_CAM_CONTINUE, 3, 12, 60.0f, { -9, 33, 98 } },
@@ -118,7 +118,7 @@ static CutsceneCameraPoint D_801206A0[12] = {
     { CS_CAM_CONTINUE, 1, 200, 65.0f, { 0, 17, 82 } },   { CS_CAM_CONTINUE, 1, 500, 65.0f, { 0, 18, 82 } },
     { CS_CAM_STOP, 8, 50, 65.0f, { 0, 18, 82 } },        { CS_CAM_STOP, 11, 60, 65.0f, { 0, 18, 82 } },
 };
-static CutsceneCameraPoint D_80120760[12] = {
+static CutsceneCameraPoint sCoffinLidNegativeXEyePoints[12] = {
     { CS_CAM_CONTINUE, 6, 0, 80.0f, { -50, 10, 180 } }, { CS_CAM_CONTINUE, 6, 0, 80.0f, { -50, 20, 180 } },
     { CS_CAM_CONTINUE, 6, 0, 70.0f, { -40, 30, 177 } }, { CS_CAM_CONTINUE, 5, 0, 65.0f, { 0, 35, 172 } },
     { CS_CAM_CONTINUE, 4, 0, 65.0f, { 34, 35, 162 } },  { CS_CAM_CONTINUE, 3, 0, 65.0f, { 61, 32, 147 } },
@@ -126,7 +126,7 @@ static CutsceneCameraPoint D_80120760[12] = {
     { CS_CAM_CONTINUE, 1, 0, 65.0f, { 75, 18, 123 } },  { CS_CAM_CONTINUE, 1, 0, 65.0f, { 75, 10, 123 } },
     { CS_CAM_STOP, 0, 0, 65.0f, { 75, 10, 122 } },      { CS_CAM_STOP, 0, 0, 65.0f, { 75, 10, 122 } },
 };
-static CutsceneCameraPoint D_80120820[12] = {
+static CutsceneCameraPoint sCoffinLidPositiveXEyePoints[12] = {
     { CS_CAM_CONTINUE, 6, 0, 80.0f, { 85, 5, 170 } },  { CS_CAM_CONTINUE, 6, 0, 80.0f, { 85, 10, 170 } },
     { CS_CAM_CONTINUE, 6, 0, 70.0f, { 80, 20, 167 } }, { CS_CAM_CONTINUE, 5, 0, 65.0f, { 74, 25, 165 } },
     { CS_CAM_CONTINUE, 4, 0, 65.0f, { 63, 30, 162 } }, { CS_CAM_CONTINUE, 3, 0, 65.0f, { 66, 34, 147 } },
@@ -134,9 +134,9 @@ static CutsceneCameraPoint D_80120820[12] = {
     { CS_CAM_CONTINUE, 1, 0, 65.0f, { 75, 18, 123 } }, { CS_CAM_CONTINUE, 1, 0, 65.0f, { 75, 10, 123 } },
     { CS_CAM_STOP, 0, 0, 65.0f, { 75, 10, 122 } },     { CS_CAM_STOP, 0, 0, 65.0f, { 75, 10, 122 } },
 };
-UNUSED static s16 D_801208E0 = 12;
-static s16 D_801208E4 = 90;
-static s16 D_801208E8 = 8;
+UNUSED static s16 sCoffinLidUnused = 12;
+static s16 sCoffinLidTimer = 90;
+static s16 sCoffinLidActionParam = 8;
 
 Vec3f OnePointCutscene_AddVecGeoToVec3f(Vec3f* a, VecGeo* geo) {
     Vec3f sum;
@@ -203,7 +203,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
     switch (csId) {
         case 1020: { // smoothly return to main camera from current view
-            static OnePointCsFull D_801208EC[3] = {
+            static OnePointCsFull sReturnToMainCamKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -242,25 +242,25 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             if (timer < 20) {
                 timer = 20;
             }
-            D_801208EC[0].atTargetInit = play->view.at;
-            D_801208EC[0].eyeTargetInit = play->view.eye;
-            D_801208EC[0].fovTargetInit = play->view.fovy;
-            D_801208EC[1].atTargetInit = mainCam->at;
-            D_801208EC[1].eyeTargetInit = mainCam->eye;
-            D_801208EC[1].fovTargetInit = mainCam->fov;
-            D_801208EC[1].timerInit = timer - 1;
+            sReturnToMainCamKeyFrames[0].atTargetInit = play->view.at;
+            sReturnToMainCamKeyFrames[0].eyeTargetInit = play->view.eye;
+            sReturnToMainCamKeyFrames[0].fovTargetInit = play->view.fovy;
+            sReturnToMainCamKeyFrames[1].atTargetInit = mainCam->at;
+            sReturnToMainCamKeyFrames[1].eyeTargetInit = mainCam->eye;
+            sReturnToMainCamKeyFrames[1].fovTargetInit = mainCam->fov;
+            sReturnToMainCamKeyFrames[1].timerInit = timer - 1;
             subCam->timer = timer + 1;
-            D_801208EC[1].lerpStepScale = 1.0f / (0.5f * timer);
+            sReturnToMainCamKeyFrames[1].lerpStepScale = 1.0f / (0.5f * timer);
 
-            csInfo->keyFrames = D_801208EC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801208EC);
+            csInfo->keyFrames = sReturnToMainCamKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sReturnToMainCamKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 1030: {
-            static OnePointCsFull D_80120964[2] = {
+            static OnePointCsFull sViewTransitionKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -285,22 +285,22 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80120964[0].atTargetInit = play->view.at;
-            D_80120964[0].eyeTargetInit = play->view.eye;
-            D_80120964[0].fovTargetInit = play->view.fovy;
+            sViewTransitionKeyFrames[0].atTargetInit = play->view.at;
+            sViewTransitionKeyFrames[0].eyeTargetInit = play->view.eye;
+            sViewTransitionKeyFrames[0].fovTargetInit = play->view.fovy;
             spD0 = OLib_Vec3fDiffToVecGeo(&mainCam->at, &mainCam->eye);
-            D_80120964[1].eyeTargetInit.y = CAM_BINANG_TO_DEG(spD0.yaw);
-            D_80120964[1].timerInit = timer - 1;
+            sViewTransitionKeyFrames[1].eyeTargetInit.y = CAM_BINANG_TO_DEG(spD0.yaw);
+            sViewTransitionKeyFrames[1].timerInit = timer - 1;
 
-            csInfo->keyFrames = D_80120964;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120964);
+            csInfo->keyFrames = sViewTransitionKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sViewTransitionKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 5000: {
-            static OnePointCsFull D_801209B4[4] = {
+            static OnePointCsFull sLookAtActorKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -347,16 +347,16 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_801209B4[0].atTargetInit = D_801209B4[1].atTargetInit = play->view.at;
-            D_801209B4[0].eyeTargetInit = play->view.eye;
-            D_801209B4[0].fovTargetInit = D_801209B4[2].fovTargetInit = play->view.fovy;
+            sLookAtActorKeyFrames[0].atTargetInit = sLookAtActorKeyFrames[1].atTargetInit = play->view.at;
+            sLookAtActorKeyFrames[0].eyeTargetInit = play->view.eye;
+            sLookAtActorKeyFrames[0].fovTargetInit = sLookAtActorKeyFrames[2].fovTargetInit = play->view.fovy;
             spD0 = OLib_Vec3fDiffToVecGeo(&actor->focus.pos, &mainCam->at);
             spD0.r = mainCam->dist;
-            D_801209B4[1].eyeTargetInit = OnePointCutscene_AddVecGeoToVec3f(&D_801209B4[1].atTargetInit, &spD0);
-            D_801209B4[1].atTargetInit.y += 20.0f;
+            sLookAtActorKeyFrames[1].eyeTargetInit = OnePointCutscene_AddVecGeoToVec3f(&sLookAtActorKeyFrames[1].atTargetInit, &spD0);
+            sLookAtActorKeyFrames[1].atTargetInit.y += 20.0f;
 
-            csInfo->keyFrames = D_801209B4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801209B4);
+            csInfo->keyFrames = sLookAtActorKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sLookAtActorKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -370,7 +370,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 9500: {
-            static OnePointCsFull D_80120A54[3] = {
+            static OnePointCsFull sWallmasterTakePlayerKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -406,14 +406,14 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80120A54;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120A54);
+            csInfo->keyFrames = sWallmasterTakePlayerKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sWallmasterTakePlayerKeyFrames);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 2260: {
-            static OnePointCsFull D_80120ACC[5] = {
+            static OnePointCsFull sScarecrowSongKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -471,21 +471,21 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80120ACC[0].atTargetInit.x = D_80120ACC[2].atTargetInit.x =
+            sScarecrowSongKeyFrames[0].atTargetInit.x = sScarecrowSongKeyFrames[2].atTargetInit.x =
                 ((mainCam->play->state.frames & 1) ? -10.0f : 10.0f) + (Rand_ZeroOne() * 8.0f);
 
-            D_80120ACC[0].eyeTargetInit.x = D_80120ACC[2].eyeTargetInit.x =
+            sScarecrowSongKeyFrames[0].eyeTargetInit.x = sScarecrowSongKeyFrames[2].eyeTargetInit.x =
                 ((mainCam->play->state.frames & 1) ? 20.0f : -20.0f) + (Rand_ZeroOne() * 5.0f);
 
-            csInfo->keyFrames = D_80120ACC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120ACC);
+            csInfo->keyFrames = sScarecrowSongKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sScarecrowSongKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 2270: {
-            static OnePointCsFull D_80120B94[11] = {
+            static OnePointCsFull sScarecrowLongSongKeyFrames[11] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -609,19 +609,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80120B94;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120B94);
+            csInfo->keyFrames = sScarecrowLongSongKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sScarecrowLongSongKeyFrames);
 
             for (i = 0; i < csInfo->keyFrameCount - 3; i++) {
-                if (D_80120B94[i].actionFlags != ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true)) {
-                    D_80120B94[i].atTargetInit.x = Rand_ZeroOne() * 5.0f;
-                    D_80120B94[i].atTargetInit.z = (Rand_ZeroOne() * 30.0f) + 10.0f;
-                    D_80120B94[i].eyeTargetInit.x = (Rand_ZeroOne() * 100.0f) + 20.0f;
-                    D_80120B94[i].eyeTargetInit.z = (Rand_ZeroOne() * 80.0f) + 50.0f;
+                if (sScarecrowLongSongKeyFrames[i].actionFlags != ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true)) {
+                    sScarecrowLongSongKeyFrames[i].atTargetInit.x = Rand_ZeroOne() * 5.0f;
+                    sScarecrowLongSongKeyFrames[i].atTargetInit.z = (Rand_ZeroOne() * 30.0f) + 10.0f;
+                    sScarecrowLongSongKeyFrames[i].eyeTargetInit.x = (Rand_ZeroOne() * 100.0f) + 20.0f;
+                    sScarecrowLongSongKeyFrames[i].eyeTargetInit.z = (Rand_ZeroOne() * 80.0f) + 50.0f;
                 }
             }
 
-            D_80120B94[subCamId - 1].eyeTargetInit.y =
+            sScarecrowLongSongKeyFrames[subCamId - 1].eyeTargetInit.y =
                 ((mainCam->play->state.frames & 1) ? 3.0f : -3.0f) + Rand_ZeroOne();
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -633,7 +633,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 2280: {
-            static OnePointCsFull D_80120D4C[7] = {
+            static OnePointCsFull sScarecrowSpawnSongKeyFrames[7] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -713,18 +713,18 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80120D4C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120D4C);
+            csInfo->keyFrames = sScarecrowSpawnSongKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sScarecrowSpawnSongKeyFrames);
 
             for (i = 0; i < csInfo->keyFrameCount - 3; i++) {
-                if (D_80120D4C[i].actionFlags != ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true)) {
-                    D_80120D4C[i].atTargetInit.x = Rand_ZeroOne() * 20.0f;
-                    D_80120D4C[i].atTargetInit.z = (Rand_ZeroOne() * 40.0f) + 10.0f;
-                    D_80120D4C[i].eyeTargetInit.x = (Rand_ZeroOne() * 40.0f) + 60.0f;
-                    D_80120D4C[i].eyeTargetInit.z = (Rand_ZeroOne() * 40.0f) + 80.0f;
+                if (sScarecrowSpawnSongKeyFrames[i].actionFlags != ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true)) {
+                    sScarecrowSpawnSongKeyFrames[i].atTargetInit.x = Rand_ZeroOne() * 20.0f;
+                    sScarecrowSpawnSongKeyFrames[i].atTargetInit.z = (Rand_ZeroOne() * 40.0f) + 10.0f;
+                    sScarecrowSpawnSongKeyFrames[i].eyeTargetInit.x = (Rand_ZeroOne() * 40.0f) + 60.0f;
+                    sScarecrowSpawnSongKeyFrames[i].eyeTargetInit.z = (Rand_ZeroOne() * 40.0f) + 80.0f;
                 }
             }
-            D_80120D4C[subCamId - 1].eyeTargetInit.y =
+            sScarecrowSpawnSongKeyFrames[subCamId - 1].eyeTargetInit.y =
                 ((mainCam->play->state.frames & 1) ? 3.0f : -3.0f) + Rand_ZeroOne();
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -736,7 +736,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 2220: {
-            static OnePointCsFull D_80120E64[8] = {
+            static OnePointCsFull sForestStageMaskReactionKeyFrames[8] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_1, true, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -827,8 +827,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80120E64;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120E64);
+            csInfo->keyFrames = sForestStageMaskReactionKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sForestStageMaskReactionKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -840,7 +840,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 2230: {
-            static OnePointCsFull D_80120FA4[6] = {
+            static OnePointCsFull sForestStageLeaderUnburrowKeyFrames[6] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -910,19 +910,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             if (player->actor.world.pos.z < 1000.0f) {
-                D_80120FA4[0].eyeTargetInit.x = -D_80120FA4[0].eyeTargetInit.x;
-                D_80120FA4[2].eyeTargetInit.x = -D_80120FA4[2].eyeTargetInit.x;
+                sForestStageLeaderUnburrowKeyFrames[0].eyeTargetInit.x = -sForestStageLeaderUnburrowKeyFrames[0].eyeTargetInit.x;
+                sForestStageLeaderUnburrowKeyFrames[2].eyeTargetInit.x = -sForestStageLeaderUnburrowKeyFrames[2].eyeTargetInit.x;
             }
 
-            csInfo->keyFrames = D_80120FA4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80120FA4);
+            csInfo->keyFrames = sForestStageLeaderUnburrowKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sForestStageLeaderUnburrowKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 2340: {
-            static OnePointCsFull D_80121094[3] = {
+            static OnePointCsFull sForestStageRewardKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -958,8 +958,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80121094;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121094);
+            csInfo->keyFrames = sForestStageRewardKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sForestStageRewardKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -971,7 +971,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 2350: {
-            static OnePointCsFull D_8012110C[3] = {
+            static OnePointCsFull sForestStageScrubAttackKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, true, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_5),
@@ -1007,15 +1007,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012110C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012110C);
+            csInfo->keyFrames = sForestStageScrubAttackKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sForestStageScrubAttackKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 2200: {
-            static OnePointCsFull D_80121184[2] = {
+            static OnePointCsFull sSkulltulaOnScreenKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_3, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -1039,7 +1039,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                     { -1.0f, -1.0f, -1.0f },
                 },
             };
-            static OnePointCsFull D_801211D4[2] = {
+            static OnePointCsFull sSkulltulaOffScreenKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -1073,27 +1073,27 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             if ((sp82 > 0) && (sp82 < 320) && (sp7E > 0) && (sp7E < 240) && (sp80 > 0) && (sp80 < 320) && (sp7C > 0) &&
                 (sp7C < 240) &&
                 !OnePointCutscene_BgCheckLineTest(&play->colCtx, &actor->focus.pos, &player->actor.focus.pos)) {
-                D_80121184[0].atTargetInit.x = (play->view.at.x + actor->focus.pos.x) * 0.5f;
-                D_80121184[0].atTargetInit.y = (play->view.at.y + actor->focus.pos.y) * 0.5f;
-                D_80121184[0].atTargetInit.z = (play->view.at.z + actor->focus.pos.z) * 0.5f;
-                D_80121184[0].eyeTargetInit = play->view.eye;
-                D_80121184[0].eyeTargetInit.y = player->actor.focus.pos.y + 20.0f;
-                D_80121184[0].fovTargetInit = mainCam->fov * 0.75f;
+                sSkulltulaOnScreenKeyFrames[0].atTargetInit.x = (play->view.at.x + actor->focus.pos.x) * 0.5f;
+                sSkulltulaOnScreenKeyFrames[0].atTargetInit.y = (play->view.at.y + actor->focus.pos.y) * 0.5f;
+                sSkulltulaOnScreenKeyFrames[0].atTargetInit.z = (play->view.at.z + actor->focus.pos.z) * 0.5f;
+                sSkulltulaOnScreenKeyFrames[0].eyeTargetInit = play->view.eye;
+                sSkulltulaOnScreenKeyFrames[0].eyeTargetInit.y = player->actor.focus.pos.y + 20.0f;
+                sSkulltulaOnScreenKeyFrames[0].fovTargetInit = mainCam->fov * 0.75f;
 
-                csInfo->keyFrames = D_80121184;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_80121184);
+                csInfo->keyFrames = sSkulltulaOnScreenKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sSkulltulaOnScreenKeyFrames);
             } else {
-                D_801211D4[0].atTargetInit.x = actor->focus.pos.x;
-                D_801211D4[0].atTargetInit.y = actor->focus.pos.y - 5.0f;
-                D_801211D4[0].atTargetInit.z = actor->focus.pos.z;
+                sSkulltulaOffScreenKeyFrames[0].atTargetInit.x = actor->focus.pos.x;
+                sSkulltulaOffScreenKeyFrames[0].atTargetInit.y = actor->focus.pos.y - 5.0f;
+                sSkulltulaOffScreenKeyFrames[0].atTargetInit.z = actor->focus.pos.z;
                 spC0 = ((EnSw*)actor)->unk_364;
                 PRINTF("%s(%d): xyz_t: %s (%f %f %f)\n", "../z_onepointdemo.c", 1671, "&cp", spC0.x, spC0.y, spC0.z);
-                D_801211D4[0].eyeTargetInit.x = (actor->focus.pos.x + (120.0f * spC0.x)) - (Rand_ZeroOne() * 20.0f);
-                D_801211D4[0].eyeTargetInit.y = actor->focus.pos.y + (120.0f * spC0.y) + 20.0f;
-                D_801211D4[0].eyeTargetInit.z = (actor->focus.pos.z + (120.0f * spC0.z)) - (Rand_ZeroOne() * 20.0f);
+                sSkulltulaOffScreenKeyFrames[0].eyeTargetInit.x = (actor->focus.pos.x + (120.0f * spC0.x)) - (Rand_ZeroOne() * 20.0f);
+                sSkulltulaOffScreenKeyFrames[0].eyeTargetInit.y = actor->focus.pos.y + (120.0f * spC0.y) + 20.0f;
+                sSkulltulaOffScreenKeyFrames[0].eyeTargetInit.z = (actor->focus.pos.z + (120.0f * spC0.z)) - (Rand_ZeroOne() * 20.0f);
 
-                csInfo->keyFrames = D_801211D4;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_801211D4);
+                csInfo->keyFrames = sSkulltulaOffScreenKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sSkulltulaOffScreenKeyFrames);
             }
             Play_ChangeCameraStatus(play, CAM_ID_MAIN, CAM_STAT_UNK3);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -1101,7 +1101,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 2290: {
-            static OnePointCsFull D_80121224[6] = {
+            static OnePointCsFull sCuccoAttackKeyFrames[6] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -1176,15 +1176,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 rideActor->freezeTimer = 180;
             }
 
-            csInfo->keyFrames = D_80121224;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121224);
+            csInfo->keyFrames = sCuccoAttackKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sCuccoAttackKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 5120: {
-            static OnePointCsFull D_80121314[1] = {
+            static OnePointCsFull sIceMeltKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -1200,15 +1200,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
 
-            csInfo->keyFrames = D_80121314;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121314);
+            csInfo->keyFrames = sIceMeltKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sIceMeltKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4510: {
-            static OnePointCsFull D_8012133C[3] = {
+            static OnePointCsFull sWaterTempleShutterKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -1244,12 +1244,12 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_8012133C[0].eyeTargetInit = actor->world.pos;
-            D_8012133C[0].eyeTargetInit.y = player->actor.world.pos.y + 40.0f;
+            sWaterTempleShutterKeyFrames[0].eyeTargetInit = actor->world.pos;
+            sWaterTempleShutterKeyFrames[0].eyeTargetInit.y = player->actor.world.pos.y + 40.0f;
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
 
-            csInfo->keyFrames = D_8012133C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012133C);
+            csInfo->keyFrames = sWaterTempleShutterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sWaterTempleShutterKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -1275,7 +1275,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 2210: {
-            static OnePointCsFull D_801213B4[5] = {
+            static OnePointCsFull sMagicBeanWateringKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -1334,15 +1334,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             spD0 = OLib_Vec3fDiffToVecGeo(&player->actor.world.pos, &actor->world.pos);
-            D_801213B4[0].eyeTargetInit.y = D_801213B4[1].eyeTargetInit.y = D_801213B4[2].eyeTargetInit.y =
-                D_801213B4[2].atTargetInit.y = CAM_BINANG_TO_DEG(spD0.yaw);
+            sMagicBeanWateringKeyFrames[0].eyeTargetInit.y = sMagicBeanWateringKeyFrames[1].eyeTargetInit.y = sMagicBeanWateringKeyFrames[2].eyeTargetInit.y =
+                sMagicBeanWateringKeyFrames[2].atTargetInit.y = CAM_BINANG_TO_DEG(spD0.yaw);
             if (Rand_ZeroOne() < 0.0f) {
-                D_801213B4[3].eyeTargetInit.x = -D_801213B4[3].eyeTargetInit.x;
+                sMagicBeanWateringKeyFrames[3].eyeTargetInit.x = -sMagicBeanWateringKeyFrames[3].eyeTargetInit.x;
             }
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
 
-            csInfo->keyFrames = D_801213B4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801213B4);
+            csInfo->keyFrames = sMagicBeanWateringKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sMagicBeanWateringKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -1370,7 +1370,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 4175: {
-            static OnePointCsFull D_8012147C[4] = {
+            static OnePointCsFull sTalonRunAwayKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -1417,8 +1417,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012147C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012147C);
+            csInfo->keyFrames = sTalonRunAwayKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sTalonRunAwayKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -1439,7 +1439,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 3040: {
-            static OnePointCsFull D_8012151C[2] = {
+            static OnePointCsFull sDekuTreeBlockPuzzleKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -1465,17 +1465,17 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
-            D_8012151C[0].timerInit = timer - 1;
+            sDekuTreeBlockPuzzleKeyFrames[0].timerInit = timer - 1;
 
-            csInfo->keyFrames = D_8012151C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012151C);
+            csInfo->keyFrames = sDekuTreeBlockPuzzleKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDekuTreeBlockPuzzleKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 3020: {
-            static OnePointCsFull D_8012156C[2] = {
+            static OnePointCsFull sDekuTreeWebBurnKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_77),
@@ -1500,19 +1500,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_8012156C[1].timerInit = timer - 1;
+            sDekuTreeWebBurnKeyFrames[1].timerInit = timer - 1;
             if (mainCam->play->state.frames & 1) {
-                D_8012156C[0].atTargetInit.x = -D_8012156C[0].atTargetInit.x;
-                D_8012156C[0].eyeTargetInit.x = -D_8012156C[0].eyeTargetInit.x;
-                D_8012156C[1].atTargetInit.x = -D_8012156C[1].atTargetInit.x;
-                D_8012156C[1].eyeTargetInit.x = -D_8012156C[1].eyeTargetInit.x;
+                sDekuTreeWebBurnKeyFrames[0].atTargetInit.x = -sDekuTreeWebBurnKeyFrames[0].atTargetInit.x;
+                sDekuTreeWebBurnKeyFrames[0].eyeTargetInit.x = -sDekuTreeWebBurnKeyFrames[0].eyeTargetInit.x;
+                sDekuTreeWebBurnKeyFrames[1].atTargetInit.x = -sDekuTreeWebBurnKeyFrames[1].atTargetInit.x;
+                sDekuTreeWebBurnKeyFrames[1].eyeTargetInit.x = -sDekuTreeWebBurnKeyFrames[1].eyeTargetInit.x;
             }
             tempRand = Rand_ZeroOne() * 15.0f;
-            D_8012156C[0].eyeTargetInit.x += tempRand;
-            D_8012156C[1].eyeTargetInit.x += tempRand;
+            sDekuTreeWebBurnKeyFrames[0].eyeTargetInit.x += tempRand;
+            sDekuTreeWebBurnKeyFrames[1].eyeTargetInit.x += tempRand;
 
-            csInfo->keyFrames = D_8012156C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012156C);
+            csInfo->keyFrames = sDekuTreeWebBurnKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDekuTreeWebBurnKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
@@ -1520,7 +1520,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3010: {
-            static OnePointCsFull D_801215BC[1] = {
+            static OnePointCsFull sDekuTreeSpikeLogKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -1534,17 +1534,17 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_801215BC[0].timerInit = timer;
+            sDekuTreeSpikeLogKeyFrames[0].timerInit = timer;
 
-            csInfo->keyFrames = D_801215BC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801215BC);
+            csInfo->keyFrames = sDekuTreeSpikeLogKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDekuTreeSpikeLogKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 3070: {
-            static OnePointCsFull D_801215E4[10] = {
+            static OnePointCsFull sJabuJabuPlatformWaitRutoKeyFrames[10] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -1657,8 +1657,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801215E4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801215E4);
+            csInfo->keyFrames = sJabuJabuPlatformWaitRutoKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sJabuJabuPlatformWaitRutoKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -1670,7 +1670,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3080: {
-            static OnePointCsFull D_80121774[4] = {
+            static OnePointCsFull sJabuJabuPlatformBigOctoKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -1717,15 +1717,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80121774;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121774);
+            csInfo->keyFrames = sJabuJabuPlatformBigOctoKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sJabuJabuPlatformBigOctoKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 3090: {
-            static OnePointCsFull D_80121814[4] = {
+            static OnePointCsFull sJabuJabuPlatformRaiseKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_76),
@@ -1774,8 +1774,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
 
-            csInfo->keyFrames = D_80121814;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121814);
+            csInfo->keyFrames = sJabuJabuPlatformRaiseKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sJabuJabuPlatformRaiseKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -1795,7 +1795,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
         case 3380:
         case 3065: {
-            static OnePointCsFull D_801218B4[2] = {
+            static OnePointCsFull sDodongoHeadStatueKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -1820,8 +1820,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801218B4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801218B4);
+            csInfo->keyFrames = sDodongoHeadStatueKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDodongoHeadStatueKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -1834,7 +1834,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3060: {
-            static OnePointCsFull D_80121904[2] = {
+            static OnePointCsFull sDodongoCavernRisingPlatformKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -1859,8 +1859,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80121904;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121904);
+            csInfo->keyFrames = sDodongoCavernRisingPlatformKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDodongoCavernRisingPlatformKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -1870,35 +1870,35 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         case 3050: {
             Play_RequestCameraSetting(play, subCamId, CAM_SET_CS_3);
             Player_SetCsActionWithHaltedActors(play, &player->actor, PLAYER_CSACTION_5);
-            OnePointCutscene_SetCsCamPoints(subCam, D_80120304 | 0x2000, D_80120300, D_8012013C, D_8012021C);
+            OnePointCutscene_SetCsCamPoints(subCam, sDodongoCavernFallingStairsActionParam | 0x2000, sDodongoCavernFallingStairsTimer, sDodongoCavernFallingStairsAtPoints, sDodongoCavernFallingStairsEyePoints);
 #if OOT_VERSION >= PAL_1_0
             Sfx_PlaySfxCentered(NA_SE_SY_CORRECT_CHIME);
 #endif
-            OnePointCutscene_Vec3sToVec3f(&mainCam->at, &D_8012013C[D_801202FC - 2].pos);
-            OnePointCutscene_Vec3sToVec3f(&mainCam->eye, &D_8012021C[D_801202FC - 2].pos);
-            D_8012013C[D_801202FC - 3].pos.x +=
-                (D_8012013C[D_801202FC - 2].pos.x - D_8012013C[D_801202FC - 3].pos.x) / 2;
-            D_8012013C[D_801202FC - 3].pos.y +=
-                (D_8012013C[D_801202FC - 2].pos.y - D_8012013C[D_801202FC - 3].pos.y) / 2;
-            D_8012013C[D_801202FC - 3].pos.z +=
-                (D_8012013C[D_801202FC - 2].pos.z - D_8012013C[D_801202FC - 3].pos.z) / 2;
-            D_8012021C[D_801202FC - 3].pos.x +=
-                (D_8012021C[D_801202FC - 2].pos.x - D_8012021C[D_801202FC - 3].pos.x) / 2;
-            D_8012021C[D_801202FC - 3].pos.y +=
-                (D_8012021C[D_801202FC - 2].pos.y - D_8012021C[D_801202FC - 3].pos.y) / 2;
-            D_8012021C[D_801202FC - 3].pos.z +=
-                (D_8012021C[D_801202FC - 2].pos.z - D_8012021C[D_801202FC - 3].pos.z) / 2;
+            OnePointCutscene_Vec3sToVec3f(&mainCam->at, &sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos);
+            OnePointCutscene_Vec3sToVec3f(&mainCam->eye, &sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos);
+            sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.x +=
+                (sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.x - sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.x) / 2;
+            sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.y +=
+                (sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.y - sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.y) / 2;
+            sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.z +=
+                (sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.z - sDodongoCavernFallingStairsAtPoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.z) / 2;
+            sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.x +=
+                (sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.x - sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.x) / 2;
+            sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.y +=
+                (sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.y - sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.y) / 2;
+            sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.z +=
+                (sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 2].pos.z - sDodongoCavernFallingStairsEyePoints[sDodongoCavernFallingStairsLastKeyFrameIndex - 3].pos.z) / 2;
 
 #if OOT_VERSION < PAL_1_0
             i = Quake_Request(subCam, QUAKE_TYPE_1);
             Quake_SetSpeed(i, 30000);
             Quake_SetPerturbations(i, 3, 1, 1, 0);
-            Quake_SetDuration(i, D_80120300);
+            Quake_SetDuration(i, sDodongoCavernFallingStairsTimer);
 
             i = Quake_Request(mainCam, QUAKE_TYPE_3);
             Quake_SetSpeed(i, 30000);
             Quake_SetPerturbations(i, 3, 1, 1, 0);
-            Quake_SetDuration(i, D_80120300 + 50);
+            Quake_SetDuration(i, sDodongoCavernFallingStairsTimer + 50);
 #else
             i = Quake_Request(mainCam, QUAKE_TYPE_3);
             Quake_SetSpeed(i, 30000);
@@ -1909,7 +1909,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3120: {
-            static OnePointCsFull D_80121954[3][2] = {
+            static OnePointCsFull sWaterTempleWaterLevelKeyFrames[3][2] = {
                 {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
@@ -1984,10 +1984,10 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80121954[-(timer + 101)];
+            csInfo->keyFrames = sWaterTempleWaterLevelKeyFrames[-(timer + 101)];
             subCam->timer = 100;
             subCam->stateFlags |= CAM_STATE_CHECK_WATER;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121954[0]);
+            csInfo->keyFrameCount = ARRAY_COUNT(sWaterTempleWaterLevelKeyFrames[0]);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -1995,7 +1995,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3130: {
-            static OnePointCsFull D_80121A44[12] = {
+            static OnePointCsFull sAdultRutoEncounterKeyFrames[12] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, true, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_5),
@@ -2130,8 +2130,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80121A44;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121A44);
+            csInfo->keyFrames = sAdultRutoEncounterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sAdultRutoEncounterKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2140,7 +2140,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3140: {
-            static OnePointCsFull D_80121C24[7] = {
+            static OnePointCsFull sPoeSistersDefeatedKeyFrames[7] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_5),
@@ -2220,12 +2220,12 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80121C24[0].atTargetInit = play->view.at;
-            D_80121C24[0].eyeTargetInit = play->view.eye;
-            D_80121C24[0].fovTargetInit = play->view.fovy;
+            sPoeSistersDefeatedKeyFrames[0].atTargetInit = play->view.at;
+            sPoeSistersDefeatedKeyFrames[0].eyeTargetInit = play->view.eye;
+            sPoeSistersDefeatedKeyFrames[0].fovTargetInit = play->view.fovy;
 
-            csInfo->keyFrames = D_80121C24;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121C24);
+            csInfo->keyFrames = sPoeSistersDefeatedKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sPoeSistersDefeatedKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -2359,7 +2359,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 3240: {
-            static OnePointCsFull D_80121D3C[3] = {
+            static OnePointCsFull sForestTempleWellWaterKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2395,10 +2395,10 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80121D3C[2].timerInit = timer - 5;
+            sForestTempleWellWaterKeyFrames[2].timerInit = timer - 5;
 
-            csInfo->keyFrames = D_80121D3C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121D3C);
+            csInfo->keyFrames = sForestTempleWellWaterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sForestTempleWellWaterKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2410,32 +2410,32 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             spA0 = Actor_GetWorld(actor);
             if (spA0.pos.z > -750.0f) {
-                OnePointCutscene_SetCsCamPoints(subCam, D_801208E8, D_801208E4, D_801206A0, D_80120820);
+                OnePointCutscene_SetCsCamPoints(subCam, sCoffinLidActionParam, sCoffinLidTimer, sCoffinLidAtPoints, sCoffinLidPositiveXEyePoints);
             } else {
-                OnePointCutscene_SetCsCamPoints(subCam, D_801208E8, D_801208E4, D_801206A0, D_80120760);
+                OnePointCutscene_SetCsCamPoints(subCam, sCoffinLidActionParam, sCoffinLidTimer, sCoffinLidAtPoints, sCoffinLidNegativeXEyePoints);
             }
 
             i = Quake_Request(subCam, QUAKE_TYPE_1);
             Quake_SetSpeed(i, 32000);
             Quake_SetPerturbations(i, 0, 0, 20, 0);
-            Quake_SetDuration(i, D_801208E4 - 10);
+            Quake_SetDuration(i, sCoffinLidTimer - 10);
             break;
 
         case 3400:
             Play_RequestCameraSetting(play, subCamId, CAM_SET_CS_3);
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
-            OnePointCutscene_SetCsCamPoints(subCam, D_8012069C | 0x2000, D_80120698, D_801204D4, D_801205B4);
-            OnePointCutscene_Vec3sToVec3f(&mainCam->eye, &D_801205B4[D_80120694 - 2].pos);
-            OnePointCutscene_Vec3sToVec3f(&mainCam->at, &D_801204D4[D_80120694 - 2].pos);
+            OnePointCutscene_SetCsCamPoints(subCam, sGiantBirdStatueActionParam | 0x2000, sGiantBirdStatueTimer, sGiantBirdStatueAtPoints, sGiantBirdStatueEyePoints);
+            OnePointCutscene_Vec3sToVec3f(&mainCam->eye, &sGiantBirdStatueEyePoints[sGiantBirdStatueKeyFrameCount - 2].pos);
+            OnePointCutscene_Vec3sToVec3f(&mainCam->at, &sGiantBirdStatueAtPoints[sGiantBirdStatueKeyFrameCount - 2].pos);
 
             i = Quake_Request(subCam, QUAKE_TYPE_1);
             Quake_SetSpeed(i, 0x4E20);
             Quake_SetPerturbations(i, 1, 0, 50, 0);
-            Quake_SetDuration(i, D_80120698 - 20);
+            Quake_SetDuration(i, sGiantBirdStatueTimer - 20);
             break;
 
         case 3390: {
-            static OnePointCsFull D_80121DB4[9] = {
+            static OnePointCsFull sShadowTempleShipKeyFrames[9] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2539,8 +2539,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
             player->actor.shape.rot.y = player->actor.world.rot.y = player->yaw = -0x3FD9;
 
-            csInfo->keyFrames = D_80121DB4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121DB4);
+            csInfo->keyFrames = sShadowTempleShipKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sShadowTempleShipKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2559,7 +2559,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             break;
 
         case 3290: {
-            static OnePointCsFull D_80121F1C[4] = {
+            static OnePointCsFull sFireTempleFireWallKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -2606,14 +2606,14 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80121F1C[0].atTargetInit = play->view.at;
-            D_80121F1C[0].eyeTargetInit = play->view.eye;
-            D_80121F1C[0].fovTargetInit = play->view.fovy;
+            sFireTempleFireWallKeyFrames[0].atTargetInit = play->view.at;
+            sFireTempleFireWallKeyFrames[0].eyeTargetInit = play->view.eye;
+            sFireTempleFireWallKeyFrames[0].fovTargetInit = play->view.fovy;
             spA0 = Actor_GetFocus(actor);
             player->actor.shape.rot.y = player->actor.world.rot.y = player->yaw = spA0.rot.y;
 
-            csInfo->keyFrames = D_80121F1C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121F1C);
+            csInfo->keyFrames = sFireTempleFireWallKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sFireTempleFireWallKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -2625,7 +2625,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3340: {
-            static OnePointCsFull D_80121FBC[4] = {
+            static OnePointCsFull sFireTempleFireWallWaitForSwitchKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2672,12 +2672,12 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80121FBC[0].atTargetInit = play->view.at;
-            D_80121FBC[0].eyeTargetInit = play->view.eye;
-            D_80121FBC[0].fovTargetInit = play->view.fovy;
+            sFireTempleFireWallWaitForSwitchKeyFrames[0].atTargetInit = play->view.at;
+            sFireTempleFireWallWaitForSwitchKeyFrames[0].eyeTargetInit = play->view.eye;
+            sFireTempleFireWallWaitForSwitchKeyFrames[0].fovTargetInit = play->view.fovy;
 
-            csInfo->keyFrames = D_80121FBC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80121FBC);
+            csInfo->keyFrames = sFireTempleFireWallWaitForSwitchKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sFireTempleFireWallWaitForSwitchKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2690,7 +2690,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3360: {
-            static OnePointCsFull D_8012205C[3] = {
+            static OnePointCsFull sFireTempleFlameCurtainType3KeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2726,8 +2726,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012205C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012205C);
+            csInfo->keyFrames = sFireTempleFlameCurtainType3KeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sFireTempleFlameCurtainType3KeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2735,7 +2735,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3350: {
-            static OnePointCsFull D_801220D4[5] = {
+            static OnePointCsFull sFireTempleFlameCurtainType1KeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -2793,28 +2793,28 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_801220D4[0].atTargetInit = play->view.at;
-            D_801220D4[0].eyeTargetInit = play->view.eye;
-            D_801220D4[0].fovTargetInit = play->view.fovy;
+            sFireTempleFlameCurtainType1KeyFrames[0].atTargetInit = play->view.at;
+            sFireTempleFlameCurtainType1KeyFrames[0].eyeTargetInit = play->view.eye;
+            sFireTempleFlameCurtainType1KeyFrames[0].fovTargetInit = play->view.fovy;
             if (actor->world.pos.x > 0.0f) {
-                D_801220D4[1].rollTargetInit = -D_801220D4[1].rollTargetInit;
-                D_801220D4[2].rollTargetInit = -D_801220D4[2].rollTargetInit;
-                D_801220D4[1].atTargetInit.x = -D_801220D4[1].atTargetInit.x;
-                D_801220D4[1].atTargetInit.y = 50.0f;
-                D_801220D4[1].eyeTargetInit.y = 80.0f;
-                D_801220D4[1].eyeTargetInit.x = -D_801220D4[1].eyeTargetInit.x;
+                sFireTempleFlameCurtainType1KeyFrames[1].rollTargetInit = -sFireTempleFlameCurtainType1KeyFrames[1].rollTargetInit;
+                sFireTempleFlameCurtainType1KeyFrames[2].rollTargetInit = -sFireTempleFlameCurtainType1KeyFrames[2].rollTargetInit;
+                sFireTempleFlameCurtainType1KeyFrames[1].atTargetInit.x = -sFireTempleFlameCurtainType1KeyFrames[1].atTargetInit.x;
+                sFireTempleFlameCurtainType1KeyFrames[1].atTargetInit.y = 50.0f;
+                sFireTempleFlameCurtainType1KeyFrames[1].eyeTargetInit.y = 80.0f;
+                sFireTempleFlameCurtainType1KeyFrames[1].eyeTargetInit.x = -sFireTempleFlameCurtainType1KeyFrames[1].eyeTargetInit.x;
             }
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
 
-            csInfo->keyFrames = D_801220D4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801220D4);
+            csInfo->keyFrames = sFireTempleFlameCurtainType1KeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sFireTempleFlameCurtainType1KeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 3330: {
-            static OnePointCsFull D_8012219C[7] = {
+            static OnePointCsFull sDaruniaAppearsKeyFrames[7] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2894,8 +2894,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012219C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012219C);
+            csInfo->keyFrames = sDaruniaAppearsKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDaruniaAppearsKeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2903,7 +2903,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3410: {
-            static OnePointCsFull D_801222B4[5] = {
+            static OnePointCsFull sSpiritTempleBombchuiwaKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -2961,8 +2961,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801222B4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801222B4);
+            csInfo->keyFrames = sSpiritTempleBombchuiwaKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sSpiritTempleBombchuiwaKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -2975,7 +2975,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3450: {
-            static OnePointCsFull D_8012237C[2] = {
+            static OnePointCsFull sSpiritTempleGratingKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3000,8 +3000,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012237C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012237C);
+            csInfo->keyFrames = sSpiritTempleGratingKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sSpiritTempleGratingKeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3014,7 +3014,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3440: {
-            static OnePointCsFull D_801223CC[6] = {
+            static OnePointCsFull sSpiritTempleGoddessFaceKeyFrames[6] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3083,8 +3083,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801223CC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801223CC);
+            csInfo->keyFrames = sSpiritTempleGoddessFaceKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sSpiritTempleGoddessFaceKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3099,7 +3099,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3430: {
-            static OnePointCsFull D_801224BC[7] = {
+            static OnePointCsFull sSpiritTempleLiftKeyFrames[7] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3179,8 +3179,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801224BC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801224BC);
+            csInfo->keyFrames = sSpiritTempleLiftKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sSpiritTempleLiftKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3193,7 +3193,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4100: {
-            static OnePointCsFull D_801225D4[5] = {
+            static OnePointCsFull sZoraRiverWaterfallKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_8),
@@ -3251,8 +3251,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801225D4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801225D4);
+            csInfo->keyFrames = sZoraRiverWaterfallKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sZoraRiverWaterfallKeyFrames);
 
             player->actor.shape.rot.y = player->actor.world.rot.y = player->yaw = 0x3FFC;
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3261,7 +3261,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4110: {
-            static OnePointCsFull D_8012269C[3] = {
+            static OnePointCsFull sFrogOcarinaKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3297,8 +3297,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012269C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012269C);
+            csInfo->keyFrames = sFrogOcarinaKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sFrogOcarinaKeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3306,7 +3306,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4120: {
-            static OnePointCsFull D_80122714[4] = {
+            static OnePointCsFull sLakeHyliaFishLockKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3354,16 +3354,16 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
-            D_80122714[1].timerInit = 80;
-            csInfo->keyFrames = D_80122714;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122714);
+            sLakeHyliaFishLockKeyFrames[1].timerInit = 80;
+            csInfo->keyFrames = sLakeHyliaFishLockKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sLakeHyliaFishLockKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4140: {
-            static OnePointCsFull D_801227B4[6] = {
+            static OnePointCsFull sLostWoodsMinigameThirdHitKeyFrames[6] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3432,8 +3432,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801227B4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801227B4);
+            csInfo->keyFrames = sLostWoodsMinigameThirdHitKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sLostWoodsMinigameThirdHitKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3441,7 +3441,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4150: {
-            static OnePointCsFull D_801228A4[5] = {
+            static OnePointCsFull sDesertColossusOasisKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -3499,8 +3499,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801228A4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801228A4);
+            csInfo->keyFrames = sDesertColossusOasisKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sDesertColossusOasisKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3509,7 +3509,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4160: {
-            static OnePointCsFull D_8012296C[4] = {
+            static OnePointCsFull sHauntedWastelandGateKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3556,8 +3556,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012296C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012296C);
+            csInfo->keyFrames = sHauntedWastelandGateKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sHauntedWastelandGateKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3566,7 +3566,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4170: {
-            static OnePointCsFull D_80122A0C[2] = {
+            static OnePointCsFull sGerudoTrainingGroundShutterKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3591,8 +3591,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122A0C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122A0C);
+            csInfo->keyFrames = sGerudoTrainingGroundShutterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGerudoTrainingGroundShutterKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3601,7 +3601,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4190: {
-            static OnePointCsFull D_80122A5C[8] = {
+            static OnePointCsFull sBiggoronEyedropsKeyFrames[8] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3692,8 +3692,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122A5C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122A5C);
+            csInfo->keyFrames = sBiggoronEyedropsKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sBiggoronEyedropsKeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3702,7 +3702,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4200: {
-            static OnePointCsFull D_80122B9C[3] = {
+            static OnePointCsFull sGoronWakeUpKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3738,8 +3738,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122B9C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122B9C);
+            csInfo->keyFrames = sGoronWakeUpKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGoronWakeUpKeyFrames);
 
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_8);
             Camera_RequestMode(mainCam, CAM_MODE_NORMAL);
@@ -3748,7 +3748,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4210: {
-            static OnePointCsFull D_80122C14[1] = {
+            static OnePointCsFull sGoronVaseExplosionKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3764,8 +3764,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
             player->actor.freezeTimer = timer;
 
-            csInfo->keyFrames = D_80122C14;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122C14);
+            csInfo->keyFrames = sGoronVaseExplosionKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGoronVaseExplosionKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
 
@@ -3777,7 +3777,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4220: {
-            static OnePointCsFull D_80122C3C[1] = {
+            static OnePointCsFull sGoronVaseActivationNegativeZKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3790,7 +3790,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                     { -115.0f, 30.0f, -445.0f },
                 },
             };
-            static OnePointCsFull D_80122C64[1] = {
+            static OnePointCsFull sGoronVaseActivationPositiveZKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3804,8 +3804,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = (player->actor.world.pos.z < -15.0f) ? D_80122C3C : D_80122C64;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122C3C);
+            csInfo->keyFrames = (player->actor.world.pos.z < -15.0f) ? sGoronVaseActivationNegativeZKeyFrames : sGoronVaseActivationPositiveZKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGoronVaseActivationNegativeZKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             Player_SetCsAction(play, &player->actor, PLAYER_CSACTION_1);
@@ -3818,7 +3818,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 4221: {
-            static OnePointCsFull D_80122C8C[1] = {
+            static OnePointCsFull sGoronCityShutterKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3832,8 +3832,8 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122C8C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122C8C);
+            csInfo->keyFrames = sGoronCityShutterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGoronCityShutterKeyFrames);
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
@@ -3841,7 +3841,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
         }
 
         case 3260: {
-            static OnePointCsFull D_80122CB4[2] = {
+            static OnePointCsFull sMoriTwistingHallwayNegativeZKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3867,17 +3867,17 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
-            D_80122CB4[1].timerInit = timer - 5;
+            sMoriTwistingHallwayNegativeZKeyFrames[1].timerInit = timer - 5;
 
-            csInfo->keyFrames = D_80122CB4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122CB4);
+            csInfo->keyFrames = sMoriTwistingHallwayNegativeZKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sMoriTwistingHallwayNegativeZKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 3261: {
-            static OnePointCsFull D_80122D04[2] = {
+            static OnePointCsFull sMoriTwistingHallwayPositiveZKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3903,17 +3903,17 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             };
 
             Player_SetCsActionWithHaltedActors(play, NULL, PLAYER_CSACTION_8);
-            D_80122D04[1].timerInit = timer - 10;
+            sMoriTwistingHallwayPositiveZKeyFrames[1].timerInit = timer - 10;
 
-            csInfo->keyFrames = D_80122D04;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122D04);
+            csInfo->keyFrames = sMoriTwistingHallwayPositiveZKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sMoriTwistingHallwayPositiveZKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 8010: {
-            static OnePointCsFull D_80122D54[3] = {
+            static OnePointCsFull sBombchuBowlingRewardKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3949,15 +3949,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122D54;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122D54);
+            csInfo->keyFrames = sBombchuBowlingRewardKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sBombchuBowlingRewardKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 8002: {
-            static OnePointCsFull D_80122DCC[3] = {
+            static OnePointCsFull sShootingGalleryResultKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -3993,15 +3993,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80122DCC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122DCC);
+            csInfo->keyFrames = sShootingGalleryResultKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sShootingGalleryResultKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 8700: {
-            static OnePointCsFull D_80122E44[2][7] = {
+            static OnePointCsFull sOwlCutsceneKeyFrames[2][7] = {
                 {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_3, false, true),
@@ -4164,11 +4164,11 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
             spA0 = Actor_GetFocus(actor);
             sp8C = Actor_GetFocus(&player->actor);
-            D_80122E44[timer & 1][0].atTargetInit.y = ((spA0.pos.y - sp8C.pos.y) / 10.0f) + 90.0f;
-            D_80122E44[timer & 1][5].atTargetInit = mainCam->at;
+            sOwlCutsceneKeyFrames[timer & 1][0].atTargetInit.y = ((spA0.pos.y - sp8C.pos.y) / 10.0f) + 90.0f;
+            sOwlCutsceneKeyFrames[timer & 1][5].atTargetInit = mainCam->at;
 
-            csInfo->keyFrames = D_80122E44[timer & 1];
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80122E44[0]);
+            csInfo->keyFrames = sOwlCutsceneKeyFrames[timer & 1];
+            csInfo->keyFrameCount = ARRAY_COUNT(sOwlCutsceneKeyFrames[0]);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
@@ -4178,7 +4178,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
             s32 tempDiff = play->state.frames - sPrevFrameCs1100;
 
             if ((tempDiff > 3600) || (tempDiff < -3600)) {
-                static OnePointCsFull D_80123074[5] = {
+                static OnePointCsFull sDinsFireLongGapKeyFrames[5] = {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                         ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4236,10 +4236,10 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                     },
                 };
 
-                csInfo->keyFrames = D_80123074;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_80123074);
+                csInfo->keyFrames = sDinsFireLongGapKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sDinsFireLongGapKeyFrames);
             } else {
-                static OnePointCsFull D_8012313C[3] = {
+                static OnePointCsFull sDinsFireShortGapKeyFrames[3] = {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                         ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4276,13 +4276,13 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 };
 
                 if (play->state.frames & 1) {
-                    D_8012313C[0].rollTargetInit = -D_8012313C[0].rollTargetInit;
-                    D_8012313C[0].atTargetInit.y = -D_8012313C[0].atTargetInit.y;
-                    D_8012313C[0].eyeTargetInit.y = -D_8012313C[0].eyeTargetInit.y;
-                    D_8012313C[1].atTargetInit.y = -D_8012313C[1].atTargetInit.y;
+                    sDinsFireShortGapKeyFrames[0].rollTargetInit = -sDinsFireShortGapKeyFrames[0].rollTargetInit;
+                    sDinsFireShortGapKeyFrames[0].atTargetInit.y = -sDinsFireShortGapKeyFrames[0].atTargetInit.y;
+                    sDinsFireShortGapKeyFrames[0].eyeTargetInit.y = -sDinsFireShortGapKeyFrames[0].eyeTargetInit.y;
+                    sDinsFireShortGapKeyFrames[1].atTargetInit.y = -sDinsFireShortGapKeyFrames[1].atTargetInit.y;
                 }
-                csInfo->keyFrames = D_8012313C;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_8012313C);
+                csInfo->keyFrames = sDinsFireShortGapKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sDinsFireShortGapKeyFrames);
             }
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             sPrevFrameCs1100 = play->state.frames;
@@ -4303,7 +4303,7 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
 
         case 9908:
             if (Play_CamIsNotFixed(play)) {
-                static OnePointCsFull D_801231B4[4] = {
+                static OnePointCsFull sFairyReviveFreeCamKeyFrames[4] = {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                         ONEPOINT_CS_INIT_FIELD_HUD_VISIBILITY(HUD_VISIBILITY_A_HEARTS_MAGIC_FORCE),
@@ -4350,27 +4350,27 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                     },
                 };
 
-                D_801231B4[0].eyeTargetInit.z = D_801231B4[1].eyeTargetInit.z = !LINK_IS_ADULT ? 100.0f : 120.0f;
+                sFairyReviveFreeCamKeyFrames[0].eyeTargetInit.z = sFairyReviveFreeCamKeyFrames[1].eyeTargetInit.z = !LINK_IS_ADULT ? 100.0f : 120.0f;
 
                 if (player->stateFlags1 & PLAYER_STATE1_SWIMMING) {
-                    D_801231B4[2].atTargetInit.z = 0.0f;
+                    sFairyReviveFreeCamKeyFrames[2].atTargetInit.z = 0.0f;
                 }
                 spA0 = Actor_GetWorldPosShapeRot(&player->actor);
                 spD0 = OLib_Vec3fDiffToVecGeo(&spA0.pos, &mainCam->at);
                 spD0.yaw -= spA0.rot.y;
-                D_801231B4[3].atTargetInit = OLib_VecGeoToVec3f(&spD0);
+                sFairyReviveFreeCamKeyFrames[3].atTargetInit = OLib_VecGeoToVec3f(&spD0);
                 spD0 = OLib_Vec3fDiffToVecGeo(&spA0.pos, &mainCam->eye);
                 spD0.yaw -= spA0.rot.y;
-                D_801231B4[3].eyeTargetInit = OLib_VecGeoToVec3f(&spD0);
-                D_801231B4[3].fovTargetInit = mainCam->fov;
-                D_801231B4[3].timerInit = timer - 50;
+                sFairyReviveFreeCamKeyFrames[3].eyeTargetInit = OLib_VecGeoToVec3f(&spD0);
+                sFairyReviveFreeCamKeyFrames[3].fovTargetInit = mainCam->fov;
+                sFairyReviveFreeCamKeyFrames[3].timerInit = timer - 50;
 
-                csInfo->keyFrames = D_801231B4;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_801231B4);
+                csInfo->keyFrames = sFairyReviveFreeCamKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sFairyReviveFreeCamKeyFrames);
 
                 Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             } else {
-                static OnePointCsFull D_80123254[2] = {
+                static OnePointCsFull sFairyReviveFixedCamKeyFrames[2] = {
                     {
                         ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                         ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4395,20 +4395,20 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                     },
                 };
 
-                D_80123254[1].timerInit = timer - 1;
-                D_80123254[0].fovTargetInit = mainCam->fov;
-                D_80123254[0].atTargetInit = D_80123254[1].atTargetInit = mainCam->at;
-                D_80123254[0].eyeTargetInit = D_80123254[1].eyeTargetInit = mainCam->eye;
+                sFairyReviveFixedCamKeyFrames[1].timerInit = timer - 1;
+                sFairyReviveFixedCamKeyFrames[0].fovTargetInit = mainCam->fov;
+                sFairyReviveFixedCamKeyFrames[0].atTargetInit = sFairyReviveFixedCamKeyFrames[1].atTargetInit = mainCam->at;
+                sFairyReviveFixedCamKeyFrames[0].eyeTargetInit = sFairyReviveFixedCamKeyFrames[1].eyeTargetInit = mainCam->eye;
 
-                csInfo->keyFrames = D_80123254;
-                csInfo->keyFrameCount = ARRAY_COUNT(D_80123254);
+                csInfo->keyFrames = sFairyReviveFixedCamKeyFrames;
+                csInfo->keyFrameCount = ARRAY_COUNT(sFairyReviveFixedCamKeyFrames);
 
                 Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             }
             break;
 
         case 1000: {
-            static OnePointCsFull D_801232A4[1] = {
+            static OnePointCsFull sZeldaCollapseInteriorPathKeyFrames[1] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_69),
@@ -4422,19 +4422,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_801232A4[0].atTargetInit = play->view.at;
-            D_801232A4[0].eyeTargetInit = play->view.eye;
-            D_801232A4[0].fovTargetInit = play->view.fovy;
+            sZeldaCollapseInteriorPathKeyFrames[0].atTargetInit = play->view.at;
+            sZeldaCollapseInteriorPathKeyFrames[0].eyeTargetInit = play->view.eye;
+            sZeldaCollapseInteriorPathKeyFrames[0].fovTargetInit = play->view.fovy;
 
-            csInfo->keyFrames = D_801232A4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801232A4);
+            csInfo->keyFrames = sZeldaCollapseInteriorPathKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sZeldaCollapseInteriorPathKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 8603: {
-            static OnePointCsFull D_801232CC[5] = {
+            static OnePointCsFull sGreatFairyMagicFountainKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_1, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4492,15 +4492,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801232CC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801232CC);
+            csInfo->keyFrames = sGreatFairyMagicFountainKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGreatFairyMagicFountainKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 8604: {
-            static OnePointCsFull D_80123394[5] = {
+            static OnePointCsFull sGreatFairyFountainKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_1, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4558,15 +4558,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_80123394;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80123394);
+            csInfo->keyFrames = sGreatFairyFountainKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sGreatFairyFountainKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4000: {
-            static OnePointCsFull D_8012345C[4] = {
+            static OnePointCsFull sZeldaStopsCollapseKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_1, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -4613,15 +4613,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012345C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012345C);
+            csInfo->keyFrames = sZeldaStopsCollapseKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sZeldaStopsCollapseKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4010: {
-            static OnePointCsFull D_801234FC[5] = {
+            static OnePointCsFull sZeldaCollapseInteriorEncounterKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_1, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_5),
@@ -4679,15 +4679,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801234FC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801234FC);
+            csInfo->keyFrames = sZeldaCollapseInteriorEncounterKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sZeldaCollapseInteriorEncounterKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4011: {
-            static OnePointCsFull D_801235C4[5] = {
+            static OnePointCsFull sZeldaCollapseInteriorStalfosClearedKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_PLAYER_CS(PLAYER_CSACTION_1),
@@ -4745,15 +4745,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_801235C4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801235C4);
+            csInfo->keyFrames = sZeldaCollapseInteriorStalfosClearedKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sZeldaCollapseInteriorStalfosClearedKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4020: {
-            static OnePointCsFull D_8012368C[4] = {
+            static OnePointCsFull sHeavyBlockBreakableKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4800,15 +4800,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012368C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012368C);
+            csInfo->keyFrames = sHeavyBlockBreakableKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sHeavyBlockBreakableKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4021: {
-            static OnePointCsFull D_8012372C[4] = {
+            static OnePointCsFull sHeavyBlockUnbreakableKeyFrames[4] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4855,15 +4855,15 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            csInfo->keyFrames = D_8012372C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012372C);
+            csInfo->keyFrames = sHeavyBlockUnbreakableKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sHeavyBlockUnbreakableKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 4022: {
-            static OnePointCsFull D_801237CC[5] = {
+            static OnePointCsFull sHeavyBlockUnbreakableOutsideCastleKeyFrames[5] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, true),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4921,18 +4921,18 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            subCam->timer = D_801237CC[0].timerInit + D_801237CC[3].timerInit + D_801237CC[1].timerInit +
-                            D_801237CC[2].timerInit + D_801237CC[4].timerInit;
+            subCam->timer = sHeavyBlockUnbreakableOutsideCastleKeyFrames[0].timerInit + sHeavyBlockUnbreakableOutsideCastleKeyFrames[3].timerInit + sHeavyBlockUnbreakableOutsideCastleKeyFrames[1].timerInit +
+                            sHeavyBlockUnbreakableOutsideCastleKeyFrames[2].timerInit + sHeavyBlockUnbreakableOutsideCastleKeyFrames[4].timerInit;
 
-            csInfo->keyFrames = D_801237CC;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801237CC);
+            csInfo->keyFrames = sHeavyBlockUnbreakableOutsideCastleKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sHeavyBlockUnbreakableOutsideCastleKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 9703: {
-            static OnePointCsFull D_80123894[3] = {
+            static OnePointCsFull sChildWarpKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -4968,23 +4968,23 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_80123894[0].atTargetInit = play->view.at;
-            D_80123894[0].eyeTargetInit = play->view.eye;
-            D_80123894[0].fovTargetInit = play->view.fovy;
+            sChildWarpKeyFrames[0].atTargetInit = play->view.at;
+            sChildWarpKeyFrames[0].eyeTargetInit = play->view.eye;
+            sChildWarpKeyFrames[0].fovTargetInit = play->view.fovy;
             if (LINK_IS_ADULT) {
-                D_80123894[1].atTargetInit.y = 60.0f;
-                D_80123894[1].eyeTargetInit.y = 52.0f;
+                sChildWarpKeyFrames[1].atTargetInit.y = 60.0f;
+                sChildWarpKeyFrames[1].eyeTargetInit.y = 52.0f;
             }
 
-            csInfo->keyFrames = D_80123894;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_80123894);
+            csInfo->keyFrames = sChildWarpKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sChildWarpKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 9704: {
-            static OnePointCsFull D_8012390C[2] = {
+            static OnePointCsFull sAdultWarpKeyFrames[2] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -5009,19 +5009,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_8012390C[0].atTargetInit = play->view.at;
-            D_8012390C[0].eyeTargetInit = play->view.eye;
-            D_8012390C[0].fovTargetInit = play->view.fovy;
+            sAdultWarpKeyFrames[0].atTargetInit = play->view.at;
+            sAdultWarpKeyFrames[0].eyeTargetInit = play->view.eye;
+            sAdultWarpKeyFrames[0].fovTargetInit = play->view.fovy;
 
-            csInfo->keyFrames = D_8012390C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012390C);
+            csInfo->keyFrames = sAdultWarpKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sAdultWarpKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 9705: {
-            static OnePointCsFull D_8012395C[3] = {
+            static OnePointCsFull sRutoWarpKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -5057,19 +5057,19 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_8012395C[0].atTargetInit = play->view.at;
-            D_8012395C[0].eyeTargetInit = play->view.eye;
-            D_8012395C[0].fovTargetInit = play->view.fovy;
+            sRutoWarpKeyFrames[0].atTargetInit = play->view.at;
+            sRutoWarpKeyFrames[0].eyeTargetInit = play->view.eye;
+            sRutoWarpKeyFrames[0].fovTargetInit = play->view.fovy;
 
-            csInfo->keyFrames = D_8012395C;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_8012395C);
+            csInfo->keyFrames = sRutoWarpKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sRutoWarpKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, player, CAM_SET_CS_C);
             break;
         }
 
         case 5110: {
-            static OnePointCsFull D_801239D4[3] = {
+            static OnePointCsFull sExitGrottoKeyFrames[3] = {
                 {
                     ONEPOINT_CS_ACTION(ONEPOINT_CS_ACTION_ID_15, false, false),
                     ONEPOINT_CS_INIT_FIELD_NONE,
@@ -5105,10 +5105,10 @@ s32 OnePointCutscene_SetInfo(PlayState* play, s16 subCamId, s16 csId, Actor* act
                 },
             };
 
-            D_801239D4[1].timerInit = 10;
+            sExitGrottoKeyFrames[1].timerInit = 10;
 
-            csInfo->keyFrames = D_801239D4;
-            csInfo->keyFrameCount = ARRAY_COUNT(D_801239D4);
+            csInfo->keyFrames = sExitGrottoKeyFrames;
+            csInfo->keyFrameCount = ARRAY_COUNT(sExitGrottoKeyFrames);
 
             Play_InitCameraDataUsingPlayer(play, subCamId, (Player*)actor, CAM_SET_CS_C);
             break;

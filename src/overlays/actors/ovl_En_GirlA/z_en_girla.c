@@ -769,7 +769,7 @@ void EnGirlA_ItemGive_DekuSticks(PlayState* play, EnGirlA* this) {
 }
 
 void EnGirlA_ItemGive_Longsword(PlayState* play, EnGirlA* this) {
-    func_800849EC(play);
+    Interface_EquipBiggoronSword(play);
     gSaveContext.save.info.playerData.swordHealth = 8;
     Rupees_ChangeBy(-this->basePrice);
 }

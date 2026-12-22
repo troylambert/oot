@@ -1,13 +1,13 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 #include "libu64/pad.h"
 #include "regs.h"
 #include "sfx.h"
 #include "play_state.h"
 
-static s16 sKaleidoPromptCursorAlphaVals[] = { 100, 255 };
+static s16 sPausePromptCursorAlphaVals[] = { 100, 255 };
 
-void KaleidoScope_UpdatePrompt(PlayState* play) {
+void PauseScreen_UpdatePrompt(PlayState* play) {
     PauseContext* pauseCtx = &play->pauseCtx;
     Input* input = &play->state.input[0];
     s8 stickAdjX = input->rel.stick_x;
@@ -26,20 +26,20 @@ void KaleidoScope_UpdatePrompt(PlayState* play) {
             pauseCtx->promptChoice = 0;
         }
 
-        step = ABS(R_KALEIDO_PROMPT_CURSOR_ALPHA - sKaleidoPromptCursorAlphaVals[R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE]) /
-               R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER;
-        if (R_KALEIDO_PROMPT_CURSOR_ALPHA >= sKaleidoPromptCursorAlphaVals[R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE]) {
-            R_KALEIDO_PROMPT_CURSOR_ALPHA -= step;
+        step = ABS(R_PAUSE_PROMPT_CURSOR_ALPHA - sPausePromptCursorAlphaVals[R_PAUSE_PROMPT_CURSOR_ALPHA_STATE]) /
+               R_PAUSE_PROMPT_CURSOR_ALPHA_TIMER;
+        if (R_PAUSE_PROMPT_CURSOR_ALPHA >= sPausePromptCursorAlphaVals[R_PAUSE_PROMPT_CURSOR_ALPHA_STATE]) {
+            R_PAUSE_PROMPT_CURSOR_ALPHA -= step;
         } else {
-            R_KALEIDO_PROMPT_CURSOR_ALPHA += step;
+            R_PAUSE_PROMPT_CURSOR_ALPHA += step;
         }
 
-        R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER--;
-        if (R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER == 0) {
-            R_KALEIDO_PROMPT_CURSOR_ALPHA = sKaleidoPromptCursorAlphaVals[R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE];
-            R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER =
-                R_KALEIDO_PROMPT_CURSOR_ALPHA_TIMER_BASE + R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE;
-            R_KALEIDO_PROMPT_CURSOR_ALPHA_STATE ^= 1;
+        R_PAUSE_PROMPT_CURSOR_ALPHA_TIMER--;
+        if (R_PAUSE_PROMPT_CURSOR_ALPHA_TIMER == 0) {
+            R_PAUSE_PROMPT_CURSOR_ALPHA = sPausePromptCursorAlphaVals[R_PAUSE_PROMPT_CURSOR_ALPHA_STATE];
+            R_PAUSE_PROMPT_CURSOR_ALPHA_TIMER =
+                R_PAUSE_PROMPT_CURSOR_ALPHA_TIMER_BASE + R_PAUSE_PROMPT_CURSOR_ALPHA_STATE;
+            R_PAUSE_PROMPT_CURSOR_ALPHA_STATE ^= 1;
         }
     }
 }

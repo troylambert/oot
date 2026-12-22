@@ -22,7 +22,7 @@
 #include "sys_matrix.h"
 #include "terminal.h"
 #include "translation.h"
-#include "z_en_item00.h"
+#include "z_collectible_drop.h"
 #include "z_lib.h"
 #include "audio.h"
 #include "debug_display.h"

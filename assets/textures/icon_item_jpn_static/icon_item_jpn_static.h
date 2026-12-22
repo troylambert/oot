@@ -3,7 +3,7 @@
 
 #include "ultra64.h"
 #include "tex_len.h"
-#include "src/overlays/misc/ovl_kaleido_scope/z_kaleido_scope.h"
+#include "src/overlays/misc/ovl_pause_screen/z_pause_screen.h"
 
 #define gPauseDekuTitleJPNTex_WIDTH 96
 #define gPauseDekuTitleJPNTex_HEIGHT 16

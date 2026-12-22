@@ -1,5 +1,5 @@
-#ifndef Z_KALEIDO_SCOPE_H
-#define Z_KALEIDO_SCOPE_H
+#ifndef Z_PAUSE_SCREEN_H
+#define Z_PAUSE_SCREEN_H
 
 #include "ultra64.h"
 #include "gfx.h"
@@ -243,27 +243,27 @@ typedef enum UIOverlayQuad {
     /* 7 */ UI_OVERLAY_QUAD_MAX
 } UIOverlayQuad;
 
-void KaleidoScope_DrawQuestStatus(struct PlayState* play, GraphicsContext* gfxCtx);
-s32 KaleidoScope_UpdateQuestStatusPoint(PauseContext* pauseCtx, s32 point);
-void KaleidoScope_DrawInventoryEditor(struct PlayState* play);
-void KaleidoScope_DrawPlayerWork(struct PlayState* play);
-void KaleidoScope_DrawEquipment(struct PlayState* play);
-void KaleidoScope_SetCursorPos(PauseContext* pauseCtx, u16 index, Vtx* vtx);
-void KaleidoScope_DrawItemSelect(struct PlayState* play);
-void KaleidoScope_UpdateItemEquip(struct PlayState* play);
-void KaleidoScope_DrawDungeonMap(struct PlayState* play, GraphicsContext* gfxCtx);
-void KaleidoScope_DrawWorldMap(struct PlayState* play, GraphicsContext* gfxCtx);
-void KaleidoScope_UpdatePrompt(struct PlayState* play);
-Gfx* KaleidoScope_QuadTextureIA4(Gfx* gfx, void* texture, s16 width, s16 height, u16 point);
-Gfx* KaleidoScope_QuadTextureIA8(Gfx* gfx, void* texture, s16 width, s16 height, u16 point);
-void KaleidoScope_MoveCursorToSpecialPos(struct PlayState* play, u16 specialPos);
-void KaleidoScope_DrawQuadTextureRGBA32(GraphicsContext* gfxCtx, void* texture, u16 width, u16 height, u16 point);
+void PauseScreen_DrawQuestStatus(struct PlayState* play, GraphicsContext* gfxCtx);
+s32 PauseScreen_UpdateQuestStatusPoint(PauseContext* pauseCtx, s32 point);
+void PauseScreen_DrawInventoryEditor(struct PlayState* play);
+void PauseScreen_DrawPlayerWork(struct PlayState* play);
+void PauseScreen_DrawEquipment(struct PlayState* play);
+void PauseScreen_SetCursorPos(PauseContext* pauseCtx, u16 index, Vtx* vtx);
+void PauseScreen_DrawItemSelect(struct PlayState* play);
+void PauseScreen_UpdateItemEquip(struct PlayState* play);
+void PauseScreen_DrawDungeonMap(struct PlayState* play, GraphicsContext* gfxCtx);
+void PauseScreen_DrawWorldMap(struct PlayState* play, GraphicsContext* gfxCtx);
+void PauseScreen_UpdatePrompt(struct PlayState* play);
+Gfx* PauseScreen_QuadTextureIA4(Gfx* gfx, void* texture, s16 width, s16 height, u16 point);
+Gfx* PauseScreen_QuadTextureIA8(Gfx* gfx, void* texture, s16 width, s16 height, u16 point);
+void PauseScreen_MoveCursorToSpecialPos(struct PlayState* play, u16 specialPos);
+void PauseScreen_DrawQuadTextureRGBA32(GraphicsContext* gfxCtx, void* texture, u16 width, u16 height, u16 point);
 #ifdef AVOID_UB
-void KaleidoScope_ProcessPlayerPreRender(void);
+void PauseScreen_ProcessPlayerPreRender(void);
 #endif
-void KaleidoScope_SetupPlayerPreRender(struct PlayState* play);
-void KaleidoScope_DrawCursor(struct PlayState* play, u16 pageIndex);
-void KaleidoScope_UpdateDungeonMap(struct PlayState* play);
+void PauseScreen_SetupPlayerPreRender(struct PlayState* play);
+void PauseScreen_DrawCursor(struct PlayState* play, u16 pageIndex);
+void PauseScreen_UpdateDungeonMap(struct PlayState* play);
 
 void PauseMapMark_Draw(struct PlayState* play);
 

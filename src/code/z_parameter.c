@@ -666,7 +666,7 @@ void Interface_UpdateHudAlphas(PlayState* play, s16 dimmingAlpha) {
     }
 }
 
-void func_80083108(PlayState* play) {
+void Interface_UpdateButtonStatus(PlayState* play) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     Player* player = GET_PLAYER(play);
     MessageContext* msgCtx = &play->msgCtx;
@@ -1326,7 +1326,7 @@ void Interface_InitHorsebackArchery(PlayState* play) {
     interfaceCtx->hbaAmmo = 20;
 }
 
-void func_800849EC(PlayState* play) {
+void Interface_EquipBiggoronSword(PlayState* play) {
     gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_BIGGORON);
     gSaveContext.save.info.inventory.equipment ^=
         OWNED_EQUIP_FLAG_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_BROKENGIANTKNIFE);
@@ -1360,7 +1360,7 @@ void Interface_LoadItemIcon2(PlayState* play, u16 button) {
     osRecvMesg(&interfaceCtx->loadQueue, NULL, OS_MESG_BLOCK);
 }
 
-void func_80084BF4(PlayState* play, u16 flag) {
+void Interface_RestoreButtonStatus(PlayState* play, u16 flag) {
     if (flag) {
         if ((gSaveContext.save.info.equips.buttonItems[0] == ITEM_SLINGSHOT) ||
             (gSaveContext.save.info.equips.buttonItems[0] == ITEM_BOW) ||
@@ -1388,7 +1388,7 @@ void func_80084BF4(PlayState* play, u16 flag) {
     } else {
         gSaveContext.buttonStatus[0] = gSaveContext.buttonStatus[1] = gSaveContext.buttonStatus[2] =
             gSaveContext.buttonStatus[3] = BTN_ENABLED;
-        func_80083108(play);
+        Interface_UpdateButtonStatus(play);
     }
 }
 
@@ -2128,7 +2128,7 @@ s32 Inventory_ConsumeFairy(PlayState* play) {
     return false;
 }
 
-void func_80086D5C(s32* buf, u16 size) {
+void Interface_ClearDoActionTexture(s32* buf, u16 size) {
     u16 i;
 
     for (i = 0; i < size; i++) {
@@ -2172,7 +2172,7 @@ void Interface_LoadActionLabel(InterfaceContext* interfaceCtx, u16 action, s16 l
         osRecvMesg(&interfaceCtx->loadQueue, NULL, OS_MESG_BLOCK);
     } else {
         gSegments[7] = OS_K0_TO_PHYSICAL(interfaceCtx->doActionSegment);
-        func_80086D5C(SEGMENTED_TO_VIRTUAL(sDoActionTextures[loadOffset]), DO_ACTION_TEX_SIZE / 4);
+        Interface_ClearDoActionTexture(SEGMENTED_TO_VIRTUAL(sDoActionTextures[loadOffset]), DO_ACTION_TEX_SIZE / 4);
     }
 }
 
@@ -3177,7 +3177,7 @@ void Interface_InitVertices(PlayState* play) {
                                     255;
 }
 
-void func_8008A8B8(PlayState* play, s32 topY, s32 bottomY, s32 leftX, s32 rightX) {
+void Interface_SetPerspectiveViewport(PlayState* play, s32 topY, s32 bottomY, s32 leftX, s32 rightX) {
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     Vec3f eye;
     Vec3f lookAt;
@@ -3201,7 +3201,7 @@ void func_8008A8B8(PlayState* play, s32 topY, s32 bottomY, s32 leftX, s32 rightX
     View_ApplyPerspectiveToOverlay(&interfaceCtx->view);
 }
 
-void func_8008A994(InterfaceContext* interfaceCtx) {
+void Interface_SetFullscreenOrthoViewport(InterfaceContext* interfaceCtx) {
     SET_FULLSCREEN_VIEWPORT(&interfaceCtx->view);
     View_ApplyOrthoToOverlay(&interfaceCtx->view);
 }
@@ -3246,7 +3246,7 @@ void Interface_Draw(PlayState* play) {
 
     if (pauseCtx->debugState == PAUSE_DEBUG_STATE_CLOSED) {
         Interface_InitVertices(play);
-        func_8008A994(interfaceCtx);
+        Interface_SetFullscreenOrthoViewport(interfaceCtx);
         Health_DrawMeter(play);
 
         Gfx_SetupDL_39Overlay(play->state.gfxCtx);
@@ -3442,14 +3442,14 @@ void Interface_Draw(PlayState* play) {
 
         // A Button
         Gfx_SetupDL_42Overlay(play->state.gfxCtx);
-        func_8008A8B8(play, R_A_BTN_Y, R_A_BTN_Y + 45, R_A_BTN_X, R_A_BTN_X + 45);
+        Interface_SetPerspectiveViewport(play, R_A_BTN_Y, R_A_BTN_Y + 45, R_A_BTN_X, R_A_BTN_X + 45);
         gSPClearGeometryMode(OVERLAY_DISP++, G_CULL_BOTH);
         gDPSetCombineMode(OVERLAY_DISP++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
         gDPSetPrimColor(OVERLAY_DISP++, 0, 0, R_A_BTN_COLOR(0), R_A_BTN_COLOR(1), R_A_BTN_COLOR(2),
                         interfaceCtx->aAlpha);
         Interface_DrawActionButton(play);
         gDPPipeSync(OVERLAY_DISP++);
-        func_8008A8B8(play, R_A_ICON_Y, R_A_ICON_Y + 45, R_A_ICON_X, R_A_ICON_X + 45);
+        Interface_SetPerspectiveViewport(play, R_A_ICON_Y, R_A_ICON_Y + 45, R_A_ICON_X, R_A_ICON_X + 45);
         gSPSetGeometryMode(OVERLAY_DISP++, G_CULL_BACK);
         gDPSetCombineLERP(OVERLAY_DISP++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0,
                           PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0);
@@ -3469,7 +3469,7 @@ void Interface_Draw(PlayState* play) {
 
         gDPPipeSync(OVERLAY_DISP++);
 
-        func_8008A994(interfaceCtx);
+        Interface_SetFullscreenOrthoViewport(interfaceCtx);
 
         if ((pauseCtx->state == PAUSE_STATE_MAIN) && (pauseCtx->mainState == PAUSE_MAIN_STATE_3)) {
             // Inventory Equip Effects
@@ -4086,7 +4086,7 @@ void Interface_Update(PlayState* play) {
             if ((msgCtx->msgMode == MSGMODE_NONE) ||
                 ((msgCtx->msgMode != MSGMODE_NONE) && (play->sceneId == SCENE_BOMBCHU_BOWLING_ALLEY))) {
                 if (play->gameOverCtx.state == GAMEOVER_INACTIVE) {
-                    func_80083108(play);
+                    Interface_UpdateButtonStatus(play);
                 }
             }
         }

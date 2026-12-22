@@ -2,7 +2,7 @@
                                "ntsc-1.0:80 ntsc-1.1:80 ntsc-1.2:80 pal-1.0:80 pal-1.1:80"
 
 #include "libu64/debug.h"
-#include "kaleido_manager.h"
+#include "pause_manager.h"
 #include "letterbox.h"
 #include "printf.h"
 #include "regs.h"
@@ -10,57 +10,57 @@
 #include "translation.h"
 #include "play_state.h"
 
-void (*sKaleidoScopeUpdateFunc)(PlayState* play);
-void (*sKaleidoScopeDrawFunc)(PlayState* play);
+void (*sPauseScreenUpdateFunc)(PlayState* play);
+void (*sPauseScreenDrawFunc)(PlayState* play);
 f32 gBossMarkScale;
 u32 D_8016139C;
 PauseMapMarksData* gLoadedPauseMarkDataTable;
 
-extern void KaleidoScope_Update(PlayState* play);
-extern void KaleidoScope_Draw(PlayState* play);
+extern void PauseScreen_Update(PlayState* play);
+extern void PauseScreen_Draw(PlayState* play);
 
-void KaleidoScopeCall_LoadPlayer(void) {
-    KaleidoMgrOverlay* playerActorOvl = &gKaleidoMgrOverlayTable[KALEIDO_OVL_PLAYER_ACTOR];
+void PauseScreenCall_LoadPlayer(void) {
+    PauseOverlay* playerActorOvl = &gPauseOverlayTable[PAUSE_OVL_PLAYER_ACTOR];
 
-    if (gKaleidoMgrCurOvl != playerActorOvl) {
-        if (gKaleidoMgrCurOvl != NULL) {
+    if (gPauseOverlayCur != playerActorOvl) {
+        if (gPauseOverlayCur != NULL) {
             PRINTF_COLOR_GREEN();
-            PRINTF(T("カレイド領域 強制排除\n", "Kaleido area forced exclusion\n"));
+            PRINTF(T("カレイド領域 強制排除\n", "Pause area forced exclusion\n"));
             PRINTF_RST();
 
-            KaleidoManager_ClearOvl(gKaleidoMgrCurOvl);
+            PauseManager_ClearOvl(gPauseOverlayCur);
         }
 
         PRINTF_COLOR_GREEN();
         PRINTF(T("プレイヤーアクター搬入\n", "Player actor import\n"));
         PRINTF_RST();
 
-        KaleidoManager_LoadOvl(playerActorOvl);
+        PauseManager_LoadOvl(playerActorOvl);
     }
 }
 
-void KaleidoScopeCall_Init(PlayState* play) {
-    PRINTF(T("カレイド・スコープ入れ替え コンストラクト \n", "Kaleidoscope replacement construction\n"));
+void PauseScreenCall_Init(PlayState* play) {
+    PRINTF(T("カレイド・スコープ入れ替え コンストラクト \n", "Pause screen replacement construction\n"));
 
-    sKaleidoScopeUpdateFunc = KaleidoManager_GetRamAddr(KaleidoScope_Update);
-    sKaleidoScopeDrawFunc = KaleidoManager_GetRamAddr(KaleidoScope_Draw);
+    sPauseScreenUpdateFunc = PauseManager_GetRamAddr(PauseScreen_Update);
+    sPauseScreenDrawFunc = PauseManager_GetRamAddr(PauseScreen_Draw);
 
-    LOG_ADDRESS("kaleido_scope_move", KaleidoScope_Update, "../z_kaleido_scope_call.c", 98);
-    LOG_ADDRESS("kaleido_scope_move_func", sKaleidoScopeUpdateFunc, "../z_kaleido_scope_call.c", 99);
-    LOG_ADDRESS("kaleido_scope_draw", KaleidoScope_Draw, "../z_kaleido_scope_call.c", 100);
-    LOG_ADDRESS("kaleido_scope_draw_func", sKaleidoScopeDrawFunc, "../z_kaleido_scope_call.c", 101);
+    LOG_ADDRESS("pause_screen_move", PauseScreen_Update, "../z_pause_screen_call.c", 98);
+    LOG_ADDRESS("pause_screen_move_func", sPauseScreenUpdateFunc, "../z_pause_screen_call.c", 99);
+    LOG_ADDRESS("pause_screen_draw", PauseScreen_Draw, "../z_pause_screen_call.c", 100);
+    LOG_ADDRESS("pause_screen_draw_func", sPauseScreenDrawFunc, "../z_pause_screen_call.c", 101);
 
-    KaleidoSetup_Init(play);
+    PauseSetup_Init(play);
 }
 
-void KaleidoScopeCall_Destroy(PlayState* play) {
-    PRINTF(T("カレイド・スコープ入れ替え デストラクト \n", "Kaleidoscope replacement destruction\n"));
+void PauseScreenCall_Destroy(PlayState* play) {
+    PRINTF(T("カレイド・スコープ入れ替え デストラクト \n", "Pause screen replacement destruction\n"));
 
-    KaleidoSetup_Destroy(play);
+    PauseSetup_Destroy(play);
 }
 
-void KaleidoScopeCall_Update(PlayState* play) {
-    KaleidoMgrOverlay* kaleidoScopeOvl = &gKaleidoMgrOverlayTable[KALEIDO_OVL_KALEIDO_SCOPE];
+void PauseScreenCall_Update(PlayState* play) {
+    PauseOverlay* pauseScreenOvl = &gPauseOverlayTable[PAUSE_OVL_PAUSE_SCREEN];
     PauseContext* pauseCtx = &play->pauseCtx;
 
     if (IS_PAUSED(&play->pauseCtx)) {
@@ -94,47 +94,47 @@ void KaleidoScopeCall_Update(PlayState* play) {
                 pauseCtx->state++; // PAUSE_STATE_INIT or PAUSE_STATE_GAME_OVER_INIT
             }
         } else if (pauseCtx->state != PAUSE_STATE_OFF) {
-            if (gKaleidoMgrCurOvl != kaleidoScopeOvl) {
-                if (gKaleidoMgrCurOvl != NULL) {
+            if (gPauseOverlayCur != pauseScreenOvl) {
+                if (gPauseOverlayCur != NULL) {
                     PRINTF_COLOR_GREEN();
-                    PRINTF(T("カレイド領域 プレイヤー 強制排除\n", "Kaleido area Player Forced Elimination\n"));
+                    PRINTF(T("カレイド領域 プレイヤー 強制排除\n", "Pause area Player Forced Elimination\n"));
                     PRINTF_RST();
 
-                    KaleidoManager_ClearOvl(gKaleidoMgrCurOvl);
+                    PauseManager_ClearOvl(gPauseOverlayCur);
                 }
 
                 PRINTF_COLOR_GREEN();
-                PRINTF(T("カレイド領域 カレイドスコープ搬入\n", "Kaleido area Kaleidoscope loading\n"));
+                PRINTF(T("カレイド領域 カレイドスコープ搬入\n", "Pause area Pause screen loading\n"));
                 PRINTF_RST();
 
-                KaleidoManager_LoadOvl(kaleidoScopeOvl);
+                PauseManager_LoadOvl(pauseScreenOvl);
             }
 
-            if (gKaleidoMgrCurOvl == kaleidoScopeOvl) {
-                sKaleidoScopeUpdateFunc(play);
+            if (gPauseOverlayCur == pauseScreenOvl) {
+                sPauseScreenUpdateFunc(play);
 
                 if (!IS_PAUSED(&play->pauseCtx)) {
                     PRINTF_COLOR_GREEN();
-                    PRINTF(T("カレイド領域 カレイドスコープ排出\n", "Kaleido area Kaleidoscope Emission\n"));
+                    PRINTF(T("カレイド領域 カレイドスコープ排出\n", "Pause area Pause screen Emission\n"));
                     PRINTF_RST();
 
-                    KaleidoManager_ClearOvl(kaleidoScopeOvl);
-                    KaleidoScopeCall_LoadPlayer();
+                    PauseManager_ClearOvl(pauseScreenOvl);
+                    PauseScreenCall_LoadPlayer();
                 }
             }
         }
     }
 }
 
-void KaleidoScopeCall_Draw(PlayState* play) {
-    KaleidoMgrOverlay* kaleidoScopeOvl = &gKaleidoMgrOverlayTable[KALEIDO_OVL_KALEIDO_SCOPE];
+void PauseScreenCall_Draw(PlayState* play) {
+    PauseOverlay* pauseScreenOvl = &gPauseOverlayTable[PAUSE_OVL_PAUSE_SCREEN];
 
     if (R_PAUSE_BG_PRERENDER_STATE >= PAUSE_BG_PRERENDER_READY) {
         if (((play->pauseCtx.state >= PAUSE_STATE_OPENING_1) && (play->pauseCtx.state <= PAUSE_STATE_SAVE_PROMPT)) ||
             ((play->pauseCtx.state >= PAUSE_STATE_GAME_OVER_SHOW_MESSAGE) &&
              (play->pauseCtx.state <= PAUSE_STATE_CLOSING))) {
-            if (gKaleidoMgrCurOvl == kaleidoScopeOvl) {
-                sKaleidoScopeDrawFunc(play);
+            if (gPauseOverlayCur == pauseScreenOvl) {
+                sPauseScreenDrawFunc(play);
             }
         }
     }

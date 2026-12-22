@@ -13,25 +13,25 @@
 
 /*
  * The following three arrays are effectively unused.
- * They are partly equivalent to the `sKaleidoSetupRightPage*` arrays below,
+ * They are partly equivalent to the `sPauseSetupRightPage*` arrays below,
  * but make each page correspond to the opposite page instead of the page to the right.
  */
 
-s16 sKaleidoSetupUnusedPageIndex[] = {
+s16 sPauseSetupUnusedPageIndex[] = {
     PAUSE_QUEST, // PAUSE_ITEM
     PAUSE_EQUIP, // PAUSE_MAP
     PAUSE_ITEM,  // PAUSE_QUEST
     PAUSE_MAP,   // PAUSE_EQUIP
 };
 
-f32 sKaleidoSetupUnusedEyeX[] = {
+f32 sPauseSetupUnusedEyeX[] = {
     PAUSE_EYE_DIST * -PAUSE_QUEST_X, // PAUSE_ITEM
     PAUSE_EYE_DIST * -PAUSE_EQUIP_X, // PAUSE_MAP
     PAUSE_EYE_DIST * -PAUSE_ITEM_X,  // PAUSE_QUEST
     PAUSE_EYE_DIST * -PAUSE_MAP_X,   // PAUSE_EQUIP
 };
 
-f32 sKaleidoSetupUnusedEyeZ[] = {
+f32 sPauseSetupUnusedEyeZ[] = {
     PAUSE_EYE_DIST * -PAUSE_QUEST_Z, // PAUSE_ITEM
     PAUSE_EYE_DIST * -PAUSE_EQUIP_Z, // PAUSE_MAP
     PAUSE_EYE_DIST * -PAUSE_ITEM_Z,  // PAUSE_QUEST
@@ -44,28 +44,28 @@ f32 sKaleidoSetupUnusedEyeZ[] = {
  * For example to open the menu on page PAUSE_ITEM, the menu would open on PAUSE_MAP and scroll left to PAUSE_ITEM.
  */
 
-s16 sKaleidoSetupRightPageIndex[] = {
+s16 sPauseSetupRightPageIndex[] = {
     PAUSE_MAP,   // PAUSE_ITEM
     PAUSE_QUEST, // PAUSE_MAP
     PAUSE_EQUIP, // PAUSE_QUEST
     PAUSE_ITEM,  // PAUSE_EQUIP
 };
 
-f32 sKaleidoSetupRightPageEyeX[] = {
+f32 sPauseSetupRightPageEyeX[] = {
     PAUSE_EYE_DIST * -PAUSE_MAP_X,   // PAUSE_ITEM
     PAUSE_EYE_DIST * -PAUSE_QUEST_X, // PAUSE_MAP
     PAUSE_EYE_DIST * -PAUSE_EQUIP_X, // PAUSE_QUEST
     PAUSE_EYE_DIST * -PAUSE_ITEM_X,  // PAUSE_EQUIP
 };
 
-f32 sKaleidoSetupRightPageEyeZ[] = {
+f32 sPauseSetupRightPageEyeZ[] = {
     PAUSE_EYE_DIST * -PAUSE_MAP_Z,   // PAUSE_ITEM
     PAUSE_EYE_DIST * -PAUSE_QUEST_Z, // PAUSE_MAP
     PAUSE_EYE_DIST * -PAUSE_EQUIP_Z, // PAUSE_QUEST
     PAUSE_EYE_DIST * -PAUSE_ITEM_Z,  // PAUSE_EQUIP
 };
 
-void KaleidoSetup_Update(PlayState* play) {
+void PauseSetup_Update(PlayState* play) {
     PauseContext* pauseCtx = &play->pauseCtx;
     Input* input = &play->state.input[0];
 #if PLATFORM_N64
@@ -101,14 +101,14 @@ void KaleidoSetup_Update(PlayState* play) {
             if (ZREG(48) == 0) {
                 // Never reached, unused, and the data would be wrong anyway
                 // (scrolling left from this would not bring to the initial page)
-                pauseCtx->eye.x = sKaleidoSetupUnusedEyeX[pauseCtx->pageIndex];
-                pauseCtx->eye.z = sKaleidoSetupUnusedEyeZ[pauseCtx->pageIndex];
-                pauseCtx->pageIndex = sKaleidoSetupUnusedPageIndex[pauseCtx->pageIndex];
+                pauseCtx->eye.x = sPauseSetupUnusedEyeX[pauseCtx->pageIndex];
+                pauseCtx->eye.z = sPauseSetupUnusedEyeZ[pauseCtx->pageIndex];
+                pauseCtx->pageIndex = sPauseSetupUnusedPageIndex[pauseCtx->pageIndex];
             } else {
                 // Set eye position and pageIndex such that scrolling left brings to the desired page
-                pauseCtx->eye.x = sKaleidoSetupRightPageEyeX[pauseCtx->pageIndex];
-                pauseCtx->eye.z = sKaleidoSetupRightPageEyeZ[pauseCtx->pageIndex];
-                pauseCtx->pageIndex = sKaleidoSetupRightPageIndex[pauseCtx->pageIndex];
+                pauseCtx->eye.x = sPauseSetupRightPageEyeX[pauseCtx->pageIndex];
+                pauseCtx->eye.z = sPauseSetupRightPageEyeZ[pauseCtx->pageIndex];
+                pauseCtx->pageIndex = sPauseSetupRightPageIndex[pauseCtx->pageIndex];
             }
 
             // Set next page mode to scroll left
@@ -132,7 +132,7 @@ void KaleidoSetup_Update(PlayState* play) {
     }
 }
 
-void KaleidoSetup_Init(PlayState* play) {
+void PauseSetup_Init(PlayState* play) {
     PauseContext* pauseCtx = &play->pauseCtx;
 
     pauseCtx->state = PAUSE_STATE_OFF;
@@ -191,7 +191,7 @@ void KaleidoSetup_Init(PlayState* play) {
 #endif
 }
 
-void KaleidoSetup_Destroy(UNUSED PlayState* play) {
+void PauseSetup_Destroy(UNUSED PlayState* play) {
 #if PLATFORM_N64
     if ((gN64DDClient != NULL) && (gN64DDClient->unk_40 != NULL)) {
         gN64DDClient->unk_40();

@@ -36,14 +36,14 @@ s32 sScreenPosY = 0;
 
 s32 sCurTLUTIndex;
 
-void Moji_SetColor(u32 red, u32 green, u32 blue, u32 alpha) {
+void TextRenderer_SetColor(u32 red, u32 green, u32 blue, u32 alpha) {
     sFontColorRed = red;
     sFontColorGreen = green;
     sFontColorBlue = blue;
     sFontColorAlpha = alpha;
 }
 
-void Moji_SetPosition(s32 gridX, s32 gridY) {
+void TextRenderer_SetPosition(s32 gridX, s32 gridY) {
     if (gridX >= SCREEN_WIDTH / DISP_CHAR_WIDTH) {
         sScreenPosX = SCREEN_WIDTH - DISP_CHAR_WIDTH;
     } else if (gridX < 0) {
@@ -61,10 +61,10 @@ void Moji_SetPosition(s32 gridX, s32 gridY) {
     }
 }
 
-void Moji_DrawChar(GraphicsContext* gfxCtx, char c) {
+void TextRenderer_DrawChar(GraphicsContext* gfxCtx, char c) {
     STACK_PADS(s32, 2);
 
-    OPEN_DISPS(gfxCtx, "../z_moji.c", 86);
+    OPEN_DISPS(gfxCtx, "../z_text_renderer.c", 86);
 
     if ((uintptr_t)gMojiFontTLUTs & 0xF) {
         PRINTF("moji_tlut --> %X\n", gMojiFontTLUTs);
@@ -78,7 +78,7 @@ void Moji_DrawChar(GraphicsContext* gfxCtx, char c) {
                         (sScreenPosY + DISP_CHAR_HEIGHT) << 2, G_TX_RENDERTILE, GET_TEX_CHAR_S(c), GET_TEX_CHAR_T(c),
                         (1 << 10) * TEX_CHAR_WIDTH / DISP_CHAR_WIDTH, (1 << 10) * TEX_CHAR_HEIGHT / DISP_CHAR_HEIGHT);
 
-    CLOSE_DISPS(gfxCtx, "../z_moji.c", 123);
+    CLOSE_DISPS(gfxCtx, "../z_text_renderer.c", 123);
 }
 
 /**
@@ -87,10 +87,10 @@ void Moji_DrawChar(GraphicsContext* gfxCtx, char c) {
  * For example this works with the render mode used in `GfxPrint_Setup`,
  * and `G_CC_MODULATEI_PRIM` for both combiner cycles.
  */
-void Moji_DrawString(GraphicsContext* gfxCtx, const char* str) {
+void TextRenderer_DrawString(GraphicsContext* gfxCtx, const char* str) {
     s32 i;
 
-    OPEN_DISPS(gfxCtx, "../z_moji.c", 137);
+    OPEN_DISPS(gfxCtx, "../z_text_renderer.c", 137);
 
     if ((uintptr_t)gMojiFontTex & 0xF) {
         PRINTF("font_ff --> %X\n", gMojiFontTex);
@@ -126,10 +126,10 @@ void Moji_DrawString(GraphicsContext* gfxCtx, const char* str) {
                 }
                 break;
             default:
-                Moji_DrawChar(gfxCtx, str[i]);
+                TextRenderer_DrawChar(gfxCtx, str[i]);
                 sScreenPosX += DISP_CHAR_WIDTH;
         }
     }
 
-    CLOSE_DISPS(gfxCtx, "../z_moji.c", 181);
+    CLOSE_DISPS(gfxCtx, "../z_text_renderer.c", 181);
 }

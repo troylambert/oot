@@ -1,4 +1,4 @@
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 
 #include "libu64/gfxprint.h"
 #include "controller.h"
@@ -175,7 +175,7 @@ static s16 sSlotItems[] = {
     ITEM_BOOMERANG,  ITEM_LENS_OF_TRUTH, ITEM_MAGIC_BEAN, ITEM_HAMMER,   ITEM_ARROW_LIGHT, ITEM_NAYRUS_LOVE,
 };
 
-void KaleidoScope_DrawInventoryEditorText(Gfx** gfxP) {
+void PauseScreen_DrawInventoryEditorText(Gfx** gfxP) {
     GfxPrint printer;
     STACK_PADS(s32, 2);
 
@@ -220,8 +220,8 @@ void KaleidoScope_DrawInventoryEditorText(Gfx** gfxP) {
     GfxPrint_Destroy(&printer);
 }
 
-void KaleidoScope_DrawDigit(PlayState* play, s32 digit, s32 rectLeft, s32 rectTop) {
-    OPEN_DISPS(play->state.gfxCtx, "../z_kaleido_debug.c", 208);
+void PauseScreen_DrawDigit(PlayState* play, s32 digit, s32 rectLeft, s32 rectTop) {
+    OPEN_DISPS(play->state.gfxCtx, "../z_pause_debug.c", 208);
 
     gDPLoadTextureBlock(POLY_OPA_DISP++, ((u8*)gCounterDigit0Tex + (8 * 16 * digit)), G_IM_FMT_I, G_IM_SIZ_8b, 8, 16, 0,
                         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
@@ -229,10 +229,10 @@ void KaleidoScope_DrawDigit(PlayState* play, s32 digit, s32 rectLeft, s32 rectTo
     gSPTextureRectangle(POLY_OPA_DISP++, rectLeft << 2, rectTop << 2, (rectLeft + 8) << 2, (rectTop + 16) << 2,
                         G_TX_RENDERTILE, 0, 0, 1 << 10, 1 << 10);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_debug.c", 220);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_pause_debug.c", 220);
 }
 
-void KaleidoScope_DrawInventoryEditor(PlayState* play) {
+void PauseScreen_DrawInventoryEditor(PlayState* play) {
     static s16 curSection = SECTION_RUPEES;
     static s16 curRow = 0;
     static s32 prevDBtnInput = 0;
@@ -250,7 +250,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
     s16 y;
     s32 dBtnInput = input->cur.button & (BTN_DUP | BTN_DDOWN | BTN_DLEFT | BTN_DRIGHT);
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kaleido_debug.c", 402);
+    OPEN_DISPS(play->state.gfxCtx, "../z_pause_debug.c", 402);
 
     pauseCtx->stickAdjX = input->rel.stick_x;
     pauseCtx->stickAdjY = input->rel.stick_y;
@@ -269,7 +269,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
     gfx = Gfx_Open(gfxRef);
     gSPDisplayList(OVERLAY_DISP++, gfx);
 
-    KaleidoScope_DrawInventoryEditorText(&gfx);
+    PauseScreen_DrawInventoryEditorText(&gfx);
 
     gSPEndDisplayList(gfx++);
     Gfx_Close(gfxRef, gfx);
@@ -280,7 +280,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
     gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 0);
 
     // Current Health Quarter (X / 4)
-    KaleidoScope_DrawDigit(play, (gSaveContext.save.info.playerData.health % 0x10) / 4, 194, 15);
+    PauseScreen_DrawDigit(play, (gSaveContext.save.info.playerData.health % 0x10) / 4, 194, 15);
 
     gDPPipeSync(POLY_OPA_DISP++);
     gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 255, 255, 255, 255);
@@ -304,7 +304,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
     }
 
     for (i = 0, x = 68; i < 4; i++, x += 10) {
-        KaleidoScope_DrawDigit(play, digitBuf[i], x, 15);
+        PauseScreen_DrawDigit(play, digitBuf[i], x, 15);
     }
 
     // Health capacity
@@ -315,8 +315,8 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         digitBuf[3] -= 10;
     }
 
-    KaleidoScope_DrawDigit(play, digitBuf[2], 146, 15);
-    KaleidoScope_DrawDigit(play, digitBuf[3], 156, 15);
+    PauseScreen_DrawDigit(play, digitBuf[2], 146, 15);
+    PauseScreen_DrawDigit(play, digitBuf[3], 156, 15);
 
     // Health
     digitBuf[2] = 0;
@@ -326,8 +326,8 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         digitBuf[3] -= 10;
     }
 
-    KaleidoScope_DrawDigit(play, digitBuf[2], 172, 15);
-    KaleidoScope_DrawDigit(play, digitBuf[3], 182, 15);
+    PauseScreen_DrawDigit(play, digitBuf[2], 172, 15);
+    PauseScreen_DrawDigit(play, digitBuf[3], 182, 15);
 
     // Inventory
     for (slot = 0, i = 0, y = 35; i < 4; i++, y += 15) {
@@ -351,8 +351,8 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
                 digitBuf[2] = digitBuf[3] = 0;
             }
 
-            KaleidoScope_DrawDigit(play, digitBuf[2], x, y);
-            KaleidoScope_DrawDigit(play, digitBuf[3], x + 10, y);
+            PauseScreen_DrawDigit(play, digitBuf[2], x, y);
+            PauseScreen_DrawDigit(play, digitBuf[3], x + 10, y);
         }
     }
 
@@ -369,24 +369,24 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
             digitBuf[2] = digitBuf[3] = 0;
         }
 
-        KaleidoScope_DrawDigit(play, digitBuf[3], digitBuf[1], 98);
+        PauseScreen_DrawDigit(play, digitBuf[3], digitBuf[1], 98);
         digitBuf[1] += 10;
     }
 
     // Upgrades
     for (digitBuf[1] = 78, i = 0; i < 8; i++, digitBuf[1] += 12) {
-        KaleidoScope_DrawDigit(play, CUR_UPG_VALUE(i), digitBuf[1], 115);
+        PauseScreen_DrawDigit(play, CUR_UPG_VALUE(i), digitBuf[1], 115);
     }
 
     // Equipment
     for (digitBuf[1] = 202, i = 0; i < 4; i++, digitBuf[1] += 12) {
-        KaleidoScope_DrawDigit(play, ALL_EQUIP_VALUE(i), digitBuf[1], 115);
+        PauseScreen_DrawDigit(play, ALL_EQUIP_VALUE(i), digitBuf[1], 115);
     }
 
     // Dungeon Items
     for (digitBuf[1] = 78, i = 0; i < 12; i++, digitBuf[1] += 12) {
         digitBuf[2] = gSaveContext.save.info.inventory.dungeonItems[i] & gEquipMasks[0];
-        KaleidoScope_DrawDigit(play, digitBuf[2], digitBuf[1], 132);
+        PauseScreen_DrawDigit(play, digitBuf[2], digitBuf[1], 132);
     }
 
     // Medallions
@@ -395,7 +395,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         if (CHECK_QUEST_ITEM(QUEST_MEDALLION_FOREST + i)) {
             digitBuf[2] = 1;
         }
-        KaleidoScope_DrawDigit(play, digitBuf[2], digitBuf[1], 149);
+        PauseScreen_DrawDigit(play, digitBuf[2], digitBuf[1], 149);
     }
 
     // Spiritual Stones
@@ -404,7 +404,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         if (CHECK_QUEST_ITEM(QUEST_KOKIRI_EMERALD + i)) {
             digitBuf[2] = 1;
         }
-        KaleidoScope_DrawDigit(play, digitBuf[2], digitBuf[1], 149);
+        PauseScreen_DrawDigit(play, digitBuf[2], digitBuf[1], 149);
     }
 
     // Songs
@@ -413,7 +413,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         if (CHECK_QUEST_ITEM(QUEST_SONG_MINUET + i)) {
             digitBuf[2] = 1;
         }
-        KaleidoScope_DrawDigit(play, digitBuf[2], digitBuf[1], 166);
+        PauseScreen_DrawDigit(play, digitBuf[2], digitBuf[1], 166);
     }
 
     // Other Quest Items
@@ -422,7 +422,7 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         if (CHECK_QUEST_ITEM(QUEST_STONE_OF_AGONY + i)) {
             digitBuf[2] = 1;
         }
-        KaleidoScope_DrawDigit(play, digitBuf[2], digitBuf[1], 185);
+        PauseScreen_DrawDigit(play, digitBuf[2], digitBuf[1], 185);
     }
 
     // GS Tokens
@@ -439,12 +439,12 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         digitBuf[3] -= 10;
     }
 
-    KaleidoScope_DrawDigit(play, digitBuf[1], 145, 185);
-    KaleidoScope_DrawDigit(play, digitBuf[2], 155, 185);
-    KaleidoScope_DrawDigit(play, digitBuf[3], 165, 185);
+    PauseScreen_DrawDigit(play, digitBuf[1], 145, 185);
+    PauseScreen_DrawDigit(play, digitBuf[2], 155, 185);
+    PauseScreen_DrawDigit(play, digitBuf[3], 165, 185);
 
     // Heart Pieces (X / 4)
-    KaleidoScope_DrawDigit(
+    PauseScreen_DrawDigit(
         play, ((gSaveContext.save.info.inventory.questItems & 0xF0000000) & 0xF0000000) >> QUEST_HEART_PIECE_COUNT, 210,
         185);
 
@@ -799,5 +799,5 @@ void KaleidoScope_DrawInventoryEditor(PlayState* play) {
         pauseCtx->debugState = PAUSE_DEBUG_STATE_CLOSED;
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_debug.c", 861);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_pause_debug.c", 861);
 }

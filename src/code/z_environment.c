@@ -765,7 +765,7 @@ void Environment_UpdateSkybox(u8 skyboxId, EnvironmentContext* envCtx, SkyboxCon
             osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
             DMA_REQUEST_ASYNC(&envCtx->dmaRequest, skyboxCtx->staticSegments[0],
                               gNormalSkyFiles[newSkybox1Index].file.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                              "../z_kankyo.c", 1264);
+                              "../z_environment.c", 1264);
             envCtx->skybox1Index = newSkybox1Index;
         }
 
@@ -776,7 +776,7 @@ void Environment_UpdateSkybox(u8 skyboxId, EnvironmentContext* envCtx, SkyboxCon
             osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
             DMA_REQUEST_ASYNC(&envCtx->dmaRequest, skyboxCtx->staticSegments[1],
                               gNormalSkyFiles[newSkybox2Index].file.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                              "../z_kankyo.c", 1281);
+                              "../z_environment.c", 1281);
             envCtx->skybox2Index = newSkybox2Index;
         }
 
@@ -790,14 +790,14 @@ void Environment_UpdateSkybox(u8 skyboxId, EnvironmentContext* envCtx, SkyboxCon
                 osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
                 DMA_REQUEST_ASYNC(&envCtx->dmaRequest, skyboxCtx->palettes,
                                   gNormalSkyFiles[newSkybox1Index].palette.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                                  "../z_kankyo.c", 1307);
+                                  "../z_environment.c", 1307);
             } else {
                 size = gNormalSkyFiles[newSkybox1Index].palette.vromEnd -
                        gNormalSkyFiles[newSkybox1Index].palette.vromStart;
                 osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
                 DMA_REQUEST_ASYNC(&envCtx->dmaRequest, (u8*)skyboxCtx->palettes + size,
                                   gNormalSkyFiles[newSkybox1Index].palette.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                                  "../z_kankyo.c", 1320);
+                                  "../z_environment.c", 1320);
             }
         }
 
@@ -811,14 +811,14 @@ void Environment_UpdateSkybox(u8 skyboxId, EnvironmentContext* envCtx, SkyboxCon
                 osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
                 DMA_REQUEST_ASYNC(&envCtx->dmaRequest, skyboxCtx->palettes,
                                   gNormalSkyFiles[newSkybox2Index].palette.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                                  "../z_kankyo.c", 1342);
+                                  "../z_environment.c", 1342);
             } else {
                 size = gNormalSkyFiles[newSkybox2Index].palette.vromEnd -
                        gNormalSkyFiles[newSkybox2Index].palette.vromStart;
                 osCreateMesgQueue(&envCtx->loadQueue, &envCtx->loadMsg, 1);
                 DMA_REQUEST_ASYNC(&envCtx->dmaRequest, (u8*)skyboxCtx->palettes + size,
                                   gNormalSkyFiles[newSkybox2Index].palette.vromStart, size, 0, &envCtx->loadQueue, NULL,
-                                  "../z_kankyo.c", 1355);
+                                  "../z_environment.c", 1355);
             }
         }
 
@@ -1017,7 +1017,7 @@ void Environment_Update(PlayState* play, EnvironmentContext* envCtx, LightContex
             Gfx* displayList;
             Gfx* prevDisplayList;
 
-            OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 1682);
+            OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 1682);
 
             prevDisplayList = POLY_OPA_DISP;
             displayList = Gfx_Open(POLY_OPA_DISP);
@@ -1026,7 +1026,7 @@ void Environment_Update(PlayState* play, EnvironmentContext* envCtx, LightContex
             gSPEndDisplayList(displayList++);
             Gfx_Close(prevDisplayList, displayList);
             POLY_OPA_DISP = displayList;
-            CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 1690);
+            CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 1690);
         }
 #endif
 
@@ -1435,7 +1435,7 @@ void Environment_DrawSunAndMoon(PlayState* play) {
     f32 scale;
     f32 temp;
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 2266);
+    OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 2266);
 
     if (play->csCtx.state != CS_STATE_IDLE) {
         Math_SmoothStepToF(&play->envCtx.sunPos.x,
@@ -1485,7 +1485,7 @@ void Environment_DrawSunAndMoon(PlayState* play) {
 
         scale = (color * 2.0f) + 10.0f;
         Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-        MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_kankyo.c", 2364);
+        MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_environment.c", 2364);
         Gfx_SetupDL_54Opa(play->state.gfxCtx);
         gSPDisplayList(POLY_OPA_DISP++, gSunDL);
 
@@ -1504,7 +1504,7 @@ void Environment_DrawSunAndMoon(PlayState* play) {
         alpha = temp * 255.0f;
 
         if (alpha > 0.0f) {
-            MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_kankyo.c", 2406);
+            MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_environment.c", 2406);
             Gfx_SetupDL_51Opa(play->state.gfxCtx);
             gDPPipeSync(POLY_OPA_DISP++);
             gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, 240, 255, 180, alpha);
@@ -1513,7 +1513,7 @@ void Environment_DrawSunAndMoon(PlayState* play) {
         }
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 2429);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 2429);
 }
 
 void Environment_DrawSunLensFlare(PlayState* play, UNUSED EnvironmentContext* envCtx, UNUSED View* view,
@@ -1583,7 +1583,7 @@ void Environment_DrawLensFlare(PlayState* play, EnvironmentContext* envCtx, View
         LENS_FLARE_CIRCLE1, LENS_FLARE_CIRCLE1, LENS_FLARE_CIRCLE1, LENS_FLARE_CIRCLE1, LENS_FLARE_CIRCLE1,
     };
 
-    OPEN_DISPS(gfxCtx, "../z_kankyo.c", 2516);
+    OPEN_DISPS(gfxCtx, "../z_environment.c", 2516);
 
     dist = Math3D_Vec3f_DistXYZ(&pos, &view->eye) / 12.0f;
 
@@ -1682,7 +1682,7 @@ void Environment_DrawLensFlare(PlayState* play, EnvironmentContext* envCtx, View
             POLY_XLU_DISP = func_800947AC(POLY_XLU_DISP++);
             gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, lensFlareColors[i].r, lensFlareColors[i].g, lensFlareColors[i].b,
                             alpha * envCtx->lensFlareAlphaScale);
-            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_kankyo.c", 2662);
+            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_environment.c", 2662);
             gDPSetCombineLERP(POLY_XLU_DISP++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0,
                               0, PRIMITIVE, 0);
             gDPSetAlphaDither(POLY_XLU_DISP++, G_AD_DISABLE);
@@ -1738,7 +1738,7 @@ void Environment_DrawLensFlare(PlayState* play, EnvironmentContext* envCtx, View
         }
     }
 
-    CLOSE_DISPS(gfxCtx, "../z_kankyo.c", 2750);
+    CLOSE_DISPS(gfxCtx, "../z_environment.c", 2750);
 }
 
 f32 Environment_RandCentered(void) {
@@ -1773,7 +1773,7 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
         (play->envCtx.precipitation[PRECIP_SNOW_CUR] == 0))
 #endif
     {
-        OPEN_DISPS(gfxCtx, "../z_kankyo.c", 2799);
+        OPEN_DISPS(gfxCtx, "../z_environment.c", 2799);
 
         vec.x = view->at.x - view->eye.x;
         vec.y = view->at.y - view->eye.y;
@@ -1831,7 +1831,7 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
             Matrix_RotateY(-rotY, MTXMODE_APPLY);
             Matrix_RotateX(M_PI / 2 - rotX, MTXMODE_APPLY);
             Matrix_Scale(0.4f, 1.2f, 0.4f, MTXMODE_APPLY);
-            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_kankyo.c", 2887);
+            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_environment.c", 2887);
             gSPDisplayList(POLY_XLU_DISP++, gRaindropDL);
         }
 
@@ -1864,12 +1864,12 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
                     Matrix_Scale(0.1f, 0.1f, 0.1f, MTXMODE_APPLY);
                 }
 
-                MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_kankyo.c", 2940);
+                MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, gfxCtx, "../z_environment.c", 2940);
                 gSPDisplayList(POLY_XLU_DISP++, gEffShockwaveDL);
             }
         }
 
-        CLOSE_DISPS(gfxCtx, "../z_kankyo.c", 2946);
+        CLOSE_DISPS(gfxCtx, "../z_environment.c", 2946);
     }
 }
 
@@ -1902,7 +1902,7 @@ void Environment_DrawSkyboxFilters(PlayState* play) {
     if (((play->skyboxId != SKYBOX_NONE) && (play->lightCtx.fogNear < 980)) || (play->skyboxId == SKYBOX_UNSET_1D)) {
         f32 alpha;
 
-        OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3032);
+        OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 3032);
 
         Gfx_SetupDL_57Opa(play->state.gfxCtx);
 
@@ -1920,29 +1920,29 @@ void Environment_DrawSkyboxFilters(PlayState* play) {
                         play->lightCtx.fogColor[2], 255.0f * alpha);
         gDPFillRectangle(POLY_OPA_DISP++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
 
-        CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3043);
+        CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 3043);
     }
 
     if (play->envCtx.customSkyboxFilter) {
-        OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3048);
+        OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 3048);
 
         Gfx_SetupDL_57Opa(play->state.gfxCtx);
         gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, play->envCtx.skyboxFilterColor[0], play->envCtx.skyboxFilterColor[1],
                         play->envCtx.skyboxFilterColor[2], play->envCtx.skyboxFilterColor[3]);
         gDPFillRectangle(POLY_OPA_DISP++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
 
-        CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3056);
+        CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 3056);
     }
 }
 
 void Environment_DrawLightningFlash(PlayState* play, u8 red, u8 green, u8 blue, u8 alpha) {
-    OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3069);
+    OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 3069);
 
     Gfx_SetupDL_57Opa(play->state.gfxCtx);
     gDPSetPrimColor(POLY_OPA_DISP++, 0, 0, red, green, blue, alpha);
     gDPFillRectangle(POLY_OPA_DISP++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3079);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 3079);
 }
 
 void Environment_UpdateLightningStrike(PlayState* play) {
@@ -2057,7 +2057,7 @@ void Environment_DrawLightning(PlayState* play, UNUSED s32 arg1) {
     UNUSED Vec3f zeroVec1 = { 0.0f, 0.0f, 0.0f };
     UNUSED Vec3f zeroVec2 = { 0.0f, 0.0f, 0.0f };
 
-    OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3253);
+    OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 3253);
 
     for (i = 0; i < ARRAY_COUNT(sLightningBolts); i++) {
         switch (sLightningBolts[i].state) {
@@ -2107,7 +2107,7 @@ void Environment_DrawLightning(PlayState* play, UNUSED s32 arg1) {
             Matrix_Scale(22.0f, 100.0f, 22.0f, MTXMODE_APPLY);
             gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 255, 255, 128);
             gDPSetEnvColor(POLY_XLU_DISP++, 0, 255, 255, 128);
-            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_kankyo.c", 3333);
+            MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_environment.c", 3333);
             gSPSegment(POLY_XLU_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(lightningTextures[sLightningBolts[i].textureIndex]));
             Gfx_SetupDL_61Xlu(play->state.gfxCtx);
             gSPMatrix(POLY_XLU_DISP++, &D_01000000, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
@@ -2115,7 +2115,7 @@ void Environment_DrawLightning(PlayState* play, UNUSED s32 arg1) {
         }
     }
 
-    CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 3353);
+    CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 3353);
 }
 
 void Environment_PlaySceneSequence(PlayState* play) {
@@ -2397,7 +2397,7 @@ void Environment_UpdateRain(PlayState* play) {
 
 void Environment_FillScreen(GraphicsContext* gfxCtx, u8 red, u8 green, u8 blue, u8 alpha, u8 drawFlags) {
     if (alpha != 0) {
-        OPEN_DISPS(gfxCtx, "../z_kankyo.c", 3835);
+        OPEN_DISPS(gfxCtx, "../z_environment.c", 3835);
 
         if (drawFlags & FILL_SCREEN_OPA) {
             POLY_OPA_DISP = Gfx_SetupDL_57(POLY_OPA_DISP);
@@ -2420,7 +2420,7 @@ void Environment_FillScreen(GraphicsContext* gfxCtx, u8 red, u8 green, u8 blue, 
             gDPFillRectangle(POLY_XLU_DISP++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
         }
 
-        CLOSE_DISPS(gfxCtx, "../z_kankyo.c", 3863);
+        CLOSE_DISPS(gfxCtx, "../z_environment.c", 3863);
     }
 }
 
@@ -2558,7 +2558,7 @@ void Environment_DrawSandstorm(PlayState* play, u8 sandstormState) {
         u16 sp94 = (s32)(sSandstormScroll * (9.0f / 6.0f));
         u16 sp92 = (s32)(sSandstormScroll * (6.0f / 6.0f));
 
-        OPEN_DISPS(play->state.gfxCtx, "../z_kankyo.c", 4044);
+        OPEN_DISPS(play->state.gfxCtx, "../z_environment.c", 4044);
 
         POLY_XLU_DISP = Gfx_SetupDL_64(POLY_XLU_DISP);
 
@@ -2572,7 +2572,7 @@ void Environment_DrawSandstorm(PlayState* play, u8 sandstormState) {
         gDPSetTextureLUT(POLY_XLU_DISP++, G_TT_NONE);
         gSPDisplayList(POLY_XLU_DISP++, gFieldSandstormDL);
 
-        CLOSE_DISPS(play->state.gfxCtx, "../z_kankyo.c", 4068);
+        CLOSE_DISPS(play->state.gfxCtx, "../z_environment.c", 4068);
     }
 
     sSandstormScroll += (s32)sp98;

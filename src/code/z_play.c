@@ -28,7 +28,7 @@
 #include "gfxalloc.h"
 #include "interface.h"
 #include "item.h"
-#include "kaleido_manager.h"
+#include "pause_manager.h"
 #include "letterbox.h"
 #include "light.h"
 #include "line_numbers.h"
@@ -324,8 +324,8 @@ void Play_Destroy(GameState* thisx) {
 
     Actor_CleanupContext(&this->actorCtx, this);
     Interface_Destroy(this);
-    KaleidoScopeCall_Destroy(this);
-    KaleidoManager_Destroy();
+    PauseScreenCall_Destroy(this);
+    PauseManager_Destroy();
     ZeldaArena_Cleanup();
 
 #if PLATFORM_N64
@@ -370,7 +370,7 @@ void Play_Init(GameState* thisx) {
     }
 #endif
 
-    KaleidoManager_Init(this);
+    PauseManager_Init(this);
     View_Init(&this->view, gfxCtx);
     Audio_SetExtraFilter(0);
     Quake_Init();
@@ -501,7 +501,7 @@ void Play_Init(GameState* thisx) {
         gCutsceneViewerTimer = 0;
     }
 
-    KaleidoScopeCall_Init(this);
+    PauseScreenCall_Init(this);
     Interface_Init(this);
 
     if (gSaveContext.nextDayTime != NEXT_TIME_NONE) {
@@ -1022,7 +1022,7 @@ void Play_Update(PlayState* this) {
 
             if ((gSaveContext.gameMode == GAMEMODE_NORMAL) && (this->msgCtx.msgMode == MSGMODE_NONE) &&
                 (this->gameOverCtx.state == GAMEOVER_INACTIVE)) {
-                KaleidoSetup_Update(this);
+                PauseSetup_Update(this);
             }
 
             PLAY_LOG(3551);
@@ -1129,10 +1129,10 @@ void Play_Update(PlayState* this) {
             }
 
             PLAY_LOG(3672);
-            func_80095AA0(this, &this->roomCtx.curRoom, &input[1], 0);
+            Room_Update(this, &this->roomCtx.curRoom, &input[1], 0);
 
             PLAY_LOG(3675);
-            func_80095AA0(this, &this->roomCtx.prevRoom, &input[1], 1);
+            Room_Update(this, &this->roomCtx.prevRoom, &input[1], 1);
 
             PLAY_LOG(3677);
 
@@ -1140,7 +1140,7 @@ void Play_Update(PlayState* this) {
                 if (CHECK_BTN_ALL(input[0].press.button, BTN_CUP)) {
                     if (IS_PAUSED(&this->pauseCtx)) {
                         PRINTF(VT_FGCOL(CYAN) T("カレイドスコープ中につき視点変更を禁止しております\n",
-                                                "Changing viewpoint is prohibited due to the kaleidoscope\n") VT_RST);
+                                                "Changing viewpoint is prohibited due to the pause screen\n") VT_RST);
                     } else if (Player_InCsMode(this)) {
                         PRINTF(VT_FGCOL(CYAN) T("デモ中につき視点変更を禁止しております\n",
                                                 "Changing viewpoint is prohibited during the cutscene\n") VT_RST);
@@ -1163,7 +1163,7 @@ void Play_Update(PlayState* this) {
 
             if (IS_PAUSED(&this->pauseCtx)) {
                 PLAY_LOG(3721);
-                KaleidoScopeCall_Update(this);
+                PauseScreenCall_Update(this);
             } else if (this->gameOverCtx.state != GAMEOVER_INACTIVE) {
                 PLAY_LOG(3727);
                 GameOver_Update(this);
@@ -1239,7 +1239,7 @@ void Play_DrawOverlayElements(PlayState* this) {
 #endif
 
     if (IS_PAUSED(&this->pauseCtx)) {
-        KaleidoScopeCall_Draw(this);
+        PauseScreenCall_Draw(this);
     }
 
     if (gSaveContext.gameMode == GAMEMODE_NORMAL) {
@@ -1608,7 +1608,7 @@ int Play_InCsMode(PlayState* this) {
     return (this->csCtx.state != CS_STATE_IDLE) || Player_InCsMode(this);
 }
 
-f32 func_800BFCB8(PlayState* this, MtxF* mf, Vec3f* pos) {
+f32 Play_GetFloorHeightAndTransform(PlayState* this, MtxF* mf, Vec3f* pos) {
     CollisionPoly poly;
     f32 temp1;
     f32 temp2;

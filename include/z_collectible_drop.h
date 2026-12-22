@@ -1,5 +1,5 @@
-#ifndef Z_EN_ITEM00_H
-#define Z_EN_ITEM00_H
+#ifndef Z_COLLECTIBLE_DROP_H
+#define Z_COLLECTIBLE_DROP_H
 
 #include "ultra64.h"
 #include "actor.h"

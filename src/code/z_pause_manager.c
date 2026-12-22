@@ -1,29 +1,29 @@
 #include "libu64/debug.h"
 #include "libu64/overlay.h"
 #include "array_count.h"
-#include "kaleido_manager.h"
+#include "pause_manager.h"
 #include "printf.h"
 #include "segment_symbols.h"
 #include "terminal.h"
 #include "translation.h"
 #include "play_state.h"
 
-#define KALEIDO_OVERLAY(name, nameString) \
+#define PAUSE_OVERLAY(name, nameString) \
     { NULL, ROM_FILE(ovl_##name), _ovl_##name##SegmentStart, _ovl_##name##SegmentEnd, 0, nameString, }
 
-KaleidoMgrOverlay gKaleidoMgrOverlayTable[] = {
-    KALEIDO_OVERLAY(kaleido_scope, "kaleido_scope"),
-    KALEIDO_OVERLAY(player_actor, "player_actor"),
+PauseOverlay gPauseOverlayTable[] = {
+    PAUSE_OVERLAY(pause_screen, "pause_screen"),
+    PAUSE_OVERLAY(player_actor, "player_actor"),
 };
 
-void* sKaleidoAreaPtr = NULL;
-KaleidoMgrOverlay* gKaleidoMgrCurOvl = NULL;
+void* sPauseAreaPtr = NULL;
+PauseOverlay* gPauseOverlayCur = NULL;
 u8 gBossMarkState = 0;
 
-void KaleidoManager_LoadOvl(KaleidoMgrOverlay* ovl) {
-    LOG_UTILS_CHECK_NULL_POINTER("KaleidoArea_allocp", sKaleidoAreaPtr, "../z_kaleido_manager.c", 99);
+void PauseManager_LoadOvl(PauseOverlay* ovl) {
+    LOG_UTILS_CHECK_NULL_POINTER("PauseArea_allocp", sPauseAreaPtr, "../z_pause_manager.c", 99);
 
-    ovl->loadedRamAddr = sKaleidoAreaPtr;
+    ovl->loadedRamAddr = sPauseAreaPtr;
     Overlay_Load(ovl->file.vromStart, ovl->file.vromEnd, ovl->vramStart, ovl->vramEnd, ovl->loadedRamAddr);
 
     PRINTF_COLOR_GREEN();
@@ -33,68 +33,68 @@ void KaleidoManager_LoadOvl(KaleidoMgrOverlay* ovl) {
     PRINTF_RST();
 
     ovl->offset = (uintptr_t)ovl->loadedRamAddr - (uintptr_t)ovl->vramStart;
-    gKaleidoMgrCurOvl = ovl;
+    gPauseOverlayCur = ovl;
 }
 
-void KaleidoManager_ClearOvl(KaleidoMgrOverlay* ovl) {
+void PauseManager_ClearOvl(PauseOverlay* ovl) {
     if (ovl->loadedRamAddr != NULL) {
         ovl->offset = 0;
         bzero(ovl->loadedRamAddr, (uintptr_t)ovl->vramEnd - (uintptr_t)ovl->vramStart);
         ovl->loadedRamAddr = NULL;
-        gKaleidoMgrCurOvl = NULL;
+        gPauseOverlayCur = NULL;
     }
 }
 
-void KaleidoManager_Init(PlayState* play) {
+void PauseManager_Init(PlayState* play) {
     s32 largestSize = 0;
     s32 size;
     u32 i;
 
-    for (i = 0; i < ARRAY_COUNT(gKaleidoMgrOverlayTable); i++) {
-        size = (uintptr_t)gKaleidoMgrOverlayTable[i].vramEnd - (uintptr_t)gKaleidoMgrOverlayTable[i].vramStart;
+    for (i = 0; i < ARRAY_COUNT(gPauseOverlayTable); i++) {
+        size = (uintptr_t)gPauseOverlayTable[i].vramEnd - (uintptr_t)gPauseOverlayTable[i].vramStart;
         if (size > largestSize) {
             largestSize = size;
         }
     }
 
     PRINTF_COLOR_GREEN();
-    PRINTF(T("KaleidoArea の最大サイズは %d バイトを確保します\n", "The maximum size of KaleidoArea is %d bytes\n"),
+    PRINTF(T("PauseArea の最大サイズは %d バイトを確保します\n", "The maximum size of PauseArea is %d bytes\n"),
            largestSize);
     PRINTF_RST();
 
-    sKaleidoAreaPtr = GAME_STATE_ALLOC(&play->state, largestSize, "../z_kaleido_manager.c", 150);
-    LOG_UTILS_CHECK_NULL_POINTER("KaleidoArea_allocp", sKaleidoAreaPtr, "../z_kaleido_manager.c", 151);
+    sPauseAreaPtr = GAME_STATE_ALLOC(&play->state, largestSize, "../z_pause_manager.c", 150);
+    LOG_UTILS_CHECK_NULL_POINTER("PauseArea_allocp", sPauseAreaPtr, "../z_pause_manager.c", 151);
 
     PRINTF_COLOR_GREEN();
-    PRINTF("KaleidoArea %08x - %08x\n", sKaleidoAreaPtr, (uintptr_t)sKaleidoAreaPtr + largestSize);
+    PRINTF("PauseArea %08x - %08x\n", sPauseAreaPtr, (uintptr_t)sPauseAreaPtr + largestSize);
     PRINTF_RST();
 
-    gKaleidoMgrCurOvl = NULL;
+    gPauseOverlayCur = NULL;
 }
 
-void KaleidoManager_Destroy(void) {
-    if (gKaleidoMgrCurOvl != NULL) {
-        KaleidoManager_ClearOvl(gKaleidoMgrCurOvl);
-        gKaleidoMgrCurOvl = NULL;
+void PauseManager_Destroy(void) {
+    if (gPauseOverlayCur != NULL) {
+        PauseManager_ClearOvl(gPauseOverlayCur);
+        gPauseOverlayCur = NULL;
     }
 
-    sKaleidoAreaPtr = NULL;
+    sPauseAreaPtr = NULL;
 }
 
 // NOTE: this function looks messed up and probably doesn't work how it was intended to
-void* KaleidoManager_GetRamAddr(void* vram) {
-    KaleidoMgrOverlay* iter = gKaleidoMgrCurOvl;
-    KaleidoMgrOverlay* ovl = iter;
+void* PauseManager_GetRamAddr(void* vram) {
+    PauseOverlay* iter = gPauseOverlayCur;
+    PauseOverlay* ovl = iter;
 
     if (ovl == NULL) {
         u32 i;
 
-        iter = &gKaleidoMgrOverlayTable[0];
-        for (i = 0; i < ARRAY_COUNT(gKaleidoMgrOverlayTable); i++) {
+        iter = &gPauseOverlayTable[0];
+        for (i = 0; i < ARRAY_COUNT(gPauseOverlayTable); i++) {
             if (((uintptr_t)vram >= (uintptr_t)iter->vramStart) && ((uintptr_t)iter->vramEnd >= (uintptr_t)vram)) {
-                KaleidoManager_LoadOvl(iter);
+                PauseManager_LoadOvl(iter);
                 ovl = iter;
-                goto KaleidoManager_GetRamAddr_end;
+                goto PauseManager_GetRamAddr_end;
             }
             //! @bug Probably missing iter++ here
         }
@@ -103,7 +103,7 @@ void* KaleidoManager_GetRamAddr(void* vram) {
         return NULL;
     }
 
-KaleidoManager_GetRamAddr_end:
+PauseManager_GetRamAddr_end:
     if ((ovl == NULL) || ((uintptr_t)vram < (uintptr_t)ovl->vramStart) ||
         ((uintptr_t)vram >= (uintptr_t)ovl->vramEnd)) {
         return NULL;

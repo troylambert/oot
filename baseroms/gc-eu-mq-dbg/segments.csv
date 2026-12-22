@@ -32,7 +32,7 @@ ovl_title,80800000
 ovl_select,80800B90
 ovl_opening,80803BF0
 ovl_file_choose,80803D40
-ovl_kaleido_scope,80813820
+ovl_pause_screen,80813820
 ovl_player_actor,80832210
 ovl_map_mark_data,80858B70
 ovl_En_Test,8085F650

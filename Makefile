@@ -681,8 +681,8 @@ EGCS_O_FILES += $(BUILD_DIR)/src/overlays/actors/ovl_Fishing/z_fishing.o
 EGCS_O_FILES += $(BUILD_DIR)/src/overlays/gamestates/ovl_file_choose/z_file_copy_erase.o
 EGCS_O_FILES += $(BUILD_DIR)/src/overlays/gamestates/ovl_opening/z_opening.o
 EGCS_O_FILES += $(BUILD_DIR)/src/overlays/gamestates/ovl_title/z_title.o
-EGCS_O_FILES += $(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_map.o
-EGCS_O_FILES += $(BUILD_DIR)/src/overlays/misc/ovl_kaleido_scope/z_kaleido_scope.o
+EGCS_O_FILES += $(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_map.o
+EGCS_O_FILES += $(BUILD_DIR)/src/overlays/misc/ovl_pause_screen/z_pause_screen.o
 
 $(EGCS_O_FILES): CC := $(EGCS_CC)
 $(EGCS_O_FILES): CFLAGS := $(EGCS_CFLAGS) -mno-abicalls
@@ -1107,7 +1107,7 @@ $(BUILD_DIR)/src/audio/game/session_init.o: src/audio/game/session_init.c $(BUIL
 
 ifeq ($(PLATFORM),IQUE)
 ifneq ($(NON_MATCHING),1)
-$(BUILD_DIR)/segments/ovl_kaleido_scope.reloc.o: POSTPROCESS_OBJ := $(PYTHON) tools/patch_ique_kaleido_reloc.py
+$(BUILD_DIR)/segments/ovl_pause_screen.reloc.o: POSTPROCESS_OBJ := $(PYTHON) tools/patch_ique_pause_screen_reloc.py
 endif
 endif
 

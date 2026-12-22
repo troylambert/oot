@@ -17,7 +17,7 @@
 #include "stack_pad.h"
 #include "sys_math.h"
 #include "sys_matrix.h"
-#include "z_en_item00.h"
+#include "z_collectible_drop.h"
 #include "z_lib.h"
 #include "effect.h"
 #include "play_state.h"

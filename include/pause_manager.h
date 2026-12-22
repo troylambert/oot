@@ -1,39 +1,39 @@
-#ifndef KALEIDO_MANAGER_H
-#define KALEIDO_MANAGER_H
+#ifndef PAUSE_MANAGER_H
+#define PAUSE_MANAGER_H
 
 #include "ultra64.h"
 #include "romfile.h"
 
 struct PlayState;
 
-typedef struct KaleidoMgrOverlay {
+typedef struct PauseOverlay {
     /* 0x00 */ void* loadedRamAddr;
     /* 0x04 */ RomFile file;
     /* 0x0C */ void* vramStart;
     /* 0x10 */ void* vramEnd;
     /* 0x14 */ u32 offset; // loadedRamAddr - vramStart
     /* 0x18 */ const char* name;
-} KaleidoMgrOverlay; // size = 0x1C
+} PauseOverlay; // size = 0x1C
 
-typedef enum KaleidoOverlayType {
-    /* 0 */ KALEIDO_OVL_KALEIDO_SCOPE,
-    /* 1 */ KALEIDO_OVL_PLAYER_ACTOR,
-    /* 2 */ KALEIDO_OVL_MAX
-} KaleidoOverlayType;
+typedef enum PauseOverlayType {
+    /* 0 */ PAUSE_OVL_PAUSE_SCREEN,
+    /* 1 */ PAUSE_OVL_PLAYER_ACTOR,
+    /* 2 */ PAUSE_OVL_MAX
+} PauseOverlayType;
 
-void KaleidoManager_LoadOvl(KaleidoMgrOverlay* ovl);
-void KaleidoManager_ClearOvl(KaleidoMgrOverlay* ovl);
-void KaleidoManager_Init(struct PlayState* play);
-void KaleidoManager_Destroy(void);
-void* KaleidoManager_GetRamAddr(void* vram);
+void PauseManager_LoadOvl(PauseOverlay* ovl);
+void PauseManager_ClearOvl(PauseOverlay* ovl);
+void PauseManager_Init(struct PlayState* play);
+void PauseManager_Destroy(void);
+void* PauseManager_GetRamAddr(void* vram);
 
-extern KaleidoMgrOverlay gKaleidoMgrOverlayTable[KALEIDO_OVL_MAX];
-extern KaleidoMgrOverlay* gKaleidoMgrCurOvl;
+extern PauseOverlay gPauseOverlayTable[PAUSE_OVL_MAX];
+extern PauseOverlay* gPauseOverlayCur;
 
-void KaleidoScopeCall_LoadPlayer(void);
-void KaleidoScopeCall_Init(struct PlayState* play);
-void KaleidoScopeCall_Destroy(struct PlayState* play);
-void KaleidoScopeCall_Update(struct PlayState* play);
-void KaleidoScopeCall_Draw(struct PlayState* play);
+void PauseScreenCall_LoadPlayer(void);
+void PauseScreenCall_Init(struct PlayState* play);
+void PauseScreenCall_Destroy(struct PlayState* play);
+void PauseScreenCall_Update(struct PlayState* play);
+void PauseScreenCall_Draw(struct PlayState* play);
 
 #endif

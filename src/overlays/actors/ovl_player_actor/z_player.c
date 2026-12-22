@@ -41,7 +41,7 @@
 #include "sys_matrix.h"
 #include "ultra64.h"
 #include "versions.h"
-#include "z_en_item00.h"
+#include "z_collectible_drop.h"
 #include "z_lib.h"
 #include "zelda_arena.h"
 #include "audio.h"
@@ -9026,7 +9026,7 @@ s32 func_80842B7C(PlayState* play, Player* this) {
             if ((gSaveContext.save.info.playerData.swordHealth -= 1.0f) <= 0.0f) {
                 EffectSsStick_Spawn(play, &this->bodyPartsPos[PLAYER_BODYPART_R_HAND],
                                     this->actor.shape.rot.y + 0x8000);
-                func_800849EC(play);
+                Interface_EquipBiggoronSword(play);
                 Player_PlaySfx(this, NA_SE_IT_MAJIN_SWORD_BROKEN);
             }
         }

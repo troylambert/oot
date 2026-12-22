@@ -4,7 +4,7 @@
 #include "attributes.h"
 #include "regs.h"
 #include "sys_matrix.h"
-#include "z_kaleido_scope.h"
+#include "z_pause_screen.h"
 #include "z_lib.h"
 #include "play_state.h"
 

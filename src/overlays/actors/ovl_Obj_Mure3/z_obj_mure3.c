@@ -9,7 +9,7 @@
 #include "ichain.h"
 #include "stack_pad.h"
 #include "sys_math3d.h"
-#include "z_en_item00.h"
+#include "z_collectible_drop.h"
 #include "z_lib.h"
 #include "play_state.h"
 

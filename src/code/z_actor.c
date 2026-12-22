@@ -208,7 +208,7 @@ void ActorShadow_DrawFeet(Actor* actor, Lights* lights, PlayState* play) {
 
         for (i = 0; i < 2; i++) {
             feetPosPtr->y += 50.0f;
-            *floorHeightPtr = func_800BFCB8(play, &floorMtx, feetPosPtr);
+            *floorHeightPtr = Play_GetFloorHeightAndTransform(play, &floorMtx, feetPosPtr);
             feetPosPtr->y -= 50.0f;
             actor->shape.feetFloorFlag <<= 1;
             distToFloor = feetPosPtr->y - *floorHeightPtr;

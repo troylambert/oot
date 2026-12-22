@@ -249,7 +249,7 @@ typedef struct PauseContext {
     /* 0x027C */ SkelAnime playerSkelAnime;
 } PauseContext; // size = 0x2C0
 
-// Note that z_kaleido_scope.c assumes that the dimensions and texture format here also matches the dimensions and
+// Note that z_pause_screen.c assumes that the dimensions and texture format here also matches the dimensions and
 // texture format for ITEM_NAME_TEX_*
 #define MAP_NAME_TEX1_WIDTH 128
 #define MAP_NAME_TEX1_HEIGHT 16
@@ -279,9 +279,9 @@ typedef struct PauseMapMarkData {
 
 typedef PauseMapMarkData PauseMapMarksData[3];
 
-void KaleidoSetup_Update(struct PlayState* play);
-void KaleidoSetup_Init(struct PlayState* play);
-void KaleidoSetup_Destroy(struct PlayState* play);
+void PauseSetup_Update(struct PlayState* play);
+void PauseSetup_Init(struct PlayState* play);
+void PauseSetup_Destroy(struct PlayState* play);
 
 extern u8 gBossMarkState;
 extern f32 gBossMarkScale;

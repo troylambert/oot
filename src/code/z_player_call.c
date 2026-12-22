@@ -1,4 +1,4 @@
-#include "kaleido_manager.h"
+#include "pause_manager.h"
 #include "actor.h"
 #include "actor_profile.h"
 #include "play_state.h"
@@ -39,29 +39,29 @@ ActorProfile Player_Profile = {
 };
 
 void PlayerCall_InitFuncPtrs(void) {
-    sPlayerCallInitFunc = KaleidoManager_GetRamAddr(Player_Init);
-    sPlayerCallDestroyFunc = KaleidoManager_GetRamAddr(Player_Destroy);
-    sPlayerCallUpdateFunc = KaleidoManager_GetRamAddr(Player_Update);
-    sPlayerCallDrawFunc = KaleidoManager_GetRamAddr(Player_Draw);
+    sPlayerCallInitFunc = PauseManager_GetRamAddr(Player_Init);
+    sPlayerCallDestroyFunc = PauseManager_GetRamAddr(Player_Destroy);
+    sPlayerCallUpdateFunc = PauseManager_GetRamAddr(Player_Update);
+    sPlayerCallDrawFunc = PauseManager_GetRamAddr(Player_Draw);
 }
 
 void PlayerCall_Init(Actor* thisx, PlayState* play) {
-    KaleidoScopeCall_LoadPlayer();
+    PauseScreenCall_LoadPlayer();
     PlayerCall_InitFuncPtrs();
     sPlayerCallInitFunc(thisx, play);
 }
 
 void PlayerCall_Destroy(Actor* thisx, PlayState* play) {
-    KaleidoScopeCall_LoadPlayer();
+    PauseScreenCall_LoadPlayer();
     sPlayerCallDestroyFunc(thisx, play);
 }
 
 void PlayerCall_Update(Actor* thisx, PlayState* play) {
-    KaleidoScopeCall_LoadPlayer();
+    PauseScreenCall_LoadPlayer();
     sPlayerCallUpdateFunc(thisx, play);
 }
 
 void PlayerCall_Draw(Actor* thisx, PlayState* play) {
-    KaleidoScopeCall_LoadPlayer();
+    PauseScreenCall_LoadPlayer();
     sPlayerCallDrawFunc(thisx, play);
 }

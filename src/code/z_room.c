@@ -71,7 +71,7 @@ void (*sRoomDrawHandlers[ROOM_SHAPE_TYPE_MAX])(PlayState* play, Room* room, u32 
     Room_DrawCullable, // ROOM_SHAPE_TYPE_CULLABLE
 };
 
-void func_80095AA0(UNUSED PlayState* play, UNUSED Room* room, UNUSED Input* input, UNUSED s32 arg3) {
+void Room_Update(UNUSED PlayState* play, UNUSED Room* room, UNUSED Input* input, UNUSED s32 isPrevRoom) {
 }
 
 void Room_DrawNormal(PlayState* play, Room* room, u32 flags) {

@@ -516,7 +516,7 @@ beginseg
     include "*$(BUILD_DIR)/code_bss_1.o"
 #endif
     include "$(BUILD_DIR)/src/code/z_en_a_keep.o"
-    include "$(BUILD_DIR)/src/code/z_en_item00.o"
+    include "$(BUILD_DIR)/src/code/z_collectible_drop.o"
     include "$(BUILD_DIR)/src/code/z_eff_blure.o"
     include "$(BUILD_DIR)/src/code/z_eff_shield_particle.o"
     include "$(BUILD_DIR)/src/code/z_eff_spark.o"
@@ -553,16 +553,16 @@ beginseg
     include "$(BUILD_DIR)/src/code/z_game_dynamic_link_file_tables.o"
     include "$(BUILD_DIR)/src/code/z_horse.o"
     include "$(BUILD_DIR)/src/code/z_jpeg.o"
-    include "$(BUILD_DIR)/src/code/z_kaleido_setup.o"
+    include "$(BUILD_DIR)/src/code/z_pause_setup.o"
     include "$(BUILD_DIR)/src/code/z_kanfont.o"
-    include "$(BUILD_DIR)/src/code/z_kankyo.o"
+    include "$(BUILD_DIR)/src/code/z_environment.o"
     include "$(BUILD_DIR)/src/code/z_lib.o"
     include "$(BUILD_DIR)/src/code/z_lifemeter.o"
     include "$(BUILD_DIR)/src/code/z_lights.o"
     include "$(BUILD_DIR)/src/code/z_malloc.o"
     include "$(BUILD_DIR)/src/code/z_map_mark.o"
 #if DEBUG_ASSETS
-    include "$(BUILD_DIR)/src/code/z_moji.o"
+    include "$(BUILD_DIR)/src/code/z_text_renderer.o"
 #endif
     include "$(BUILD_DIR)/src/code/z_prenmi_buff.o"
     include "$(BUILD_DIR)/src/code/z_nulltask.o"
@@ -615,8 +615,8 @@ beginseg
 #if DEBUG_FEATURES
     include "$(BUILD_DIR)/src/code/mempak.o"
 #endif
-    include "$(BUILD_DIR)/src/code/z_kaleido_manager.o"
-    include "$(BUILD_DIR)/src/code/z_kaleido_scope_call.o"
+    include "$(BUILD_DIR)/src/code/z_pause_manager.o"
+    include "$(BUILD_DIR)/src/code/z_pause_screen_call.o"
     include "$(BUILD_DIR)/src/code/z_play.o"
     include "$(BUILD_DIR)/src/code/PreRender.o"
     include "$(BUILD_DIR)/src/code/TwoHeadGfxArena.o"

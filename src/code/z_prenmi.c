@@ -8,7 +8,7 @@
 #include "versions.h"
 #include "vi_mode.h"
 
-void func_80092320(PreNMIState* this) {
+void PreNMI_StopGame(PreNMIState* this) {
     this->state.running = false;
     this->state.init = NULL;
     this->state.size = 0;
@@ -30,7 +30,7 @@ void PreNMI_Update(PreNMIState* this) {
 #else
         ViConfig_UpdateVi(true);
 #endif
-        func_80092320(this);
+        PreNMI_StopGame(this);
         return;
     }
 
