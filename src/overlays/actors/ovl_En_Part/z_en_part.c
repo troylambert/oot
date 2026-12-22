@@ -303,7 +303,7 @@ void EnPart_Draw(Actor* thisx, PlayState* play) {
     }
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    func_8002EBCC(thisx, play, 0);
+    Actor_SetupHiliteForActor(thisx, play, 0);
 
     if (thisx->params == 5) {
         gSPSegment(POLY_OPA_DISP++, 0x08, func_80ACEAC0(play->state.gfxCtx, 245, 255, 205, 30, 35, 0));

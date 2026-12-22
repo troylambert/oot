@@ -1078,7 +1078,7 @@ void EnItem00_DrawRupee(EnItem00* this, PlayState* play) {
     OPEN_DISPS(play->state.gfxCtx, "../z_collectible_drop.c", 1546);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    func_8002EBCC(&this->actor, play, 0);
+    Actor_SetupHiliteForActor(&this->actor, play, 0);
 
     if (this->actor.params <= ITEM00_RUPEE_RED) {
         texIndex = this->actor.params;
@@ -1130,7 +1130,7 @@ void EnItem00_DrawHeartContainer(EnItem00* this, PlayState* play) {
     OPEN_DISPS(play->state.gfxCtx, "../z_collectible_drop.c", 1623);
 
     Gfx_SetupDL_25Opa(play->state.gfxCtx);
-    func_8002EBCC(&this->actor, play, 0);
+    Actor_SetupHiliteForActor(&this->actor, play, 0);
     MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_collectible_drop.c", 1634);
     gSPDisplayList(POLY_OPA_DISP++, gHeartPieceExteriorDL);
 

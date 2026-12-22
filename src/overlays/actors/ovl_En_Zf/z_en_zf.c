@@ -2187,7 +2187,7 @@ void EnZf_Draw(Actor* thisx, PlayState* play) {
     s32 bodyPartIndex;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_en_zf.c", 3533);
-    func_8002EBCC(&this->actor, play, 1);
+    Actor_SetupHiliteForActor(&this->actor, play, 1);
     gSPTexture(D_80B4A2F8, IREG(0), IREG(1), 0, G_TX_RENDERTILE, G_ON);
     gSPSegment(POLY_OPA_DISP++, 8, D_80B4A2F8);
     if (this->alpha == 255) {

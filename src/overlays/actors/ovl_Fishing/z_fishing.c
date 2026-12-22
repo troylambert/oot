@@ -400,6 +400,7 @@ static s16 sRumbleDelay;
 static s16 sFishingMusicDelay;
 static Fishing* sFishingHookedFish;
 static s16 sFishingPlayingState;
+static s32 sOwnerPendingGetItemId;
 static s16 sLureTimer; // AND'd for various effects/checks
 static s16 D_80B7E0B0;
 static s16 D_80B7E0B2;
@@ -912,6 +913,7 @@ void Fishing_Init(Actor* thisx, PlayState* play2) {
         play->specialEffects = sEffects;
         gTimeSpeed = 1;
         sFishingPlayingState = 0;
+        sOwnerPendingGetItemId = GI_RUPEE_GREEN;
         sFishingMusicDelay = 10;
 
         SEQCMD_STOP_SEQUENCE(SEQ_PLAYER_BGM_MAIN, 1);
@@ -5058,8 +5060,9 @@ void Fishing_HandleOwnerDialog(Fishing* this, PlayState* play) {
                 }
 
                 this->actor.parent = NULL;
+                sOwnerPendingGetItemId = getItemId;
 
-                Actor_OfferGetItem(&this->actor, play, getItemId, 2000.0f, 1000.0f);
+                Actor_OfferGetItem(&this->actor, play, sOwnerPendingGetItemId, 2000.0f, 1000.0f);
                 this->stateAndTimer = 23;
             }
             break;
@@ -5112,7 +5115,7 @@ void Fishing_HandleOwnerDialog(Fishing* this, PlayState* play) {
             if (Actor_HasParent(&this->actor, play)) {
                 this->stateAndTimer = 24;
             } else {
-                Actor_OfferGetItem(&this->actor, play, GI_SCALE_GOLDEN, 2000.0f, 1000.0f);
+                Actor_OfferGetItem(&this->actor, play, sOwnerPendingGetItemId, 2000.0f, 1000.0f);
             }
             break;
 

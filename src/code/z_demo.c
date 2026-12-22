@@ -26,7 +26,6 @@
 #include "ocarina.h"
 #include "play_state.h"
 #include "player.h"
-#include "printf.h"
 #include "quake.h"
 #include "regs.h"
 #include "rumble.h"
@@ -36,7 +35,6 @@
 #include "seqcmd.h"
 #include "sequence.h"
 #include "sfx.h"
-#include "stack_pad.h"
 #include "transition.h"
 #include "translation.h"
 #include "z_lib.h"
@@ -2530,23 +2528,23 @@ void Cutscene_SetupScripted(PlayState* play, CutsceneContext* csCtx) {
     }
 }
 
-u16 gCutsceneResetFlag;
-char D_8015FCD0[20];   // unreferenced
-u8 gCutsceneUnusedFlag; // only written to, never read
+u16 D_8015FCCC;
+char D_8015FCD0[20]; // unreferenced
+u8 D_8015FCE4;       // only written to, never read
 
-void Cutscene_ResetFlags(UNUSED PlayState* play) {
+void func_80069048(UNUSED PlayState* play) {
     s16 i;
 
-    gCutsceneResetFlag = 0;
+    D_8015FCCC = 0;
     for (i = 0; i < 20; i++) {
         ; // Empty Loop
     }
-    gCutsceneUnusedFlag = 0;
+    D_8015FCE4 = 0;
 }
 
-void Cutscene_ClearResetFlag(UNUSED PlayState* play) {
-    if (gCutsceneResetFlag != 0) {
-        gCutsceneResetFlag = 0;
+void func_8006907C(UNUSED PlayState* play) {
+    if (D_8015FCCC != 0) {
+        D_8015FCCC = 0;
     }
 }
 

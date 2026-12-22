@@ -1551,7 +1551,7 @@ Gfx* func_8002E830(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContext* 
     return gfx;
 }
 
-Hilite* func_8002EABC(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContext* gfxCtx) {
+Hilite* Actor_CreateHiliteOpa(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContext* gfxCtx) {
     Hilite* hilite;
 
     OPEN_DISPS(gfxCtx, "../z_actor.c", 4306);
@@ -1563,7 +1563,7 @@ Hilite* func_8002EABC(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContex
     return hilite;
 }
 
-Hilite* func_8002EB44(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContext* gfxCtx) {
+Hilite* Actor_CreateHiliteXlu(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContext* gfxCtx) {
     Hilite* hilite;
 
     OPEN_DISPS(gfxCtx, "../z_actor.c", 4332);
@@ -1575,7 +1575,7 @@ Hilite* func_8002EB44(Vec3f* object, Vec3f* eye, Vec3f* lightDir, GraphicsContex
     return hilite;
 }
 
-void func_8002EBCC(Actor* actor, PlayState* play, s32 flag) {
+void Actor_SetupHiliteForActor(Actor* actor, PlayState* play, s32 flag) {
     Hilite* hilite;
     Vec3f lightDir;
     Gfx* displayListHead;
@@ -1592,7 +1592,7 @@ void func_8002EBCC(Actor* actor, PlayState* play, s32 flag) {
     }
 #endif
 
-    hilite = func_8002EABC(&actor->world.pos, &play->view.eye, &lightDir, play->state.gfxCtx);
+    hilite = Actor_CreateHiliteOpa(&actor->world.pos, &play->view.eye, &lightDir, play->state.gfxCtx);
 
     if (flag != 0) {
         displayList = GRAPH_ALLOC(play->state.gfxCtx, 2 * sizeof(Gfx));
@@ -1618,7 +1618,7 @@ void func_8002ED80(Actor* actor, PlayState* play, s32 flag) {
     lightDir.y = play->envCtx.dirLight1.params.dir.y;
     lightDir.z = play->envCtx.dirLight1.params.dir.z;
 
-    hilite = func_8002EB44(&actor->world.pos, &play->view.eye, &lightDir, play->state.gfxCtx);
+    hilite = Actor_CreateHiliteXlu(&actor->world.pos, &play->view.eye, &lightDir, play->state.gfxCtx);
 
     if (flag != 0) {
         displayList = GRAPH_ALLOC(play->state.gfxCtx, 2 * sizeof(Gfx));
@@ -4262,7 +4262,7 @@ void Actor_SetupHiliteOpa(Vec3f* object, PlayState* play) {
     lightDir.y = play->envCtx.dirLight1.params.dir.y;
     lightDir.z = play->envCtx.dirLight1.params.dir.z;
 
-    func_8002EABC(object, &play->view.eye, &lightDir, play->state.gfxCtx);
+    Actor_CreateHiliteOpa(object, &play->view.eye, &lightDir, play->state.gfxCtx);
 }
 
 void Actor_SetupHiliteXlu(Vec3f* object, PlayState* play) {
@@ -4272,7 +4272,7 @@ void Actor_SetupHiliteXlu(Vec3f* object, PlayState* play) {
     lightDir.y = play->envCtx.dirLight1.params.dir.y;
     lightDir.z = play->envCtx.dirLight1.params.dir.z;
 
-    func_8002EB44(object, &play->view.eye, &lightDir, play->state.gfxCtx);
+    Actor_CreateHiliteXlu(object, &play->view.eye, &lightDir, play->state.gfxCtx);
 }
 
 /**

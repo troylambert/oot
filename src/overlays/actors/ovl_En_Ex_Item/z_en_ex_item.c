@@ -157,7 +157,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
                 onCounter = true;
                 FALLTHROUGH;
             case EXITEM_BOMB_BAG_BOWLING:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->giDrawId = GID_BOMB_BAG_30;
                 this->timer = 65;
                 this->prizeRotateTimer = 35;
@@ -189,7 +189,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
                 onCounter = true;
                 FALLTHROUGH;
             case EXITEM_BOMBCHUS_BOWLING:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->giDrawId = GID_BOMBCHU;
                 this->timer = 65;
                 this->prizeRotateTimer = 35;
@@ -202,7 +202,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
                 break;
             case EXITEM_BOMBS_BOWLING:
             case EXITEM_BOMBS_COUNTER:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->giDrawId = GID_BOMB;
                 this->timer = 65;
                 this->prizeRotateTimer = 35;
@@ -217,7 +217,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
                 break;
             case EXITEM_PURPLE_RUPEE_BOWLING:
             case EXITEM_PURPLE_RUPEE_COUNTER:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->unk_180 = func_8002ED80;
                 this->giDrawId = GID_RUPEE_PURPLE;
                 this->timer = 65;
@@ -236,7 +236,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
             case EXITEM_RED_RUPEE_CHEST:
             case EXITEM_13:
             case EXITEM_14:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->unk_180 = func_8002ED80;
                 this->timer = 7;
                 this->scale = 0.5f;
@@ -265,7 +265,7 @@ void EnExItem_WaitForObject(EnExItem* this, PlayState* play) {
                 this->actionFunc = EnExItem_FairyMagic;
                 break;
             case EXITEM_BULLET_BAG:
-                this->unk_17C = func_8002EBCC;
+                this->unk_17C = Actor_SetupHiliteForActor;
                 this->giDrawId = GID_BULLET_BAG;
                 this->scale = 0.1f;
                 this->timer = 80;

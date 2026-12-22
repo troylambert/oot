@@ -783,7 +783,7 @@ void EnTorch2_Draw(Actor* thisx, PlayState* play2) {
     if (sAlpha == 255) {
         gDPSetEnvColor(POLY_OPA_DISP++, 255, 0, 0, sAlpha);
         gSPSegment(POLY_OPA_DISP++, 0x0C, ACTOR_SETUP_OPA_DL);
-        func_8002EBCC(&this->actor, play, 0);
+        Actor_SetupHiliteForActor(&this->actor, play, 0);
         func_8002ED80(&this->actor, play, 0);
         POLY_OPA_DISP =
             SkelAnime_DrawFlex(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,
@@ -791,7 +791,7 @@ void EnTorch2_Draw(Actor* thisx, PlayState* play2) {
     } else {
         gDPSetEnvColor(POLY_XLU_DISP++, 255, 0, 0, sAlpha);
         gSPSegment(POLY_XLU_DISP++, 0x0C, gActorSetupXluDL);
-        func_8002EBCC(&this->actor, play, 0);
+        Actor_SetupHiliteForActor(&this->actor, play, 0);
         func_8002ED80(&this->actor, play, 0);
         POLY_XLU_DISP =
             SkelAnime_DrawFlex(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount,

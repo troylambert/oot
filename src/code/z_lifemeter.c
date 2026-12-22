@@ -250,45 +250,6 @@ void Health_UpdateMeter(PlayState* play) {
     sBeatingHeartsDDEnv[2] = (u8)(bFactor + HEARTS_DD_ENV_B) & 0xFF;
 }
 
-// Unused
-s32 func_80078E18(PlayState* play) {
-    gSaveContext.save.info.playerData.health = play->interfaceCtx.healthMeterValue;
-    return 1;
-}
-
-// Unused
-s32 func_80078E34(PlayState* play) {
-    InterfaceContext* interfaceCtx = &play->interfaceCtx;
-
-    interfaceCtx->healthMeterTimer = 0x140;
-    interfaceCtx->healthMeterValue += 0x10;
-
-    if (interfaceCtx->healthMeterValue >= gSaveContext.save.info.playerData.health) {
-        interfaceCtx->healthMeterValue = gSaveContext.save.info.playerData.health;
-        return 1;
-    }
-
-    return 0;
-}
-
-// Unused
-s32 func_80078E84(PlayState* play) {
-    InterfaceContext* interfaceCtx = &play->interfaceCtx;
-
-    if (interfaceCtx->healthMeterTimer != 0) {
-        interfaceCtx->healthMeterTimer--;
-    } else {
-        interfaceCtx->healthMeterTimer = 0x140;
-        interfaceCtx->healthMeterValue -= 0x10;
-        if (interfaceCtx->healthMeterValue <= 0) {
-            interfaceCtx->healthMeterValue = 0;
-            play->damagePlayer(play, -(gSaveContext.save.info.playerData.health + 1));
-            return 1;
-        }
-    }
-    return 0;
-}
-
 static void* sHeartTextures[] = {
     gHeartFullTex,         gHeartQuarterTex,      gHeartQuarterTex,      gHeartQuarterTex,
     gHeartQuarterTex,      gHeartQuarterTex,      gHeartHalfTex,         gHeartHalfTex,

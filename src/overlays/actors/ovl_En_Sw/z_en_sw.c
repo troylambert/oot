@@ -1037,7 +1037,7 @@ void EnSw_Draw(Actor* thisx, PlayState* play) {
         if (this->actor.colChkInfo.health != 0) {
             Matrix_Translate(0.0f, 0.0f, 200.0f, MTXMODE_APPLY);
         }
-        func_8002EBCC(&this->actor, play, 0);
+        Actor_SetupHiliteForActor(&this->actor, play, 0);
     } else if (this->actionFunc == func_80B0E728) {
         func_80B0EDB8(play, &sp30, 0x14, 0x1E);
     }

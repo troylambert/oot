@@ -401,7 +401,7 @@ void EnExRuppy_Draw(Actor* thisx, PlayState* play) {
         OPEN_DISPS(play->state.gfxCtx, "../z_en_ex_ruppy.c", 774);
 
         Gfx_SetupDL_25Opa(play->state.gfxCtx);
-        func_8002EBCC(thisx, play, 0);
+        Actor_SetupHiliteForActor(thisx, play, 0);
         MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, "../z_en_ex_ruppy.c", 780);
         gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(rupeeTextures[this->colorIdx]));
         gSPDisplayList(POLY_OPA_DISP++, gRupeeDL);

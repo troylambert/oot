@@ -6967,7 +6967,7 @@ void func_8083D36C(PlayState* play, Player* this) {
     Player_SetBootData(play, this);
 }
 
-void func_8083D53C(PlayState* play, Player* this) {
+void Player_UpdateUnderwaterState(PlayState* play, Player* this) {
     if (this->actor.depthInWater < this->ageProperties->unk_2C) {
         Audio_SetBaseFilter(0);
         this->underwaterTimer = 0;
@@ -11924,7 +11924,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
         }
 
         if (!Player_InBlockingCsMode(play, this) && !(this->stateFlags2 & PLAYER_STATE2_CRAWLING)) {
-            func_8083D53C(play, this);
+            Player_UpdateUnderwaterState(play, this);
 
             if ((this->actor.category == ACTORCAT_PLAYER) && (gSaveContext.save.info.playerData.health == 0)) {
                 if (this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) {
@@ -12295,7 +12295,7 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
                                         4000 - (s32)(Math_CosS(this->damageFlickerAnimCounter * 256) * 2000.0f));
         }
 
-        func_8002EBCC(&this->actor, play, 0);
+        Actor_SetupHiliteForActor(&this->actor, play, 0);
         func_8002ED80(&this->actor, play, 0);
 
         if (this->unk_6AD != 0) {
