@@ -660,38 +660,38 @@ typedef enum PlayerHitResponseType {
 
 typedef struct PlayerAgeProperties {
     /* 0x00 */ f32 ceilingCheckHeight;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ f32 unk_08;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ f32 unk_10;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
+    /* 0x04 */ f32 shadowScale;
+    /* 0x08 */ f32 ageScale;
+    /* 0x0C */ f32 ledgeCheckHeight;
+    /* 0x10 */ f32 swimStepUpLedgeHeightLimit;
+    /* 0x14 */ f32 ledgeClimbHighThreshold;
+    /* 0x18 */ f32 ledgeClimbMidThreshold;
+    /* 0x1C */ f32 ledgeClimbMinHeight;
     /* 0x20 */ f32 unk_20;
-    /* 0x24 */ f32 unk_24;
-    /* 0x28 */ f32 unk_28;
-    /* 0x2C */ f32 unk_2C;
-    /* 0x30 */ f32 unk_30;
-    /* 0x34 */ f32 unk_34;
+    /* 0x24 */ f32 swimDepthThreshold;
+    /* 0x28 */ f32 waterBuoyancyDepthThreshold;
+    /* 0x2C */ f32 underwaterDepthThreshold;
+    /* 0x30 */ f32 diveSurfaceDepthThreshold;
+    /* 0x34 */ f32 landingFloorDistanceThreshold;
     /* 0x38 */ f32 wallCheckRadius;
-    /* 0x3C */ f32 unk_3C;
-    /* 0x40 */ f32 unk_40;
-    /* 0x44 */ Vec3s unk_44;
-    /* 0x4A */ Vec3s unk_4A[4];
-    /* 0x62 */ Vec3s unk_62[4];
-    /* 0x7A */ Vec3s unk_7A[2];
-    /* 0x86 */ Vec3s unk_86[2];
-    /* 0x92 */ u16 unk_92;
-    /* 0x94 */ u16 unk_94;
-    /* 0x98 */ LinkAnimationHeader* unk_98;
+    /* 0x3C */ f32 climbWallOffset;
+    /* 0x40 */ f32 ledgeGrabCheckHeight;
+    /* 0x44 */ Vec3s climbUpEndTranslation;
+    /* 0x4A */ Vec3s climbUpTranslations[4];
+    /* 0x62 */ Vec3s climbUpReverseTranslations[4];
+    /* 0x7A */ Vec3s sideClimbTranslations[2];
+    /* 0x86 */ Vec3s sideClimbReverseTranslations[2];
+    /* 0x92 */ u16 voiceSfxOffset;
+    /* 0x94 */ u16 floorSfxOffset;
+    /* 0x98 */ LinkAnimationHeader* openChestAnim;
     /* 0x9C */ LinkAnimationHeader* timeTravelStartAnim;
     /* 0xA0 */ LinkAnimationHeader* timeTravelEndAnim;
-    /* 0xA4 */ LinkAnimationHeader* unk_A4;
-    /* 0xA8 */ LinkAnimationHeader* unk_A8;
-    /* 0xAC */ LinkAnimationHeader* unk_AC[4];
-    /* 0xBC */ LinkAnimationHeader* unk_BC[2];
-    /* 0xC4 */ LinkAnimationHeader* unk_C4[2];
-    /* 0xCC */ LinkAnimationHeader* unk_CC[2];
+    /* 0xA4 */ LinkAnimationHeader* climbStartAnimA;
+    /* 0xA8 */ LinkAnimationHeader* climbStartAnimB;
+    /* 0xAC */ LinkAnimationHeader* climbUpAnims[4];
+    /* 0xBC */ LinkAnimationHeader* sideClimbAnims[2];
+    /* 0xC4 */ LinkAnimationHeader* climbEndAnimsA[2];
+    /* 0xCC */ LinkAnimationHeader* climbEndAnimsB[2];
 } PlayerAgeProperties; // size = 0xD4
 
 #define MELEE_WEAPON_INFO_TIP(weaponInfo) (&(weaponInfo)->posA)

@@ -316,6 +316,7 @@ void Player_Action_808464B0(Player* this, PlayState* play);
 void Player_Action_80846578(Player* this, PlayState* play);
 void Player_Action_8084B1D8(Player* this, PlayState* play);
 void Player_Action_Talk(Player* this, PlayState* play);
+void func_8083D0A8(PlayState* play, Player* this, f32 arg2);
 void Player_Action_8084B78C(Player* this, PlayState* play);
 void Player_Action_8084B898(Player* this, PlayState* play);
 void Player_Action_8084B9E4(Player* this, PlayState* play);
@@ -413,107 +414,107 @@ static u8 sUpperBodyLimbCopyMap[PLAYER_LIMB_MAX] = {
 static PlayerAgeProperties sAgeProperties[] = {
     {
         56.0f,            // ceilingCheckHeight
-        90.0f,            // unk_04
-        1.0f,             // unk_08
-        111.0f,           // unk_0C
-        70.0f,            // unk_10
-        79.4f,            // unk_14
-        59.0f,            // unk_18
-        41.0f,            // unk_1C
+        90.0f,            // shadowScale
+        1.0f,             // ageScale
+        111.0f,           // ledgeCheckHeight
+        70.0f,            // swimStepUpLedgeHeightLimit
+        79.4f,            // ledgeClimbHighThreshold
+        59.0f,            // ledgeClimbMidThreshold
+        41.0f,            // ledgeClimbMinHeight
         19.0f,            // unk_20
-        36.0f,            // unk_24
-        44.8f,            // unk_28
-        56.0f,            // unk_2C
-        68.0f,            // unk_30
-        70.0f,            // unk_34
+        36.0f,            // swimDepthThreshold
+        44.8f,            // waterBuoyancyDepthThreshold
+        56.0f,            // underwaterDepthThreshold
+        68.0f,            // diveSurfaceDepthThreshold
+        70.0f,            // landingFloorDistanceThreshold
         18.0f,            // wallCheckRadius
-        15.0f,            // unk_3C
-        70.0f,            // unk_40
-        { 9, 4671, 359 }, // unk_44
+        15.0f,            // climbWallOffset
+        70.0f,            // ledgeGrabCheckHeight
+        { 9, 4671, 359 }, // climbUpEndTranslation
         {
             { 8, 4694, 380 },
             { 9, 6122, 359 },
             { 8, 4694, 380 },
             { 9, 6122, 359 },
-        }, // unk_4A
+        }, // climbUpTranslations
         {
             { 9, 6122, 359 },
             { 9, 7693, 380 },
             { 9, 6122, 359 },
             { 9, 7693, 380 },
-        }, // unk_62
+        }, // climbUpReverseTranslations
         {
             { 8, 4694, 380 },
             { 9, 6122, 359 },
-        }, // unk_7A
+        }, // sideClimbTranslations
         {
             { -1592, 4694, 380 },
             { -1591, 6122, 359 },
-        },                                     // unk_86
-        0,                                     // unk_92
-        0x80,                                  // unk_94
-        &gPlayerAnim_link_demo_Tbox_open,      // unk_98
+        },                                     // sideClimbReverseTranslations
+        0,                                     // voiceSfxOffset
+        0x80,                                  // floorSfxOffset
+        &gPlayerAnim_link_demo_Tbox_open,      // openChestAnim
         &gPlayerAnim_link_demo_back_to_past,   // timeTravelStartAnim
         &gPlayerAnim_link_demo_return_to_past, // timeTravelEndAnim
-        &gPlayerAnim_link_normal_climb_startA, // unk_A4
-        &gPlayerAnim_link_normal_climb_startB, // unk_A8
+        &gPlayerAnim_link_normal_climb_startA, // climbStartAnimA
+        &gPlayerAnim_link_normal_climb_startB, // climbStartAnimB
         { &gPlayerAnim_link_normal_climb_upL, &gPlayerAnim_link_normal_climb_upR, &gPlayerAnim_link_normal_Fclimb_upL,
-          &gPlayerAnim_link_normal_Fclimb_upR },                                          // unk_AC
-        { &gPlayerAnim_link_normal_Fclimb_sideL, &gPlayerAnim_link_normal_Fclimb_sideR }, // unk_BC
-        { &gPlayerAnim_link_normal_climb_endAL, &gPlayerAnim_link_normal_climb_endAR },   // unk_C4
-        { &gPlayerAnim_link_normal_climb_endBR, &gPlayerAnim_link_normal_climb_endBL },   // unk_CC
+          &gPlayerAnim_link_normal_Fclimb_upR },                                          // climbUpAnims
+        { &gPlayerAnim_link_normal_Fclimb_sideL, &gPlayerAnim_link_normal_Fclimb_sideR }, // sideClimbAnims
+        { &gPlayerAnim_link_normal_climb_endAL, &gPlayerAnim_link_normal_climb_endAR },   // climbEndAnimsA
+        { &gPlayerAnim_link_normal_climb_endBR, &gPlayerAnim_link_normal_climb_endBL },   // climbEndAnimsB
     },
     {
         40.0f,                   // ceilingCheckHeight
-        60.0f,                   // unk_04
-        11.0f / 17.0f,           // unk_08
-        71.0f,                   // unk_0C
-        50.0f,                   // unk_10
-        47.0f,                   // unk_14
-        39.0f,                   // unk_18
-        27.0f,                   // unk_1C
+        60.0f,                   // shadowScale
+        11.0f / 17.0f,           // ageScale
+        71.0f,                   // ledgeCheckHeight
+        50.0f,                   // swimStepUpLedgeHeightLimit
+        47.0f,                   // ledgeClimbHighThreshold
+        39.0f,                   // ledgeClimbMidThreshold
+        27.0f,                   // ledgeClimbMinHeight
         19.0f,                   // unk_20
-        22.0f,                   // unk_24
-        29.6f,                   // unk_28
-        32.0f,                   // unk_2C
-        48.0f,                   // unk_30
-        70.0f * (11.0f / 17.0f), // unk_34
+        22.0f,                   // swimDepthThreshold
+        29.6f,                   // waterBuoyancyDepthThreshold
+        32.0f,                   // underwaterDepthThreshold
+        48.0f,                   // diveSurfaceDepthThreshold
+        70.0f * (11.0f / 17.0f), // landingFloorDistanceThreshold
         14.0f,                   // wallCheckRadius
-        12.0f,                   // unk_3C
-        55.0f,                   // unk_40
-        { -24, 3565, 876 },      // unk_44
+        12.0f,                   // climbWallOffset
+        55.0f,                   // ledgeGrabCheckHeight
+        { -24, 3565, 876 },      // climbUpEndTranslation
         {
             { -24, 3474, 862 },
             { -24, 4977, 937 },
             { 8, 4694, 380 },
             { 9, 6122, 359 },
-        }, // unk_4A
+        }, // climbUpTranslations
         {
             { -24, 4977, 937 },
             { -24, 6495, 937 },
             { 9, 6122, 359 },
             { 9, 7693, 380 },
-        }, // unk_62
+        }, // climbUpReverseTranslations
         {
             { 8, 4694, 380 },
             { 9, 6122, 359 },
-        }, // unk_7A
+        }, // sideClimbTranslations
         {
             { -1592, 4694, 380 },
             { -1591, 6122, 359 },
-        },                                        // unk_86
-        0x20,                                     // unk_92
-        0,                                        // unk_94
-        &gPlayerAnim_clink_demo_Tbox_open,        // unk_98
+        },                                        // sideClimbReverseTranslations
+        0x20,                                     // voiceSfxOffset
+        0,                                        // floorSfxOffset
+        &gPlayerAnim_clink_demo_Tbox_open,        // openChestAnim
         &gPlayerAnim_clink_demo_goto_future,      // timeTravelStartAnim
         &gPlayerAnim_clink_demo_return_to_future, // timeTravelEndAnim
-        &gPlayerAnim_clink_normal_climb_startA,   // unk_A4
-        &gPlayerAnim_clink_normal_climb_startB,   // unk_A8
+        &gPlayerAnim_clink_normal_climb_startA,   // climbStartAnimA
+        &gPlayerAnim_clink_normal_climb_startB,   // climbStartAnimB
         { &gPlayerAnim_clink_normal_climb_upL, &gPlayerAnim_clink_normal_climb_upR, &gPlayerAnim_link_normal_Fclimb_upL,
-          &gPlayerAnim_link_normal_Fclimb_upR },                                          // unk_AC
-        { &gPlayerAnim_link_normal_Fclimb_sideL, &gPlayerAnim_link_normal_Fclimb_sideR }, // unk_BC
-        { &gPlayerAnim_clink_normal_climb_endAL, &gPlayerAnim_clink_normal_climb_endAR }, // unk_C4
-        { &gPlayerAnim_clink_normal_climb_endBR, &gPlayerAnim_clink_normal_climb_endBL }, // unk_CC
+          &gPlayerAnim_link_normal_Fclimb_upR },                                          // climbUpAnims
+        { &gPlayerAnim_link_normal_Fclimb_sideL, &gPlayerAnim_link_normal_Fclimb_sideR }, // sideClimbAnims
+        { &gPlayerAnim_clink_normal_climb_endAL, &gPlayerAnim_clink_normal_climb_endAR }, // climbEndAnimsA
+        { &gPlayerAnim_clink_normal_climb_endBR, &gPlayerAnim_clink_normal_climb_endBL }, // climbEndAnimsB
     },
 };
 
@@ -1884,7 +1885,7 @@ void Player_RequestRumble(Player* this, s32 sourceStrength, s32 duration, s32 de
 
 void Player_PlayVoiceSfx(Player* this, u16 sfxId) {
     if (this->actor.category == ACTORCAT_PLAYER) {
-        Player_PlaySfx(this, sfxId + this->ageProperties->unk_92);
+        Player_PlaySfx(this, sfxId + this->ageProperties->voiceSfxOffset);
     } else {
         func_800F4190(&this->actor.projectedPos, sfxId);
     }
@@ -1895,7 +1896,7 @@ void func_808326F0(Player* this) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        Audio_StopSfxById((u16)(*entry + this->ageProperties->unk_92));
+        Audio_StopSfxById((u16)(*entry + this->ageProperties->voiceSfxOffset));
         entry++;
     }
 }
@@ -1909,7 +1910,7 @@ void Player_PlayFloorSfx(Player* this, u16 sfxId) {
 }
 
 u16 Player_ApplyFloorAndAgeSfxOffsets(Player* this, u16 sfxId) {
-    return sfxId + this->floorSfxOffset + this->ageProperties->unk_94;
+    return sfxId + this->floorSfxOffset + this->ageProperties->floorSfxOffset;
 }
 
 void Player_PlayFloorSfxByAge(Player* this, u16 sfxId) {
@@ -1998,7 +1999,7 @@ void Player_ProcessAnimSfxList(Player* this, AnimSfxEntry* entry) {
 #if OOT_VERSION >= PAL_1_0
             else if (type == ANIMSFX_SHIFT_TYPE(ANIMSFX_TYPE_UNKNOWN)) {
                 func_800F4010(&this->actor.projectedPos,
-                              NA_SE_PL_WALK_GROUND + SURFACE_SFX_OFFSET_WOOD + this->ageProperties->unk_94, 0.0f);
+                              NA_SE_PL_WALK_GROUND + SURFACE_SFX_OFFSET_WOOD + this->ageProperties->floorSfxOffset, 0.0f);
             }
 #endif
         }
@@ -2046,9 +2047,9 @@ void Player_ResetAnimMovement(Player* this) {
 void Player_ResetAnimMovementScaledByAge(Player* this) {
     Player_ResetAnimMovement(this);
 
-    this->skelAnime.prevTransl.x *= this->ageProperties->unk_08;
-    this->skelAnime.prevTransl.y *= this->ageProperties->unk_08;
-    this->skelAnime.prevTransl.z *= this->ageProperties->unk_08;
+    this->skelAnime.prevTransl.x *= this->ageProperties->ageScale;
+    this->skelAnime.prevTransl.y *= this->ageProperties->ageScale;
+    this->skelAnime.prevTransl.z *= this->ageProperties->ageScale;
 }
 
 void Player_ZeroRootLimbYaw(Player* this) {
@@ -2111,7 +2112,7 @@ void Player_ApplyAnimMovementScaledByAge(Player* this, s32 movementFlags) {
 
     if (movementFlags & ANIM_FLAG_UPDATE_Y) {
         if (!(movementFlags & ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT)) {
-            diff.y *= this->ageProperties->unk_08;
+            diff.y *= this->ageProperties->ageScale;
         }
 
         this->actor.world.pos.y += diff.y * this->actor.scale.y;
@@ -5016,20 +5017,20 @@ s32 Player_ActionHandler_12(Player* this, PlayState* play) {
     f32 temp;
 
     if (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->ledgeClimbType >= PLAYER_LEDGE_CLIMB_2) &&
-        (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) || (this->ageProperties->unk_14 > this->yDistToLedge))) {
+        (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) || (this->ageProperties->ledgeClimbHighThreshold > this->yDistToLedge))) {
         sp3C = 0;
 
         if (Player_IsSwimmingWithoutIronBoots(this)) {
             if (this->actor.depthInWater < 50.0f) {
                 if ((this->ledgeClimbType < PLAYER_LEDGE_CLIMB_2) ||
-                    (this->yDistToLedge > this->ageProperties->unk_10)) {
+                    (this->yDistToLedge > this->ageProperties->swimStepUpLedgeHeightLimit)) {
                     return 0;
                 }
             } else if ((this->currentBoots != PLAYER_BOOTS_IRON) || (this->ledgeClimbType > PLAYER_LEDGE_CLIMB_2)) {
                 return 0;
             }
         } else if (!(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-                   ((this->ageProperties->unk_14 <= this->yDistToLedge) && (this->stateFlags1 & PLAYER_STATE1_SWIMMING))) {
+                   ((this->ageProperties->ledgeClimbHighThreshold <= this->yDistToLedge) && (this->stateFlags1 & PLAYER_STATE1_SWIMMING))) {
             return 0;
         }
 
@@ -5051,7 +5052,7 @@ s32 Player_ActionHandler_12(Player* this, PlayState* play) {
 
             sp34 = this->yDistToLedge;
 
-            if (this->ageProperties->unk_14 <= sp34) {
+            if (this->ageProperties->ledgeClimbHighThreshold <= sp34) {
                 anim = &gPlayerAnim_link_normal_250jump_start;
                 this->speedXZ = 1.0f;
             } else {
@@ -5063,14 +5064,14 @@ s32 Player_ActionHandler_12(Player* this, PlayState* play) {
 
                 if (Player_IsSwimmingWithoutIronBoots(this)) {
                     anim = &gPlayerAnim_link_swimer_swim_15step_up;
-                    sp34 -= (60.0f * this->ageProperties->unk_08);
+                    sp34 -= (60.0f * this->ageProperties->ageScale);
                     this->stateFlags1 &= ~PLAYER_STATE1_SWIMMING;
-                } else if (this->ageProperties->unk_18 <= sp34) {
+                } else if (this->ageProperties->ledgeClimbMidThreshold <= sp34) {
                     anim = &gPlayerAnim_link_normal_150step_up;
-                    sp34 -= (59.0f * this->ageProperties->unk_08);
+                    sp34 -= (59.0f * this->ageProperties->ageScale);
                 } else {
                     anim = &gPlayerAnim_link_normal_100step_up;
-                    sp34 -= (41.0f * this->ageProperties->unk_08);
+                    sp34 -= (41.0f * this->ageProperties->ageScale);
                 }
 
                 this->actor.shape.yOffset -= sp34 * 100.0f;
@@ -5663,6 +5664,10 @@ void func_8083A0F4(PlayState* play, Player* this) {
 }
 
 void Player_SetupTalk(PlayState* play, Player* this) {
+    if ((this->stateFlags1 & PLAYER_STATE1_SWIMMING) && (this->actor.depthInWater < this->ageProperties->swimDepthThreshold)) {
+        func_8083D0A8(play, this, this->actor.velocity.y);
+    }
+
     Player_SetupActionPreserveAnimMovement(play, this, Player_Action_Talk, 0);
 
     this->stateFlags1 |= PLAYER_STATE1_TALKING | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
@@ -5896,7 +5901,7 @@ void func_8083AA10(Player* this, PlayState* play) {
                     func_8083A4A8(this, play);
                     return;
                 }
-                if ((sPrevFloorProperty == FLOOR_PROPERTY_9) || (sYDistToFloor <= this->ageProperties->unk_34) ||
+                if ((sPrevFloorProperty == FLOOR_PROPERTY_9) || (sYDistToFloor <= this->ageProperties->landingFloorDistanceThreshold) ||
                     !func_8083A6AC(this, play)) {
                     Player_AnimPlayLoop(play, this, &gPlayerAnim_link_normal_landing_wait);
                     return;
@@ -6290,7 +6295,7 @@ s32 func_8083B8F4(Player* this, PlayState* play) {
     if (!(this->stateFlags1 & (PLAYER_STATE1_CARRYING_ACTOR | PLAYER_STATE1_RIDING_HORSE)) &&
         Camera_CheckValidMode(Play_GetCamera(play, CAM_ID_MAIN), CAM_MODE_FIRST_PERSON)) {
         if ((this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) ||
-            (Player_IsSwimmingWithoutIronBoots(this) && (this->actor.depthInWater < this->ageProperties->unk_2C))) {
+            (Player_IsSwimmingWithoutIronBoots(this) && (this->actor.depthInWater < this->ageProperties->underwaterDepthThreshold))) {
             this->unk_6AD = 1;
             return 1;
         }
@@ -6700,7 +6705,7 @@ s32 Player_SetStartingMovement(PlayState* play, Player* this, f32 arg2) {
     if (BgCheck_GetWaterSurfaceAllHack(play, &play->colCtx, this->actor.world.pos.x, this->actor.world.pos.z, &sp28,
                                        &waterBox)) {
         sp28 -= this->actor.world.pos.y;
-        if (this->ageProperties->unk_24 <= sp28) {
+        if (this->ageProperties->swimDepthThreshold <= sp28) {
             Player_SetupAction(play, this, Player_Action_8084D7C4, 0);
             Player_AnimChangeLoopSlowMorph(play, this, &gPlayerAnim_link_swimer_swim);
             this->stateFlags1 |= PLAYER_STATE1_SWIMMING | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
@@ -6891,7 +6896,7 @@ s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
 
     if ((this->stateFlags1 & PLAYER_STATE1_10) || (this->stateFlags2 & PLAYER_STATE2_10)) {
         if (this->actor.velocity.y > 0.0f) {
-            if (this->actor.depthInWater < this->ageProperties->unk_30) {
+            if (this->actor.depthInWater < this->ageProperties->diveSurfaceDepthThreshold) {
 
                 this->stateFlags2 &= ~PLAYER_STATE2_10;
 
@@ -6949,7 +6954,7 @@ void func_8083D36C(PlayState* play, Player* this) {
         }
     }
 
-    if (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) || (this->actor.depthInWater < this->ageProperties->unk_2C)) {
+    if (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) || (this->actor.depthInWater < this->ageProperties->underwaterDepthThreshold)) {
         if (func_8083CFA8(play, this, this->actor.velocity.y, 500)) {
             Player_PlaySfx(this, NA_SE_EV_DIVE_INTO_WATER);
 
@@ -6968,7 +6973,7 @@ void func_8083D36C(PlayState* play, Player* this) {
 }
 
 void Player_UpdateUnderwaterState(PlayState* play, Player* this) {
-    if (this->actor.depthInWater < this->ageProperties->unk_2C) {
+    if (this->actor.depthInWater < this->ageProperties->underwaterDepthThreshold) {
         Audio_SetBaseFilter(0);
         this->underwaterTimer = 0;
     } else {
@@ -6979,7 +6984,7 @@ void Player_UpdateUnderwaterState(PlayState* play, Player* this) {
     }
 
     if ((Player_Action_80845668 != this->actionFunc) && (Player_Action_8084BDFC != this->actionFunc)) {
-        if (this->ageProperties->unk_2C < this->actor.depthInWater) {
+        if (this->ageProperties->underwaterDepthThreshold < this->actor.depthInWater) {
             if (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) ||
                 (!((this->currentBoots == PLAYER_BOOTS_IRON) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) &&
                  (Player_Action_8084E30C != this->actionFunc) && (Player_Action_8084E368 != this->actionFunc) &&
@@ -6989,7 +6994,7 @@ void Player_UpdateUnderwaterState(PlayState* play, Player* this) {
                 func_8083D36C(play, this);
                 return;
             }
-        } else if ((this->stateFlags1 & PLAYER_STATE1_SWIMMING) && (this->actor.depthInWater < this->ageProperties->unk_24)) {
+        } else if ((this->stateFlags1 & PLAYER_STATE1_SWIMMING) && (this->actor.depthInWater < this->ageProperties->swimDepthThreshold)) {
             if ((this->skelAnime.movementFlags == 0) && (this->currentBoots != PLAYER_BOOTS_IRON)) {
                 Player_SetupTurnInPlace(play, this, this->actor.shape.rot.y);
             }
@@ -7404,7 +7409,7 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
 
                 if ((giEntry->itemId != ITEM_NONE) && (giEntry->gi >= 0) &&
                     (Item_CheckObtainability(giEntry->itemId) == ITEM_NONE)) {
-                    Player_AnimPlayOnceAdjusted(play, this, this->ageProperties->unk_98);
+                    Player_AnimPlayOnceAdjusted(play, this, this->ageProperties->openChestAnim);
                     Player_StartAnimMovement(play, this,
                                              PLAYER_ANIM_MOVEMENT_RESET_BY_AGE | ANIM_FLAG_UPDATE_XZ |
                                                  ANIM_FLAG_UPDATE_Y | ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT |
@@ -7498,7 +7503,7 @@ s32 Player_ActionHandler_9(Player* this, PlayState* play) {
 s32 func_8083EC18(Player* this, PlayState* play, u32 wallFlags) {
     if (this->yDistToLedge >= 79.0f) {
         if (!(this->stateFlags1 & PLAYER_STATE1_SWIMMING) || (this->currentBoots == PLAYER_BOOTS_IRON) ||
-            (this->actor.depthInWater < this->ageProperties->unk_2C)) {
+            (this->actor.depthInWater < this->ageProperties->underwaterDepthThreshold)) {
             s32 sp8C = (wallFlags & WALL_FLAG_3) ? 2 : 0;
 
             if ((sp8C != 0) || (wallFlags & WALL_FLAG_1) ||
@@ -7576,14 +7581,14 @@ s32 func_8083EC18(Player* this, PlayState* play, u32 wallFlags) {
                             }
                             sp34 = (this->ageProperties->wallCheckRadius - 1.0f) - sp34;
                         } else {
-                            anim = this->ageProperties->unk_A4;
+                            anim = this->ageProperties->climbStartAnimA;
                             sp34 = sp34 - 1.0f;
                         }
                         this->av2.actionVar2 = -2;
                         this->actor.world.pos.y += phi_f20;
                         this->actor.shape.rot.y = this->yaw = this->actor.wallYaw + 0x8000;
                     } else {
-                        anim = this->ageProperties->unk_A8;
+                        anim = this->ageProperties->climbStartAnimB;
                         this->av2.actionVar2 = -4;
                         this->actor.shape.rot.y = this->yaw = this->actor.wallYaw;
                     }
@@ -9623,7 +9628,7 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
                             func_8083EC18(this, play, sTouchedWallFlags);
                         } else if ((this->ledgeClimbType >= PLAYER_LEDGE_CLIMB_2) && (this->yDistToLedge < 150.0f) &&
                                    (((this->actor.world.pos.y - this->actor.floorHeight) + this->yDistToLedge) >
-                                    (70.0f * this->ageProperties->unk_08))) {
+                                    (70.0f * this->ageProperties->ageScale))) {
                             AnimTaskQueue_DisableTransformTasksForGroup(play);
                             if (this->stateFlags1 & PLAYER_STATE1_2) {
                                 Player_PlayVoiceSfx(this, NA_SE_VO_LI_HOOKSHOT_HANG);
@@ -10072,8 +10077,8 @@ void Player_Action_80845668(Player* this, PlayState* play) {
         if (LinkAnimation_OnFrame(&this->skelAnime, 8.0f)) {
             f32 temp1 = this->yDistToLedge;
 
-            if (temp1 > this->ageProperties->unk_0C) {
-                temp1 = this->ageProperties->unk_0C;
+            if (temp1 > this->ageProperties->ledgeCheckHeight) {
+                temp1 = this->ageProperties->ledgeCheckHeight;
             }
 
             if (this->stateFlags1 & PLAYER_STATE1_SWIMMING) {
@@ -10671,7 +10676,7 @@ void Player_InitCommon(Player* this, PlayState* play, FlexSkeletonHeader* skelHe
     this->upperSkelAnime.baseTransl = sSkeletonBaseTransl;
 
     Effect_Add(play, &this->meleeWeaponEffectIndex, EFFECT_BLURE2, 0, 0, &D_8085470C);
-    ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawFeet, this->ageProperties->unk_04);
+    ActorShape_Init(&this->actor.shape, 0.0f, ActorShadow_DrawFeet, this->ageProperties->shadowScale);
     this->subCamId = CAM_ID_NONE;
 
     Collider_InitCylinder(play, &this->cylinder);
@@ -11270,7 +11275,7 @@ void Player_ProcessSceneCollision(PlayState* play, Player* this) {
 
                 ledgeCheckPos.x = this->actor.world.pos.x - (vLedgeCheckOffsetXZ * wallPolyNormalX);
                 ledgeCheckPos.z = this->actor.world.pos.z - (vLedgeCheckOffsetXZ * wallPolyNormalZ);
-                ledgeCheckPos.y = this->actor.world.pos.y + this->ageProperties->unk_0C;
+                ledgeCheckPos.y = this->actor.world.pos.y + this->ageProperties->ledgeCheckHeight;
 
                 ledgePosY = BgCheck_EntityRaycastDown1(&play->colCtx, &ledgeFloorPoly, &ledgeCheckPos);
                 yDistToLedge = ledgePosY - this->actor.world.pos.y;
@@ -11291,11 +11296,11 @@ void Player_ProcessSceneCollision(PlayState* play, Player* this) {
                         !SurfaceType_CheckWallFlag1(&play->colCtx, poly, bgId)) {
                         this->yDistToLedge = LEDGE_DIST_MAX;
                     } else if (SurfaceType_CheckWallFlag0(&play->colCtx, wallPoly, this->actor.wallBgId) == 0) {
-                        if (this->ageProperties->unk_1C <= this->yDistToLedge) {
+                        if (this->ageProperties->ledgeClimbMinHeight <= this->yDistToLedge) {
                             if (ABS(ledgeFloorPoly->normal.y) > 0x6D60) {
-                                if (this->ageProperties->unk_14 <= this->yDistToLedge) {
+                                if (this->ageProperties->ledgeClimbHighThreshold <= this->yDistToLedge) {
                                     nextLedgeClimbType = PLAYER_LEDGE_CLIMB_4;
-                                } else if (this->ageProperties->unk_18 <= this->yDistToLedge) {
+                                } else if (this->ageProperties->ledgeClimbMidThreshold <= this->yDistToLedge) {
                                     nextLedgeClimbType = PLAYER_LEDGE_CLIMB_3;
                                 } else {
                                     nextLedgeClimbType = PLAYER_LEDGE_CLIMB_2;
@@ -11773,7 +11778,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
             if (this->currentBoots == PLAYER_BOOTS_IRON) {
                 if (this->stateFlags1 & PLAYER_STATE1_SWIMMING) {
                     func_80832340(play, this);
-                    if (this->ageProperties->unk_2C < this->actor.depthInWater) {
+                    if (this->ageProperties->underwaterDepthThreshold < this->actor.depthInWater) {
                         this->stateFlags2 |= PLAYER_STATE2_10;
                     }
                 }
@@ -12011,7 +12016,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
             AnimTaskQueue_AddActorMovement(play, &this->actor, &this->skelAnime,
                                            (this->skelAnime.movementFlags & ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT)
                                                ? 1.0f
-                                               : this->ageProperties->unk_08);
+                                               : this->ageProperties->ageScale);
         }
 
         Player_UpdateShapeYaw(this, play);
@@ -12442,7 +12447,7 @@ void func_8084B000(Player* this) {
 
     phi_f14 = FRAMERATE_CONST(-5.0f, -6.0f);
 
-    phi_f16 = this->ageProperties->unk_28;
+    phi_f16 = this->ageProperties->waterBuoyancyDepthThreshold;
     if (this->actor.velocity.y < 0.0f) {
         phi_f16 += 1.0f;
     }
@@ -12897,7 +12902,7 @@ void Player_Action_8084BF1C(Player* this, PlayState* play) {
 
         Actor_UpdateBgCheckInfo(play, &this->actor, 26.0f, 6.0f, this->ageProperties->ceilingCheckHeight,
                                 UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_2);
-        func_8083F360(play, this, 26.0f, this->ageProperties->unk_3C, 50.0f, -20.0f);
+        func_8083F360(play, this, 26.0f, this->ageProperties->climbWallOffset, 50.0f, -20.0f);
     }
 
     if ((this->av2.actionVar2 < 0) || !func_8083FBC0(this, play)) {
@@ -12913,25 +12918,25 @@ void Player_Action_8084BF1C(Player* this, PlayState* play) {
                 sp68 = this->av1.actionVar1 + this->av2.actionVar2;
 
                 if (sp84 > 0) {
-                    D_8085488C.y = this->ageProperties->unk_40;
+                    D_8085488C.y = this->ageProperties->ledgeGrabCheckHeight;
                     temp_f0 = func_8083973C(play, this, &D_8085488C, &sp5C);
 
                     if (this->actor.world.pos.y < temp_f0) {
                         if (this->av1.actionVar1 != 0) {
                             this->actor.world.pos.y = temp_f0;
                             this->stateFlags1 &= ~PLAYER_STATE1_21;
-                            func_8083A5C4(play, this, this->actor.wallPoly, this->ageProperties->unk_3C,
+                            func_8083A5C4(play, this, this->actor.wallPoly, this->ageProperties->climbWallOffset,
                                           &gPlayerAnim_link_normal_jump_climb_up_free);
                             this->yaw += 0x8000;
                             this->actor.shape.rot.y = this->yaw;
                             func_8083A9B8(this, &gPlayerAnim_link_normal_jump_climb_up_free, play);
                             this->stateFlags1 |= PLAYER_STATE1_14;
                         } else {
-                            func_8083F070(this, this->ageProperties->unk_CC[this->av2.actionVar2], play);
+                            func_8083F070(this, this->ageProperties->climbEndAnimsB[this->av2.actionVar2], play);
                         }
                     } else {
-                        this->skelAnime.prevTransl = this->ageProperties->unk_4A[sp68];
-                        Player_AnimPlayOnce(play, this, this->ageProperties->unk_AC[sp68]);
+                        this->skelAnime.prevTransl = this->ageProperties->climbUpTranslations[sp68];
+                        Player_AnimPlayOnce(play, this, this->ageProperties->climbUpAnims[sp68]);
                     }
                 } else {
                     if ((this->actor.world.pos.y - this->actor.floorHeight) < 15.0f) {
@@ -12939,15 +12944,15 @@ void Player_Action_8084BF1C(Player* this, PlayState* play) {
                             func_8083FB7C(this, play);
                         } else {
                             if (this->av2.actionVar2 != 0) {
-                                this->skelAnime.prevTransl = this->ageProperties->unk_44;
+                                this->skelAnime.prevTransl = this->ageProperties->climbUpEndTranslation;
                             }
-                            func_8083F070(this, this->ageProperties->unk_C4[this->av2.actionVar2], play);
+                            func_8083F070(this, this->ageProperties->climbEndAnimsA[this->av2.actionVar2], play);
                             this->av2.actionVar2 = 1;
                         }
                     } else {
                         sp68 ^= 1;
-                        this->skelAnime.prevTransl = this->ageProperties->unk_62[sp68];
-                        anim1 = this->ageProperties->unk_AC[sp68];
+                        this->skelAnime.prevTransl = this->ageProperties->climbUpReverseTranslations[sp68];
+                        anim1 = this->ageProperties->climbUpAnims[sp68];
                         LinkAnimation_Change(play, &this->skelAnime, anim1, -1.0f, Animation_GetLastFrame(anim1), 0.0f,
                                              ANIMMODE_ONCE, 0.0f);
                     }
@@ -12955,13 +12960,13 @@ void Player_Action_8084BF1C(Player* this, PlayState* play) {
                 this->av2.actionVar2 ^= 1;
             } else {
                 if ((this->av1.actionVar1 != 0) && (sp80 != 0)) {
-                    anim2 = this->ageProperties->unk_BC[this->av2.actionVar2];
+                    anim2 = this->ageProperties->sideClimbAnims[this->av2.actionVar2];
 
                     if (sp80 > 0) {
-                        this->skelAnime.prevTransl = this->ageProperties->unk_7A[this->av2.actionVar2];
+                        this->skelAnime.prevTransl = this->ageProperties->sideClimbTranslations[this->av2.actionVar2];
                         Player_AnimPlayOnce(play, this, anim2);
                     } else {
-                        this->skelAnime.prevTransl = this->ageProperties->unk_86[this->av2.actionVar2];
+                        this->skelAnime.prevTransl = this->ageProperties->sideClimbReverseTranslations[this->av2.actionVar2];
                         LinkAnimation_Change(play, &this->skelAnime, anim2, -1.0f, Animation_GetLastFrame(anim2), 0.0f,
                                              ANIMMODE_ONCE, 0.0f);
                     }
@@ -14498,7 +14503,7 @@ void Player_Action_8084FBF4(Player* this, PlayState* play) {
     }
 
     this->bodyShockTimer = 40;
-    Actor_PlaySfx_Flagged2(&this->actor, NA_SE_VO_LI_TAKEN_AWAY - SFX_FLAG + this->ageProperties->unk_92);
+    Actor_PlaySfx_Flagged2(&this->actor, NA_SE_VO_LI_TAKEN_AWAY - SFX_FLAG + this->ageProperties->voiceSfxOffset);
 }
 
 #if DEBUG_FEATURES
@@ -16021,7 +16026,7 @@ void func_80852B4C(PlayState* play, Player* this, CsCmdActorCue* cue, struct_808
 
     if ((D_80858AA0 & ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT) &&
         !(this->skelAnime.movementFlags & ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT)) {
-        this->skelAnime.morphTable[0].y /= this->ageProperties->unk_08;
+        this->skelAnime.morphTable[0].y /= this->ageProperties->ageScale;
         D_80858AA0 = 0;
     }
 }
