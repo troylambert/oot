@@ -4507,7 +4507,7 @@ s32 func_80837818(Player* this) {
     return sp18;
 }
 
-void func_80837918(Player* this, s32 quadIndex, u32 dmgFlags) {
+void Player_SetMeleeWeaponQuadDamage(Player* this, s32 quadIndex, u32 dmgFlags) {
     this->meleeWeaponQuads[quadIndex].elem.atDmgInfo.dmgFlags = dmgFlags;
 
     if (dmgFlags == DMG_DEKU_STICK) {
@@ -4517,7 +4517,7 @@ void func_80837918(Player* this, s32 quadIndex, u32 dmgFlags) {
     }
 }
 
-static u32 D_80854488[][2] = {
+static u32 sMeleeWeaponDamageFlags[][2] = {
     { DMG_SLASH_MASTER, DMG_JUMP_MASTER }, { DMG_SLASH_KOKIRI, DMG_JUMP_KOKIRI }, { DMG_SLASH_GIANT, DMG_JUMP_GIANT },
     { DMG_DEKU_STICK, DMG_JUMP_MASTER },   { DMG_HAMMER_SWING, DMG_HAMMER_JUMP },
 };
@@ -4559,13 +4559,13 @@ void func_80837948(PlayState* play, Player* this, s32 arg2) {
     }
 
     if ((arg2 >= PLAYER_MWA_FLIPSLASH_START) && (arg2 <= PLAYER_MWA_JUMPSLASH_FINISH)) {
-        dmgFlags = D_80854488[temp][1];
+        dmgFlags = sMeleeWeaponDamageFlags[temp][1];
     } else {
-        dmgFlags = D_80854488[temp][0];
+        dmgFlags = sMeleeWeaponDamageFlags[temp][0];
     }
 
-    func_80837918(this, 0, dmgFlags);
-    func_80837918(this, 1, dmgFlags);
+    Player_SetMeleeWeaponQuadDamage(this, 0, dmgFlags);
+    Player_SetMeleeWeaponQuadDamage(this, 1, dmgFlags);
 }
 
 /**
@@ -8973,12 +8973,23 @@ s32 func_8084285C(Player* this, f32 arg1, f32 arg2, f32 arg3) {
     return 0;
 }
 
-s32 func_808428D8(Player* this, PlayState* play) {
+s32 Player_TryStartShieldAttack(Player* this, PlayState* play) {
     if (!Player_IsChildWithHylianShield(this) && (Player_GetMeleeWeaponHeld2(this) != 0) && sUseHeldItem) {
+        s32 temp;
+
         Player_AnimPlayOnce(play, this, &gPlayerAnim_link_normal_defense_kiru);
         this->av1.actionVar1 = 1;
         this->meleeWeaponAnimation = PLAYER_MWA_STAB_1H;
         this->yaw = this->actor.shape.rot.y + this->upperLimbRot.y;
+
+        if (Player_HoldsBrokenKnife(this)) {
+            temp = 1;
+        } else {
+            temp = Player_GetMeleeWeaponHeld(this) - 1;
+        }
+
+        Player_SetMeleeWeaponQuadDamage(this, 0, sMeleeWeaponDamageFlags[temp][0]);
+        Player_SetMeleeWeaponQuadDamage(this, 1, sMeleeWeaponDamageFlags[temp][0]);
         return 1;
     }
 
@@ -9234,7 +9245,7 @@ void Player_Action_80843188(Player* this, PlayState* play) {
             }
         } else if (!func_80842964(this, play)) {
             if (Player_ActionHandler_11(this, play)) {
-                func_808428D8(this, play);
+                Player_TryStartShieldAttack(this, play);
             } else {
                 this->stateFlags1 &= ~PLAYER_STATE1_SHIELDING;
                 Player_ClearMeleeWeaponState(this);
