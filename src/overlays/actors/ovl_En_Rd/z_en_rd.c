@@ -841,8 +841,8 @@ void EnRd_UpdateDamage(EnRd* this, PlayState* play) {
 
         if (this->action != REDEAD_ACTION_RISE_FROM_COFFIN) {
             Actor_SetDropFlag(&this->actor, &this->collider.elem, true);
-            if (player->unk_844 != 0) {
-                this->unk_31D = player->unk_845;
+            if (player->meleeComboTimer != 0) {
+                this->unk_31D = player->meleeComboCount;
             }
 
             if ((this->damageReaction != REDEAD_DMG_REACT_NONE) &&
@@ -919,7 +919,7 @@ void EnRd_Update(Actor* thisx, PlayState* play) {
     if ((this->actor.colChkInfo.health > 0) && (this->action != REDEAD_ACTION_GRAB)) {
         Collider_UpdateCylinder(&this->actor, &this->collider);
         CollisionCheck_SetOC(play, &play->colChkCtx, &this->collider.base);
-        if ((this->action != REDEAD_ACTION_DAMAGED) || ((player->unk_844 != 0) && (player->unk_845 != this->unk_31D))) {
+        if ((this->action != REDEAD_ACTION_DAMAGED) || ((player->meleeComboTimer != 0) && (player->meleeComboCount != this->unk_31D))) {
             CollisionCheck_SetAC(play, &play->colChkCtx, &this->collider.base);
         }
     }

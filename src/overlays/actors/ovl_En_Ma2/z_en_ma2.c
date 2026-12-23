@@ -301,7 +301,7 @@ void EnMa2_WaitForOcarina(EnMa2* this, PlayState* play) {
 
     if (player->stateFlags2 & PLAYER_STATE2_24) {
         player->stateFlags2 |= PLAYER_STATE2_25;
-        player->unk_6A8 = &this->actor;
+        player->ocarinaTargetActor = &this->actor;
         Message_StartOcarina(play, OCARINA_ACTION_CHECK_EPONA);
         this->actionFunc = EnMa2_WaitForEponasSong;
     } else if (this->actor.xzDistToPlayer < 30.0f + this->collider.dim.radius) {

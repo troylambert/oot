@@ -631,7 +631,7 @@ int Player_InBlockingCsMode(PlayState* play, Player* this) {
 int Player_InCsMode(PlayState* play) {
     Player* this = GET_PLAYER(play);
 
-    return Player_InBlockingCsMode(play, this) || (this->unk_6AD == 4);
+    return Player_InBlockingCsMode(play, this) || (this->cameraModeState == 4);
 }
 
 /**
@@ -715,7 +715,7 @@ void Player_SetModelGroup(Player* this, s32 modelGroup) {
 void func_8008EC70(Player* this) {
     this->itemAction = this->heldItemAction;
     Player_SetModelGroup(this, Player_ActionToModelGroup(this, this->heldItemAction));
-    this->unk_6AD = 0;
+    this->cameraModeState = 0;
 }
 
 void Player_SetEquipmentData(PlayState* play, Player* this) {
@@ -795,7 +795,7 @@ s32 func_8008EF30(PlayState* play) {
     return (this->stateFlags1 & PLAYER_STATE1_RIDING_HORSE);
 }
 
-s32 func_8008EF44(PlayState* play, s32 ammo) {
+s32 Player_StartShootingGallery(PlayState* play, s32 ammo) {
     play->shootingGalleryStatus = ammo + 1;
     return 1;
 }
@@ -865,7 +865,7 @@ int Player_HoldsHookshot(Player* this) {
     return (this->heldItemAction == PLAYER_IA_HOOKSHOT) || (this->heldItemAction == PLAYER_IA_LONGSHOT);
 }
 
-int func_8008F128(Player* this) {
+int Player_HoldsHookshotWithoutActor(Player* this) {
     return Player_HoldsHookshot(this) && (this->heldActor == NULL);
 }
 
@@ -924,7 +924,7 @@ s32 Player_GetExplosiveHeld(Player* this) {
     return Player_ActionToExplosive(this, this->heldItemAction);
 }
 
-s32 func_8008F2BC(UNUSED Player* this, s32 itemAction) {
+s32 Player_ActionToSword(UNUSED Player* this, s32 itemAction) {
     s32 sword = 0;
 
     if (itemAction != PLAYER_IA_SWORD_CS) {
@@ -1417,7 +1417,7 @@ s32 Player_OverrideLimbDrawGameplayFirstPerson(PlayState* play, s32 limbIndex, G
     Player* this = (Player*)thisx;
 
     if (!Player_OverrideLimbDrawGameplayCommon(play, limbIndex, dList, pos, rot, thisx)) {
-        if (this->unk_6AD != 2) {
+        if (this->cameraModeState != 2) {
             *dList = NULL;
         } else if (limbIndex == PLAYER_LIMB_L_FOREARM) {
             *dList = sFirstPersonLeftForearmDLs[(void)0, gSaveContext.save.linkAge];
@@ -1567,16 +1567,16 @@ void Player_DrawGetItemImpl(PlayState* play, Player* this, Vec3f* refPos, s32 dr
 void Player_DrawGetItem(PlayState* play, Player* this) {
     if (!this->giObjectLoading || osRecvMesg(&this->giObjectLoadQueue, NULL, OS_MESG_NOBLOCK) == 0) {
         this->giObjectLoading = false;
-        Player_DrawGetItemImpl(play, this, &sGetItemRefPos, ABS(this->unk_862));
+        Player_DrawGetItemImpl(play, this, &sGetItemRefPos, ABS(this->getItemDrawId));
     }
 }
 
 void Player_CalcMeleeWeaponTipPositions(Player* this, Vec3f* tipPositions) {
     sMeleeWeaponTipOffsetFromLeftHand1.x = sMeleeWeaponTipOffsetFromLeftHand0.x;
 
-    if (this->unk_845 >= 3) {
-        this->unk_845++;
-        sMeleeWeaponTipOffsetFromLeftHand1.x *= 1.0f + ((9 - this->unk_845) * 0.1f);
+    if (this->meleeComboCount >= 3) {
+        this->meleeComboCount++;
+        sMeleeWeaponTipOffsetFromLeftHand1.x *= 1.0f + ((9 - this->meleeComboCount) * 0.1f);
     }
 
     sMeleeWeaponTipOffsetFromLeftHand1.x += 1200.0f;
@@ -1736,14 +1736,14 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, UN
                     Matrix_MtxFToYXZRotS(&leftHandMtx, &leftHandRot, 0);
 
                     if (heldActor->flags & ACTOR_FLAG_CARRY_X_ROT_INFLUENCE) {
-                        heldActor->world.rot.x = heldActor->shape.rot.x = leftHandRot.x - this->unk_3BC.x;
+                        heldActor->world.rot.x = heldActor->shape.rot.x = leftHandRot.x - this->heldActorRotationOffset.x;
                     } else {
-                        heldActor->world.rot.y = heldActor->shape.rot.y = this->actor.shape.rot.y + this->unk_3BC.y;
+                        heldActor->world.rot.y = heldActor->shape.rot.y = this->actor.shape.rot.y + this->heldActorRotationOffset.y;
                     }
                 }
             } else {
                 Matrix_Get(&this->mf_9E0);
-                Matrix_MtxFToYXZRotS(&this->mf_9E0, &this->unk_3BC, 0);
+                Matrix_MtxFToYXZRotS(&this->mf_9E0, &this->heldActorRotationOffset, 0);
             }
         }
     } else if (limbIndex == PLAYER_LIMB_R_HAND) {
@@ -1764,7 +1764,7 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, UN
             Matrix_Push();
             Matrix_Translate(stringData->pos.x, stringData->pos.y, stringData->pos.z, MTXMODE_APPLY);
 
-            if ((this->stateFlags1 & PLAYER_STATE1_9) && (this->unk_860 >= 0) && (this->unk_834 <= 10)) {
+            if ((this->stateFlags1 & PLAYER_STATE1_9) && (this->unk_860 >= 0) && (this->upperBodyActionTimer <= 10)) {
                 Vec3f sp90;
                 f32 distXYZ;
 
@@ -1834,8 +1834,8 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, UN
                 }
             }
 
-            if ((this->unk_862 != 0) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
-                if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->unk_862 != 0) &&
+            if ((this->getItemDrawId != 0) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
+                if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->getItemDrawId != 0) &&
                     (this->exchangeItemId != EXCH_ITEM_NONE)) {
                     Math_Vec3f_Copy(&sGetItemRefPos, &this->leftHandPos);
                 } else {
@@ -1844,7 +1844,7 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, UN
                     sGetItemRefPos.z = (this->bodyPartsPos[PLAYER_BODYPART_R_HAND].z + this->leftHandPos.z) * 0.5f;
                 }
 
-                if (this->unk_862 == 0) {
+                if (this->getItemDrawId == 0) {
                     Math_Vec3f_Copy(&heldActor->world.pos, &sGetItemRefPos);
                 }
             }

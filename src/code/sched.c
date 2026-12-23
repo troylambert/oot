@@ -162,7 +162,7 @@ void Sched_SwapFrameBuffer(Scheduler* sc, CfbInfo* cfbInfo) {
 #endif
 }
 
-void Sched_HandlePreNMI(UNUSED_NDEBUG Scheduler* sc) {
+void Sched_HandlePreNonMaskableInterrupt(UNUSED_NDEBUG Scheduler* sc) {
 #if DEBUG_FEATURES
     OSTime now;
 
@@ -679,7 +679,7 @@ void Sched_ThreadEntry(void* arg) {
                 continue;
 
             case OS_SC_PRE_NMI_MSG:
-                Sched_HandlePreNMI(sc);
+                Sched_HandlePreNonMaskableInterrupt(sc);
                 continue;
 
             case OS_SC_NMI_MSG:

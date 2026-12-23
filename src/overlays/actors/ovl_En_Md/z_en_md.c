@@ -797,7 +797,7 @@ void EnMd_BlockPath(EnMd* this, PlayState* play) {
     if ((this->interactInfo.talkState == NPC_TALK_STATE_IDLE) && (play->sceneId == SCENE_LOST_WOODS)) {
         if (player->stateFlags2 & PLAYER_STATE2_24) {
             player->stateFlags2 |= PLAYER_STATE2_25;
-            player->unk_6A8 = &this->actor;
+            player->ocarinaTargetActor = &this->actor;
             Message_StartOcarina(play, OCARINA_ACTION_CHECK_SARIA);
             this->actionFunc = EnMd_ListenToOcarina;
             return;

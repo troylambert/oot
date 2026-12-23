@@ -1139,7 +1139,7 @@ void ChildRuto_RiseWithLink(ChildRuto* this, PlayState* play) {
 void ChildRuto_SetPlayerMarkInBlueWarp(ChildRuto* this, PlayState* play) {
     STACK_PAD(s32);
     Player* player = GET_PLAYER(play);
-    Vec3f* player_unk_450 = &player->unk_450;
+    Vec3f* player_unk_450 = &player->movementTargetPos;
     Vec3f* pos = &this->actor.world.pos;
     s16 shapeRotY = this->actor.shape.rot.y;
 
@@ -1163,9 +1163,9 @@ s32 ChildRuto_IsLinkInBlueWarp(ChildRuto* this, PlayState* play) {
     this->walkingFrame += 1.0f;
     if ((player->actor.speed == 0.0f) && (this->walkingFrame >= 3.0f)) {
         otherPlayer = GET_PLAYER(play);
-        player->actor.world.pos.x = otherPlayer->unk_450.x;
-        player->actor.world.pos.y = otherPlayer->unk_450.y;
-        player->actor.world.pos.z = otherPlayer->unk_450.z;
+        player->actor.world.pos.x = otherPlayer->movementTargetPos.x;
+        player->actor.world.pos.y = otherPlayer->movementTargetPos.y;
+        player->actor.world.pos.z = otherPlayer->movementTargetPos.z;
         shapeRotY = &player->actor.shape.rot.y;
         dx = this->actor.world.pos.x - player->actor.world.pos.x;
         dz = this->actor.world.pos.z - player->actor.world.pos.z;

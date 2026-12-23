@@ -1,5 +1,5 @@
-#ifndef PRENMI_BUFF_H
-#define PRENMI_BUFF_H
+#ifndef PRE_NON_MASKABLE_INTERRUPT_BUFFER_H
+#define PRE_NON_MASKABLE_INTERRUPT_BUFFER_H
 
 #include "ultra64.h"
 #include "alignment.h"
@@ -9,17 +9,17 @@
 // where 64-bit load/store instructions are emulated with 2x 32-bit load/store instructions. The alignment attribute
 // conveys that this structure will not always be 8-bytes aligned, allowing a modern compiler to generate non-crashing
 // code for accessing these. This is not an issue in the original compiler as it only output O32 ABI code.
-ALIGNED(4) typedef struct PreNmiBuff {
+ALIGNED(4) typedef struct PreNonMaskableInterruptBuffer {
     /* 0x00 */ u32 resetting;
     /* 0x04 */ u32 resetCount;
     /* 0x08 */ OSTime duration;
     /* 0x10 */ OSTime resetTime;
-} PreNmiBuff; // size = 0x18 (actually osAppNMIBuffer is 0x40 bytes large but the rest is unused)
+} PreNonMaskableInterruptBuffer; // size = 0x18 (actually osAppNMIBuffer is 0x40 bytes large but the rest is unused)
 
-extern PreNmiBuff* gAppNmiBufferPtr;
+extern PreNonMaskableInterruptBuffer* gAppNonMaskableInterruptBufferPtr;
 
-void PreNmiBuff_Init(PreNmiBuff* this);
-void PreNmiBuff_SetReset(PreNmiBuff* this);
-u32 PreNmiBuff_IsResetting(PreNmiBuff* this);
+void PreNonMaskableInterruptBuffer_Init(PreNonMaskableInterruptBuffer* this);
+void PreNonMaskableInterruptBuffer_SetReset(PreNonMaskableInterruptBuffer* this);
+u32 PreNonMaskableInterruptBuffer_IsResetting(PreNonMaskableInterruptBuffer* this);
 
 #endif

@@ -784,15 +784,15 @@ typedef void (*PlayerActionFunc)(struct Player*, struct PlayState*);
 typedef s32 (*UpperActionFunc)(struct Player*, struct PlayState*);
 typedef void (*AfterPutAwayFunc)(struct PlayState*, struct Player*);
 
-#define UNK6AE_ROT_FOCUS_X (1 << 0)
-#define UNK6AE_ROT_FOCUS_Y (1 << 1)
-#define UNK6AE_ROT_FOCUS_Z (1 << 2)
-#define UNK6AE_ROT_HEAD_X (1 << 3)
-#define UNK6AE_ROT_HEAD_Y (1 << 4)
-#define UNK6AE_ROT_HEAD_Z (1 << 5)
-#define UNK6AE_ROT_UPPER_X (1 << 6)
-#define UNK6AE_ROT_UPPER_Y (1 << 7)
-#define UNK6AE_ROT_UPPER_Z (1 << 8)
+#define PLAYER_ROT_FLAG_FOCUS_X (1 << 0)
+#define PLAYER_ROT_FLAG_FOCUS_Y (1 << 1)
+#define PLAYER_ROT_FLAG_FOCUS_Z (1 << 2)
+#define PLAYER_ROT_FLAG_HEAD_X (1 << 3)
+#define PLAYER_ROT_FLAG_HEAD_Y (1 << 4)
+#define PLAYER_ROT_FLAG_HEAD_Z (1 << 5)
+#define PLAYER_ROT_FLAG_UPPER_X (1 << 6)
+#define PLAYER_ROT_FLAG_UPPER_Y (1 << 7)
+#define PLAYER_ROT_FLAG_UPPER_Z (1 << 8)
 
 typedef struct Player {
     /* 0x0000 */ Actor actor;
@@ -830,8 +830,8 @@ typedef struct Player {
     /* 0x03A8 */ FaceChange faceChange;
     /* 0x03AC */ Actor* heldActor;
     /* 0x03B0 */ Vec3f leftHandPos;
-    /* 0x03BC */ Vec3s unk_3BC;
-    /* 0x03C4 */ Actor* unk_3C4;
+    /* 0x03BC */ Vec3s heldActorRotationOffset;
+    /* 0x03C4 */ Actor* lastWallPolyActor;
     /* 0x03C8 */ Vec3f unk_3C8;
     /* 0x03D4 */ char unk_3D4[0x058];
     /* 0x042C */ s8 doorType;
@@ -847,11 +847,11 @@ typedef struct Player {
     /* 0x0444 */ u8 csAction;
     /* 0x0445 */ u8 prevCsAction;
     /* 0x0446 */ u8 cueId;
-    /* 0x0447 */ u8 unk_447;
+    /* 0x0447 */ u8 doorTypeAtStart;
     /* 0x0448 */ Actor* csActor; // Actor involved in a `csAction`. Typically the actor that invoked the cutscene.
     /* 0x044C */ char unk_44C[0x004];
-    /* 0x0450 */ Vec3f unk_450;
-    /* 0x045C */ Vec3f unk_45C;
+    /* 0x0450 */ Vec3f movementTargetPos;
+    /* 0x045C */ Vec3f doorSecondaryTargetPos;
     /* 0x0468 */ char unk_468[0x002];
     /* 0x046A */ union {
         s16 haltActorsDuringCsAction; // If true, halt actors belonging to certain categories during a `csAction`
@@ -879,12 +879,12 @@ typedef struct Player {
     /* 0x0694 */ Actor* talkActor; // Actor offering to talk, or currently talking to, depending on context
     /* 0x0698 */ f32 talkActorDistance; // xz distance away from `talkActor`
     /* 0x069C */ char unk_69C[0x004];
-    /* 0x06A0 */ f32 unk_6A0;
+    /* 0x06A0 */ f32 stoneOfAgonySignalAccum;
     /* 0x06A4 */ f32 closestSecretDistSq;
-    /* 0x06A8 */ Actor* unk_6A8;
+    /* 0x06A8 */ Actor* ocarinaTargetActor;
     /* 0x06AC */ s8 idleType;
-    /* 0x06AD */ u8 unk_6AD;
-    /* 0x06AE */ u16 unk_6AE_rotFlags; // See `UNK6AE_ROT_` macros. If its flag isn't set, a rot steps to 0.
+    /* 0x06AD */ u8 cameraModeState;
+    /* 0x06AE */ u16 rotationFlags; // See `PLAYER_ROT_FLAG_` macros. If its flag isn't set, a rot steps to 0.
     /* 0x06B0 */ s16 upperLimbYawSecondary;
     /* 0x06B2 */ char unk_6B4[0x004];
     /* 0x06B6 */ Vec3s headLimbRot;
@@ -896,8 +896,8 @@ typedef struct Player {
     /* 0x079C */ Vec3s upperMorphTable[PLAYER_LIMB_BUF_COUNT];
     /* 0x082C */ UpperActionFunc upperActionFunc;
     /* 0x0830 */ f32 upperAnimInterpWeight;
-    /* 0x0834 */ s16 unk_834;
-    /* 0x0836 */ s8 unk_836;
+    /* 0x0834 */ s16 upperBodyActionTimer;
+    /* 0x0836 */ s8 upperBodyActionState;
     /* 0x0837 */ u8 putAwayCooldownTimer;
     /* 0x0838 */ f32 speedXZ; // Controls horizontal speed, used for `actor.speed`. Current or target value depending on context.
     /* 0x083C */ s16 yaw; // General yaw value, used both for world and shape rotation. Current or target value depending on context.
@@ -905,8 +905,8 @@ typedef struct Player {
     /* 0x0840 */ u16 underwaterTimer;
     /* 0x0842 */ s8 meleeWeaponAnimation;
     /* 0x0843 */ s8 meleeWeaponState;
-    /* 0x0844 */ s8 unk_844;
-    /* 0x0845 */ u8 unk_845;
+    /* 0x0844 */ s8 meleeComboTimer;
+    /* 0x0845 */ u8 meleeComboCount;
     /* 0x0846 */ u8 controlStickDataIndex; // cycles between 0 - 3. Used to index `controlStickSpinAngles` and `controlStickDirections`
     /* 0x0847 */ s8 controlStickSpinAngles[4]; // Stores a modified version of the control stick angle for the last 4 frames. Used for checking spins.
     /* 0x084B */ s8 controlStickDirections[4]; // Stores the control stick direction (relative to shape yaw) for the last 4 frames. See `PlayerStickDirection`.
@@ -935,23 +935,23 @@ typedef struct Player {
     /* 0x0858 */ f32 unk_858;
     /* 0x085C */ f32 unk_85C; // stick length among other things (TODO: probably part of an "fwork" array)
     /* 0x0860 */ s16 unk_860; // stick flame timer among other things
-    /* 0x0862 */ s8 unk_862; // get item draw ID + 1
+    /* 0x0862 */ s8 getItemDrawId; // get item draw ID + 1
     /* 0x0864 */ f32 unk_864;
     /* 0x0868 */ f32 unk_868;
     /* 0x086C */ f32 unk_86C;
     /* 0x0870 */ f32 unk_870;
     /* 0x0874 */ f32 unk_874;
-    /* 0x0878 */ f32 unk_878;
+    /* 0x0878 */ f32 mountYOffsetRemaining;
     /* 0x087C */ s16 unk_87C;
     /* 0x087E */ s16 turnRate; // Amount angle is changed every frame when turning in place
-    /* 0x0880 */ f32 unk_880;
+    /* 0x0880 */ f32 runSpeedLimit;
     /* 0x0884 */ f32 yDistToLedge; // y distance to ground above an interact wall. LEDGE_DIST_MAX if no ground is found
     /* 0x0888 */ f32 distToInteractWall; // xyz distance to the interact wall
     /* 0x088C */ u8 ledgeClimbType;
     /* 0x088D */ u8 ledgeClimbDelayTimer;
     /* 0x088E */ u8 textboxBtnCooldownTimer; // Prevents usage of A/B/C-up when counting down
     /* 0x088F */ u8 damageFlickerAnimCounter; // Used to flicker Link after taking damage
-    /* 0x0890 */ u8 unk_890;
+    /* 0x0890 */ u8 damageRunTimer;
     /* 0x0891 */ u8 bodyShockTimer;
     /* 0x0892 */ u8 unk_892;
     /* 0x0893 */ u8 hoverBootsTimer;
@@ -983,10 +983,10 @@ typedef struct Player {
     /* 0x0A7C */ f32 prevControlStickMagnitude;
     /* 0x0A80 */ s16 prevControlStickAngle;
     /* 0x0A82 */ u16 prevFloorSfxOffset;
-    /* 0x0A84 */ s16 unk_A84;
+    /* 0x0A84 */ s16 previousWorldY;
     /* 0x0A86 */ s8 unk_A86;
     /* 0x0A87 */ u8 unk_A87;
-    /* 0x0A88 */ Vec3f unk_A88; // previous body part 0 position
+    /* 0x0A88 */ Vec3f previousWaistPos; // previous body part 0 position
 } Player; // size = 0xA94
 
 // z_player_lib.c
@@ -1005,7 +1005,7 @@ void Player_UpdateBottleHeld(struct PlayState* play, Player* this, s32 item, s32
 void Player_ReleaseLockOn(Player* this);
 void Player_ClearZTargeting(Player* this);
 void Player_SetAutoLockOnActor(struct PlayState* play, Actor* actor);
-s32 func_8008EF44(struct PlayState* play, s32 ammo);
+s32 Player_StartShootingGallery(struct PlayState* play, s32 ammo);
 int Player_IsBurningStickInRange(struct PlayState* play, Vec3f* pos, f32 xzRange, f32 yRange);
 s32 Player_GetStrength(void);
 u8 Player_GetMask(struct PlayState* play);
@@ -1014,7 +1014,7 @@ s32 Player_HasMirrorShieldEquipped(struct PlayState* play);
 int Player_HasMirrorShieldSetToDraw(struct PlayState* play);
 s32 Player_ActionToMagicSpell(Player* this, s32 itemAction);
 int Player_HoldsHookshot(Player* this);
-int func_8008F128(Player* this);
+int Player_HoldsHookshotWithoutActor(Player* this);
 s32 Player_ActionToMeleeWeapon(s32 itemAction);
 s32 Player_GetMeleeWeaponHeld(Player* this);
 s32 Player_HoldsTwoHandedWeapon(Player* this);
@@ -1023,7 +1023,7 @@ s32 Player_ActionToBottle(Player* this, s32 itemAction);
 s32 Player_GetBottleHeld(Player* this);
 s32 Player_ActionToExplosive(Player* this, s32 itemAction);
 s32 Player_GetExplosiveHeld(Player* this);
-s32 func_8008F2BC(Player* this, s32 itemAction);
+s32 Player_ActionToSword(Player* this, s32 itemAction);
 s32 Player_GetEnvironmentalHazard(struct PlayState* play);
 void Player_DrawImpl(struct PlayState* play, void** skeleton, Vec3s* jointTable, s32 dListCount, s32 lod, s32 tunic,
                      s32 boots, s32 face, OverrideLimbDrawOpa overrideLimbDraw, PostLimbDrawOpa postLimbDraw,

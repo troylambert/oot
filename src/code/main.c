@@ -11,7 +11,7 @@ extern uintptr_t gSegments[NUM_SEGMENTS];
 #pragma increment_block_number "gc-eu:252 gc-eu-mq:252 gc-jp:252 gc-jp-ce:252 gc-jp-mq:252 gc-us:252 gc-us-mq:252" \
                                "ique-cn:252 ntsc-1.0:128 ntsc-1.1:128 ntsc-1.2:128 pal-1.0:128 pal-1.1:128"
 
-extern struct PreNmiBuff* gAppNmiBufferPtr;
+extern struct PreNonMaskableInterruptBuffer* gAppNonMaskableInterruptBufferPtr;
 extern struct Scheduler gScheduler;
 extern struct PadMgr gPadMgr;
 extern struct IrqMgr gIrqMgr;
@@ -26,7 +26,7 @@ extern struct IrqMgr gIrqMgr;
 #include "gfx.h"
 #include "idle.h"
 #include "padmgr.h"
-#include "prenmi_buff.h"
+#include "pre_non_maskable_interrupt_buff.h"
 #include "printf.h"
 #include "regs.h"
 #include "segment_symbols.h"
@@ -52,7 +52,7 @@ s32 gScreenWidth = SCREEN_WIDTH;
 s32 gScreenHeight = SCREEN_HEIGHT;
 u32 gSystemHeapSize = 0;
 
-PreNmiBuff* gAppNmiBufferPtr;
+PreNonMaskableInterruptBuffer* gAppNonMaskableInterruptBufferPtr;
 Scheduler gScheduler;
 PadMgr gPadMgr;
 IrqMgr gIrqMgr;
@@ -97,8 +97,8 @@ void Main(void* arg) {
     PRINTF(T("mainproc 実行開始\n", "mainproc Start running\n"));
     gScreenWidth = SCREEN_WIDTH;
     gScreenHeight = SCREEN_HEIGHT;
-    gAppNmiBufferPtr = (PreNmiBuff*)osAppNMIBuffer;
-    PreNmiBuff_Init(gAppNmiBufferPtr);
+    gAppNonMaskableInterruptBufferPtr = (PreNonMaskableInterruptBuffer*)osAppNMIBuffer;
+    PreNonMaskableInterruptBuffer_Init(gAppNonMaskableInterruptBufferPtr);
     Fault_Init();
 #if PLATFORM_N64
     N64DD_InitSegment();
@@ -193,7 +193,7 @@ void Main(void* arg) {
 #if OOT_VERSION < PAL_1_0
                 StackCheck_Check(NULL);
 #endif
-                PreNmiBuff_SetReset(gAppNmiBufferPtr);
+                PreNonMaskableInterruptBuffer_SetReset(gAppNonMaskableInterruptBufferPtr);
                 break;
         }
     }

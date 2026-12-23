@@ -1156,7 +1156,7 @@ int func_8002DD6C(Player* player) {
 }
 
 int func_8002DD78(Player* player) {
-    return func_8002DD6C(player) && (player->unk_834 != 0);
+    return func_8002DD6C(player) && (player->upperBodyActionTimer != 0);
 }
 
 int func_8002DDA8(PlayState* play) {
@@ -4705,7 +4705,7 @@ s32 Actor_UpdateCarryState(Actor* actor, PlayState* play) {
 u8 func_800353E8(PlayState* play) {
     Player* player = GET_PLAYER(play);
 
-    return player->unk_845;
+    return player->meleeComboCount;
 }
 
 /**

@@ -168,7 +168,7 @@ void IrqMgr_JamMesgToClients(IrqMgr* irqMgr, OSMesg msg) {
  * 0.5s / 500ms. Updates the reset status and time before forwarding the Pre-NMI message to registered
  * clients so they may begin shutting down in advance of the reset.
  */
-void IrqMgr_HandlePreNMI(IrqMgr* irqMgr) {
+void IrqMgr_HandlePreNonMaskableInterrupt(IrqMgr* irqMgr) {
     u64 preNmi = IRQ_RESET_STATUS_PRENMI; // required to match
 
     gIrqMgrResetStatus = preNmi;
@@ -202,7 +202,7 @@ void IrqMgr_CheckStacks(void) {
 
 #if OOT_VERSION < PAL_1_0
 
-void IrqMgr_HandlePreNMI500(IrqMgr* irqMgr) {
+void IrqMgr_HandlePreNonMaskableInterrupt500(IrqMgr* irqMgr) {
     u64 nmi = IRQ_RESET_STATUS_NMI; // required to match
     u32 result;
 
@@ -221,7 +221,7 @@ void IrqMgr_HandlePreNMI500(IrqMgr* irqMgr) {
 
 #else
 
-void IrqMgr_HandlePreNMI450(IrqMgr* irqMgr) {
+void IrqMgr_HandlePreNonMaskableInterrupt450(IrqMgr* irqMgr) {
     u64 nmi = IRQ_RESET_STATUS_NMI; // required to match
 
     gIrqMgrResetStatus = nmi;
@@ -233,7 +233,7 @@ void IrqMgr_HandlePreNMI450(IrqMgr* irqMgr) {
     IrqMgr_SendMesgToClients(irqMgr, (OSMesg)&irqMgr->nmiMsg);
 }
 
-void IrqMgr_HandlePreNMI480(IrqMgr* irqMgr) {
+void IrqMgr_HandlePreNonMaskableInterrupt480(IrqMgr* irqMgr) {
     u32 result;
 
     // Schedule a PRENMI500 message to be handled in 20ms
@@ -249,7 +249,7 @@ void IrqMgr_HandlePreNMI480(IrqMgr* irqMgr) {
     }
 }
 
-void IrqMgr_HandlePreNMI500(UNUSED IrqMgr* irqMgr) {
+void IrqMgr_HandlePreNonMaskableInterrupt500(UNUSED IrqMgr* irqMgr) {
     IrqMgr_CheckStacks();
 }
 
@@ -296,27 +296,27 @@ void IrqMgr_ThreadEntry(void* arg) {
             case IRQ_PRENMI_MSG:
                 PRINTF("PRE_NMI_MSG\n");
                 PRINTF(T("スケジューラ：PRE_NMIメッセージを受信\n", "Scheduler: Receives PRE_NMI message\n"));
-                IrqMgr_HandlePreNMI(irqMgr);
+                IrqMgr_HandlePreNonMaskableInterrupt(irqMgr);
                 break;
 
 #if OOT_VERSION >= PAL_1_0
             case IRQ_PRENMI450_MSG:
                 PRINTF("PRENMI450_MSG\n");
                 PRINTF(T("スケジューラ：PRENMI450メッセージを受信\n", "Scheduler: Receives PRENMI450 message\n"));
-                IrqMgr_HandlePreNMI450(irqMgr);
+                IrqMgr_HandlePreNonMaskableInterrupt450(irqMgr);
                 break;
 
             case IRQ_PRENMI480_MSG:
                 PRINTF("PRENMI480_MSG\n");
                 PRINTF(T("スケジューラ：PRENMI480メッセージを受信\n", "Scheduler: Receives PRENMI480 message\n"));
-                IrqMgr_HandlePreNMI480(irqMgr);
+                IrqMgr_HandlePreNonMaskableInterrupt480(irqMgr);
                 break;
 #endif
 
             case IRQ_PRENMI500_MSG:
                 PRINTF("PRENMI500_MSG\n");
                 PRINTF(T("スケジューラ：PRENMI500メッセージを受信\n", "Scheduler: Receives PRENMI500 message\n"));
-                IrqMgr_HandlePreNMI500(irqMgr);
+                IrqMgr_HandlePreNonMaskableInterrupt500(irqMgr);
                 exit = true;
                 break;
 

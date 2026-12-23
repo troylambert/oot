@@ -422,8 +422,8 @@ void PadMgr_HandleRetrace(PadMgr* padMgr) {
     }
 }
 
-void PadMgr_HandlePreNMI(PadMgr* padMgr) {
-    PRINTF("padmgr_HandlePreNMI()\n");
+void PadMgr_HandlePreNonMaskableInterrupt(PadMgr* padMgr) {
+    PRINTF("padmgr_HandlePreNonMaskableInterrupt()\n");
     padMgr->isResetting = true;
     PadMgr_RumbleReset(padMgr);
 }
@@ -498,7 +498,7 @@ void PadMgr_ThreadEntry(PadMgr* padMgr) {
                 }
                 break;
             case OS_SC_PRE_NMI_MSG:
-                PadMgr_HandlePreNMI(padMgr);
+                PadMgr_HandlePreNonMaskableInterrupt(padMgr);
                 break;
             case OS_SC_NMI_MSG:
                 exit = true;

@@ -85,12 +85,12 @@ void AudioMgr_HandleRetrace(AudioMgr* audioMgr) {
  * Handle Pre-NMI event.
  * Implemented by the audio driver.
  *
- * @see Audio_PreNMI
+ * @see Audio_PreNonMaskableInterrupt
  */
-void AudioMgr_HandlePreNMI(UNUSED AudioMgr* audioMgr) {
+void AudioMgr_HandlePreNonMaskableInterrupt(UNUSED AudioMgr* audioMgr) {
     PRINTF(
         T("オーディオマネージャが OS_SC_PRE_NMI_MSG を受け取りました\n", "Audio manager received OS_SC_PRE_NMI_MSG\n"));
-    Audio_PreNMI();
+    Audio_PreNonMaskableInterrupt();
 }
 
 void AudioMgr_ThreadEntry(void* arg) {
@@ -129,14 +129,14 @@ void AudioMgr_ThreadEntry(void* arg) {
 
                         case OS_SC_PRE_NMI_MSG:
                             // Always handle Pre-NMI
-                            AudioMgr_HandlePreNMI(audioMgr);
+                            AudioMgr_HandlePreNonMaskableInterrupt(audioMgr);
                             break;
                     }
                 }
                 break;
 
             case OS_SC_PRE_NMI_MSG:
-                AudioMgr_HandlePreNMI(audioMgr);
+                AudioMgr_HandlePreNonMaskableInterrupt(audioMgr);
                 break;
         }
     }

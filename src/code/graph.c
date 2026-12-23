@@ -12,8 +12,8 @@
 #include "line_numbers.h"
 #include "map_select_state.h"
 #include "perf.h"
-#include "prenmi_buff.h"
-#include "prenmi_state.h"
+#include "pre_non_maskable_interrupt_buffer.h"
+#include "pre_non_maskable_interrupt_state.h"
 #include "printf.h"
 #include "regs.h"
 #include "setup_state.h"
@@ -385,7 +385,7 @@ void Graph_TaskSet00(GraphicsContext* gfxCtx) {
 void Graph_Update(GraphicsContext* gfxCtx, GameState* gameState) {
     u32 problem;
 
-    gameState->inPreNMIState = false;
+    gameState->inPreNonMaskableInterruptState = false;
     Graph_InitTHGA(gfxCtx);
 
 #if DEBUG_FEATURES
@@ -529,10 +529,10 @@ void Graph_Update(GraphicsContext* gfxCtx, GameState* gameState) {
         gameState->running = false;
     }
 
-    if (gIsCtrlr2Valid && PreNmiBuff_IsResetting(gAppNmiBufferPtr) && !gameState->inPreNMIState) {
+    if (gIsCtrlr2Valid && PreNonMaskableInterruptBuffer_IsResetting(gAppNonMaskableInterruptBufferPtr) && !gameState->inPreNonMaskableInterruptState) {
         PRINTF(VT_COL(YELLOW, BLACK) T("PRE-NMIによりリセットモードに移行します\n",
                                        "PRE-NMI causes the system to transition to reset mode\n") VT_RST);
-        SET_NEXT_GAMESTATE(gameState, PreNMI_Init, PreNMIState);
+        SET_NEXT_GAMESTATE(gameState, PreNonMaskableInterrupt_Init, PreNonMaskableInterruptState);
         gameState->running = false;
     }
 #endif
