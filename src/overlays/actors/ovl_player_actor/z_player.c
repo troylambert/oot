@@ -4989,7 +4989,7 @@ s32 func_808382DC(Player* this, PlayState* play) {
     return 1;
 }
 
-void func_80838940(Player* this, LinkAnimationHeader* anim, f32 arg2, PlayState* play, u16 sfxId) {
+void Player_SetupJump(Player* this, LinkAnimationHeader* anim, f32 arg2, PlayState* play, u16 sfxId) {
     Player_SetupAction(play, this, Player_Action_8084411C, 1);
 
     if (anim != NULL) {
@@ -5007,7 +5007,7 @@ void func_80838940(Player* this, LinkAnimationHeader* anim, f32 arg2, PlayState*
 }
 
 void func_808389E8(Player* this, LinkAnimationHeader* anim, f32 arg2, PlayState* play) {
-    func_80838940(this, anim, arg2, play, NA_SE_VO_LI_SWORD_N);
+    Player_SetupJump(this, anim, arg2, play, NA_SE_VO_LI_SWORD_N);
 }
 
 s32 Player_ActionHandler_12(Player* this, PlayState* play) {
@@ -5734,7 +5734,7 @@ s32 func_8083A4A8(Player* this, PlayState* play) {
         temp = (IREG(68) / 100.0f) + ((IREG(69) * this->speedXZ) / 1000.0f);
     }
 
-    func_80838940(this, anim, temp, play, NA_SE_VO_LI_AUTO_JUMP);
+    Player_SetupJump(this, anim, temp, play, NA_SE_VO_LI_AUTO_JUMP);
     this->av2.actionVar2 = 1;
 
     return 1;
@@ -6379,8 +6379,8 @@ s32 Player_TryRoll(Player* this, PlayState* play) {
     return false;
 }
 
-void func_8083BCD0(Player* this, PlayState* play, s32 controlStickDirection) {
-    func_80838940(this, D_80853D4C[controlStickDirection][0], !(controlStickDirection & 1) ? 5.8f : 3.5f, play,
+void Player_SetupSideHopOrBackflip(Player* this, PlayState* play, s32 controlStickDirection) {
+    Player_SetupJump(this, D_80853D4C[controlStickDirection][0], !(controlStickDirection & 1) ? 5.8f : 3.5f, play,
                   NA_SE_VO_LI_SWORD_N);
 
     if (controlStickDirection) {}
@@ -6390,6 +6390,7 @@ void func_8083BCD0(Player* this, PlayState* play, s32 controlStickDirection) {
 
     this->yaw = this->actor.shape.rot.y + (controlStickDirection << 0xE);
     this->speedXZ = !(controlStickDirection & 1) ? 6.0f : 8.5f;
+    this->actor.speed = this->speedXZ;
 
     this->stateFlags2 |= PLAYER_STATE2_19;
 
@@ -6423,7 +6424,7 @@ s32 Player_ActionHandler_10(Player* this, PlayState* play) {
                 return 1;
             }
         } else {
-            func_8083BCD0(this, play, controlStickDirection);
+            Player_SetupSideHopOrBackflip(this, play, controlStickDirection);
 
             return 1;
         }
@@ -10102,7 +10103,7 @@ void Player_Action_80845668(Player* this, PlayState* play) {
                 temp1 += 1.0f;
             }
 
-            func_80838940(this, NULL, temp1, play, NA_SE_VO_LI_AUTO_JUMP);
+            Player_SetupJump(this, NULL, temp1, play, NA_SE_VO_LI_AUTO_JUMP);
             this->av2.actionVar2 = -1;
         }
     } else {
