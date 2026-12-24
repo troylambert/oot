@@ -357,9 +357,9 @@ void Player_Action_8084FB10(Player* this, PlayState* play);
 void Player_Action_8084FBF4(Player* this, PlayState* play);
 void Player_Action_808502D0(Player* this, PlayState* play);
 void Player_Action_808505DC(Player* this, PlayState* play);
-void Player_Action_8085063C(Player* this, PlayState* play);
+void Player_Action_FaroresWindPrompt(Player* this, PlayState* play);
 void Player_Action_FaroresWindArrive(Player* this, PlayState* play);
-void Player_Action_808507F4(Player* this, PlayState* play);
+void Player_Action_CastMagicSpell(Player* this, PlayState* play);
 void Player_Action_HookshotFly(Player* this, PlayState* play);
 void Player_Action_80850C68(Player* this, PlayState* play);
 void Player_Action_80850E84(Player* this, PlayState* play);
@@ -2886,6 +2886,8 @@ s32 Player_TryStartTargetedShielding(PlayState* play, Player* this) {
     if (!(this->stateFlags1 & (PLAYER_STATE1_SHIELDING | PLAYER_STATE1_RIDING_HORSE | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS)) &&
         (play->shootingGalleryStatus == 0) && (this->heldItemAction == this->itemAction) &&
         (this->currentShield != PLAYER_SHIELD_NONE) && !Player_IsChildWithHylianShield(this) &&
+        !((this->heldActor != NULL) && (this->heldActor->id == ACTOR_EN_BOM_CHU) &&
+          !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) &&
         Player_IsZTargeting(this) && CHECK_BTN_ALL(sControlInput->cur.button, BTN_R)) {
 
         anim = func_808346C4(play, this);
@@ -3264,7 +3266,7 @@ void Player_SetParallel(Player* this) {
     this->parallelYaw = this->actor.shape.rot.y;
 }
 
-s32 func_80835644(PlayState* play, Player* this, Actor* arg2) {
+s32 Player_ResetIfActorIsNull(PlayState* play, Player* this, Actor* arg2) {
     if (arg2 == NULL) {
         func_80832564(play, this);
         func_80839F90(this, play);
@@ -3275,7 +3277,7 @@ s32 func_80835644(PlayState* play, Player* this, Actor* arg2) {
 }
 
 void func_80835688(Player* this, PlayState* play) {
-    if (!func_80835644(play, this, this->heldActor)) {
+    if (!Player_ResetIfActorIsNull(play, this, this->heldActor)) {
         Player_SetUpperActionFunc(this, Player_UpperAction_CarryActor);
         LinkAnimation_PlayLoop(play, &this->upperSkelAnime, &gPlayerAnim_link_normal_carryB_wait);
     }
@@ -3440,7 +3442,7 @@ s32 Player_SetupAction(PlayState* play, Player* this, PlayerActionFunc actionFun
     if (Player_Action_8084E3C4 == this->actionFunc) {
         AudioOcarina_SetInstrument(OCARINA_INSTRUMENT_OFF);
         this->stateFlags2 &= ~(PLAYER_STATE2_24 | PLAYER_STATE2_25);
-    } else if (Player_Action_808507F4 == this->actionFunc) {
+    } else if (Player_Action_CastMagicSpell == this->actionFunc) {
         func_80832340(play, this);
     }
 
@@ -4249,27 +4251,27 @@ s32 Player_ActionHandler_5(Player* this, PlayState* play);
 s32 Player_ActionHandler_Roll(Player* this, PlayState* play);
 s32 Player_ActionHandler_7(Player* this, PlayState* play);
 s32 Player_ActionHandler_8(Player* this, PlayState* play);
-s32 Player_ActionHandler_9(Player* this, PlayState* play);
+s32 Player_ActionHandler_ThrowOrDrop(Player* this, PlayState* play);
 s32 Player_ActionHandler_10(Player* this, PlayState* play);
 s32 Player_ActionHandler_11(Player* this, PlayState* play);
 s32 Player_ActionHandler_12(Player* this, PlayState* play);
 s32 Player_ActionHandler_13(Player* this, PlayState* play);
 
 static s32 (*sActionHandlerFuncs[])(Player* this, PlayState* play) = {
-    Player_ActionHandler_0,    // PLAYER_ACTION_HANDLER_0
-    Player_ActionHandler_1,    // PLAYER_ACTION_HANDLER_1
-    Player_ActionHandler_2,    // PLAYER_ACTION_HANDLER_2
-    Player_ActionHandler_3,    // PLAYER_ACTION_HANDLER_3
-    Player_ActionHandler_Talk, // PLAYER_ACTION_HANDLER_TALK
-    Player_ActionHandler_5,    // PLAYER_ACTION_HANDLER_5
-    Player_ActionHandler_Roll, // PLAYER_ACTION_HANDLER_ROLL
-    Player_ActionHandler_7,    // PLAYER_ACTION_HANDLER_7
-    Player_ActionHandler_8,    // PLAYER_ACTION_HANDLER_8
-    Player_ActionHandler_9,    // PLAYER_ACTION_HANDLER_9
-    Player_ActionHandler_10,   // PLAYER_ACTION_HANDLER_10
-    Player_ActionHandler_11,   // PLAYER_ACTION_HANDLER_11
-    Player_ActionHandler_12,   // PLAYER_ACTION_HANDLER_12
-    Player_ActionHandler_13,   // PLAYER_ACTION_HANDLER_13
+    Player_ActionHandler_0,              // PLAYER_ACTION_HANDLER_0
+    Player_ActionHandler_1,              // PLAYER_ACTION_HANDLER_1
+    Player_ActionHandler_2,              // PLAYER_ACTION_HANDLER_2
+    Player_ActionHandler_3,              // PLAYER_ACTION_HANDLER_3
+    Player_ActionHandler_Talk,           // PLAYER_ACTION_HANDLER_TALK
+    Player_ActionHandler_5,              // PLAYER_ACTION_HANDLER_5
+    Player_ActionHandler_Roll,           // PLAYER_ACTION_HANDLER_ROLL
+    Player_ActionHandler_7,              // PLAYER_ACTION_HANDLER_7
+    Player_ActionHandler_8,              // PLAYER_ACTION_HANDLER_8
+    Player_ActionHandler_ThrowOrDrop,    // PLAYER_ACTION_HANDLER_9
+    Player_ActionHandler_10,             // PLAYER_ACTION_HANDLER_10
+    Player_ActionHandler_11,             // PLAYER_ACTION_HANDLER_11
+    Player_ActionHandler_12,             // PLAYER_ACTION_HANDLER_12
+    Player_ActionHandler_13,             // PLAYER_ACTION_HANDLER_13
 };
 
 /**
@@ -4605,7 +4607,7 @@ void Player_SetInvulnerability(Player* this, s32 timer) {
 /**
  * @return false if player is out of health
  */
-s32 func_80837B18(PlayState* play, Player* this, s32 damage) {
+s32 Player_ChangeHealth(PlayState* play, Player* this, s32 damage) {
     if ((this->invincibilityTimer != 0) || (this->actor.category != ACTORCAT_PLAYER)) {
         return true;
     }
@@ -4613,12 +4615,12 @@ s32 func_80837B18(PlayState* play, Player* this, s32 damage) {
     return Health_ChangeBy(play, damage);
 }
 
-void func_80837B60(Player* this) {
+void Player_ApplyAnimTranslation(Player* this) {
     this->skelAnime.prevTransl = this->skelAnime.jointTable[0];
     Player_ApplyAnimMovementScaledByAge(this, ANIM_FLAG_UPDATE_XZ | ANIM_FLAG_UPDATE_Y);
 }
 
-void func_80837B9C(Player* this, PlayState* play) {
+void Player_SetupLanding(Player* this, PlayState* play) {
     Player_SetupAction(play, this, Player_Action_8084411C, 0);
     Player_AnimPlayLoop(play, this, &gPlayerAnim_link_normal_landing_wait);
     this->av2.actionVar2 = 1;
@@ -4633,28 +4635,33 @@ static LinkAnimationHeader* D_808544B0[] = {
     &gPlayerAnim_link_normal_back_hit,   &gPlayerAnim_link_anchor_back_hitR,
 };
 
-void func_80837C0C(PlayState* play, Player* this, s32 hitResponseType, f32 speed, f32 yVelocity, s16 yRot,
+void Player_HandleDamage(PlayState* play, Player* this, s32 hitResponseType, f32 speed, f32 yVelocity, s16 yRot,
                    s32 invincibilityTimer) {
     LinkAnimationHeader* anim = NULL;
     LinkAnimationHeader** sp28;
 
     if (this->stateFlags1 & PLAYER_STATE1_13) {
-        func_80837B60(this);
+        Player_ApplyAnimTranslation(this);
     }
 
     this->damageRunTimer = 0;
 
     Player_PlaySfx(this, NA_SE_PL_DAMAGE);
 
-    if (!func_80837B18(play, this, 0 - this->actor.colChkInfo.damage)) {
+    if (!Player_ChangeHealth(play, this, 0 - this->actor.colChkInfo.damage)) {
         this->stateFlags2 &= ~PLAYER_STATE2_7;
         if (!(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && !(this->stateFlags1 & PLAYER_STATE1_SWIMMING)) {
-            func_80837B9C(this, play);
+            Player_SetupLanding(this, play);
         }
         return;
     }
 
     Player_SetIntangibility(this, invincibilityTimer);
+
+    // Damage does not interrupt or apply knockback during magic spell cutscenes.
+    if ((this->actionFunc == Player_Action_CastMagicSpell) || (this->actionFunc == Player_Action_FaroresWindPrompt)) {
+        return;
+    }
 
     if (hitResponseType == PLAYER_HIT_RESPONSE_FROZEN) {
         Player_SetupAction(play, this, Player_Action_8084FB10, 0);
@@ -4886,7 +4893,7 @@ s32 func_808382DC(Player* this, PlayState* play) {
             }
 
             this->actor.colChkInfo.damage += this->knockbackDamage;
-            func_80837C0C(play, this, knockbackResponse[this->knockbackType - 1], this->knockbackSpeed,
+            Player_HandleDamage(play, this, knockbackResponse[this->knockbackType - 1], this->knockbackSpeed,
                           this->knockbackYVelocity, this->knockbackRot, 20);
         } else {
             sp64 = (this->shieldQuad.base.acFlags & AC_BOUNCED) != 0;
@@ -4923,7 +4930,8 @@ s32 func_808382DC(Player* this, PlayState* play) {
                         }
                     }
 
-                    if (!(this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21))) {
+                    if (!(this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) &&
+                        (this->actionFunc != Player_Action_CastMagicSpell) && (this->actionFunc != Player_Action_FaroresWindPrompt)) {
                         this->speedXZ = -18.0f;
                         this->yaw = this->actor.shape.rot.y;
                     }
@@ -4963,7 +4971,7 @@ s32 func_808382DC(Player* this, PlayState* play) {
                     sp4C = PLAYER_HIT_RESPONSE_NONE;
                 }
 
-                func_80837C0C(play, this, sp4C, 4.0f, 5.0f, Actor_WorldYawTowardActor(ac, &this->actor), 20);
+                Player_HandleDamage(play, this, sp4C, 4.0f, 5.0f, Actor_WorldYawTowardActor(ac, &this->actor), 20);
             } else if (this->invincibilityTimer != 0) {
                 return 0;
             } else {
@@ -4978,7 +4986,7 @@ s32 func_808382DC(Player* this, PlayState* play) {
                      ((this->currentTunic != PLAYER_TUNIC_GORON) || (this->floorTypeTimer >= D_808544F4[sp48])))) {
                     this->floorTypeTimer = 0;
                     this->actor.colChkInfo.damage = 4;
-                    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
+                    Player_HandleDamage(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
                 } else {
                     return 0;
                 }
@@ -5974,7 +5982,7 @@ void func_8083AE40(Player* this, s16 objectId) {
 }
 
 void func_8083AF44(PlayState* play, Player* this, s32 magicSpell) {
-    Player_SetupActionPreserveItemAction(play, this, Player_Action_808507F4, 0);
+    Player_SetupActionPreserveItemAction(play, this, Player_Action_CastMagicSpell, 0);
 
     this->av1.actionVar1 = magicSpell - 3;
 
@@ -5982,7 +5990,7 @@ void func_8083AF44(PlayState* play, Player* this, s32 magicSpell) {
     //! Ideally, the return value of `Magic_RequestChange` should be checked before allowing the process of
     //! using a spell to continue. If the magic state change request fails, `gSaveContext.magicTarget` will
     //! never be set correctly.
-    //! When `MAGIC_STATE_CONSUME_SETUP` is set in `Player_Action_808507F4`, magic will eventually be
+    //! When `MAGIC_STATE_CONSUME_SETUP` is set in `Player_Action_CastMagicSpell`, magic will eventually be
     //! consumed to a stale target value. If that stale target value is higher than the current
     //! magic value, it will be consumed to zero.
     Magic_RequestChange(play, sMagicSpellCosts[magicSpell], MAGIC_CONSUME_WAIT_PREVIEW);
@@ -6057,7 +6065,7 @@ s32 Player_ActionHandler_13(Player* this, PlayState* play) {
                     if ((sp2C != 3) || (gSaveContext.respawn[RESPAWN_MODE_TOP].data <= 0)) {
                         func_8083AF44(play, this, sp2C);
                     } else {
-                        Player_SetupAction(play, this, Player_Action_8085063C, 1);
+                        Player_SetupAction(play, this, Player_Action_FaroresWindPrompt, 1);
                         this->stateFlags1 |= PLAYER_STATE1_28 | PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS;
                         Player_AnimPlayOnce(play, this, Player_GetIdleAnim(this));
                         Player_SetTurnAroundCamera(play, CAM_ITEM_TYPE_4);
@@ -6525,6 +6533,8 @@ s32 Player_ActionHandler_11(Player* this, PlayState* play) {
 
     if ((play->shootingGalleryStatus == 0) && (this->currentShield != PLAYER_SHIELD_NONE) &&
         CHECK_BTN_ALL(sControlInput->cur.button, BTN_R) &&
+        !((this->heldActor != NULL) && (this->heldActor->id == ACTOR_EN_BOM_CHU) &&
+          !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) &&
         (Player_IsChildWithHylianShield(this) ||
          (!Player_FriendlyLockOnOrParallel(this) && (this->focusActor == NULL)))) {
 
@@ -7464,7 +7474,7 @@ s32 Player_ActionHandler_2(Player* this, PlayState* play) {
     return 0;
 }
 
-void func_8083EA94(Player* this, PlayState* play) {
+void Player_SetupThrowCarriedActor(Player* this, PlayState* play) {
     Player_SetupAction(play, this, Player_Action_80846578, 1);
     Player_AnimPlayOnce(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_throw, this->modelAnimType));
 }
@@ -7487,15 +7497,19 @@ s32 Player_CanThrowCarriedActor(Player* this, Actor* actor) {
     return true;
 }
 
-s32 Player_ActionHandler_9(Player* this, PlayState* play) {
+s32 Player_ActionHandler_ThrowOrDrop(Player* this, PlayState* play) {
     if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) &&
         CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
-        if (!func_80835644(play, this, this->heldActor)) {
+        if ((this->heldActor->id == ACTOR_EN_BOM_CHU) && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+            return 1;
+        }
+
+        if (!Player_ResetIfActorIsNull(play, this, this->heldActor)) {
             if (!Player_CanThrowCarriedActor(this, this->heldActor)) {
                 Player_SetupAction(play, this, Player_Action_808464B0, 1);
                 Player_AnimPlayOnce(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_put, this->modelAnimType));
             } else {
-                func_8083EA94(this, play);
+                Player_SetupThrowCarriedActor(this, play);
             }
         }
         return 1;
@@ -7904,7 +7918,7 @@ void func_8083FB14(Player* this, PlayState* play) {
 
 void func_8083FB7C(Player* this, PlayState* play) {
     this->stateFlags1 &= ~(PLAYER_STATE1_21 | PLAYER_STATE1_SWIMMING);
-    func_80837B9C(this, play);
+    Player_SetupLanding(this, play);
     this->speedXZ = -0.4f;
 }
 
@@ -9174,7 +9188,7 @@ s32 func_80842DF4(PlayState* play, Player* this) {
 
                 if (this->actor.colChkInfo.atHitBacklash == HIT_BACKLASH_ELECTRIC) {
                     this->actor.colChkInfo.damage = 8;
-                    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_ELECTRIFIED, 0.0f, 0.0f, this->actor.shape.rot.y, 20);
+                    Player_HandleDamage(play, this, PLAYER_HIT_RESPONSE_ELECTRIFIED, 0.0f, 0.0f, this->actor.shape.rot.y, 20);
                     return 1;
                 }
             }
@@ -9578,7 +9592,7 @@ s32 func_80843E64(PlayState* play, Player* this) {
 void func_8084409C(PlayState* play, Player* this, f32 speedXZ, f32 velocityY) {
     Actor* heldActor = this->heldActor;
 
-    if (!func_80835644(play, this, heldActor)) {
+    if (!Player_ResetIfActorIsNull(play, this, heldActor)) {
         heldActor->world.rot.y = this->actor.shape.rot.y;
         heldActor->speed = speedXZ;
         heldActor->velocity.y = velocityY;
@@ -9606,7 +9620,7 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
         if (this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) {
             heldActor = this->heldActor;
 
-            if (!func_80835644(play, this, heldActor) && (heldActor->id == ACTOR_EN_NIW) &&
+            if (!Player_ResetIfActorIsNull(play, this, heldActor) && (heldActor->id == ACTOR_EN_NIW) &&
                 CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT)) {
                 func_8084409C(play, this, this->speedXZ + 2.0f, this->actor.velocity.y + 2.0f);
             }
@@ -9823,7 +9837,7 @@ void Player_Action_80844A44(Player* this, PlayState* play) {
 
     if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
         this->actor.colChkInfo.damage = 0x10;
-        func_80837C0C(play, this, PLAYER_HIT_RESPONSE_KNOCKBACK_LARGE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
+        Player_HandleDamage(play, this, PLAYER_HIT_RESPONSE_KNOCKBACK_LARGE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
     }
 }
 
@@ -10357,7 +10371,7 @@ void Player_Action_80846050(Player* this, PlayState* play) {
     } else if (LinkAnimation_OnFrame(&this->skelAnime, 4.0f)) {
         Actor* interactRangeActor = this->interactRangeActor;
 
-        if (!func_80835644(play, this, interactRangeActor)) {
+        if (!Player_ResetIfActorIsNull(play, this, interactRangeActor)) {
             this->heldActor = interactRangeActor;
             this->actor.child = interactRangeActor;
             interactRangeActor->parent = &this->actor;
@@ -10469,7 +10483,8 @@ void Player_Action_808464B0(Player* this, PlayState* play) {
     if (LinkAnimation_OnFrame(&this->skelAnime, 4.0f)) {
         Actor* heldActor = this->heldActor;
 
-        if (!func_80835644(play, this, heldActor)) {
+        if (!Player_ResetIfActorIsNull(play, this, heldActor) &&
+            !((heldActor->id == ACTOR_EN_BOM_CHU) && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND))) {
             heldActor->velocity.y = 0.0f;
             heldActor->speed = 0.0f;
             func_80834644(play, this);
@@ -10649,7 +10664,7 @@ void Player_StartMode_Grotto(PlayState* play, Player* this) {
 }
 
 void Player_StartMode_KnockedOver(PlayState* play, Player* this) {
-    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_KNOCKBACK_LARGE, 2.0f, 2.0f, this->actor.shape.rot.y + 0x8000, 0);
+    Player_HandleDamage(play, this, PLAYER_HIT_RESPONSE_KNOCKBACK_LARGE, 2.0f, 2.0f, this->actor.shape.rot.y + 0x8000, 0);
 }
 
 void Player_StartMode_WarpSong(PlayState* play, Player* this) {
@@ -11887,7 +11902,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
 
             if ((this->pushedSpeed != 0.0f) && !Player_InCsMode(play) &&
                 !(this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) &&
-                (Player_Action_80845668 != this->actionFunc) && (Player_Action_808507F4 != this->actionFunc)) {
+                (Player_Action_80845668 != this->actionFunc) && (Player_Action_CastMagicSpell != this->actionFunc)) {
                 this->actor.velocity.x += this->pushedSpeed * Math_SinS(this->pushedYaw);
                 this->actor.velocity.z += this->pushedSpeed * Math_CosS(this->pushedYaw);
             }
@@ -11955,7 +11970,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
             if ((this->actor.category == ACTORCAT_PLAYER) && (gSaveContext.save.info.playerData.health == 0)) {
                 if (this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) {
                     func_80832440(play, this);
-                    func_80837B9C(this, play);
+                    Player_SetupLanding(this, play);
                 } else if ((this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) || (this->stateFlags1 & PLAYER_STATE1_SWIMMING)) {
                     func_80836448(play, this,
                                   Player_IsSwimmingWithoutIronBoots(this)           ? &gPlayerAnim_link_swimer_swim_down
@@ -12836,13 +12851,13 @@ void Player_Action_8084BBE4(Player* this, PlayState* play) {
         }
 
         if (CHECK_BTN_ALL(sControlInput->cur.button, BTN_A) || (this->actor.shape.feetFloorFlag != 0)) {
-            func_80837B60(this);
+            Player_ApplyAnimTranslation(this);
             if (this->av1.actionVar1 < 0) {
                 this->speedXZ = -0.8f;
             } else {
                 this->speedXZ = 0.8f;
             }
-            func_80837B9C(this, play);
+            Player_SetupLanding(this, play);
             this->stateFlags1 &= ~(PLAYER_STATE1_13 | PLAYER_STATE1_14);
         }
     }
@@ -13947,7 +13962,7 @@ void Player_Action_8084E6D4(Player* this, PlayState* play) {
                     func_8083C0E8(this, play);
                 } else {
                     this->actor.colChkInfo.damage = 0;
-                    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_FROZEN, 0.0f, 0.0f, 0, 20);
+                    Player_HandleDamage(play, this, PLAYER_HIT_RESPONSE_FROZEN, 0.0f, 0.0f, 0, 20);
                 }
                 return;
             }
@@ -14313,7 +14328,7 @@ void Player_Action_SlideOnSlope(Player* this, PlayState* play) {
         Vec3f slopeNormal;
 
         if (floorPoly == NULL) {
-            func_80837B9C(this, play);
+            Player_SetupLanding(this, play);
             return;
         }
 
@@ -14464,7 +14479,7 @@ void Player_Action_ExitGrotto(Player* this, PlayState* play) {
     LinkAnimation_Update(play, &this->skelAnime);
 
     if (this->actor.velocity.y < 0.0f) {
-        func_80837B9C(this, play);
+        Player_SetupLanding(this, play);
     } else if (this->actor.velocity.y < 6.0f) {
         Math_StepToF(&this->speedXZ, 3.0f, 0.5f);
     }
@@ -14517,7 +14532,7 @@ void Player_Action_8084FBF4(Player* this, PlayState* play) {
     LinkAnimation_Update(play, &this->skelAnime);
     func_808382BC(this);
 
-    if (((this->av2.actionVar2 % 25) != 0) || func_80837B18(play, this, -1)) {
+    if (((this->av2.actionVar2 % 25) != 0) || Player_ChangeHealth(play, this, -1)) {
         if (DECR(this->av2.actionVar2) == 0) {
             func_80839F90(this, play);
         }
@@ -14779,7 +14794,7 @@ void Player_Action_808505DC(Player* this, PlayState* play) {
     }
 }
 
-void Player_Action_8085063C(Player* this, PlayState* play) {
+void Player_Action_FaroresWindPrompt(Player* this, PlayState* play) {
     this->stateFlags2 |= PLAYER_STATE2_5;
 
     LinkAnimation_Update(play, &this->skelAnime);
@@ -14820,7 +14835,7 @@ void Player_Action_FaroresWindArrive(Player* this, PlayState* play) {
     if (this->av2.appearTimer > 20) {
         this->actor.draw = Player_Draw;
         this->actor.world.pos.y += 60.0f;
-        func_80837B9C(this, play);
+        Player_SetupLanding(this, play);
         return;
     }
 
@@ -14850,7 +14865,7 @@ static LinkAnimationHeader* D_80854A70[] = {
 
 static u8 D_80854A7C[] = { 70, 10, 10 };
 
-void Player_Action_808507F4(Player* this, PlayState* play) {
+void Player_Action_CastMagicSpell(Player* this, PlayState* play) {
     if (LinkAnimation_Update(play, &this->skelAnime)) {
         if (this->av1.actionVar1 < 0) {
             if ((this->itemAction == PLAYER_IA_NAYRUS_LOVE) || (gSaveContext.magicState == MAGIC_STATE_IDLE)) {
@@ -14962,7 +14977,7 @@ void Player_Action_HookshotFly(Player* this, PlayState* play) {
         this->actor.world.pos.y -= temp;
         this->speedXZ = 1.0f;
         this->actor.velocity.y = 0.0f;
-        func_80837B9C(this, play);
+        Player_SetupLanding(this, play);
         this->stateFlags2 &= ~PLAYER_STATE2_10;
         this->actor.bgCheckFlags |= BGCHECKFLAG_GROUND;
         this->stateFlags1 |= PLAYER_STATE1_2;
@@ -16178,7 +16193,7 @@ void func_80853080(Player* this, PlayState* play) {
 s32 Player_InflictDamage(PlayState* play, s32 damage) {
     Player* this = GET_PLAYER(play);
 
-    if (!Player_InBlockingCsMode(play, this) && !func_80837B18(play, this, damage)) {
+    if (!Player_InBlockingCsMode(play, this) && !Player_ChangeHealth(play, this, damage)) {
         this->stateFlags2 &= ~PLAYER_STATE2_7;
         return 1;
     }
