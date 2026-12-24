@@ -2911,7 +2911,7 @@ void func_80834894(Player* this) {
     Player_SetUpperActionFunc(this, func_80834C74);
 
     if (this->itemAction < 0) {
-        func_8008EC70(this);
+        Player_SetItemActionToHeldItem(this);
     }
 
     Animation_Reverse(&this->upperSkelAnime);
@@ -3448,7 +3448,7 @@ s32 Player_SetupAction(PlayState* play, Player* this, PlayerActionFunc actionFun
 
     if ((this->itemAction != this->heldItemAction) &&
         (!(flags & 1) || !(this->stateFlags1 & PLAYER_STATE1_SHIELDING))) {
-        func_8008EC70(this);
+        Player_SetItemActionToHeldItem(this);
     }
 
     if (!(flags & 1) && !(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR)) {
@@ -3502,7 +3502,7 @@ void Player_SetupActionPreserveItemAction(PlayState* play, Player* this, PlayerA
     if (this->itemAction >= PLAYER_IA_NONE) {
         savedItemAction = this->itemAction;
 
-        // Setting `itemAction` to `heldItemAction` will prevent `func_8008EC70` from running when
+        // Setting `itemAction` to `heldItemAction` will prevent `Player_SetItemActionToHeldItem` from running when
         // `Player_SetupAction` is called.
         this->itemAction = this->heldItemAction;
 
@@ -6380,6 +6380,9 @@ s32 Player_TryRoll(Player* this, PlayState* play) {
 }
 
 void Player_SetupSideHopOrBackflip(Player* this, PlayState* play, s32 controlStickDirection) {
+    if (this->itemAction != this->heldItemAction) {
+        Player_SetItemActionToHeldItem(this);
+    }
     Player_SetupJump(this, D_80853D4C[controlStickDirection][0], !(controlStickDirection & 1) ? 5.8f : 3.5f, play,
                   NA_SE_VO_LI_SWORD_N);
 
@@ -9259,7 +9262,7 @@ void Player_Action_80843188(Player* this, PlayState* play) {
                     Player_StartAnimMovement(play, this, ANIM_FLAG_DISABLE_CHILD_ROOT_ADJUSTMENT);
                 } else {
                     if (this->itemAction < 0) {
-                        func_8008EC70(this);
+                        Player_SetItemActionToHeldItem(this);
                     }
                     func_8083A098(this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_defense_end, this->modelAnimType), play);
                 }
@@ -9374,6 +9377,12 @@ void Player_Action_80843954(Player* this, PlayState* play) {
     func_808382BC(this);
 
     Player_DecelerateToZero(this);
+
+    if (this->currentBoots == PLAYER_BOOTS_HOVER) {
+        // The Hover Boots movement logic interpolates actor.speed slowly, which would otherwise
+        // preserve the high knockback speed after recovering from damage.
+        this->actor.speed = this->speedXZ;
+    }
 
     if (LinkAnimation_Update(play, &this->skelAnime) && (this->speedXZ == 0.0f)) {
         if (this->stateFlags1 & PLAYER_STATE1_FREEZE_ENEMIES_AND_MISC_ACTORS) {
